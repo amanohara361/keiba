@@ -24822,5 +24822,398 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-11-29T19:38:02.303770+09:00",
+    "races": [
+      {
+        "race_id": "202608050810",
+        "name": "花園S",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "花園S: 既に発走しています（発走 14:40 / 現在 19:38）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202608050811",
+        "name": "AリーフS",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "AリーフS: 既に発走しています（発走 15:15 / 現在 19:38）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202608050812",
+        "name": "京阪杯",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "京阪杯: 既に発走しています（発走 16:15 / 現在 19:38）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202605050808",
+        "name": "オリエンタル",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "オリエンタル: 既に発走しています（発走 13:15 / 現在 19:38）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202605050811",
+        "name": "ウェルカムS",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "ウェルカムS: 既に発走しています（発走 15:00 / 現在 19:38）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202605050812",
+        "name": "ジャパンC",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "ジャパンC: 既に発走しています（発走 15:40 / 現在 19:38）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202611293610",
+        "name": "第２４回 寒菊賞２歳",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第２４回 寒菊賞２歳: 既に発走しています（発走 16:55 / 現在 19:38）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202611295504",
+        "name": "第５回 鳥栖大賞オープン",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第５回 鳥栖大賞オープン: 既に発走しています（発走 17:05 / 現在 19:38）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202611294607",
+        "name": "第８回 徽軫（ことじ）賞３歳上牝馬（東海・北陸交流）",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第８回 徽軫（ことじ）賞３歳上牝馬（東海・北陸交流）: 既に発走しています（発走 17:15 / 現在 19:38）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202611295411",
+        "name": "浦戸湾特別３歳以上Ｃ級以下",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 33.1,
+          "2": 19.7,
+          "3": 35.6,
+          "4": 21.9,
+          "5": 15.7,
+          "6": 26.4,
+          "7": 21.7,
+          "8": 112.0,
+          "9": 1.6,
+          "10": 7.7,
+          "11": 5.2,
+          "12": 58.8
+        },
+        "win_ninki": {
+          "1": 9,
+          "2": 5,
+          "3": 10,
+          "4": 7,
+          "5": 4,
+          "6": 8,
+          "7": 6,
+          "8": 12,
+          "9": 1,
+          "10": 3,
+          "11": 2,
+          "12": 11
+        },
+        "priced_odds": {
+          "単勝": {
+            "9": 1.6
+          },
+          "馬連": {
+            "9-10": 4.3,
+            "9-11": 2.9,
+            "5-9": 15.3,
+            "3-9": 32.9,
+            "6-9": 54.6,
+            "7-9": 48.6
+          },
+          "ワイド": {
+            "9-10": 2.5,
+            "9-11": 2.0,
+            "5-9": 3.2,
+            "3-9": 19.3,
+            "6-9": 9.5,
+            "7-9": 8.3,
+            "10-11": 3.3
+          },
+          "3連複": {
+            "9-10-11": 2.8,
+            "5-9-10": 15.3,
+            "3-9-10": 48.6,
+            "6-9-10": 43.0,
+            "7-9-10": 55.6,
+            "5-9-11": 12.9,
+            "3-9-11": 34.6,
+            "6-9-11": 34.2,
+            "7-9-11": 32.7,
+            "3-5-9": 78.2,
+            "5-6-9": 82.9,
+            "5-7-9": 112.4,
+            "3-6-9": 196.2,
+            "3-7-9": 233.2
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度A）。規律を満たす買い目のうち最も当たりやすい3連複 7-9-10でも的中率3.6%で、足切り（5%）を下回ります。当たる見込みの薄い高配当1点に期待値を頼る形になるため見送り（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "浦戸湾特別３歳以上Ｃ級以下: 馬場が「重」です（ダート1800m / 天候:晴 / 馬場:重）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "浦戸湾特別３歳以上Ｃ級以下: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1800,
+          "weather": "晴",
+          "going": "重"
+        },
+        "weights": {
+          "3": {
+            "weight": 447,
+            "diff": 2,
+            "age": 6
+          },
+          "5": {
+            "weight": 505,
+            "diff": 1,
+            "age": 5
+          },
+          "6": {
+            "weight": 502,
+            "diff": 5,
+            "age": 5
+          },
+          "7": {
+            "weight": 439,
+            "diff": 8,
+            "age": 3
+          },
+          "9": {
+            "weight": 477,
+            "diff": -4,
+            "age": 8
+          },
+          "10": {
+            "weight": 519,
+            "diff": -3,
+            "age": 5
+          },
+          "11": {
+            "weight": 537,
+            "diff": 12,
+            "age": 7
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 66
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 132
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 66
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 220
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-11-29 19:38:04"
+        }
+      }
+    ]
   }
 ]
