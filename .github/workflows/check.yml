@@ -148,6 +148,22 @@ jobs:
           fi
           exit "$code"
 
+      # 発走前の全レースの単勝・複勝を data/place_odds/ に残す（2026-11-29）。
+      # 単勝と複勝の売れ方のずれ（複勝の割安）を後で測るための記録で、印・買い目には使わない。
+      # 検算が起動するたびに読み直すので、最後の記録が発走に一番近い値になる。
+      # 失敗しても検算は成功のまま（記録はおまけ）。時間の上限は place_odds.py の中で3分。
+      - name: 発走前の単勝・複勝を記録
+        if: always()
+        continue-on-error: true
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          args=(snapshot)
+          if [ -n "$INPUT_DATE" ]; then
+            args+=(--date "$INPUT_DATE")
+          fi
+          python place_odds.py "${args[@]}"
+
       - name: 検算の記録をコミット
         if: always()
         run: |
