@@ -1,0 +1,497 @@
+[
+  {
+    "checked_at": "2026-11-30T08:35:40.397789+09:00",
+    "races": [
+      {
+        "race_id": "202605050901",
+        "name": "2歳未勝利",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 176.7,
+          "2": 60.9,
+          "3": 95.4,
+          "4": 62.6,
+          "5": 52.6,
+          "6": 193.6,
+          "7": 297.6,
+          "8": 1.6,
+          "9": 68.0,
+          "10": 38.1,
+          "11": 5.2,
+          "12": 16.4,
+          "13": 286.4,
+          "14": 4.5,
+          "15": 128.9,
+          "16": 22.1
+        },
+        "win_ninki": {
+          "1": 13,
+          "2": 8,
+          "3": 11,
+          "4": 9,
+          "5": 7,
+          "6": 14,
+          "7": 16,
+          "8": 1,
+          "9": 10,
+          "10": 6,
+          "11": 3,
+          "12": 4,
+          "13": 15,
+          "14": 2,
+          "15": 12,
+          "16": 5
+        },
+        "priced_odds": {
+          "ワイド": {
+            "8-10": 6.3
+          },
+          "馬連": {
+            "8-10": 22.0
+          }
+        },
+        "bet_note": "朝の予想が見送りと判断（◎8が単勝1.6倍で素直に強く、市場より上げる材料が無い。相手も絞れない（第7章 視点7））。見送り（勝負度C）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（◎8が単勝1.6倍で素直に強く、市場より上げる材料が無い。相手も絞れない（第7章 視点7））。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_ok",
+            "message": "2歳未勝利: ダート1400m / 天候:晴 / 馬場:良",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "2歳未勝利: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "going": "良",
+          "weather": "晴",
+          "surface": "ダート",
+          "distance": 1400,
+          "source": "jra_official"
+        },
+        "weights": {
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "10": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "11": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "12": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "14": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "16": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "8時35分"
+            },
+            "複勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "8時35分"
+            },
+            "3連複": {
+              "status": "middle",
+              "reason": "result odds empty",
+              "official_datetime": "2026-11-30 08:35:27"
+            },
+            "ワイド": {
+              "status": "middle",
+              "reason": "result odds empty",
+              "official_datetime": "2026-11-30 08:35:27"
+            },
+            "馬連": {
+              "status": "middle",
+              "reason": "result odds empty",
+              "official_datetime": "2026-11-30 08:35:27"
+            }
+          },
+          "errors": [],
+          "status": "jra_official",
+          "official_datetime": "8時35分"
+        }
+      },
+      {
+        "race_id": "202605050902",
+        "name": "2歳未勝利",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [
+          {
+            "bet": "単勝 3",
+            "odds": 3.0
+          },
+          {
+            "bet": "複勝 3",
+            "odds": 1.6
+          }
+        ],
+        "win_odds": {
+          "1": 17.0,
+          "2": 130.5,
+          "3": 3.0,
+          "4": 141.8,
+          "5": 25.7,
+          "6": 9.0,
+          "7": 38.1,
+          "8": 4.1,
+          "9": 81.4,
+          "10": 121.3,
+          "11": 58.9,
+          "12": 106.3,
+          "13": 48.0,
+          "14": 8.4,
+          "15": 232.3,
+          "16": 4.0
+        },
+        "win_ninki": {
+          "1": 6,
+          "2": 14,
+          "3": 1,
+          "4": 15,
+          "5": 7,
+          "6": 5,
+          "7": 8,
+          "8": 3,
+          "9": 11,
+          "10": 13,
+          "11": 10,
+          "12": 12,
+          "13": 9,
+          "14": 4,
+          "15": 16,
+          "16": 2
+        },
+        "priced_odds": {
+          "単勝": {
+            "3": 3.0
+          },
+          "馬連": {
+            "3-14": 14.9,
+            "3-16": 7.7,
+            "3-8": 7.1,
+            "1-3": 20.1,
+            "3-6": 16.0,
+            "3-7": 60.4,
+            "3-13": 87.0
+          },
+          "ワイド": {
+            "3-14": 5.6,
+            "3-16": 3.6,
+            "3-8": 3.0,
+            "1-3": 8.5,
+            "3-6": 6.8,
+            "3-7": 16.9,
+            "3-13": 24.9,
+            "14-16": 3.3
+          },
+          "3連複": {
+            "3-14-16": 14.3,
+            "3-8-14": 18.0,
+            "1-3-14": 45.0,
+            "3-6-14": 46.0,
+            "3-7-14": 102.2,
+            "3-13-14": 125.4,
+            "3-8-16": 10.7,
+            "1-3-16": 25.5,
+            "3-6-16": 26.7,
+            "3-7-16": 58.3,
+            "3-13-16": 75.9,
+            "1-3-8": 22.3,
+            "3-6-8": 20.7,
+            "3-7-8": 52.8,
+            "3-8-13": 93.5,
+            "1-3-6": 49.2,
+            "1-3-7": 125.1,
+            "1-3-13": 239.8
+          }
+        },
+        "bet_note": "中央の固定形：◎3の単勝＋複勝（単勝3.0倍）。合成オッズ・期待値の基準は掛けません（第13章 2026-11-03）。 【参考：従来の組み立て】ワイド 3-14（勝負度B／足切りなしなら勝負度B）。ワイド 3-14（合成5.60倍・主観的中率23.06%・期待値1.29） ◎以外の保険（ワイド14-16、3.3倍）を試みましたが、追加後の合成オッズ2.08倍・期待値0.65が基準未達のため見送りました。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_ok",
+            "message": "2歳未勝利: 芝2000m / 天候:晴 / 馬場:良",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "fixed_form",
+            "message": "2歳未勝利: 中央の固定形（◎3の単勝＋複勝）。合成オッズ・期待値の基準は掛けません（第13章 2026-11-03）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "going": "良",
+          "weather": "晴",
+          "surface": "芝",
+          "distance": 2000,
+          "source": "jra_official"
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "3": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "6": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "7": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "13": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "14": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "16": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "8時34分"
+            },
+            "複勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "8時34分"
+            },
+            "3連複": {
+              "status": "middle",
+              "reason": "result odds empty",
+              "official_datetime": "2026-11-30 08:34:22"
+            },
+            "ワイド": {
+              "status": "middle",
+              "reason": "result odds empty",
+              "official_datetime": "2026-11-30 08:34:22"
+            },
+            "馬連": {
+              "status": "middle",
+              "reason": "result odds empty",
+              "official_datetime": "2026-11-30 08:34:22"
+            }
+          },
+          "errors": [],
+          "status": "jra_official",
+          "official_datetime": "8時34分"
+        }
+      },
+      {
+        "race_id": "202605050903",
+        "name": "2歳未勝利",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 26.3,
+          "2": 16.7,
+          "3": 87.1,
+          "4": 203.7,
+          "5": 11.0,
+          "6": 25.8,
+          "7": 17.8,
+          "8": 1.5,
+          "9": 24.8,
+          "10": 7.1,
+          "11": 11.2,
+          "12": 51.3,
+          "13": 67.4,
+          "14": 215.4,
+          "15": 105.8,
+          "16": 128.6
+        },
+        "win_ninki": {
+          "1": 9,
+          "2": 5,
+          "3": 12,
+          "4": 15,
+          "5": 3,
+          "6": 8,
+          "7": 6,
+          "8": 1,
+          "9": 7,
+          "10": 2,
+          "11": 4,
+          "12": 10,
+          "13": 11,
+          "14": 16,
+          "15": 13,
+          "16": 14
+        },
+        "priced_odds": {
+          "ワイド": {
+            "8-13": 10.6,
+            "6-8": 5.7,
+            "8-11": 5.6,
+            "8-12": 8.6
+          },
+          "馬連": {
+            "8-13": 27.0,
+            "6-8": 13.4,
+            "8-11": 11.3,
+            "8-12": 34.1
+          }
+        },
+        "bet_note": "朝の予想が見送りと判断（◎8は1.5倍で危険な人気馬の要素（前走逃げて2着・先行馬多数）があるが、代わりの軸になるダート実績馬がいない）。見送り（勝負度C）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（◎8は1.5倍で危険な人気馬の要素（前走逃げて2着・先行馬多数）があるが、代わりの軸になるダート実績馬がいない）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_ok",
+            "message": "2歳未勝利: ダート1600m / 天候:晴 / 馬場:良",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "2歳未勝利: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "going": "良",
+          "weather": "晴",
+          "surface": "ダート",
+          "distance": 1600,
+          "source": "jra_official"
+        },
+        "weights": {
+          "2": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "6": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "7": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "10": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "11": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "12": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "13": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "8時34分"
+            },
+            "複勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "8時34分"
+            },
+            "3連複": {
+              "status": "middle",
+              "reason": "result odds empty",
+              "official_datetime": "2026-11-30 08:34:32"
+            },
+            "ワイド": {
+              "status": "middle",
+              "reason": "result odds empty",
+              "official_datetime": "2026-11-30 08:34:32"
+            },
+            "馬連": {
+              "status": "middle",
+              "reason": "result odds empty",
+              "official_datetime": "2026-11-30 08:34:32"
+            }
+          },
+          "errors": [],
+          "status": "jra_official",
+          "official_datetime": "8時34分"
+        }
+      }
+    ]
+  }
+]
