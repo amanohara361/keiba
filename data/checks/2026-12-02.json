@@ -1,0 +1,171 @@
+[
+  {
+    "checked_at": "2026-12-02T08:11:24.887486+09:00",
+    "races": [
+      {
+        "race_id": "202612024411",
+        "name": "第18回 勝島王冠（重賞）",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 20.5,
+          "2": 4.3,
+          "3": 31.4,
+          "4": 167.3,
+          "5": 9.3,
+          "6": 33.8,
+          "7": 2.0,
+          "8": 116.3,
+          "9": 58.1,
+          "10": 46.1,
+          "11": 70.4,
+          "12": 9.3,
+          "13": 38.2,
+          "14": 28.1,
+          "15": 14.3,
+          "16": 99.1
+        },
+        "win_ninki": {
+          "1": 6,
+          "2": 2,
+          "3": 8,
+          "4": 16,
+          "5": 3,
+          "6": 9,
+          "7": 1,
+          "8": 15,
+          "9": 12,
+          "10": 11,
+          "11": 13,
+          "12": 4,
+          "13": 10,
+          "14": 7,
+          "15": 5,
+          "16": 14
+        },
+        "priced_odds": {
+          "ワイド": {
+            "7-14": 7.9,
+            "7-12": 16.7,
+            "7-9": 10.7,
+            "1-7": 9.3,
+            "7-13": 14.2
+          },
+          "馬連": {
+            "7-14": 18.4,
+            "7-12": 67.7,
+            "7-9": 31.3,
+            "1-7": 7.7,
+            "7-13": 37.6
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（◎7は抜けているが、2番手が5・2・3・15・12で拮抗し、馬単の並びを説明しきれない（地方の絞り込み目安））。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_unknown",
+            "message": "第18回 勝島王冠（重賞）: 馬場状態がまだ発表されていません",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第18回 勝島王冠（重賞）: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1800,
+          "weather": null,
+          "going": null
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "2": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "3": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "7": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "12": {
+            "weight": null,
+            "diff": null,
+            "age": 7
+          },
+          "13": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "14": {
+            "weight": null,
+            "diff": null,
+            "age": 8
+          },
+          "15": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 16
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 16
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 120
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 240
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 120
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 560
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-02 08:11:26"
+        }
+      }
+    ]
+  }
+]
