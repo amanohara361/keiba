@@ -52,6 +52,7 @@ from datetime import date
 import bets
 import nar
 import reason_check
+import pace_check
 import unmarked_check
 from bets import Bet, BetSheet, BetsError, RaceBets
 
@@ -400,6 +401,7 @@ def show(day):
         return 0
     print(f'\n{day} / 作成元 {sheet.source} / 作成 {sheet.generated_at or "不明"}')
     problems = 0
+    pace_problems = 0
     for race in sheet.races:
         marks = ' '.join(f"{m['mark']}{m['umaban']}" for m in race.marks)
         print(f'\n  【{race.name}】{race.venue or ""}{race.race_no or ""}R '
@@ -428,6 +430,14 @@ def show(day):
             sign = {unmarked_check.WARN: '⚠', unmarked_check.OK: '✓'}.get(level, '・')
             print(f'    {sign} 無印{num}: {text}' if num else f'    {sign} {text}')
 
+        # 展開の分岐（2026-12-01）。こちらは problems に数える（push の前に直す）。
+        pace = pace_check.check_race(race, day)
+        for level, text in pace:
+            print(f"    {'✓' if level == pace_check.OK else '⚠'} 展開の分岐: {text}")
+        if pace_check.has_problem(pace):
+            problems += 1
+            pace_problems += 1
+
         # 勝率を動かした理由の区分の欠け（2026-11-11）。同じく知らせるだけ。
         for num, text in reason_check.check_race(race):
             print(f'    ⚠ 勝率理由{num}: {text}' if num else f'    ⚠ 勝率理由: {text}')
@@ -436,9 +446,13 @@ def show(day):
             print(f'    （非推奨）subjective_hit_rate {race.subjective_hit_rate:.0%}'
                   ' … 2026-08-26に廃止。直前検算は読みません')
 
-    if problems:
-        print(f'\n  ⚠ {problems}件のレースに win_probabilities がありません。')
+    missing_wp = problems - pace_problems
+    if missing_wp > 0:
+        print(f'\n  ⚠ win_probabilities の無いレースがあります（上の ⚠）。')
         print('  このまま push すると、その分の買い目は出ません。')
+    if pace_problems:
+        print(f'\n  ⚠ {pace_problems}件のレースで展開の分岐（pace_scenarios）が足りません。')
+        print('  本線・速い・遅いの3つと、それぞれで浮く馬を印か partners に入れてから push してください。')
     return problems
 
 

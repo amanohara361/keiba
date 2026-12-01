@@ -113,7 +113,8 @@ class RaceBets:
     def __init__(self, race_id, name, start_time, marks, bets,
                  confidence=None, subjective_hit_rate=None, venue=None, race_no=None,
                  note='', org='jra', partners=None, win_probabilities=None,
-                 revisions=None, skip_reason=None, unmarked=None, win_reasons=None):
+                 revisions=None, skip_reason=None, unmarked=None, win_reasons=None,
+                 pace_scenarios=None):
         self.race_id = str(race_id)
         self.name = name
         self.start_time = start_time          # "15:25"
@@ -171,6 +172,12 @@ class RaceBets:
         # 主な理由を先頭に置く。区分は WIN_REASON_CATEGORIES。後で「どの区分の理由が
         # 市場に勝っているか」を測るための欄（reason_check.py）。欠けは make_bets.py --show が知らせる。
         self.win_reasons = win_reasons or []
+        # 展開の分岐（2026-12-01 ユーザー指示「なんとかしろ」）。本線・速い・遅いの3つを
+        # [{'case': '本線', 'leader': [2], 'favored': [11, 6], 'note': '...'}, ...] で書く。
+        # note の地の文に分岐を書かせていたが、片側（たいてい「速くなれば差し」）だけで、
+        # 逃げ馬が行けない／遅くなる側や、そこで浮く馬が印に入らない外れが5週続いた
+        # （検証ノート 2026-11-30週：深掘り9件中7件）。点検は pace_check.py。
+        self.pace_scenarios = pace_scenarios or []
 
         if org not in self.ORGS:
             raise BetsError(f'org は {"／".join(self.ORGS)} のいずれかです: {org}')
@@ -255,6 +262,7 @@ class RaceBets:
             **({'skip_reason': self.skip_reason} if self.skip_reason else {}),
             **({'unmarked': self.unmarked} if self.unmarked else {}),
             **({'win_reasons': self.win_reasons} if self.win_reasons else {}),
+            **({'pace_scenarios': self.pace_scenarios} if self.pace_scenarios else {}),
         }
 
 
@@ -357,6 +365,37 @@ def _parse_win_reasons(raw, context):
     return out
 
 
+PACE_CASES = ('本線', '速い', '遅い')
+
+
+def _parse_pace_scenarios(raw, context):
+    """pace_scenarios（展開の分岐）を読む。case は PACE_CASES のどれか。
+
+    形だけを確かめる。3つそろっているか・浮く馬が印にいるかは pace_check.py が見る
+    （古い買い目ファイルや書きかけを読めなくしないため）。
+    """
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        raise BetsError(f'{context}: pace_scenarios はリストです'
+                        '（[{"case": "本線", "leader": [2], "favored": [11, 6], "note": "..."}]）')
+    out = []
+    for sc in raw:
+        if not isinstance(sc, dict):
+            raise BetsError(f'{context}: pace_scenarios の各要素は {{"case", "leader", "favored", "note"}} の形です')
+        case = _require(sc, 'case', f'{context}の展開の分岐')
+        if case not in PACE_CASES:
+            raise BetsError(f'{context}の展開の分岐: case は {"／".join(PACE_CASES)} のいずれかです: {case}')
+        try:
+            leader = [int(n) for n in sc.get('leader') or []]
+            favored = [int(n) for n in sc.get('favored') or []]
+        except (TypeError, ValueError):
+            raise BetsError(f'{context}の展開の分岐（{case}）: leader・favored は馬番のリストです')
+        out.append({'case': case, 'leader': leader, 'favored': favored,
+                    'note': str(sc.get('note', ''))})
+    return out
+
+
 def parse_sheet(payload):
     """辞書を BetSheet にする。契約違反はここで全部はじく。"""
     from datetime import date as _date
@@ -418,6 +457,7 @@ def parse_sheet(payload):
             skip_reason=_parse_skip_reason(raw.get('skip_reason'), context),
             unmarked=_parse_unmarked(raw.get('unmarked'), context),
             win_reasons=_parse_win_reasons(raw.get('win_reasons'), context),
+            pace_scenarios=_parse_pace_scenarios(raw.get('pace_scenarios'), context),
         ))
 
     return BetSheet(

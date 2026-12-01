@@ -62,7 +62,7 @@ description: >
    （`model: "opus"`・`effort: "xhigh"` を渡す。2026-11-09〜1か月の経過観察。CLAUDE.md）。渡す情報はカードの
    出走馬データ一式と、可能なら`予想メソッド.md`の該当章（京都開催なら
    `docs/コース特性_京都.md` も）。
-   `marks`・`partners`・`win_probabilities`まで埋める。**`bets`・
+   `marks`・`partners`・`win_probabilities`・`pace_scenarios`（展開の分岐：本線・速い・遅い。2026-12-01〜、`make_bets.py --show` が欠けを終了コード1で止める。書き方は`docs/朝タスク手順.md`「展開の分岐を書く」）まで埋める。**`bets`・
    `confidence`は書かない**（直前検算が実オッズで確定する。書き方の
    詳細は`data/bets/README.md`）。
 
