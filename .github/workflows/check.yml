@@ -31,7 +31,10 @@ on:
     # git pushをするだけでよく、コネクターの有無に依存しない。
     branches: [main]
     paths:
-      - 'data/bets/**'
+      # 買い目ファイルだけを見る。README など仕組みの変更で起きると、
+      # 開催の無い日に「朝の買い目が届いていません」を誤報する
+      # （2026-12-01 火曜、PR #166 が data/bets/README.md を変えて起動した）。
+      - 'data/bets/*.json'
   workflow_dispatch:
     inputs:
       date:
@@ -64,7 +67,7 @@ permissions:
 jobs:
   check:
     # このジョブ自身が「検算の記録をコミット」でdata/へpushする（github-actions[bot]
-    # 名義）。pushトリガーがdata/bets/**を見ているため、そのコミットにdata/bets/への
+    # 名義）。pushトリガーがdata/bets/*.jsonを見ているため、そのコミットにdata/bets/への
     # 更新が含まれると自分自身を再起動しかねない。GitHub側の仕様（GITHUB_TOKENで
     # 行ったpushはpushイベントの再発火を起こさない）で通常は起きないはずだが、
     # 前提が変わっても事故らないよう明示的にガードしておく。
