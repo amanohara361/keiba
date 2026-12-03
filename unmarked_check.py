@@ -20,6 +20,7 @@
 条件違いがあっても ⚠ ではなく ✓ で出す。理由を書き足した後も ⚠ が残り続け、1日30件ほど並んで
 本当に直すべき馬が埋もれたため（docs/決定ログ.md 2026-11-21）。理由の中身の良し悪しは判断しない。
 地方のカードの着差は「前の馬との差」（馬身）なので、勝ち馬との差は2着のときしか出せない。
+3着以下で条件差が無いときの「勝ち馬との差が出せない」⚠ も、負け以外の理由があれば ✓ にする（2026-12-03）。
 
 外部ライブラリは使わない。
 """
@@ -193,8 +194,12 @@ def check_race_levels(race, card_race):
         flags = loss_flags(run, today)
         text = describe(run)
         if not flags and run['margin'] is None and run['rank'] not in (None, 1):
-            notes.append((num, f'{text} → 勝ち馬との差がカードから出せません'
-                               '（地方は前の馬との差）。着差を確かめてから切ってください', WARN))
+            if has_other_reason(u.get('reason')):
+                notes.append((num, f'{text} → 勝ち馬との差はカードから出せません。'
+                                   '負け以外の理由あり（中身は reason を読んで確かめる）', OK))
+            else:
+                notes.append((num, f'{text} → 勝ち馬との差がカードから出せません'
+                                   '（地方は前の馬との差）。着差を確かめてから切ってください', WARN))
         elif flags and has_other_reason(u.get('reason')):
             notes.append((num, f'{text} → ' + '／'.join(flags)
                           + '。負け以外の理由あり（中身は reason を読んで確かめる）', OK))

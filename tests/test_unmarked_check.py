@@ -150,3 +150,23 @@ def test_基準どおりの負けは警告にしない():
     r = race([{'umaban': 6, 'reason': '1.8秒差', 'loss_date': '2025-11-02'}])
     (_, _, level), = uc.check_race_levels(r, jra_card())
     assert level == uc.INFO
+
+
+def _nar_card_9th():
+    return {'surface': 'ダート', 'distance': 1200, 'going': '良', 'entries': [
+        {'umaban': 13, 'recent_runs': [
+            {'date': '20260730', 'race_name': 'ポラリスSS', 'finish': 9, 'margin': '2',
+             'going': '良', 'surface': 'ダート', 'distance': 1200, 'corners': [1, 1]}]}]}
+
+
+def test_地方の条件差の無い負けも負け以外の理由を書けば警告にしない():
+    r = race([{'umaban': 13, 'loss_date': '20260730',
+               'reason': 'ポラリスSS9着。負け以外の理由：近5走すべて4角5番手以下で、逃げ馬3頭の展開では前が止まらない'}])
+    (num, text, level), = uc.check_race_levels(r, _nar_card_9th())
+    assert num == 13 and level == uc.OK and '負け以外の理由あり' in text
+
+
+def test_地方の条件差の無い負けで見出しだけなら警告のまま():
+    r = race([{'umaban': 13, 'loss_date': '20260730', 'reason': 'ポラリスSS9着。負け以外の理由：なし'}])
+    (_, text, level), = uc.check_race_levels(r, _nar_card_9th())
+    assert level == uc.WARN and '前の馬との差' in text
