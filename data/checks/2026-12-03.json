@@ -1084,5 +1084,46 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-03T19:38:24.517012+09:00",
+    "races": [
+      {
+        "race_id": "202612034411",
+        "name": "第3回 ジェムストーン賞（2歳オープン重賞）",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。単勝オッズが揃わず勝率を推定できません（要・時間を置いて再検算）",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_unknown",
+            "message": "第3回 ジェムストーン賞（2歳オープン重賞）: 馬場状態がまだ発表されていません",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第3回 ジェムストーン賞（2歳オープン重賞）: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "per_type": {},
+          "errors": [
+            "https://www.keiba.go.jp/KeibaWeb/DataDownload/OddsDataDownload?type=daily を取得できませんでした: HTTP Error 404: Not Found"
+          ],
+          "status": null,
+          "official_datetime": "2026-12-03 19:39:32"
+        }
+      }
+    ]
   }
 ]
