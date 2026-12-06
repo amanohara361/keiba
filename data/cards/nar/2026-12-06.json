@@ -1,7 +1,7 @@
 {
   "date": "2026-12-06",
   "org": "nar",
-  "generated_at": "2026-12-06T04:08:26+09:00",
+  "generated_at": "2026-12-06T09:51:41+09:00",
   "source": "keiba.go.jp 公式データダウンロード",
   "levels": [
     "重賞",
@@ -2120,8 +2120,8 @@
       "distance": 1300,
       "field_size": 10,
       "condition": "サラブレッド系　２歳 定量",
-      "weather": "",
-      "going": "",
+      "weather": "雨",
+      "going": "重",
       "prize_1st": 4000000,
       "has_furlong_times": false,
       "candidate": true,
