@@ -51,7 +51,30 @@ jobs:
 
       # 依存のインストールは不要（標準ライブラリだけで動く）。
 
+      # 定時の便（schedule）は数時間遅れるのが普通で、火曜16:52の週次検証タスクが
+      # 「レビューが無ければ workflow_dispatch で起こす」（決定ログ 2026-11-17）。
+      # その後に遅れた schedule が動くと、同じ週のレビューメールが2通届く（2026-11-24〜12-08）。
+      # schedule の便は、締めの月曜のレビューが main に既にあれば何もしない。
+      # 締めの日は「直前の月曜」で決める。schedule が日付をまたいで水曜に動いても
+      # 締めが火曜にずれない（12-01 の便は 12-02 01:13 JST に動き、2026-12-01.md を作っていた）。
+      - name: 定時の便は、今週分が既にあれば止める
+        id: guard
+        if: github.event_name == 'schedule'
+        run: |
+          dow=$(TZ=Asia/Tokyo date +%u)
+          off=$(( dow == 1 ? 7 : dow - 1 ))
+          end="$(TZ=Asia/Tokyo date -d "-${off} days" +%Y-%m-%d)"
+          echo "end=$end" >> "$GITHUB_OUTPUT"
+          # 取れなければ手元（起動時点の main）で判定する。止めそこねても2通目が届くだけで、欠けはしない。
+          ref="origin/${GITHUB_REF_NAME}"
+          git fetch -q origin "${GITHUB_REF_NAME}" || ref=HEAD
+          if git cat-file -e "${ref}:data/review/${end}.md" 2>/dev/null; then
+            echo "data/review/${end}.md は作成済み（週次検証タスクが先に起こした）。メールは送らない。" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: レビューを作成
+        if: steps.guard.outputs.skip != 'true'
         env:
           SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
@@ -61,11 +84,13 @@ jobs:
           INPUT_END: ${{ inputs.end }}
           INPUT_DAYS: ${{ inputs.days }}
           INPUT_NO_EMAIL: ${{ inputs.no_email }}
+          GUARD_END: ${{ steps.guard.outputs.end }}
         run: |
-          # --end 省略時は実行日の前日（＝火曜実行なら月曜）を使う。
+          # --end 省略時：schedule の便は直前の月曜（上の guard が決める）、
+          # 手動の便は実行日の前日（＝火曜実行なら月曜）を使う。
           # 週の区切りを月曜のままにして、data/review/ のファイル名や
           # 過去の集計と揃える（2026-09-08、火曜1本化）。
-          end_arg="$INPUT_END"
+          end_arg="${INPUT_END:-$GUARD_END}"
           if [ -z "$end_arg" ]; then
             end_arg="$(TZ=Asia/Tokyo date -d 'yesterday' +%Y-%m-%d)"
           fi
