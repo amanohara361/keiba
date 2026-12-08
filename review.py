@@ -1724,16 +1724,18 @@ def weight_going_report(data_dir=None):
 
     2026-10-12 決定ログ「道悪と馬体重」：重・不良60鞍たまるまで規則にしない。
     毎週同じ物差しで数字を出し、到達したらメールで知らせる。数字を出すだけで判定はしない。
-    集計の失敗で週次レビュー全体を落とさないよう、例外はここで止めて (None, 0) を返す。
+    集計の失敗で週次レビュー全体を落とさないよう、例外はここで止めて (None, 0, False) を返す。
+    3つ目は「重・不良の傾きの区間が良と分かれたか」（12-01 の再提示の条件。メールで知らせるのはこれだけ）。
     """
     try:
         summary, paths = weight_going.analyze(data_dir or os.path.join(ROOT, 'data_jra'))
     except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
         logger.exception('道悪×馬体重の集計に失敗しました')
-        return None, 0
+        return None, 0, False
     if not paths:
-        return None, 0
-    return weight_going.render_lines(summary, paths), weight_going.heavy_races(summary)
+        return None, 0, False
+    return (weight_going.render_lines(summary, paths), weight_going.heavy_races(summary),
+            weight_going.separated(summary))
 
 
 def jockey_edge_report(data_dir=None):
@@ -2104,7 +2106,7 @@ def _mail_race_lines(collected):
 
 
 def render_mail(week_summary, period, path, total_summary=None, collected=None,
-                week_by_org=None, wg_heavy=None, edge_line=None, pending=None,
+                week_by_org=None, wg_heavy=None, wg_separated=False, edge_line=None, pending=None,
                 since_counts=None, total_by_org=None, gate_line=None, fixed_form=None,
                 filters=None):
     """メール本文。**しきい値に達したカウンタがあれば、ここで一言で言い切る。**
@@ -2157,10 +2159,12 @@ def render_mail(week_summary, period, path, total_summary=None, collected=None,
             lines.append('  （判断したら THRESHOLD_COUNTERS の since をその日に進めてください）')
             lines.append('')
 
-    if wg_heavy is not None and wg_heavy >= weight_going.READY_RACES:
-        lines += [f'■ 道悪×馬体重の検討どきです（重・不良 {wg_heavy}鞍、目安{weight_going.READY_RACES}鞍）',
-                  '  → 詳細ファイルの「道悪×相対馬体重」を見て、規則にするか判断してください'
-                  '（決定ログ 2026-10-12）',
+    # 鞍数（60鞍）だけでは知らせない。判断済み（11-03・12-01）なので、12-01 に決めた
+    # 再提示の条件（重・不良の傾きの区間が良と分かれた）に届いたときだけ（2026-12-08）。
+    if wg_heavy is not None and wg_separated:
+        lines += [f'■ 道悪×馬体重：重・不良の傾きの区間が良と分かれました（重・不良 {wg_heavy}鞍）',
+                  '  → 詳細ファイルの「道悪×相対馬体重」を見て、規則にするか改めて判断してください'
+                  f'（判断済み：{weight_going.DECIDED}。決定ログ 2026-12-08）',
                   '']
 
     cp = (fixed_form or {}).get('checkpoint') or {}
@@ -2245,7 +2249,11 @@ def render_mail(week_summary, period, path, total_summary=None, collected=None,
             for label, b in mid))
 
     if wg_heavy is not None:
-        lines.append(f'道悪×馬体重（観察中）：重・不良 {wg_heavy}/{weight_going.READY_RACES}鞍')
+        if wg_heavy >= weight_going.READY_RACES:
+            lines.append(f'道悪×馬体重（観察中）：重・不良 {wg_heavy}鞍・判断済み'
+                         '（区間が良と分かれたら冒頭で知らせる）')
+        else:
+            lines.append(f'道悪×馬体重（観察中）：重・不良 {wg_heavy}/{weight_going.READY_RACES}鞍')
     if edge_line:
         lines.append(edge_line)
     lines += mail_fixed_form_lines(fixed_form)
@@ -2313,7 +2321,7 @@ def main(argv=None):
     week_by_org = summarize_by_org(week_entries)
     total_by_org = summarize_by_org(all_entries)
 
-    wg_lines, wg_heavy = weight_going_report()
+    wg_lines, wg_heavy, wg_separated = weight_going_report()
     jk_lines = jockey_edge_report()
     edge_lines, edge_line, edge_summary = edge_report(week_days)
     pending = pending_status(edge_summary, count_jra_races(), total_summary['hedge_differ'])
@@ -2350,6 +2358,7 @@ def main(argv=None):
                            total_summary=total_summary, collected=week,
                            week_by_org=week_by_org, total_by_org=total_by_org,
                            wg_heavy=wg_heavy if wg_lines else None,
+                           wg_separated=wg_separated,
                            edge_line=edge_line, pending=pending,
                            since_counts=since_counts, gate_line=gate_line,
                            fixed_form=fixed_form, filters=filters)

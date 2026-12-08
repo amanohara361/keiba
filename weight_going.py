@@ -141,12 +141,31 @@ def heavy_races(summary):
     return summary.get('重・不良', {}).get('races', 0)
 
 
+# 60鞍に届いた後の判断（2026-11-03 見送り・66鞍、2026-12-01「今は規則にしない」・127鞍）。
+# 12-01 に決めた再提示の条件：重・不良の傾きの95%区間が、良の区間と重ならなくなったとき
+# （重い馬が人気より走らないのは良でも同じ向きで、重・不良と良の差は区間から見て誤差の範囲だった）。
+# 鞍数だけで知らせると、判断した後も毎週「検討どき」が出続けた（2026-12-08 ユーザー「これ確か先週やったよな？」）。
+DECIDED = '2026-11-03 見送り・2026-12-01「今は規則にしない」'
+
+
+def separated(summary):
+    """重・不良の傾きの95%区間が、良の区間と重ならない（より負の側に分かれた）か。"""
+    heavy, good = summary.get('重・不良'), summary.get('良')
+    if not heavy or not good or heavy['races'] < READY_RACES:
+        return False
+    return heavy['ci'][1] < good['ci'][0]
+
+
 def progress_line(summary):
-    """重・不良の鞍数と目安までの残り。週次レビューのメールにもこの1行を載せる。"""
+    """重・不良の鞍数と、次に知らせる条件。週次レビューの詳細ファイルに載せる。"""
     heavy = heavy_races(summary)
-    if heavy >= READY_RACES:
-        return f'重・不良が{heavy}鞍（目安{READY_RACES}鞍に到達）。規則化の検討に進めます。'
-    return f'重・不良は{heavy}鞍（目安{READY_RACES}鞍まであと{READY_RACES - heavy}鞍）。'
+    if heavy < READY_RACES:
+        return f'重・不良は{heavy}鞍（目安{READY_RACES}鞍まであと{READY_RACES - heavy}鞍）。'
+    if separated(summary):
+        return (f'重・不良が{heavy}鞍。重・不良の傾きの区間が良と分かれた'
+                f'（{DECIDED}の再提示の条件）。規則にするかを改めて判断する。')
+    return (f'重・不良が{heavy}鞍（判断済み：{DECIDED}）。'
+            '重・不良の傾きの区間が良と分かれたら知らせる。')
 
 
 def render_lines(summary, paths):
