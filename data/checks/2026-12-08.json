@@ -1822,5 +1822,60 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-09T07:03:09.054765+09:00",
+    "races": [
+      {
+        "race_id": "202612083612",
+        "name": "第48回 北上川大賞典",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第48回 北上川大賞典: 既に発走しています（発走 17:00 / 現在 07:03）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612084311",
+        "name": "チバテレ盃（準重賞・ブルーバードカップTR）",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "チバテレ盃（準重賞・ブルーバードカップTR）: 既に発走しています（発走 20:05 / 現在 07:03）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      }
+    ]
   }
 ]
