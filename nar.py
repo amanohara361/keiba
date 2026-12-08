@@ -534,6 +534,29 @@ def parse_finishing_order(rows, rid):
     return order
 
 
+CANCELLED_MARK = '競走取止め'
+
+
+def race_cancelled(rows, rid):
+    """主催者がレースを取りやめた（競走取止め）か。
+
+    取止めのレースも月次の出馬表CSVに行は残る。着順は全馬空で、着差の欄に
+    '競走取止め' と入る（2026-12-06 佐賀6R・高知7R。払戻金は全券種100円の返還）。
+    着順が1頭も無く、取止めの印が1頭でもあれば取止めとみなす。
+    行そのものが無い（CSVにまだ載っていない）ときは False ＝ 結果未確定のまま。
+    """
+    ymd, venue, no = split_race_id(rid)
+    picked = [row for row in rows
+              if (row.get('競馬場') or '').strip() == venue
+              and (row.get('競走年月日') or '').strip() == ymd
+              and _int(row.get('レース番号')) == no]
+    if not picked:
+        return False
+    if any(_int(row.get('着順')) is not None for row in picked):
+        return False
+    return any((row.get('着差') or '').strip() == CANCELLED_MARK for row in picked)
+
+
 def parse_win_odds(data):
     """オッズZIP（bytes）から単勝だけを {(競馬場, 年月日, レース番号, 馬番): オッズ} で返す。
 
@@ -604,6 +627,8 @@ def add_win_odds(result, odds_fetcher=None):
 def results_for(rid, day=None, fetcher=None, odds_fetcher=None):
     """1レースの確定結果。まだ出ていなければ None。results.fetch と同じ形。
 
+    主催者が取りやめたレースは None ではなく cancelled=True の結果を返す（着順は空、払戻は返還）。
+
     月次ファイルを見る（当日ファイルは日付が変わると入れ替わるため、
     翌週の週次レビューからは引けない）。各馬の確定単勝オッズも月次のオッズファイルから足す。
     """
@@ -612,6 +637,15 @@ def results_for(rid, day=None, fetcher=None, odds_fetcher=None):
     data = (fetcher or race_data)(MONTHLY, month)
     order = parse_finishing_order(data['horselist'], rid)
     if not order:
+        if race_cancelled(data['horselist'], rid):
+            # 着順が無いのは取得の失敗ではなく、レースそのものが行われなかったから。
+            # 呼ぶ側（review.py）が「結果未確定」と分けて数えられるよう印を付けて返す。
+            return {
+                'race_id': rid,
+                'cancelled': True,
+                'finishing_order': [],
+                'payouts': parse_payouts(data['payback'], rid),
+            }
         return None
     result = {
         'race_id': rid,

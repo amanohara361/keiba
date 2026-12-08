@@ -59,6 +59,10 @@ BET_MISS = '買い目構成ミス'      # 印は当たっていたのに買い�
 PREDICT_MISS = '予想ミス'        # 印そのものが外れた
 SKIPPED = '見送り'               # 印だけ記録し購入しなかった（勝負度C など）
 UNSETTLED = '結果未確定'
+CANCELLED = '取止め'             # 主催者がレースを取りやめた（地方の競走取止め）。全券種返還
+# 的中率・回収率・各カウンタに入れない分類。取止めは「取れなかった」のではなく
+# 「行われなかった」ので、結果未確定の警告とは分けて数える（2026-12-06 佐賀6R・高知7R）。
+NOT_SCORED = (UNSETTLED, CANCELLED)
 
 # しきい値。ここを超えたらメソッド側の見直しを検討する（第13章）。
 COUNTER_THRESHOLD = 10
@@ -199,12 +203,25 @@ def load_final_checks(day):
     return latest
 
 
-def cached_result(race_id):
+def _load_result(race_id):
     path = os.path.join(RESULTS_DIR, f'{race_id}.json')
     if not os.path.exists(path):
         return None
     with open(path, encoding='utf-8') as f:
         return json.load(f)
+
+
+def cached_result(race_id):
+    """保存済みの確定結果。**取止めのレースは None**（着順が無いので、確定結果として読ませない）。
+
+    backtest_*・edge_check・reason_check・calibration_check がこれを「走って確定したレース」として
+    読むため、着順の空な取止めを渡すと全馬着外のレースとして数えてしまう。
+    取止めの記録そのものは get_result が _load_result で読む。
+    """
+    result = _load_result(race_id)
+    if result and result.get('cancelled'):
+        return None
+    return result
 
 
 def save_result(result):
@@ -233,11 +250,11 @@ def get_result(race_id, fetcher=None, use_cache=True, org='jra'):
     org をそのまま渡すこと。
     """
     if use_cache:
-        hit = cached_result(race_id)
+        hit = _load_result(race_id)
         if hit:
             # 2026-11-03 より前に保存した地方の結果には単勝オッズが無い。一度だけ足して保存し直す
             # （月次のオッズファイルに確定オッズが残る。決定ログ 2026-11-03「地方の確定単勝オッズ」）。
-            if org == 'nar' and not any(h.get('odds') for h in hit.get('finishing_order', [])):
+            if org == 'nar' and not hit.get('cancelled') and not any(h.get('odds') for h in hit.get('finishing_order', [])):
                 if nar_module.add_win_odds(hit):
                     save_result(hit)
             return hit
@@ -659,7 +676,7 @@ def stake_form_tracking(history, org='jra'):
     def side(since):
         rows = [e['stake_forms'] for day in history if since is None or day['date'] >= since
                 for e in day['entries']
-                if e['org'] == org and e['category'] != UNSETTLED and e.get('stake_forms') is not None]
+                if e['org'] == org and e['category'] not in NOT_SCORED and e.get('stake_forms') is not None]
         out = {'races': len(rows)}
         for name, _ in STAKE_FORMS:
             picked = [r[name] for r in rows if name in r]
@@ -727,6 +744,10 @@ def review_race(race, result, check, prestart_check=None):
 
     if not result:
         entry['category'] = UNSETTLED
+        return entry
+    if result.get('cancelled'):
+        # 主催者の取止め。買い目は全額返還なので精算も分類もしない（集計に入れない）。
+        entry['category'] = CANCELLED
         return entry
 
     settlement = results_module.settle(race, result)
@@ -819,7 +840,7 @@ def summarize(entries):
     この差が「規律を守る価値」そのものである。差がマイナスに振れ続ける
     なら基準値が厳しすぎるということなので、そのときは基準を見直す。
     """
-    settled = [e for e in entries if e['category'] != UNSETTLED]
+    settled = [e for e in entries if e['category'] not in NOT_SCORED]
     purchased = [e for e in settled if e['staked'] > 0]
     kept = [e for e in purchased if not e['blocked']]
     blocked = [e for e in purchased if e['blocked']]
@@ -886,6 +907,7 @@ def summarize(entries):
         'simple': simple,
         'simple_by_legacy': simple_by_legacy,
         'unsettled': sum(1 for e in entries if e['category'] == UNSETTLED),
+        'cancelled': sum(1 for e in entries if e['category'] == CANCELLED),
         'skipped': sum(1 for e in settled if e['category'] == SKIPPED),
         'virtual': totals(purchased),
         'disciplined': totals(kept),
@@ -1049,7 +1071,7 @@ def skip_reason_tracking(history, end, since=FIXED_FORM_SINCE):
         if day['date'] > end or day['date'] < since:
             continue
         for e in day['entries']:
-            if e['org'] != 'jra' or e['category'] == UNSETTLED:
+            if e['org'] != 'jra' or e['category'] in NOT_SCORED:
                 continue
             row = _honmei_band_row(e)
             both = (e.get('simple_bets') or {}).get('◎単勝＋◎複勝')
@@ -1105,7 +1127,7 @@ def fixed_form_tracking(history, end, jra_races=None):
     """
     elapsed = (end - FIXED_FORM_SINCE).days + 1
     after = [(day['date'], e) for day in history if day['date'] >= FIXED_FORM_SINCE
-             for e in day['entries'] if e['org'] == 'jra' and e['category'] != UNSETTLED]
+             for e in day['entries'] if e['org'] == 'jra' and e['category'] not in NOT_SCORED]
     if not after:
         return {'races': 0, 'days': elapsed}
     kept = [e for _, e in after if e['staked'] > 0 and not e['blocked']]
@@ -1274,7 +1296,7 @@ def filter_tracking(history):
         def pick(since, applies):
             return [e for day in history if since is None or day['date'] >= since
                     for e in day['entries']
-                    if e['org'] == org and e['category'] != UNSETTLED
+                    if e['org'] == org and e['category'] not in NOT_SCORED
                     and (e.get('prestart_filter') or {}).get('cond') == cond
                     and e['prestart_filter']['applies'] is applies]
         after_hit, after_miss = side(pick(FILTER_SINCE, True)), side(pick(FILTER_SINCE, False))
@@ -1937,6 +1959,10 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
                      ' 集計はその分だけ欠けている。')
         lines.append('> netkeiba の構造変更か通信の失敗を疑い、実行ログを確認すること。')
         lines.append('')
+    if week_summary.get('cancelled'):
+        lines.append(f"> 主催者の取止め：{week_summary['cancelled']}レース（全券種返還）。"
+                     '取得の失敗ではない。的中率・回収率には入れていない。')
+        lines.append('')
 
     # --- いちばん見たい数字を先頭に置く ---
     lines.append('## 規律は収支に効いたか')
@@ -2061,7 +2087,7 @@ def _mail_race_lines(collected):
     lines = []
     for day in collected:
         for e in day['entries']:
-            if e['category'] == UNSETTLED:
+            if e['category'] in NOT_SCORED:
                 continue
             marks = ' '.join(f"{m['mark']}{m['umaban']}" for m in e['marks']) or '印なし'
             top3 = ' / '.join(
@@ -2113,7 +2139,9 @@ def render_mail(week_summary, period, path, total_summary=None, collected=None,
 
     lines.append(f"対象 {week_summary['settled']}レース"
                  f"（うち購入 {v['races']}／見送り {week_summary['skipped']}"
-                 f"／未確定 {week_summary['unsettled']}）")
+                 f"／未確定 {week_summary['unsettled']}"
+                 + (f"／取止め {week_summary['cancelled']}" if week_summary.get('cancelled') else '')
+                 + '）')
     lines.append('')
 
     if total_summary:
