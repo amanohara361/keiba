@@ -430,6 +430,16 @@ def show(day):
             sign = {unmarked_check.WARN: '⚠', unmarked_check.OK: '✓'}.get(level, '・')
             print(f'    {sign} 無印{num}: {text}' if num else f'    {sign} {text}')
 
+        # 好転材料（2026-12-08）。無印・partners の馬にカードから拾える好転材料を並べ、
+        # reason が「好転材料：」で触れていなければ ⚠。知らせるだけで problems には数えない。
+        card_race = unmarked_check.load_card_race(day, race.race_id, race.org)
+        for num, text, level in unmarked_check.check_upturn_levels(race, card_race):
+            sign = '⚠' if level == unmarked_check.WARN else '✓'
+            print(f'    {sign} 好転材料{num}: {text}')
+        # note の追い切りの段階がカードと違う（2026-12-08、飛騨S の写し間違い）。
+        for num, text in unmarked_check.check_oikiri_note(race, card_race):
+            print(f'    ⚠ 追い切り{num}: {text}')
+
         # 展開の分岐（2026-12-01）。こちらは problems に数える（push の前に直す）。
         pace = pace_check.check_race(race, day)
         for level, text in pace:
