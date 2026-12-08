@@ -210,3 +210,172 @@ def check_race_levels(race, card_race):
         else:
             notes.append((num, f'{text}（基準どおりの負け）', INFO))
     return notes
+
+
+# ----------------------------------------------------------------------
+# 好転材料（2026-12-08 ユーザー承認「これは進めて」）
+# ----------------------------------------------------------------------
+# 11-23週・11-30週・12-07週の深掘りで、無印・partners の馬に「今回の条件で好転する材料」が
+# カードにあったのに note に書いていない形が3週続いた（7/13・5/9・5/6レース）。
+# 上の check_race_levels は「負け以外の理由」を足したかしか見ておらず、向きが逆だった。
+# ここではカードから材料を機械で並べ、reason が「好転材料：」の見出しで触れていなければ知らせる。
+# 判断はしない（材料があっても切ってよい。触れたうえで切ったかを見るだけ）。
+# 経緯：検証ノート「2026-12-08 提示（月初・12-07週）」、docs/決定ログ.md 2026-12-08。
+
+UPTURN = re.compile(r'好転材料')
+UPTURN_MIN = 10
+GOING_FULL = {'良': '良', '稍': '稍重', '稍重': '稍重', '重': '重', '不': '不良', '不良': '不良'}
+GOING_RATE_GAP = 0.15      # 今日の馬場の3着内率が、負けた走りの馬場より15ポイント以上高い
+GOING_MIN_RUNS = 3         # 今日の馬場の出走がこれ未満なら比べない
+WEIGHT_DROP = 3.0          # 前走から3kg以上軽い（ハンデ戦の2kg減は多すぎて埋もれる）
+LAST3F_TOP = 2             # 近5走の最速の上がり（今回と同じ芝ダ）が出走馬で2位以内
+# 知らせるきっかけになる材料と、添えるだけの材料。12-05・06 の中央で試すと、
+# 追い切りB・乗り替わりも数えたら2日で88件になり、11-21 と同じく本当に見るべき馬が埋もれた。
+# 追い切りBと乗り替わりは、ほかの材料があるときに並べるだけにする。
+APPRENTICE = re.compile(r'^[△▲☆◇★]')
+
+
+def has_upturn_note(reason):
+    m = UPTURN.search(reason or '')
+    return bool(m) and len(re.sub(r'[\s：:、。は]', '', reason[m.end():])) >= UPTURN_MIN
+
+
+def _full_going(text):
+    return GOING_FULL.get((text or '').strip())
+
+
+def _rate(rec):
+    if not rec or sum(rec) == 0:
+        return None
+    return sum(rec[:3]) / sum(rec)
+
+
+def _rec_text(rec):
+    return '-'.join(str(x) for x in rec)
+
+
+def _surface_key(text):
+    if not text:
+        return None
+    if '障' in text:
+        return '障'
+    return '芝' if '芝' in text else ('ダ' if 'ダ' in text else None)
+
+
+def _jockey_name(text):
+    return re.sub(r'^[△▲☆◇★]', '', (text or '').strip()).replace('．', '').replace('.', '')[:2]
+
+
+def best_last3f(entry, surface):
+    vals = []
+    for r in entry.get('recent') or []:
+        if _surface_key(r.get('surface')) != surface:
+            continue
+        try:
+            vals.append(float(r.get('last3f')))
+        except (TypeError, ValueError):
+            continue
+    return min(vals) if vals else None
+
+
+def upturn_materials(entry, card_race, loss_date=None):
+    """カードから拾える好転材料の文を並べる。無ければ空。"""
+    out, extra = [], []
+    recent = entry.get('recent') or []
+    last = recent[0] if recent else {}
+    today = today_conditions(card_race)
+
+    # ① 今日の馬場の成績と、負けた走り（なければ前走）の馬場
+    g_today = _full_going(today.get('going'))
+    rec = entry.get('going_record') or {}
+    ref = next((r for r in recent if _digits(r.get('date')) == _digits(loss_date)), None) if loss_date else None
+    ref = ref or last
+    g_ref = _full_going(ref.get('going')) if ref else None
+    if g_today and g_ref and g_today != g_ref:
+        r_today, r_ref = rec.get(g_today), rec.get(g_ref)
+        if r_today and sum(r_today) >= GOING_MIN_RUNS and _rate(r_today) is not None:
+            if _rate(r_ref) is None or _rate(r_today) - _rate(r_ref) >= GOING_RATE_GAP:
+                out.append(f'馬場：今日の{g_today} {_rec_text(r_today)}、'
+                           f'{"負けた走り" if loss_date else "前走"}の{g_ref} '
+                           f'{_rec_text(r_ref) if r_ref else "経験なし"}')
+
+    # ② 斤量（前走比）と減量騎手
+    try:
+        drop = float(last.get('kinryo')) - float(entry.get('kinryo'))
+    except (TypeError, ValueError):
+        drop = None
+    if drop is not None and drop >= WEIGHT_DROP:
+        out.append(f'斤量：前走{last.get("kinryo")}kg→今回{entry.get("kinryo")}kg（-{drop:g}）')
+    if APPRENTICE.match(entry.get('jockey') or ''):
+        out.append(f'減量騎手：{entry.get("jockey")}')
+
+    # ③ 追い切り
+    oik = entry.get('oikiri') or {}
+    if oik.get('rank') == 'A':
+        out.append(f'追い切りA（{oik.get("critic") or ""}）')
+    elif oik.get('rank') == 'B':
+        extra.append(f'追い切りB（{oik.get("critic") or ""}）')
+
+    # ④ 上がり（今回と同じ芝ダの近5走の最速が、出走馬で上位）
+    surface = _surface_key(today.get('surface'))
+    mine = best_last3f(entry, surface) if surface else None
+    if mine is not None:
+        field = [b for b in (best_last3f(e, surface) for e in (card_race or {}).get('entries') or [])
+                 if b is not None]
+        rank = 1 + sum(1 for b in field if b < mine)
+        if rank <= LAST3F_TOP:
+            out.append(f'上がり：近走の最速{mine:.1f}は出走馬で{rank}位')
+
+    # ⑤ 乗り替わり（追い切りBと同じく、ほかの材料があるときだけ添える）
+    if last.get('jockey') and entry.get('jockey') and \
+            _jockey_name(last['jockey']) != _jockey_name(entry['jockey']):
+        extra.append(f'乗り替わり：{last["jockey"]}→{entry["jockey"]}')
+    return out + extra if out else []
+
+
+def check_upturn_levels(race, card_race):
+    """[(馬番, 知らせる文, WARN/OK), ...]。無印（unmarked）と partners の馬が対象。"""
+    if card_race is None:
+        return []
+    entries = {e.get('umaban'): e for e in card_race.get('entries') or []}
+    targets = [(u['umaban'], u.get('reason', ''), u.get('loss_date')) for u in race.unmarked or []]
+    targets += [(p['umaban'], p.get('reason', ''), None) for p in race.partners or []]
+    notes = []
+    seen = set()
+    for num, reason, loss_date in targets:
+        if num in seen or num not in entries:
+            continue
+        seen.add(num)
+        mats = upturn_materials(entries[num], card_race, loss_date)
+        if not mats:
+            continue
+        text = '／'.join(mats)
+        if has_upturn_note(reason):
+            notes.append((num, f'{text} → 好転材料に触れている（中身は reason を読んで確かめる）', OK))
+        else:
+            notes.append((num, f'{text} → reason に「好転材料：」が無い。'
+                               '触れたうえで切る／partners に残すなら、そう書いてください', WARN))
+    return notes
+
+
+# 追い切りの段階を note に手で書くときの写し間違い（2026-12-05 飛騨S：カードB→note C）。
+# note の「追い切りA：4（文句なし）・12（…）。C：1（…）・3（…）」の形だけを読む。
+_OIKIRI_BLOCK = re.compile(r'追い切り([^。]*(?:。[A-D][：:][^。]*)*)')
+_OIKIRI_GROUP = re.compile(r'([A-D])[：:]\s*((?:\d+（[^）]*）[・、]?)+)')
+
+
+def check_oikiri_note(race, card_race):
+    """[(馬番, 知らせる文), ...]。note に書いた段階がカードの oikiri.rank と違う馬。"""
+    if card_race is None or not race.note:
+        return []
+    ranks = {e.get('umaban'): (e.get('oikiri') or {}).get('rank') for e in card_race.get('entries') or []}
+    out, seen = [], set()
+    for block in _OIKIRI_BLOCK.finditer(race.note):
+        for grade, body in _OIKIRI_GROUP.findall(block.group(1)):
+            for num in re.findall(r'(\d+)（', body):
+                num = int(num)
+                card = ranks.get(num)
+                if card and card != grade and num not in seen:
+                    seen.add(num)
+                    out.append((num, f'note は追い切り{grade}、カードは{card}。カードの oikiri.rank を写してください'))
+    return out
