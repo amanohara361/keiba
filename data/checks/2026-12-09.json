@@ -1,0 +1,247 @@
+[
+  {
+    "checked_at": "2026-12-09T08:09:53.147594+09:00",
+    "races": [
+      {
+        "race_id": "202612095011",
+        "name": "第69回 園田金盃",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（2番手が6・8・10・9で拮抗し、上位2頭が抜けていない（地方手順の買うレースの目安を満たさない））。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_unknown",
+            "message": "第69回 園田金盃: 馬場状態がまだ発表されていません",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第69回 園田金盃: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1870,
+          "weather": null,
+          "going": null
+        },
+        "weights": {
+          "2": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "3": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "6": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "10": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "11": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          }
+        },
+        "odds_meta": {
+          "per_type": {},
+          "errors": [],
+          "status": "yoso",
+          "official_datetime": "2026-12-09 08:09:54"
+        }
+      },
+      {
+        "race_id": "202612094311",
+        "name": "第71回 船橋記念",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 13.4,
+          "2": 19.7,
+          "3": 12.2,
+          "4": 18.2,
+          "5": 8.8,
+          "6": 42.3,
+          "7": 5.2,
+          "8": 12.8,
+          "9": 10.9,
+          "10": 78.9,
+          "11": 65.8,
+          "12": 6.4,
+          "13": 4.0,
+          "14": 15.3
+        },
+        "win_ninki": {
+          "1": 8,
+          "2": 11,
+          "3": 6,
+          "4": 10,
+          "5": 4,
+          "6": 12,
+          "7": 2,
+          "8": 7,
+          "9": 5,
+          "10": 14,
+          "11": 13,
+          "12": 3,
+          "13": 1,
+          "14": 9
+        },
+        "priced_odds": {
+          "ワイド": {
+            "13-14": 7.2,
+            "3-13": 8.9,
+            "1-13": 13.3,
+            "5-13": 7.1,
+            "4-13": 42.6
+          },
+          "馬連": {
+            "13-14": 35.5,
+            "3-13": 75.3,
+            "1-13": 32.8,
+            "5-13": 13.8,
+            "4-13": 128.7
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（1番人気4.0倍で上位2頭が抜けていない混戦。先行5頭の展開次第で前残り・差しのどちらにも振れ、馬単の並びを説明できない（地方手順 2026-10-08 の目安））。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_unknown",
+            "message": "第71回 船橋記念: 馬場状態がまだ発表されていません",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第71回 船橋記念: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1000,
+          "weather": null,
+          "going": null
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "3": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "4": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "7": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "12": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "13": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "14": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 14
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 14
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 91
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 182
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 91
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 364
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-09 08:09:54"
+        }
+      }
+    ]
+  }
+]
