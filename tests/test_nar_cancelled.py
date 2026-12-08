@@ -69,7 +69,7 @@ def test_全馬が競走取止めなら取止めと判定する():
     assert nar.race_cancelled(rows, CANCELLED_RID) is True
 
 
-def test_確定したレース・まだ走っていないレース・行の無いレースは取止めではない():
+def test_確定したレースもまだ走っていないレースも行の無いレースも取止めではない():
     rows = load('nar_cancelled_horselist.csv')
     assert nar.race_cancelled(rows, NORMAL_RID) is False
     assert nar.race_cancelled(rows, PENDING_RID) is False
