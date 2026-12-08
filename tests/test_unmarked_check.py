@@ -170,3 +170,72 @@ def test_地方の条件差の無い負けで見出しだけなら警告のま�
     r = race([{'umaban': 13, 'loss_date': '20260730', 'reason': 'ポラリスSS9着。負け以外の理由：なし'}])
     (_, text, level), = uc.check_race_levels(r, _nar_card_9th())
     assert level == uc.WARN and '前の馬との差' in text
+
+
+# ----------------------------------------------------------------------
+# 好転材料（2026-12-08）
+# ----------------------------------------------------------------------
+
+def upturn_card(going='良', oikiri='C', kinryo=57.0, jockey='角田和', last3f=34.5):
+    """鳴尾記念の10番（2026-12-05）を縮めたもの。負けた七夕賞は稍重、今日は良。"""
+    return {
+        'surface': '芝', 'distance': 1800,
+        'conditions': {'going': going, 'surface': '芝', 'distance': 1800},
+        'entries': [
+            {'umaban': 10, 'kinryo': kinryo, 'jockey': jockey,
+             'going_record': {'良': [2, 3, 0, 7], '稍重': [0, 0, 0, 2]},
+             'oikiri': {'rank': oikiri, 'critic': '良化遅い'},
+             'recent': [
+                 {'date': '2026/11/21', 'surface': 'ダート', 'going': '良', 'kinryo': 57.0,
+                  'jockey': '坂井瑠星', 'last3f': 37.6},
+                 {'date': '2026/07/12', 'surface': '芝', 'going': '稍', 'kinryo': 56.0,
+                  'jockey': '横山典弘', 'last3f': last3f},
+             ]},
+            {'umaban': 7, 'recent': [{'date': '2026/11/01', 'surface': '芝', 'last3f': 33.0}]},
+            {'umaban': 4, 'recent': [{'date': '2026/11/01', 'surface': '芝', 'last3f': 33.5}]},
+        ],
+    }
+
+
+def test_upturn_going_against_loss_run():
+    r = race(unmarked=[{'umaban': 10, 'reason': '七夕賞6着1.2。', 'loss_date': '2026/07/12'}])
+    notes = uc.check_upturn_levels(r, upturn_card())
+    assert len(notes) == 1
+    num, text, level = notes[0]
+    assert num == 10 and level == uc.WARN
+    assert '今日の良 2-3-0-7' in text and '稍重 0-0-0-2' in text
+
+
+def test_upturn_note_turns_ok():
+    reason = '七夕賞6着1.2。好転材料：今日の良は2-3-0-7で、負けた七夕賞は稍重。それでも切る理由は格。'
+    r = race(unmarked=[{'umaban': 10, 'reason': reason, 'loss_date': '2026/07/12'}])
+    assert uc.check_upturn_levels(r, upturn_card())[0][2] == uc.OK
+
+
+def test_upturn_nothing_when_same_going():
+    r = race(unmarked=[{'umaban': 10, 'reason': 'x', 'loss_date': '2026/11/21'}])
+    # 負けた走りも今日も良なら馬場の材料は無い。ほかの材料も無い
+    assert uc.check_upturn_levels(r, upturn_card()) == []
+
+
+def test_upturn_weight_oikiri_last3f():
+    r = race(partners=[{'umaban': 10, 'reason': 'x'}])
+    card = upturn_card(oikiri='A', kinryo=54.0, jockey='△柴田裕', last3f=32.9)
+    text = uc.check_upturn_levels(r, card)[0][1]
+    assert '-3' in text and '減量騎手' in text and '追い切りA' in text and '出走馬で1位' in text
+
+
+def test_upturn_oikiri_b_and_jockey_alone_do_not_trigger():
+    r = race(unmarked=[{'umaban': 10, 'reason': 'x', 'loss_date': '2026/11/21'}])
+    assert uc.check_upturn_levels(r, upturn_card(oikiri='B', jockey='川田')) == []
+
+
+def test_oikiri_note_mismatch():
+    payload = {'date': '2026-12-05', 'races': [{
+        'race_id': '202607040111', 'name': '飛騨S', 'start_time': '15:15',
+        'marks': [{'mark': '◎', 'umaban': 10}], 'partners': [], 'bets': [],
+        'note': '【手順2】追い切りA：4（文句なし）・12（鋭く伸る）。C：1（完調手前）・3（出来は良）。【勝率】…'}]}
+    r = bets.parse_sheet(payload).races[0]
+    card = {'entries': [{'umaban': 3, 'oikiri': {'rank': 'B'}}, {'umaban': 4, 'oikiri': {'rank': 'A'}},
+                        {'umaban': 1, 'oikiri': {'rank': 'C'}}, {'umaban': 12, 'oikiri': {'rank': 'A'}}]}
+    assert uc.check_oikiri_note(r, card) == [(3, 'note は追い切りC、カードはB。カードの oikiri.rank を写してください')]
