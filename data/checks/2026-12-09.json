@@ -853,5 +853,195 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-09T16:08:16.835027+09:00",
+    "races": [
+      {
+        "race_id": "202612095011",
+        "name": "第69回 園田金盃",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第69回 園田金盃: 既に発走しています（発走 16:05 / 現在 16:08）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612094311",
+        "name": "第71回 船橋記念",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 11.5,
+          "2": 16.5,
+          "3": 8.4,
+          "4": 20.6,
+          "5": 7.2,
+          "6": 39.3,
+          "7": 6.0,
+          "8": 21.0,
+          "9": 14.4,
+          "10": 55.6,
+          "11": 136.6,
+          "12": 5.2,
+          "13": 4.6,
+          "14": 17.1
+        },
+        "win_ninki": {
+          "1": 6,
+          "2": 8,
+          "3": 5,
+          "4": 10,
+          "5": 4,
+          "6": 12,
+          "7": 3,
+          "8": 11,
+          "9": 7,
+          "10": 13,
+          "11": 14,
+          "12": 2,
+          "13": 1,
+          "14": 9
+        },
+        "priced_odds": {
+          "ワイド": {
+            "13-14": 6.4,
+            "3-13": 18.1,
+            "1-13": 12.9,
+            "5-13": 7.3,
+            "4-13": 35.5
+          },
+          "馬連": {
+            "13-14": 16.9,
+            "3-13": 40.5,
+            "1-13": 29.2,
+            "5-13": 19.1,
+            "4-13": 76.0
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（1番人気4.0倍で上位2頭が抜けていない混戦。先行5頭の展開次第で前残り・差しのどちらにも振れ、馬単の並びを説明できない（地方手順 2026-10-08 の目安））。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "第71回 船橋記念: 馬場が「不良」です（ダート1000m / 天候:小雨 / 馬場:不良）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第71回 船橋記念: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1000,
+          "weather": "小雨",
+          "going": "不良"
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "3": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "4": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "7": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "12": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "13": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "14": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 14
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 14
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 91
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 182
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 91
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 364
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-09 16:08:18"
+        }
+      }
+    ]
   }
 ]
