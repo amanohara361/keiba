@@ -19,7 +19,8 @@ verdict.forms が馬場が渋ったときしか埋まらない（check.py の設
 import html
 import json
 import os
-from datetime import datetime
+import re
+from datetime import date, datetime
 
 import bets
 import card as card_module
@@ -571,3 +572,38 @@ def save(html_text, path=None):
     with open(path, 'w', encoding='utf-8') as f:
         f.write(html_text)
     return path
+
+
+_SHOWN_DAY_RE = re.compile(r'<h1 class="serif">(\d{4}-\d{2}-\d{2}) 検算結果</h1>')
+
+
+def shown_day(path=None):
+    """いまのページ（docs/index.html）が何日の検算を出しているか。読めなければ None。"""
+    path = path or HTML_PATH
+    try:
+        with open(path, encoding='utf-8') as f:
+            m = _SHOWN_DAY_RE.search(f.read())
+    except OSError:
+        return None
+    if not m:
+        return None
+    try:
+        return date.fromisoformat(m.group(1))
+    except ValueError:
+        return None
+
+
+def save_latest(html_text, day, path=None):
+    """検算ページを書き出す。ただし、もっと新しい日のページを古い日で上書きしない。
+
+    定時の検算（schedule）は数時間遅れるのが普通で、前日の最終便が翌朝に起動すると
+    前日分として検算する（nar_check.yml の「12時間戻す」補正）。そのとき素直に
+    書き出すと、朝の印の検算で出た当日のページが前日のページに戻ってしまう
+    （2026-12-10 09:18・10:04 JST に、12-10 のページが 12-09 に戻った）。
+    記録（data/checks/・data/checks_md/）はこれまでどおり残し、ページだけ守る。
+    書き出したらそのパスを、見送ったら None を返す。
+    """
+    current = shown_day(path)
+    if current is not None and current > day:
+        return None
+    return save(html_text, path)

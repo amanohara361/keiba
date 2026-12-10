@@ -717,7 +717,8 @@ def main(argv=None):
         print(body)
         write_job_summary(body)
         if not args.no_html:
-            report_html.save(report_html.render_missing(day, now))
+            if report_html.save_latest(report_html.render_missing(day, now), day) is None:
+                print('検算ページはより新しい日のものなので、上書きしませんでした。')
         if not args.no_md:
             report_md.save(report_md.render_missing(day, now), report_md.path_for(day))
         if args.no_email:
@@ -743,7 +744,8 @@ def main(argv=None):
     prestart = bets.load_prestart_snapshots(day)
 
     if not args.no_html:
-        report_html.save(report_html.render(sheet, verdicts, now, prestart))
+        if report_html.save_latest(report_html.render(sheet, verdicts, now, prestart), day) is None:
+            print('検算ページはより新しい日のものなので、上書きしませんでした。')
 
     if not args.no_md:
         report_md.save(report_md.render(sheet, verdicts, now, prestart), report_md.path_for(day))

@@ -353,3 +353,49 @@ def test_load_prestart_snapshotsは発走後の検算を飛ばす(tmp_path, monk
 
     snap = bets.load_prestart_snapshots(day)
     assert snap['A']['checked_at'] == '2026-08-12T15:28:00+09:00'
+
+
+# ----------------------------------------------------------------------
+# 遅れて起きた前日分の検算が、当日のページを上書きしない（2026-12-10）
+# ----------------------------------------------------------------------
+
+def _page_for(day):
+    return report_html.render_missing(day, datetime(2026, 12, 10, 10, 4, tzinfo=JST))
+
+
+def test_shown_day_reads_the_date_of_the_page(tmp_path):
+    target = tmp_path / 'index.html'
+    target.write_text(_page_for(date(2026, 12, 10)), encoding='utf-8')
+
+    assert report_html.shown_day(str(target)) == date(2026, 12, 10)
+
+
+def test_shown_day_is_none_without_a_page(tmp_path):
+    assert report_html.shown_day(str(tmp_path / 'none.html')) is None
+
+
+def test_save_latest_keeps_a_newer_page(tmp_path):
+    target = tmp_path / 'index.html'
+    newer = _page_for(date(2026, 12, 10))
+    target.write_text(newer, encoding='utf-8')
+
+    assert report_html.save_latest(_page_for(date(2026, 12, 9)), date(2026, 12, 9), str(target)) is None
+    assert target.read_text(encoding='utf-8') == newer
+
+
+@pytest.mark.parametrize('day', [date(2026, 12, 10), date(2026, 12, 11)])
+def test_save_latest_overwrites_the_same_or_older_day(tmp_path, day):
+    target = tmp_path / 'index.html'
+    target.write_text(_page_for(date(2026, 12, 10)), encoding='utf-8')
+    page = _page_for(day)
+
+    assert report_html.save_latest(page, day, str(target)) == str(target)
+    assert target.read_text(encoding='utf-8') == page
+
+
+def test_save_latest_writes_when_no_page_yet(tmp_path):
+    target = tmp_path / 'docs' / 'index.html'
+    page = _page_for(date(2026, 12, 9))
+
+    assert report_html.save_latest(page, date(2026, 12, 9), str(target)) == str(target)
+    assert target.read_text(encoding='utf-8') == page
