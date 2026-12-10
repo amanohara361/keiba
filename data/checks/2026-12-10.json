@@ -2024,5 +2024,60 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-11T05:45:14.765435+09:00",
+    "races": [
+      {
+        "race_id": "202612104811",
+        "name": "弥富記念オープン",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "弥富記念オープン: 既に発走しています（発走 20:00 / 現在 05:45）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612104311",
+        "name": "クイーンズオーディション（準重賞）（クイーン賞ＴＲ）Ｂ１以下選抜牝馬",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "クイーンズオーディション（準重賞）（クイーン賞ＴＲ）Ｂ１以下選抜牝馬: 既に発走しています（発走 20:15 / 現在 05:45）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      }
+    ]
   }
 ]
