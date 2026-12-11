@@ -765,3 +765,53 @@ def test_当月が取れなければ従来どおり失敗する():
     fake, _ = _month_fetcher({date(2026, 8, 1)})
     with pytest.raises(nar.NarError):
         _build(fake)
+
+
+# ----------------------------------------------------------------------
+# 前走の相手（2026-12-11。中央の prev_opponents の地方版）
+# ----------------------------------------------------------------------
+
+def _run(day, race_no, umaban, finish, time='1521', name='レース', grade='一般', venue='名古屋'):
+    return {'date': day, 'venue': venue, 'race_no': race_no, 'race_name': name,
+            'grade': grade, 'field_size': 10, 'umaban': umaban, 'finish': finish,
+            'popularity': 1, 'time': time}
+
+
+def _opponent_history():
+    # 前走 = 11/27 名古屋11R。ME は2着。履歴は新しい順（build_history と同じ）。
+    return {
+        ('ME', '1'): [_run('20261127', 11, 5, 2, '1522')],
+        ('A', '1'): [_run('20261205', 9, 1, 1, name='次走'),
+                     _run('20261127', 11, 3, 1, '1520'),
+                     _run('20261001', 11, 2, 1, name='前の重賞', grade='重賞')],
+        ('B', '1'): [_run('20261127', 11, 7, 3, '1525')],                  # その後まだ走らない
+        ('C', '1'): [_run('20261210', 11, 4, 1, name='今回'),             # 対象日当日は入れない
+                     _run('20261127', 11, 8, 4, '1530'),
+                     _run('20260901', 5, 8, 2)],
+        ('D', '1'): [_run('20261127', 11, 9, 5, '1540')],
+    }
+
+
+def test_前走の相手のその後とそれまでを月次データから組む():
+    entries = [{'name': 'ME', 'birth': '1'}, {'name': 'NEW', 'birth': '9'}]
+    nar_card.attach_prev_opponents(entries, _opponent_history(), date(2026, 12, 10))
+    got = entries[0]['prev_opponents']
+    assert (got['venue'], got['race_no'], got['self_finish']) == ('名古屋', 11, 2)
+    assert [o['name'] for o in got['opponents']] == ['A', 'B', 'C']     # 自分を除く上位3頭
+    assert [o['gap_to_self'] for o in got['opponents']] == [-0.2, 0.3, 0.8]
+    a, b, c = got['opponents']
+    assert [r['race_name'] for r in a['later_runs']] == ['次走']
+    assert [r['race_name'] for r in a['earlier_runs']] == ['前の重賞']
+    assert b['later_runs'] == [] and b['earlier_runs'] == []
+    assert c['later_runs'] == []                                          # 当日の「今回」は入らない
+    assert (got['later_starts'], got['later_wins'], got['later_top3']) == (1, 1, 1)
+    assert (got['earlier_starts'], got['earlier_wins']) == (2, 1)
+    # 近走が無い馬（休み明け・移籍初戦・中央馬）は追わない。
+    assert entries[1]['prev_opponents'] is None
+
+
+def test_公式CSVの走破タイムを秒で読む():
+    assert nar_card._seconds('1521') == 112.1
+    assert nar_card._seconds('598') == 59.8
+    assert nar_card._seconds('1:52.1') == 112.1
+    assert nar_card._seconds('') is None

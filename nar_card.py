@@ -67,6 +67,10 @@ JRA_REQUEST_INTERVAL = 1.5
 # 通算20戦程度までなら1頭1ページで収まるので、深さで損はしない。
 JRA_RECENT_RUNS = 20
 
+# 前走の相手を何頭まで追うか。中央（card.py の PREV_OPPONENTS）と揃える。
+# 地方は月次CSVで全馬の成績を既に持っているので、増やしても通信は増えない。
+PREV_OPPONENTS = 3
+
 # 終了コードの意味は check.py と揃える。
 # **赤は「知らせられなかった」だけに絞る。** 買い目が無い日・重賞が無い日が
 # 毎回赤くなると、本当の障害（SMTP断・公式サイトの構造変更）が同じ色に埋もれる。
@@ -195,6 +199,15 @@ def months_back(day, count):
 # 出走馬に近走を貼る
 # ----------------------------------------------------------------------
 
+def _history_of(entry, history):
+    """出走馬の過去の走り（新しい順）。鍵は馬名＋生年月日で、引けなければ馬名だけで探す。"""
+    runs = history.get((entry['name'], entry.get('birth') or ''))
+    if runs is None:
+        # 生年月日が引けない場合の保険。馬名だけで一致を探す。
+        runs = next((v for k, v in history.items() if k[0] == entry['name']), [])
+    return runs
+
+
 def annotate(entries, history, day, distance=None):
     """出走各馬に近走と、そこから機械的に出る事実を足す。
 
@@ -203,11 +216,7 @@ def annotate(entries, history, day, distance=None):
     点数は付けない。点を付けるのは印を打つ側の仕事。
     """
     for entry in entries:
-        key = (entry['name'], entry.get('birth') or '')
-        runs = history.get(key)
-        if runs is None:
-            # 生年月日が引けない場合の保険。馬名だけで一致を探す。
-            runs = next((v for k, v in history.items() if k[0] == entry['name']), [])
+        runs = _history_of(entry, history)
         runs = [r for r in runs if r['date'] < day.strftime('%Y%m%d')][:RECENT_RUNS]
         entry['recent_runs'] = runs
 
@@ -311,6 +320,94 @@ def _annotate_jra_horse(entry, fetcher, sleep, day):
 # カード作成
 # ----------------------------------------------------------------------
 
+# ----------------------------------------------------------------------
+# 前走の相手（2026-12-11。中央 card.py の attach_prev_opponents の地方版）
+# ----------------------------------------------------------------------
+
+def _seconds(text):
+    """走破タイムを秒にする。公式CSVは「1521」（1分52秒1）の形。「1:52.1」も読む。"""
+    text = (text or '').strip()
+    m = re.fullmatch(r'(\d+):(\d{1,2})\.(\d)', text)
+    if m:
+        return int(m.group(1)) * 60 + int(m.group(2)) + int(m.group(3)) / 10
+    if text.isdigit() and len(text) >= 3:
+        minutes = int(text[:-3] or 0)
+        return minutes * 60 + int(text[-3:-1]) + int(text[-1]) / 10
+    return None
+
+
+def _gap(time_a, time_b):
+    a, b = _seconds(time_a), _seconds(time_b)
+    if a is None or b is None:
+        return None
+    return round(a - b, 1)
+
+
+def _brief(run):
+    return {k: run.get(k) for k in
+            ('date', 'venue', 'race_name', 'grade', 'field_size', 'popularity', 'finish')}
+
+
+def attach_prev_opponents(entries, history, day):
+    """各馬に prev_opponents を付ける。中央のカードと同じ考え方・ほぼ同じ形。
+
+    前走で自分を除いた上位 PREV_OPPONENTS 頭が、前走の後にどう走ったか（later_runs）と、
+    前走より前に何をしてきたか（earlier_runs）。相手がまだ次走を走っていなくても、
+    前走の時点の実績で格を測れる（決定ログ 2026-12-11）。
+
+    **材料は月次CSVから組んだ history だけ**で、通信は増えない。そのぶん見えるのは
+    「直近 LOOKBACK_MONTHS か月の地方の走り」に限られる。相手の中央での走りや、
+    それより古い走りは入らない（earlier_runs が短くても「実績が無い」とは限らない）。
+
+    prev_opponents = {
+        date, venue, race_no, race_name, self_finish, self_time,
+        opponents: [{finish, name, gap_to_self, later_runs, earlier_runs}],
+        later_starts, later_wins, later_top3, earlier_starts, earlier_wins,
+    }
+    近走が無い馬（休み明け・移籍初戦・中央馬）は None。
+    """
+    today = day.strftime('%Y%m%d')
+    by_race = {}
+    for key, runs in history.items():
+        for run in runs:
+            by_race.setdefault((run['venue'], run['date'], run['race_no']), []).append((key, run))
+
+    for entry in entries:
+        entry['prev_opponents'] = None
+        runs = [r for r in _history_of(entry, history) if r['date'] < today]
+        if not runs:
+            continue
+        prev = runs[0]
+        field = sorted(by_race.get((prev['venue'], prev['date'], prev['race_no']), []),
+                       key=lambda kr: kr[1]['finish'])
+        rivals = [kr for kr in field if kr[1]['umaban'] != prev['umaban']][:PREV_OPPONENTS]
+        opponents = []
+        for key, run in rivals:
+            theirs = history.get(key, [])
+            later = [_brief(r) for r in reversed(theirs) if prev['date'] < r['date'] < today]
+            earlier = [_brief(r) for r in reversed(theirs) if r['date'] < prev['date']]
+            opponents.append({
+                'finish': run['finish'], 'name': key[0],
+                'gap_to_self': _gap(run['time'], prev['time']),
+                'later_runs': later,       # [] は「その後まだ走っていない」
+                'earlier_runs': earlier,   # [] は「直近の地方で前走が初出走」
+            })
+        known = [r for o in opponents for r in o['later_runs']]
+        prior = [r for o in opponents for r in o['earlier_runs']]
+        entry['prev_opponents'] = {
+            'date': prev['date'], 'venue': prev['venue'], 'race_no': prev['race_no'],
+            'race_name': prev['race_name'],
+            'self_finish': prev['finish'], 'self_time': prev['time'],
+            'opponents': opponents,
+            'later_starts': len(known),
+            'later_wins': sum(1 for r in known if r['finish'] == 1),
+            'later_top3': sum(1 for r in known if r['finish'] <= 3),
+            'earlier_starts': len(prior),
+            'earlier_wins': sum(1 for r in prior if r['finish'] == 1),
+        }
+    return entries
+
+
 def _fetch_months(fetch, day):
     """近走用の月次ファイルを新しい順に取る。戻り値は (月次データの並び, 注記)。
 
@@ -388,6 +485,7 @@ def build_card(day, levels=('重賞', '準重賞'), with_entries=True, fetcher=N
         for race in targets:
             entries = nar.parse_entries(horselist, race['race_id'])
             annotate(entries, history, day, race['distance'])
+            attach_prev_opponents(entries, history, day)
             for entry in entries:
                 # 生年月日は近走の突き合わせにしか使わないので、カードには残さない。
                 entry.pop('birth', None)
