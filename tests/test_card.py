@@ -1073,9 +1073,45 @@ def test_前走の上位の相手がその後どう走ったかを付ける(monk
     assert b['later_runs'] == []
     assert [r['rank'] for r in c['later_runs']] == [2]
     assert (got['later_starts'], got['later_wins'], got['later_top3']) == (2, 1, 2)
+    # 前走より前は無い（前走が2勝クラスの初戦という作り）。
+    assert all(o['earlier_runs'] == [] for o in got['opponents'])
+    assert (got['earlier_starts'], got['earlier_wins']) == (0, 0)
     # 地方の前走は追わない。
     assert entries[1]['prev_opponents'] is None
     assert fetched_results == ['202608040408']
+
+
+def test_相手がその後走っていなくても前走より前の実績で格を測れる(monkeypatch):
+    # 2026-12-11 阪神JF：ファンタジーSの相手は12月の時点で誰も次走を走っていなかった。
+    monkeypatch.setattr(form_module, 'fetch_result_horses', lambda rid, opener=None: _prev_result())
+    runs = {
+        'HA': _runs(('2026/10/11', '重賞', 1), ('2026/07/19', '函館2歳S(G3)', 1),
+                    ('2026/06/21', '新馬', 1)),
+        'HB': _runs(('2026/10/11', '重賞', 3), ('2026/08/30', '中京2歳S(G3)', 3),
+                    ('2026/06/07', '新馬', 1)),
+        'HC': _runs(('2026/10/11', '重賞', 4)),                 # 前走が初出走
+        'HME': _runs(('2026/12/13', '今回のレース', 1), ('2026/10/11', '重賞', 2)),
+    }
+    monkeypatch.setattr(form_module, '_fetch', lambda url, opener=None: url)
+    monkeypatch.setattr(form_module, 'parse_recent_runs',
+                        lambda page, limit=5: runs[page.rstrip('/').rsplit('/', 1)[-1]])
+    entries = [{'umaban': 3, 'horse_id': 'HME'}, {'umaban': 1, 'horse_id': 'HD'}]
+    past = {3: {'horse_id': 'HME', 'prev_race_id': '202608040408'},
+            1: {'horse_id': 'HD', 'prev_race_id': '202608040408'}}
+    card.attach_prev_opponents(entries, past, sleep=lambda s: None, day=date(2026, 12, 13))
+    got = entries[0]['prev_opponents']
+    a, b, c = got['opponents']
+    assert a['later_runs'] == [] and b['later_runs'] == []
+    assert [r['race'] for r in a['earlier_runs']] == ['新馬', '函館2歳S(G3)']    # 古い順
+    assert [r['rank'] for r in b['earlier_runs']] == [1, 3]
+    assert c['earlier_runs'] == []
+    assert (got['later_starts'], got['earlier_starts'], got['earlier_wins']) == (0, 4, 3)
+    # 2頭目の馬も同じ日付の区切りで読む（集計の変数が日付の区切りを上書きしない）。
+    # 相手 A・ME・B のうち、ME の「今回のレース」（対象日当日）は入らない。
+    second = entries[1]['prev_opponents']
+    assert [o['name'] for o in second['opponents']] == ['A', 'ME', 'B']
+    assert second['later_starts'] == 0
+    assert (second['earlier_starts'], second['earlier_wins']) == (4, 3)
 
 
 def test_前走の結果が取れなければエラーを残して止まらない(monkeypatch):
@@ -1105,7 +1141,8 @@ def test_相手の戦績が取れなければlater_runsはNoneで集計に入れ
     card.attach_prev_opponents(entries, past, sleep=lambda s: None)
     got = entries[0]['prev_opponents']
     assert all(o['later_runs'] is None for o in got['opponents'])
-    assert got['later_starts'] == 0
+    assert all(o['earlier_runs'] is None for o in got['opponents'])
+    assert got['later_starts'] == 0 and got['earlier_starts'] == 0
 
 
 def test_前走で中止なら着順に居ないので推測しない(monkeypatch):
