@@ -67,6 +67,10 @@ JRA_REQUEST_INTERVAL = 1.5
 # 通算20戦程度までなら1頭1ページで収まるので、深さで損はしない。
 JRA_RECENT_RUNS = 20
 
+# 前走の相手を何頭まで追うか。中央（card.py の PREV_OPPONENTS）と揃える。
+# 地方は月次CSVで全馬の成績を既に持っているので、増やしても通信は増えない。
+PREV_OPPONENTS = 3
+
 # 終了コードの意味は check.py と揃える。
 # **赤は「知らせられなかった」だけに絞る。** 買い目が無い日・重賞が無い日が
 # 毎回赤くなると、本当の障害（SMTP断・公式サイトの構造変更）が同じ色に埋もれる。
@@ -169,6 +173,8 @@ def build_history(racelist_rows, horselist_rows):
             'margin': (row.get('着差') or '').strip() or None,
             'last_3f': (row.get('上がり3F') or '').strip() or None,
             'jockey': (row.get('騎手名') or '').strip(),
+            # 前走の相手を netkeiba で引くとき、同名馬を父名で絞るのに使う（2026-12-11）。
+            'sire': (row.get('父馬名') or '').strip() or None,
             'horse_weight': nar._int(row.get('馬体重')),
             'corners': positions,
             'style': running_style(positions, field_size),
@@ -195,6 +201,15 @@ def months_back(day, count):
 # 出走馬に近走を貼る
 # ----------------------------------------------------------------------
 
+def _history_of(entry, history):
+    """出走馬の過去の走り（新しい順）。鍵は馬名＋生年月日で、引けなければ馬名だけで探す。"""
+    runs = history.get((entry['name'], entry.get('birth') or ''))
+    if runs is None:
+        # 生年月日が引けない場合の保険。馬名だけで一致を探す。
+        runs = next((v for k, v in history.items() if k[0] == entry['name']), [])
+    return runs
+
+
 def annotate(entries, history, day, distance=None):
     """出走各馬に近走と、そこから機械的に出る事実を足す。
 
@@ -203,11 +218,7 @@ def annotate(entries, history, day, distance=None):
     点数は付けない。点を付けるのは印を打つ側の仕事。
     """
     for entry in entries:
-        key = (entry['name'], entry.get('birth') or '')
-        runs = history.get(key)
-        if runs is None:
-            # 生年月日が引けない場合の保険。馬名だけで一致を探す。
-            runs = next((v for k, v in history.items() if k[0] == entry['name']), [])
+        runs = _history_of(entry, history)
         runs = [r for r in runs if r['date'] < day.strftime('%Y%m%d')][:RECENT_RUNS]
         entry['recent_runs'] = runs
 
@@ -311,6 +322,165 @@ def _annotate_jra_horse(entry, fetcher, sleep, day):
 # カード作成
 # ----------------------------------------------------------------------
 
+# ----------------------------------------------------------------------
+# 前走の相手（2026-12-11。中央 card.py の attach_prev_opponents の地方版）
+# ----------------------------------------------------------------------
+
+def _seconds(text):
+    """走破タイムを秒にする。公式CSVは「1521」（1分52秒1）の形。「1:52.1」も読む。"""
+    text = (text or '').strip()
+    m = re.fullmatch(r'(\d+):(\d{1,2})\.(\d)', text)
+    if m:
+        return int(m.group(1)) * 60 + int(m.group(2)) + int(m.group(3)) / 10
+    if text.isdigit() and len(text) >= 3:
+        minutes = int(text[:-3] or 0)
+        return minutes * 60 + int(text[-3:-1]) + int(text[-1]) / 10
+    return None
+
+
+def _gap(time_a, time_b):
+    a, b = _seconds(time_a), _seconds(time_b)
+    if a is None or b is None:
+        return None
+    return round(a - b, 1)
+
+
+def _brief(run):
+    return {k: run.get(k) for k in
+            ('date', 'venue', 'race_name', 'grade', 'field_size', 'popularity', 'finish')}
+
+
+def _brief_netkeiba(run):
+    """netkeiba の競走成績1行を、地方CSVの走りと同じ形にそろえる。"""
+    rank = run.get('rank')
+    return {
+        'date': (run.get('date') or '').replace('/', ''),
+        'venue': run.get('meeting'),
+        'race_name': run.get('race'),
+        'grade': None,               # netkeiba はレース名に格が入る（例「ファンタジーS(G3)」）
+        'field_size': run.get('field_size'),
+        'popularity': run.get('ninki'),
+        'finish': rank if isinstance(rank, int) else None,   # 中止は None
+    }
+
+
+# 前走の相手を netkeiba で引くときの1頭あたりの走数。JRA所属馬と同じ深さにする。
+OPPONENT_NETKEIBA_RUNS = JRA_RECENT_RUNS
+
+# 続けてこの頭数だけ取れなければ、netkeiba が落ちている・遮断されていると見て、その回は引くのをやめる。
+# 相手は1日で数十頭になるので、1頭ずつ失敗と取り直しを待つとカード作成（毎朝04:07、地方の予想は08:00）が遅れる。
+# 引けなかった相手は地方CSVの走りで載る（source で分かる）。2026-12-11、セッションから試して403が続いた。
+OPPONENT_GIVE_UP = 5
+_DOWN = '__netkeiba_down__'   # cache に置く目印（連続失敗の数）
+
+
+def _netkeiba_runs(key, sire, fetcher, sleep, cache):
+    """相手1頭の全成績（中央・地方・6か月より前を含む）を netkeiba から新しい順で返す。
+
+    1頭に絞れない・取れないときは None（呼ぶ側は地方CSVの走りに戻る）。同じ馬は1回だけ引く。
+    """
+    if key in cache:
+        return cache[key]
+    if cache.get(_DOWN, 0) >= OPPONENT_GIVE_UP:
+        return None
+    name, birth = key
+    birth_year = int(birth[:4]) if birth[:4].isdigit() else None
+    runs = None
+    for attempt in range(JRA_RETRIES + 1):
+        sleep(JRA_REQUEST_INTERVAL)
+        try:
+            found = fetcher(name, sire=sire, birth_year=birth_year,
+                            limit=OPPONENT_NETKEIBA_RUNS)
+            runs = None if found is None else [_brief_netkeiba(r) for r in found]
+            break
+        except form_module.FormError as exc:
+            if attempt == JRA_RETRIES:
+                logger.warning('前走の相手 %s の戦績を netkeiba から取れませんでした: %s', name, exc)
+                cache[_DOWN] = cache.get(_DOWN, 0) + 1
+                if cache[_DOWN] == OPPONENT_GIVE_UP:
+                    logger.warning('netkeiba から続けて%d頭取れなかったので、残りの相手は地方CSVで載せます',
+                                   OPPONENT_GIVE_UP)
+                cache[key] = None
+                return None
+    cache[_DOWN] = 0
+    cache[key] = runs
+    return runs
+
+
+def attach_prev_opponents(entries, history, day, fetcher=None, sleep=time.sleep, cache=None):
+    """各馬に prev_opponents を付ける。中央のカードと同じ考え方・ほぼ同じ形。
+
+    前走で自分を除いた上位 PREV_OPPONENTS 頭が、前走の後にどう走ったか（later_runs）と、
+    前走より前に何をしてきたか（earlier_runs）。相手がまだ次走を走っていなくても、
+    前走の時点の実績で格を測れる（決定ログ 2026-12-11）。
+
+    前走の顔ぶれは月次CSVから組んだ history で決まる。相手の走りは、fetcher（netkeiba の
+    馬名検索 → 競走成績）が渡されればそちらを使う。netkeiba には中央の走りも、6か月より前の
+    走りも入っているので、地方CSVだけでは見えない「中央から転入してきた相手の実績」まで見える。
+    1頭に絞れない・取れない相手だけ、地方CSVの走り（直近 LOOKBACK_MONTHS か月の地方だけ）に戻る。
+    どちらを使ったかは各相手の source に残す。
+
+    prev_opponents = {
+        date, venue, race_no, race_name, self_finish, self_time,
+        opponents: [{finish, name, gap_to_self, source, later_runs, earlier_runs}],
+        later_starts, later_wins, later_top3, earlier_starts, earlier_wins,
+    }
+    近走が無い馬（休み明け・移籍初戦・中央馬）は None。
+    """
+    today = day.strftime('%Y%m%d')
+    cache = {} if cache is None else cache
+    by_race = {}
+    for key, runs in history.items():
+        for run in runs:
+            by_race.setdefault((run['venue'], run['date'], run['race_no']), []).append((key, run))
+
+    for entry in entries:
+        entry['prev_opponents'] = None
+        runs = [r for r in _history_of(entry, history) if r['date'] < today]
+        if not runs:
+            continue
+        prev = runs[0]
+        field = sorted(by_race.get((prev['venue'], prev['date'], prev['race_no']), []),
+                       key=lambda kr: kr[1]['finish'])
+        rivals = [kr for kr in field if kr[1]['umaban'] != prev['umaban']][:PREV_OPPONENTS]
+        opponents = []
+        for key, run in rivals:
+            theirs = history.get(key, [])
+            source = SOURCE_NAR_CSV
+            if fetcher is not None:
+                fetched = _netkeiba_runs(key, run.get('sire'), fetcher, sleep, cache)
+                if fetched is not None:
+                    theirs, source = fetched, SOURCE_NETKEIBA
+            later = [_brief(r) for r in reversed(theirs) if prev['date'] < r['date'] < today]
+            earlier = [_brief(r) for r in reversed(theirs) if r['date'] and r['date'] < prev['date']]
+            opponents.append({
+                'finish': run['finish'], 'name': key[0],
+                'gap_to_self': _gap(run['time'], prev['time']),
+                'source': source,
+                'later_runs': later,       # [] は「その後まだ走っていない」
+                'earlier_runs': earlier,   # [] は「前走が初出走」（地方CSVなら直近6か月の地方で）
+            })
+        known = [r for o in opponents for r in o['later_runs']]
+        prior = [r for o in opponents for r in o['earlier_runs']]
+        entry['prev_opponents'] = {
+            'date': prev['date'], 'venue': prev['venue'], 'race_no': prev['race_no'],
+            'race_name': prev['race_name'],
+            'self_finish': prev['finish'], 'self_time': prev['time'],
+            'opponents': opponents,
+            'later_starts': len(known),
+            'later_wins': sum(1 for r in known if r['finish'] == 1),
+            'later_top3': sum(1 for r in known
+                              if isinstance(r['finish'], int) and r['finish'] <= 3),
+            'earlier_starts': len(prior),
+            'earlier_wins': sum(1 for r in prior if r['finish'] == 1),
+        }
+    return entries
+
+
+SOURCE_NETKEIBA = 'netkeiba'   # 中央・地方・6か月より前を含む全成績
+SOURCE_NAR_CSV = '地方CSV'     # 直近6か月の地方だけ（netkeiba で1頭に絞れなかった相手）
+
+
 def _fetch_months(fetch, day):
     """近走用の月次ファイルを新しい順に取る。戻り値は (月次データの並び, 注記)。
 
@@ -339,7 +509,7 @@ def _fetch_months(fetch, day):
 
 
 def build_card(day, levels=('重賞', '準重賞'), with_entries=True, fetcher=None, today=None,
-               jra_fetcher=None, jra_sleep=None):
+               jra_fetcher=None, jra_sleep=None, opponent_fetcher=None):
     """その日のカードを組む。
 
     fetcher はテスト用の差し替え口。`fetcher(type_, month)` が
@@ -349,6 +519,8 @@ def build_card(day, levels=('重賞', '準重賞'), with_entries=True, fetcher=N
     テストの通る道筋が日付をまたぐたびに変わり、テストの結果が壊れる**
     （2026-08-12に書いたテストが翌13日に失敗した）。
     jra_fetcher も同様にテスト用の差し替え口（既定は netkeiba への実アクセス）。
+    opponent_fetcher は前走の相手の全成績を netkeiba から引く口。**既定は None（引かない）**で、
+    実運用では main() が渡す。テストが知らないうちに netkeiba へ出ていかないようにするため。
     """
     fetch = fetcher or (lambda type_, month=None: nar.race_data(type_, month))
     jra_fetcher = jra_fetcher or form_module.fetch_jra_recent_runs
@@ -381,6 +553,7 @@ def build_card(day, levels=('重賞', '準重賞'), with_entries=True, fetcher=N
         race['candidate'] = True
 
     if with_entries and targets:
+        opponent_cache = {}   # 同じ相手が別のレースの前走にも居れば、netkeiba は1回だけ
         history = build_history(
             [r for m in months for r in m['racelist']],
             [r for m in months for r in m['horselist']],
@@ -388,6 +561,8 @@ def build_card(day, levels=('重賞', '準重賞'), with_entries=True, fetcher=N
         for race in targets:
             entries = nar.parse_entries(horselist, race['race_id'])
             annotate(entries, history, day, race['distance'])
+            attach_prev_opponents(entries, history, day, fetcher=opponent_fetcher,
+                                  sleep=jra_sleep, cache=opponent_cache)
             for entry in entries:
                 # 生年月日は近走の突き合わせにしか使わないので、カードには残さない。
                 entry.pop('birth', None)
@@ -560,7 +735,8 @@ def main(argv=None):
                            'います（%s）。作り直します。', day, '、'.join(incomplete))
 
     try:
-        card = build_card(day, levels=levels, with_entries=not args.no_entries)
+        card = build_card(day, levels=levels, with_entries=not args.no_entries,
+                          opponent_fetcher=form_module.fetch_jra_recent_runs)
     except nar.NarError as exc:
         logger.error('%s', exc)
         return EXIT_ERROR

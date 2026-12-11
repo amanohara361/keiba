@@ -765,3 +765,123 @@ def test_当月が取れなければ従来どおり失敗する():
     fake, _ = _month_fetcher({date(2026, 8, 1)})
     with pytest.raises(nar.NarError):
         _build(fake)
+
+
+# ----------------------------------------------------------------------
+# 前走の相手（2026-12-11。中央の prev_opponents の地方版）
+# ----------------------------------------------------------------------
+
+def _run(day, race_no, umaban, finish, time='1521', name='レース', grade='一般', venue='名古屋'):
+    return {'date': day, 'venue': venue, 'race_no': race_no, 'race_name': name,
+            'grade': grade, 'field_size': 10, 'umaban': umaban, 'finish': finish,
+            'popularity': 1, 'time': time}
+
+
+def _opponent_history():
+    # 前走 = 11/27 名古屋11R。ME は2着。履歴は新しい順（build_history と同じ）。
+    return {
+        ('ME', '1'): [_run('20261127', 11, 5, 2, '1522')],
+        ('A', '1'): [_run('20261205', 9, 1, 1, name='次走'),
+                     _run('20261127', 11, 3, 1, '1520'),
+                     _run('20261001', 11, 2, 1, name='前の重賞', grade='重賞')],
+        ('B', '1'): [_run('20261127', 11, 7, 3, '1525')],                  # その後まだ走らない
+        ('C', '1'): [_run('20261210', 11, 4, 1, name='今回'),             # 対象日当日は入れない
+                     _run('20261127', 11, 8, 4, '1530'),
+                     _run('20260901', 5, 8, 2)],
+        ('D', '1'): [_run('20261127', 11, 9, 5, '1540')],
+    }
+
+
+def test_前走の相手のその後とそれまでを月次データから組む():
+    entries = [{'name': 'ME', 'birth': '1'}, {'name': 'NEW', 'birth': '9'}]
+    nar_card.attach_prev_opponents(entries, _opponent_history(), date(2026, 12, 10))
+    got = entries[0]['prev_opponents']
+    assert (got['venue'], got['race_no'], got['self_finish']) == ('名古屋', 11, 2)
+    assert [o['name'] for o in got['opponents']] == ['A', 'B', 'C']     # 自分を除く上位3頭
+    assert [o['gap_to_self'] for o in got['opponents']] == [-0.2, 0.3, 0.8]
+    a, b, c = got['opponents']
+    assert [r['race_name'] for r in a['later_runs']] == ['次走']
+    assert [r['race_name'] for r in a['earlier_runs']] == ['前の重賞']
+    assert b['later_runs'] == [] and b['earlier_runs'] == []
+    assert c['later_runs'] == []                                          # 当日の「今回」は入らない
+    assert (got['later_starts'], got['later_wins'], got['later_top3']) == (1, 1, 1)
+    assert (got['earlier_starts'], got['earlier_wins']) == (2, 1)
+    # 近走が無い馬（休み明け・移籍初戦・中央馬）は追わない。
+    assert entries[1]['prev_opponents'] is None
+
+
+def test_公式CSVの走破タイムを秒で読む():
+    assert nar_card._seconds('1521') == 112.1
+    assert nar_card._seconds('598') == 59.8
+    assert nar_card._seconds('1:52.1') == 112.1
+    assert nar_card._seconds('') is None
+
+
+def test_前走の相手はnetkeibaの全成績で中央の実績まで見る():
+    # 相手 A は中央から転入した馬という作り。地方CSV（直近6か月の地方）には前走しか無いが、
+    # netkeiba には中央の重賞の走りがある。
+    calls = []
+
+    def fake(name, sire=None, birth_year=None, limit=5):
+        calls.append((name, sire, birth_year))
+        if name == 'A':
+            return [{'date': '2026/12/05', 'meeting': '名古屋', 'race': '次走', 'ninki': 1, 'rank': 1},
+                    {'date': '2026/11/27', 'meeting': '名古屋', 'race': '前走', 'ninki': 2, 'rank': 1},
+                    {'date': '2025/10/31', 'meeting': '4京都10', 'race': 'ファンタジーS(G3)',
+                     'field_size': 11, 'ninki': 5, 'rank': 2}]
+        if name == 'B':
+            return None                       # 同名馬が割れて1頭に絞れない
+        raise nar_card.form_module.FormError('503')    # C は取れない
+
+    history = _opponent_history()
+    history[('A', '1')][1]['sire'] = 'タワーオブロンドン'    # 前走の行の父名
+    entries = [{'name': 'ME', 'birth': '1'}]
+    nar_card.attach_prev_opponents(entries, history, date(2026, 12, 10),
+                                   fetcher=fake, sleep=lambda s: None)
+    a, b, c = entries[0]['prev_opponents']['opponents']
+    assert a['source'] == 'netkeiba'
+    assert [r['race_name'] for r in a['earlier_runs']] == ['ファンタジーS(G3)']
+    assert a['earlier_runs'][0]['date'] == '20251031'
+    assert [r['race_name'] for r in a['later_runs']] == ['次走']
+    # 絞れない・取れない相手は地方CSVに戻る。推測で埋めない。
+    assert b['source'] == c['source'] == '地方CSV'
+    assert [r['race_name'] for r in c['earlier_runs']] == ['レース']
+    # 父名と生年を手がかりに渡す。C は一時的な失敗として1回だけ取り直す。
+    assert calls[0] == ('A', 'タワーオブロンドン', 1)
+    assert [n for n, _, _ in calls] == ['A', 'B', 'C', 'C']
+
+
+def test_同じ相手はnetkeibaを1回だけ引く():
+    calls = []
+
+    def fake(name, sire=None, birth_year=None, limit=5):
+        calls.append(name)
+        return []
+
+    entries = [{'name': 'ME', 'birth': '1'}, {'name': 'D', 'birth': '1'}]
+    nar_card.attach_prev_opponents(entries, _opponent_history(), date(2026, 12, 10),
+                                   fetcher=fake, sleep=lambda s: None)
+    # ME の相手 A・B・C と、D の相手 A・ME・B。A と B は1回ずつ。
+    assert sorted(calls) == ['A', 'B', 'C', 'ME']
+
+
+def test_netkeibaが続けて取れなければその回は引くのをやめる():
+    calls = []
+
+    def boom(name, sire=None, birth_year=None, limit=5):
+        calls.append(name)
+        raise nar_card.form_module.FormError('403 Forbidden')
+
+    # 4つの前走、それぞれ自分＋相手3頭（相手は重ならない）。
+    history = {}
+    for race in range(4):
+        for umaban in range(4):
+            history[(f'R{race}H{umaban}', '1')] = [_run('20261127', race + 1, umaban + 1, umaban + 1)]
+    cache = {}
+    for race in range(4):
+        entries = [{'name': f'R{race}H3', 'birth': '1'}]
+        nar_card.attach_prev_opponents(entries, history, date(2026, 12, 10),
+                                       fetcher=boom, sleep=lambda s: None, cache=cache)
+        assert all(o['source'] == '地方CSV' for o in entries[0]['prev_opponents']['opponents'])
+    # 1頭につき取り直し1回で2回。5頭続けて失敗した後は呼ばない。
+    assert len(calls) == nar_card.OPPONENT_GIVE_UP * 2
