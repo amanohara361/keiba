@@ -317,9 +317,10 @@ def build_entries(race_id, opener=None, interval=HORSE_INTERVAL, sleep=time.slee
 # 回収率で効くかは確かめられていないので、入れた後の週次レビューで見る。
 # 取得量を抑えるため、前走だけ・相手は自分を除く上位3頭まで（ユーザー了承）。
 PREV_OPPONENTS = 3
-# 相手の「その後」は競走成績の直近何走から拾うか。前走から今回までの間なので、
-# 多くは1〜3走。
-OPPONENT_RUNS = 5
+# 相手の競走成績を直近何走まで読むか。「その後」（前走から今回まで。多くは1〜3走）に加えて
+# 「それまで」（前走より前）も同じページから拾うので、5走では前走より前が切れやすい。
+# ページは1回取るだけなので、読む行数を増やしても通信は増えない（2026-12-11）。
+OPPONENT_RUNS = 10
 
 
 def _later_runs(runs, after_date, before_date=None):
@@ -336,6 +337,18 @@ def _later_runs(runs, after_date, before_date=None):
             for r in later]
 
 
+def _earlier_runs(runs, prev_date):
+    """相手の競走成績から、前走の日付より前の走りだけを古い順に返す（2026-12-11）。
+
+    相手がその後まだ走っていないと「その後」では格を測れない（2026-10 末の2歳重賞は
+    12月の時点で大半が未出走だった）。そのときは、前走の時点で相手が何を勝ってきたかで測る。
+    """
+    earlier = [r for r in runs if (r.get('date') or '') and r['date'] < prev_date]
+    earlier.reverse()
+    return [{k: r.get(k) for k in ('date', 'race', 'field_size', 'ninki', 'rank')}
+            for r in earlier]
+
+
 def _gap(time_a, time_b):
     a, b = _seconds(time_a), _seconds(time_b)
     if a is None or b is None:
@@ -349,8 +362,9 @@ def attach_prev_opponents(entries, past, opener=None, interval=HORSE_INTERVAL,
 
     prev_opponents = {
         race_id, date, self_rank, self_time,
-        opponents: [{rank, name, horse_id, gap_to_self, later_runs:[...]}],
+        opponents: [{rank, name, horse_id, gap_to_self, later_runs:[...], earlier_runs:[...]}],
         later_starts, later_wins, later_top3,   # 相手全員の「その後」の合計
+        earlier_starts, earlier_wins,           # 相手全員の「前走より前」の合計
     }
     gap_to_self は 相手のタイム − 自分のタイム（秒）。マイナスなら相手が先着。
     """
@@ -405,13 +419,18 @@ def attach_prev_opponents(entries, past, opener=None, interval=HORSE_INTERVAL,
             runs = runs_of(rival['horse_id']) if rival['horse_id'] else None
             later = (_later_runs(runs, result['date'], before)
                      if runs is not None and result['date'] else None)
+            earlier = (_earlier_runs(runs, result['date'])
+                       if runs is not None and result['date'] else None)
             opponents.append({
                 'rank': rival['rank'], 'name': rival['name'], 'horse_id': rival['horse_id'],
                 'gap_to_self': _gap(rival['time'], me['time']),
                 # None は「取れなかった」、[] は「その後まだ走っていない」。
                 'later_runs': later,
+                # None は「取れなかった」、[] は「前走が初出走」（新馬戦など）。
+                'earlier_runs': earlier,
             })
         known = [r for o in opponents for r in (o['later_runs'] or [])]
+        prior = [r for o in opponents for r in (o['earlier_runs'] or [])]
         entry['prev_opponents'] = {
             'race_id': race_id, 'date': result['date'],
             'self_rank': me['rank'], 'self_time': me['time'],
@@ -420,6 +439,8 @@ def attach_prev_opponents(entries, past, opener=None, interval=HORSE_INTERVAL,
             'later_wins': sum(1 for r in known if r.get('rank') == 1),
             'later_top3': sum(1 for r in known if isinstance(r.get('rank'), int)
                               and r['rank'] <= 3),
+            'earlier_starts': len(prior),
+            'earlier_wins': sum(1 for r in prior if r.get('rank') == 1),
         }
 
 
