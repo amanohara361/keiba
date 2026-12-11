@@ -3,7 +3,12 @@ name: JRA公式に届くか
 # 直前検算は単勝・複勝と馬体重を JRA 公式から読む（2026-11-28〜。docs/決定ログ.md）。
 # Actions のランナーから JRA 公式に届くかを確かめる。届かなくても検算は netkeiba に回るが、
 # それが続くなら JRA 公式を正本にした意味が無いので、関係するファイルを変えたときに毎回見る。
+# 2026-12-12〜、週1回（金曜の夕方）定時でも見て、届かなければメールで知らせる。
+# 12-10 に名乗り（User-Agent）で 403 になったのに、PR のときしか走らず 12-12 の朝まで気づけなかったため。
+# 週末の前に気づけば、検算が netkeiba の予備だけで回る週末を避けられる（docs/決定ログ.md 2026-12-12）。
 on:
+  schedule:
+    - cron: '17 9 * * 5'   # 金 18:17 JST。遅れても土曜朝の検算より前に着く
   pull_request:
     paths:
       - 'jra_official.py'
@@ -23,7 +28,42 @@ jobs:
           python-version: '3.11'
 
       - name: JRA 公式に届くか
-        run: python jra_official.py ping
+        id: ping
+        run: |
+          set +e
+          python jra_official.py ping 2>&1 | tee ping.log
+          code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit "$code"
 
       - name: 馬場発表（参考）
         run: python jra_official.py baba || true
+
+      - name: 届かなければメールで知らせる
+        # PR のときは CI の赤で分かるので送らない。定時と手動のときだけ送る。
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          SENDER_PASSWORD: ${{ secrets.SENDER_PASSWORD }}
+          RECEIVER_EMAIL: ${{ secrets.RECEIVER_EMAIL }}
+          PING_CODE: ${{ steps.ping.outputs.code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import os, pathlib, sys
+          from mailer import Mailer
+          log = pathlib.Path('ping.log').read_text(encoding='utf-8', errors='replace') if pathlib.Path('ping.log').exists() else '(ログなし)'
+          kind = {'1': '届かない（403 などの通信の失敗）', '2': '届いたがページを読めない（ページの作りが変わった）'}.get(os.environ.get('PING_CODE', ''), '不明な失敗')
+          body = (
+              f'Actions から JRA 公式に届くかの定時チェックが失敗しました：{kind}\n\n'
+              'このままだと週末の検算は単勝・複勝・馬体重・馬場を netkeiba の予備だけで取ります。'
+              'netkeiba も落ちると中央が全部見送りになります（2026-11-28）。\n'
+              '403 なら名乗り（jra_official.UA）を疑う（2026-12-12 に keiba-tools の名乗りが弾かれた）。'
+              'ただし相手がより強く締めてきたら追いかけず、取得元を見直す（docs/決定ログ.md 2026-12-12）。\n\n'
+              f'--- ログ ---\n{log}\n\n実行記録: {os.environ.get("RUN_URL", "")}\n'
+          )
+          ok = Mailer().send('【要確認】JRA公式に届きません（定時チェック）', body)
+          sys.exit(0 if ok else 1)
+          PY
