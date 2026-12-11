@@ -31,7 +31,9 @@ import urllib.parse
 import urllib.request
 
 BASE = 'https://www.jra.go.jp/JRADB/'
-UA = 'keiba-tools/1.0 (personal use)'
+# 'keiba-tools/1.0 (personal use)' は 2026-12-10 ごろから 403（Python 既定の名乗りも 403）。
+# 'Mozilla/5.0' は 2026-12-12 に馬場・オッズとも 200 を確認。docs/決定ログ.md 2026-12-12。
+UA = 'Mozilla/5.0'
 ODDS_MENU = 'pw15oli00/6D'          # オッズ 開催選択
 BABA_CNAME = 'pw01iwtS3/CD'          # 馬場情報（JSON）
 ENCODING = 'shift_jis'
