@@ -1,0 +1,2170 @@
+{
+  "date": "2026-12-12",
+  "org": "nar",
+  "generated_at": "2026-12-12T04:08:58+09:00",
+  "source": "keiba.go.jp 公式データダウンロード",
+  "levels": [
+    "重賞",
+    "準重賞"
+  ],
+  "race_count": 24,
+  "history_months": 6,
+  "history_note": null,
+  "races": [
+    {
+      "race_id": "202612125505",
+      "org": "nar",
+      "date": "20261212",
+      "venue": "佐賀",
+      "race_no": 5,
+      "name": "由布岳（ゆふだけ）賞Ａ１・Ａ２",
+      "grade": "準重賞",
+      "start_time": "17:00",
+      "surface": "ダート",
+      "turn": "右",
+      "distance": 1750,
+      "field_size": 7,
+      "condition": "サラブレッド系　一般 別定",
+      "weather": "",
+      "going": "",
+      "prize_1st": 2500000,
+      "has_furlong_times": false,
+      "candidate": true,
+      "entries": [
+        {
+          "umaban": 1,
+          "wakuban": 1,
+          "name": "トランジェント",
+          "sex": "牝",
+          "age": 5,
+          "jockey": "松井伸",
+          "jockey_belong": "佐賀",
+          "weight_carried": "53",
+          "trainer": "渡辺博",
+          "trainer_belong": "佐賀",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "ニューイヤーズデイ",
+          "dam": "カーニバルダクス",
+          "broodmare_sire": "Bernardini",
+          "record_all": {
+            "1着": 7,
+            "2着": 5,
+            "3着": 3,
+            "着外": 20,
+            "starts": 35
+          },
+          "record_dirt_left": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 0,
+            "着外": 1,
+            "starts": 2
+          },
+          "record_dirt_right": {
+            "1着": 6,
+            "2着": 5,
+            "3着": 3,
+            "着外": 19,
+            "starts": 33
+          },
+          "record_venue": {
+            "1着": 3,
+            "2着": 1,
+            "3着": 1,
+            "着外": 1,
+            "starts": 6
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261114",
+              "venue": "佐賀",
+              "race_no": 4,
+              "race_name": "韓国岳（からくにだけ）特別Ａ１・Ａ２",
+              "grade": "特別",
+              "distance": 1860,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 11,
+              "umaban": 3,
+              "finish": 6,
+              "popularity": 6,
+              "time": "2032",
+              "margin": "アタマ",
+              "last_3f": "39.9",
+              "jockey": "田中純",
+              "sire": "ニューイヤーズデイ",
+              "horse_weight": 473,
+              "corners": [
+                4,
+                4,
+                5,
+                5,
+                3,
+                4
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261101",
+              "venue": "佐賀",
+              "race_no": 7,
+              "race_name": "第２８回 九州大賞典オープン",
+              "grade": "重賞",
+              "distance": 2500,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 12,
+              "umaban": 8,
+              "finish": 3,
+              "popularity": 6,
+              "time": "2488",
+              "margin": "1.1/2",
+              "last_3f": "41.9",
+              "jockey": "澤田龍",
+              "sire": "ニューイヤーズデイ",
+              "horse_weight": 473,
+              "corners": [
+                5,
+                5,
+                5,
+                3,
+                3,
+                3,
+                3,
+                3
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261006",
+              "venue": "大井",
+              "race_no": 12,
+              "race_name": "ペガサス賞Ｂ２二選抜特別",
+              "grade": "特別",
+              "distance": 1800,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 10,
+              "umaban": 7,
+              "finish": 9,
+              "popularity": 7,
+              "time": "1569",
+              "margin": "アタマ",
+              "last_3f": "40.7",
+              "jockey": "安藤洋",
+              "sire": "ニューイヤーズデイ",
+              "horse_weight": 468,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20260918",
+              "venue": "大井",
+              "race_no": 9,
+              "race_name": "御岳山賞Ｂ１一Ｂ２一選抜特別",
+              "grade": "特別",
+              "distance": 2000,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 9,
+              "umaban": 4,
+              "finish": 8,
+              "popularity": 5,
+              "time": "2110",
+              "margin": "3/4",
+              "last_3f": "41.0",
+              "jockey": "本田重",
+              "sire": "ニューイヤーズデイ",
+              "horse_weight": 472,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20260904",
+              "venue": "大井",
+              "race_no": 9,
+              "race_name": "処暑賞Ｂ２二選抜特別",
+              "grade": "特別",
+              "distance": 2400,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 7,
+              "umaban": 1,
+              "finish": 4,
+              "popularity": 5,
+              "time": "2393",
+              "margin": "2.1/2",
+              "last_3f": "40.4",
+              "jockey": "本田重",
+              "sire": "ニューイヤーズデイ",
+              "horse_weight": 472,
+              "corners": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            }
+          ],
+          "last_run": {
+            "finish": 6,
+            "style": "差し",
+            "distance": 1860,
+            "venue": "佐賀",
+            "jockey": "田中純",
+            "days_since": 28,
+            "distance_change": -110,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261114",
+            "venue": "佐賀",
+            "race_no": 4,
+            "race_name": "韓国岳（からくにだけ）特別Ａ１・Ａ２",
+            "self_finish": 6,
+            "self_time": "2032",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "フォードテソーロ",
+                "gap_to_self": -0.3,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260719",
+                    "venue": "高知",
+                    "race_name": "Ａ－２",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 4,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20260823",
+                    "venue": "佐賀",
+                    "race_name": "第６回 九州チャンピオンシップオープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 5,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "佐賀",
+                    "race_name": "第２８回 九州大賞典オープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 4
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "エイシンアンヴァル",
+                "gap_to_self": -0.1,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261129",
+                    "venue": "佐賀",
+                    "race_name": "第５回 鳥栖大賞オープン",
+                    "grade": "重賞",
+                    "field_size": 11,
+                    "popularity": 9,
+                    "finish": 8
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260823",
+                    "venue": "佐賀",
+                    "race_name": "第６回 九州チャンピオンシップオープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 6,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20260912",
+                    "venue": "佐賀",
+                    "race_name": "脊振山（せふりさん）特別Ａ１・Ａ２",
+                    "grade": "特別",
+                    "field_size": 9,
+                    "popularity": 4,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20260927",
+                    "venue": "佐賀",
+                    "race_name": "天山（てんざん）特別オープン",
+                    "grade": "特別",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "佐賀",
+                    "race_name": "第２８回 九州大賞典オープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 5,
+                    "finish": 6
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "ビキニボーイ",
+                "gap_to_self": 0.0,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261129",
+                    "venue": "佐賀",
+                    "race_name": "第５回 鳥栖大賞オープン",
+                    "grade": "重賞",
+                    "field_size": 11,
+                    "popularity": 8,
+                    "finish": 9
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260718",
+                    "venue": "佐賀",
+                    "race_name": "阿蘇山（あそさん）賞Ａ１",
+                    "grade": "準重賞",
+                    "field_size": 6,
+                    "popularity": 1,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260823",
+                    "venue": "佐賀",
+                    "race_name": "第６回 九州チャンピオンシップオープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 7
+                  },
+                  {
+                    "date": "20260927",
+                    "venue": "佐賀",
+                    "race_name": "天山（てんざん）特別オープン",
+                    "grade": "特別",
+                    "field_size": 12,
+                    "popularity": 2,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "佐賀",
+                    "race_name": "第２８回 九州大賞典オープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 4,
+                    "finish": 5
+                  }
+                ]
+              }
+            ],
+            "later_starts": 2,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 11,
+            "earlier_wins": 2
+          }
+        },
+        {
+          "umaban": 2,
+          "wakuban": 2,
+          "name": "スマイルモア",
+          "sex": "牡",
+          "age": 5,
+          "jockey": "田中純",
+          "jockey_belong": "佐賀",
+          "weight_carried": "56",
+          "trainer": "濱田一",
+          "trainer_belong": "佐賀",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "ホッコータルマエ",
+          "dam": "マリスステラ",
+          "broodmare_sire": "シニスターミニスター",
+          "record_all": {
+            "1着": 6,
+            "2着": 6,
+            "3着": 3,
+            "着外": 13,
+            "starts": 28
+          },
+          "record_dirt_left": {
+            "1着": 3,
+            "2着": 2,
+            "3着": 2,
+            "着外": 7,
+            "starts": 14
+          },
+          "record_dirt_right": {
+            "1着": 3,
+            "2着": 4,
+            "3着": 1,
+            "着外": 6,
+            "starts": 14
+          },
+          "record_venue": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 0,
+            "着外": 3,
+            "starts": 4
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 1,
+            "starts": 1
+          },
+          "best_time": "1:58.2",
+          "best_time_firm": "良1:58.2",
+          "recent_runs": [
+            {
+              "date": "20261115",
+              "venue": "佐賀",
+              "race_no": 6,
+              "race_name": "レッドコーラル賞Ａ１",
+              "grade": "普通",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 9,
+              "umaban": 7,
+              "finish": 1,
+              "popularity": 6,
+              "time": "1303",
+              "margin": null,
+              "last_3f": "38.8",
+              "jockey": "田中純",
+              "sire": "ホッコータルマエ",
+              "horse_weight": 513,
+              "corners": [
+                2,
+                2,
+                1,
+                1
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20261101",
+              "venue": "佐賀",
+              "race_no": 7,
+              "race_name": "第２８回 九州大賞典オープン",
+              "grade": "重賞",
+              "distance": 2500,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 12,
+              "umaban": 2,
+              "finish": 7,
+              "popularity": 10,
+              "time": "2512",
+              "margin": "7",
+              "last_3f": "41.9",
+              "jockey": "田中純",
+              "sire": "ホッコータルマエ",
+              "horse_weight": 510,
+              "corners": [
+                8,
+                8,
+                8,
+                8,
+                8,
+                8,
+                9,
+                8
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261017",
+              "venue": "佐賀",
+              "race_no": 4,
+              "race_name": "国見岳（くにみだけ）賞Ａ１・Ａ２",
+              "grade": "準重賞",
+              "distance": 1750,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 8,
+              "umaban": 8,
+              "finish": 8,
+              "popularity": 7,
+              "time": "1582",
+              "margin": "3",
+              "last_3f": "39.5",
+              "jockey": "田中純",
+              "sire": "ホッコータルマエ",
+              "horse_weight": 509,
+              "corners": [
+                8,
+                8,
+                8,
+                8,
+                8,
+                8
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20260927",
+              "venue": "佐賀",
+              "race_no": 3,
+              "race_name": "天山（てんざん）特別オープン",
+              "grade": "特別",
+              "distance": 2000,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 12,
+              "umaban": 2,
+              "finish": 12,
+              "popularity": 7,
+              "time": "2182",
+              "margin": "7",
+              "last_3f": "41.5",
+              "jockey": "田中純",
+              "sire": "ホッコータルマエ",
+              "horse_weight": 509,
+              "corners": [
+                11,
+                11,
+                12,
+                12,
+                12,
+                12
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20260826",
+              "venue": "船橋",
+              "race_no": 12,
+              "race_name": "ひぐらし特別Ｂ１二Ｂ２一",
+              "grade": "特別",
+              "distance": 1600,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 11,
+              "umaban": 8,
+              "finish": 9,
+              "popularity": 7,
+              "time": "1452",
+              "margin": "4",
+              "last_3f": "40.7",
+              "jockey": "矢野貴",
+              "sire": "ホッコータルマエ",
+              "horse_weight": 501,
+              "corners": [
+                4,
+                5,
+                4,
+                6
+              ],
+              "style": "差し"
+            }
+          ],
+          "last_run": {
+            "finish": 1,
+            "style": "先行",
+            "distance": 1400,
+            "venue": "佐賀",
+            "jockey": "田中純",
+            "days_since": 27,
+            "distance_change": 350,
+            "jockey_change": false
+          },
+          "prev_opponents": {
+            "date": "20261115",
+            "venue": "佐賀",
+            "race_no": 6,
+            "race_name": "レッドコーラル賞Ａ１",
+            "self_finish": 1,
+            "self_time": "1303",
+            "opponents": [
+              {
+                "finish": 2,
+                "name": "テイエムヒショウ",
+                "gap_to_self": 0.7,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261129",
+                    "venue": "佐賀",
+                    "race_name": "ホトトギス賞Ａ１",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 2,
+                    "finish": 5
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20261101",
+                    "venue": "佐賀",
+                    "race_name": "ＳＡＧＡリベンジャーズＡ１",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 2,
+                    "finish": 9
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "エスシーアルベル",
+                "gap_to_self": 0.9,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260711",
+                    "venue": "佐賀",
+                    "race_name": "遠賀川（おんががわ）賞Ａ１",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 7,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20260816",
+                    "venue": "佐賀",
+                    "race_name": "六角川（ろっかくがわ）賞Ａ１・Ａ２",
+                    "grade": "準重賞",
+                    "field_size": 8,
+                    "popularity": 6,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20260905",
+                    "venue": "佐賀",
+                    "race_name": "周防灘（すおうなだ）賞Ａ１・Ａ２",
+                    "grade": "準重賞",
+                    "field_size": 10,
+                    "popularity": 10,
+                    "finish": 6
+                  },
+                  {
+                    "date": "20260926",
+                    "venue": "佐賀",
+                    "race_name": "佐賀オータムダッシュＡ１・Ａ２",
+                    "grade": "準重賞",
+                    "field_size": 9,
+                    "popularity": 4,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20261018",
+                    "venue": "佐賀",
+                    "race_name": "統計の日賞Ａ１・Ａ２",
+                    "grade": "普通",
+                    "field_size": 7,
+                    "popularity": 3,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "佐賀",
+                    "race_name": "ＳＡＧＡリベンジャーズＡ１",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 6,
+                    "finish": 8
+                  }
+                ]
+              },
+              {
+                "finish": 4,
+                "name": "ページェント",
+                "gap_to_self": 1.2,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261128",
+                    "venue": "佐賀",
+                    "race_name": "嘉瀬川（かせがわ）賞Ａ１",
+                    "grade": "準重賞",
+                    "field_size": 7,
+                    "popularity": 4,
+                    "finish": 4
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260702",
+                    "venue": "船橋",
+                    "race_name": "桑島孝春記念Ａ２Ｂ１一",
+                    "grade": "特別",
+                    "field_size": 13,
+                    "popularity": 8,
+                    "finish": 13
+                  },
+                  {
+                    "date": "20260927",
+                    "venue": "佐賀",
+                    "race_name": "世界観光デー賞Ａ１・Ａ２",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 5,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261018",
+                    "venue": "佐賀",
+                    "race_name": "第９回 佐賀オータムスプリントオープン",
+                    "grade": "重賞",
+                    "field_size": 11,
+                    "popularity": 4,
+                    "finish": 4
+                  }
+                ]
+              }
+            ],
+            "later_starts": 2,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 10,
+            "earlier_wins": 0
+          }
+        },
+        {
+          "umaban": 3,
+          "wakuban": 3,
+          "name": "エイシンアンヴァル",
+          "sex": "牡",
+          "age": 9,
+          "jockey": "長谷蓮",
+          "jockey_belong": "佐賀",
+          "weight_carried": "56",
+          "trainer": "東眞市",
+          "trainer_belong": "佐賀",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "Carpe Diem",
+          "dam": "Ambling",
+          "broodmare_sire": "Chester House",
+          "record_all": {
+            "1着": 16,
+            "2着": 20,
+            "3着": 9,
+            "着外": 22,
+            "starts": 67
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 1,
+            "3着": 0,
+            "着外": 0,
+            "starts": 1
+          },
+          "record_dirt_right": {
+            "1着": 16,
+            "2着": 19,
+            "3着": 9,
+            "着外": 22,
+            "starts": 66
+          },
+          "record_venue": {
+            "1着": 5,
+            "2着": 4,
+            "3着": 2,
+            "着外": 7,
+            "starts": 18
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 1,
+            "starts": 1
+          },
+          "best_time": "1:55.7",
+          "best_time_firm": "良1:55.7",
+          "recent_runs": [
+            {
+              "date": "20261129",
+              "venue": "佐賀",
+              "race_no": 4,
+              "race_name": "第５回 鳥栖大賞オープン",
+              "grade": "重賞",
+              "distance": 2000,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 11,
+              "umaban": 8,
+              "finish": 8,
+              "popularity": 9,
+              "time": "2115",
+              "margin": "ハナ",
+              "last_3f": "39.4",
+              "jockey": "長谷蓮",
+              "sire": "Carpe Diem",
+              "horse_weight": 506,
+              "corners": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                4
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20261114",
+              "venue": "佐賀",
+              "race_no": 4,
+              "race_name": "韓国岳（からくにだけ）特別Ａ１・Ａ２",
+              "grade": "特別",
+              "distance": 1860,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 11,
+              "umaban": 4,
+              "finish": 2,
+              "popularity": 4,
+              "time": "2031",
+              "margin": "1",
+              "last_3f": "40.7",
+              "jockey": "長谷蓮",
+              "sire": "Carpe Diem",
+              "horse_weight": 502,
+              "corners": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20261101",
+              "venue": "佐賀",
+              "race_no": 7,
+              "race_name": "第２８回 九州大賞典オープン",
+              "grade": "重賞",
+              "distance": 2500,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 12,
+              "umaban": 6,
+              "finish": 6,
+              "popularity": 5,
+              "time": "2498",
+              "margin": "5",
+              "last_3f": "43.2",
+              "jockey": "長谷蓮",
+              "sire": "Carpe Diem",
+              "horse_weight": 505,
+              "corners": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                4
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20260927",
+              "venue": "佐賀",
+              "race_no": 3,
+              "race_name": "天山（てんざん）特別オープン",
+              "grade": "特別",
+              "distance": 2000,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 12,
+              "umaban": 11,
+              "finish": 1,
+              "popularity": 3,
+              "time": "2123",
+              "margin": null,
+              "last_3f": "39.9",
+              "jockey": "長谷蓮",
+              "sire": "Carpe Diem",
+              "horse_weight": 508,
+              "corners": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20260912",
+              "venue": "佐賀",
+              "race_no": 3,
+              "race_name": "脊振山（せふりさん）特別Ａ１・Ａ２",
+              "grade": "特別",
+              "distance": 1800,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 9,
+              "umaban": 4,
+              "finish": 3,
+              "popularity": 4,
+              "time": "1595",
+              "margin": "4",
+              "last_3f": "40.9",
+              "jockey": "山口勲",
+              "sire": "Carpe Diem",
+              "horse_weight": 512,
+              "corners": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                3
+              ],
+              "style": "逃げ"
+            }
+          ],
+          "last_run": {
+            "finish": 8,
+            "style": "逃げ",
+            "distance": 2000,
+            "venue": "佐賀",
+            "jockey": "長谷蓮",
+            "days_since": 13,
+            "distance_change": -250,
+            "jockey_change": false
+          },
+          "prev_opponents": {
+            "date": "20261129",
+            "venue": "佐賀",
+            "race_no": 4,
+            "race_name": "第５回 鳥栖大賞オープン",
+            "self_finish": 8,
+            "self_time": "2115",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "シンメデージー",
+                "gap_to_self": -1.8,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261112",
+                    "venue": "名古屋",
+                    "race_name": "第６７回 東海菊花賞オープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 4
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "サンライズホープ",
+                "gap_to_self": -1.6,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260716",
+                    "venue": "園田",
+                    "race_name": "しまね和牛特別Ａ１ ３歳以上",
+                    "grade": "特別",
+                    "field_size": 9,
+                    "popularity": 8,
+                    "finish": 9
+                  },
+                  {
+                    "date": "20260913",
+                    "venue": "高知",
+                    "race_name": "Ａ－３",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 9,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260927",
+                    "venue": "高知",
+                    "race_name": "第３８回 珊瑚冠賞３歳以上",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 4,
+                    "finish": 2
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "カンピオーネ",
+                "gap_to_self": -1.2,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261021",
+                    "venue": "園田",
+                    "race_name": "Ａ１Ａ２ ３歳以上特別",
+                    "grade": "特別",
+                    "field_size": 7,
+                    "popularity": 1,
+                    "finish": 1
+                  }
+                ]
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 5,
+            "earlier_wins": 1
+          }
+        },
+        {
+          "umaban": 4,
+          "wakuban": 4,
+          "name": "フォードテソーロ",
+          "sex": "牡",
+          "age": 6,
+          "jockey": "石川倭",
+          "jockey_belong": "佐賀",
+          "weight_carried": "56",
+          "trainer": "真島二",
+          "trainer_belong": "佐賀",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "ミッキーアイル",
+          "dam": "ツクシヒメ",
+          "broodmare_sire": "カコイーシーズ",
+          "record_all": {
+            "1着": 11,
+            "2着": 11,
+            "3着": 7,
+            "着外": 25,
+            "starts": 54
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 1,
+            "3着": 2,
+            "着外": 4,
+            "starts": 7
+          },
+          "record_dirt_right": {
+            "1着": 11,
+            "2着": 10,
+            "3着": 5,
+            "着外": 19,
+            "starts": 45
+          },
+          "record_venue": {
+            "1着": 4,
+            "2着": 3,
+            "3着": 4,
+            "着外": 7,
+            "starts": 18
+          },
+          "record_distance": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 0,
+            "着外": 2,
+            "starts": 4
+          },
+          "best_time": "1:55.0",
+          "best_time_firm": "良1:55.1",
+          "recent_runs": [
+            {
+              "date": "20261114",
+              "venue": "佐賀",
+              "race_no": 4,
+              "race_name": "韓国岳（からくにだけ）特別Ａ１・Ａ２",
+              "grade": "特別",
+              "distance": 1860,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 11,
+              "umaban": 1,
+              "finish": 1,
+              "popularity": 1,
+              "time": "2029",
+              "margin": null,
+              "last_3f": "40.0",
+              "jockey": "石川慎",
+              "sire": "ミッキーアイル",
+              "horse_weight": 483,
+              "corners": [
+                3,
+                3,
+                2,
+                2,
+                2,
+                1
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20261101",
+              "venue": "佐賀",
+              "race_no": 7,
+              "race_name": "第２８回 九州大賞典オープン",
+              "grade": "重賞",
+              "distance": 2500,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 12,
+              "umaban": 5,
+              "finish": 4,
+              "popularity": 3,
+              "time": "2488",
+              "margin": "クビ",
+              "last_3f": "41.9",
+              "jockey": "望月洵",
+              "sire": "ミッキーアイル",
+              "horse_weight": 478,
+              "corners": [
+                4,
+                2,
+                2,
+                2,
+                2,
+                2,
+                1,
+                2
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20260823",
+              "venue": "佐賀",
+              "race_no": 7,
+              "race_name": "第６回 九州チャンピオンシップオープン",
+              "grade": "重賞",
+              "distance": 1750,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 12,
+              "umaban": 1,
+              "finish": 1,
+              "popularity": 5,
+              "time": "1551",
+              "margin": null,
+              "last_3f": "38.8",
+              "jockey": "石川倭",
+              "sire": "ミッキーアイル",
+              "horse_weight": 480,
+              "corners": [
+                3,
+                3,
+                2,
+                2,
+                1,
+                1
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20260719",
+              "venue": "高知",
+              "race_no": 11,
+              "race_name": "Ａ－２",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 8,
+              "umaban": 4,
+              "finish": 4,
+              "popularity": 4,
+              "time": "1225",
+              "margin": "1",
+              "last_3f": "38.5",
+              "jockey": "望月洵",
+              "sire": "ミッキーアイル",
+              "horse_weight": 488,
+              "corners": [
+                5,
+                5,
+                4,
+                4
+              ],
+              "style": "差し"
+            }
+          ],
+          "last_run": {
+            "finish": 1,
+            "style": "先行",
+            "distance": 1860,
+            "venue": "佐賀",
+            "jockey": "石川慎",
+            "days_since": 28,
+            "distance_change": -110,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261114",
+            "venue": "佐賀",
+            "race_no": 4,
+            "race_name": "韓国岳（からくにだけ）特別Ａ１・Ａ２",
+            "self_finish": 1,
+            "self_time": "2029",
+            "opponents": [
+              {
+                "finish": 2,
+                "name": "エイシンアンヴァル",
+                "gap_to_self": 0.2,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261129",
+                    "venue": "佐賀",
+                    "race_name": "第５回 鳥栖大賞オープン",
+                    "grade": "重賞",
+                    "field_size": 11,
+                    "popularity": 9,
+                    "finish": 8
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260823",
+                    "venue": "佐賀",
+                    "race_name": "第６回 九州チャンピオンシップオープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 6,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20260912",
+                    "venue": "佐賀",
+                    "race_name": "脊振山（せふりさん）特別Ａ１・Ａ２",
+                    "grade": "特別",
+                    "field_size": 9,
+                    "popularity": 4,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20260927",
+                    "venue": "佐賀",
+                    "race_name": "天山（てんざん）特別オープン",
+                    "grade": "特別",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "佐賀",
+                    "race_name": "第２８回 九州大賞典オープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 5,
+                    "finish": 6
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "ビキニボーイ",
+                "gap_to_self": 0.3,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261129",
+                    "venue": "佐賀",
+                    "race_name": "第５回 鳥栖大賞オープン",
+                    "grade": "重賞",
+                    "field_size": 11,
+                    "popularity": 8,
+                    "finish": 9
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260718",
+                    "venue": "佐賀",
+                    "race_name": "阿蘇山（あそさん）賞Ａ１",
+                    "grade": "準重賞",
+                    "field_size": 6,
+                    "popularity": 1,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260823",
+                    "venue": "佐賀",
+                    "race_name": "第６回 九州チャンピオンシップオープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 7
+                  },
+                  {
+                    "date": "20260927",
+                    "venue": "佐賀",
+                    "race_name": "天山（てんざん）特別オープン",
+                    "grade": "特別",
+                    "field_size": 12,
+                    "popularity": 2,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "佐賀",
+                    "race_name": "第２８回 九州大賞典オープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 4,
+                    "finish": 5
+                  }
+                ]
+              },
+              {
+                "finish": 4,
+                "name": "ゲットザフェイム",
+                "gap_to_self": 0.3,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261123",
+                    "venue": "佐賀",
+                    "race_name": "勤労感謝の日賞Ａ２",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 4,
+                    "finish": 3
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260705",
+                    "venue": "佐賀",
+                    "race_name": "ロベリア賞Ａ２",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 6,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20260809",
+                    "venue": "佐賀",
+                    "race_name": "キョウチクトウ賞Ａ２",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 7,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20260912",
+                    "venue": "佐賀",
+                    "race_name": "脊振山（せふりさん）特別Ａ１・Ａ２",
+                    "grade": "特別",
+                    "field_size": 9,
+                    "popularity": 5,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20260927",
+                    "venue": "佐賀",
+                    "race_name": "天山（てんざん）特別オープン",
+                    "grade": "特別",
+                    "field_size": 12,
+                    "popularity": 8,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20261017",
+                    "venue": "佐賀",
+                    "race_name": "国見岳（くにみだけ）賞Ａ１・Ａ２",
+                    "grade": "準重賞",
+                    "field_size": 8,
+                    "popularity": 5,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261025",
+                    "venue": "佐賀",
+                    "race_name": "世界パスタデー賞Ａ２",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 3,
+                    "finish": 1
+                  }
+                ]
+              }
+            ],
+            "later_starts": 3,
+            "later_wins": 0,
+            "later_top3": 1,
+            "earlier_starts": 14,
+            "earlier_wins": 2
+          }
+        },
+        {
+          "umaban": 5,
+          "wakuban": 5,
+          "name": "ココキュンキュン",
+          "sex": "牝",
+          "age": 3,
+          "jockey": "山下裕",
+          "jockey_belong": "佐賀",
+          "weight_carried": "54",
+          "trainer": "山田徹",
+          "trainer_belong": "佐賀",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "エポカドーロ",
+          "dam": "フロイデンベルク",
+          "broodmare_sire": "ダイワメジャー",
+          "record_all": {
+            "1着": 6,
+            "2着": 0,
+            "3着": 1,
+            "着外": 9,
+            "starts": 16
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 6,
+            "2着": 0,
+            "3着": 1,
+            "着外": 9,
+            "starts": 16
+          },
+          "record_venue": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 2,
+            "starts": 2
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261115",
+              "venue": "佐賀",
+              "race_no": 6,
+              "race_name": "レッドコーラル賞Ａ１",
+              "grade": "普通",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 9,
+              "umaban": 8,
+              "finish": 5,
+              "popularity": 4,
+              "time": "1316",
+              "margin": "クビ",
+              "last_3f": "39.9",
+              "jockey": "野畑凌",
+              "sire": "エポカドーロ",
+              "horse_weight": 509,
+              "corners": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261101",
+              "venue": "佐賀",
+              "race_no": 11,
+              "race_name": "ＳＡＧＡリベンジャーズＡ１",
+              "grade": "普通",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 10,
+              "umaban": 4,
+              "finish": 7,
+              "popularity": 5,
+              "time": "1314",
+              "margin": "クビ",
+              "last_3f": "38.7",
+              "jockey": "山田貴",
+              "sire": "エポカドーロ",
+              "horse_weight": 517,
+              "corners": [
+                8,
+                8,
+                8,
+                9
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20260828",
+              "venue": "園田",
+              "race_no": 11,
+              "race_name": "第２回日本トーター杯Ａ３歳以上登録馬特別",
+              "grade": "特別",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 12,
+              "umaban": 10,
+              "finish": 10,
+              "popularity": 10,
+              "time": "1344",
+              "margin": "大差",
+              "last_3f": "44.0",
+              "jockey": "渡瀬和",
+              "sire": "エポカドーロ",
+              "horse_weight": 501,
+              "corners": [
+                5,
+                5,
+                9,
+                11
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20260813",
+              "venue": "園田",
+              "race_no": 11,
+              "race_name": "第２回夜さ恋サマースプリントＡ３歳以上登録馬特別",
+              "grade": "特別",
+              "distance": 1230,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 12,
+              "umaban": 4,
+              "finish": 12,
+              "popularity": 11,
+              "time": "1229",
+              "margin": "8",
+              "last_3f": "41.8",
+              "jockey": "山本咲",
+              "sire": "エポカドーロ",
+              "horse_weight": 502,
+              "corners": [
+                4,
+                4,
+                6,
+                10
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20260729",
+              "venue": "園田",
+              "race_no": 10,
+              "race_name": "Ａ１Ａ２ ３歳以上特別",
+              "grade": "特別",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 7,
+              "umaban": 4,
+              "finish": 7,
+              "popularity": 5,
+              "time": "1328",
+              "margin": "9",
+              "last_3f": "40.3",
+              "jockey": "山本咲",
+              "sire": "エポカドーロ",
+              "horse_weight": 493,
+              "corners": [
+                4,
+                4,
+                4,
+                5
+              ],
+              "style": "差し"
+            }
+          ],
+          "last_run": {
+            "finish": 5,
+            "style": "差し",
+            "distance": 1400,
+            "venue": "佐賀",
+            "jockey": "野畑凌",
+            "days_since": 27,
+            "distance_change": 350,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261115",
+            "venue": "佐賀",
+            "race_no": 6,
+            "race_name": "レッドコーラル賞Ａ１",
+            "self_finish": 5,
+            "self_time": "1316",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "スマイルモア",
+                "gap_to_self": -1.3,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260704",
+                    "venue": "船橋",
+                    "race_name": "ハートビートナイター記念Ｂ１二Ｂ２一",
+                    "grade": "特別",
+                    "field_size": 13,
+                    "popularity": 2,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20260803",
+                    "venue": "船橋",
+                    "race_name": "明鐘岬特別Ｂ１Ｂ２選抜馬",
+                    "grade": "特別",
+                    "field_size": 10,
+                    "popularity": 5,
+                    "finish": 6
+                  },
+                  {
+                    "date": "20260826",
+                    "venue": "船橋",
+                    "race_name": "ひぐらし特別Ｂ１二Ｂ２一",
+                    "grade": "特別",
+                    "field_size": 11,
+                    "popularity": 7,
+                    "finish": 9
+                  },
+                  {
+                    "date": "20260927",
+                    "venue": "佐賀",
+                    "race_name": "天山（てんざん）特別オープン",
+                    "grade": "特別",
+                    "field_size": 12,
+                    "popularity": 7,
+                    "finish": 12
+                  },
+                  {
+                    "date": "20261017",
+                    "venue": "佐賀",
+                    "race_name": "国見岳（くにみだけ）賞Ａ１・Ａ２",
+                    "grade": "準重賞",
+                    "field_size": 8,
+                    "popularity": 7,
+                    "finish": 8
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "佐賀",
+                    "race_name": "第２８回 九州大賞典オープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 10,
+                    "finish": 7
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "テイエムヒショウ",
+                "gap_to_self": -0.6,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261129",
+                    "venue": "佐賀",
+                    "race_name": "ホトトギス賞Ａ１",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 2,
+                    "finish": 5
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20261101",
+                    "venue": "佐賀",
+                    "race_name": "ＳＡＧＡリベンジャーズＡ１",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 2,
+                    "finish": 9
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "エスシーアルベル",
+                "gap_to_self": -0.4,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260711",
+                    "venue": "佐賀",
+                    "race_name": "遠賀川（おんががわ）賞Ａ１",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 7,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20260816",
+                    "venue": "佐賀",
+                    "race_name": "六角川（ろっかくがわ）賞Ａ１・Ａ２",
+                    "grade": "準重賞",
+                    "field_size": 8,
+                    "popularity": 6,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20260905",
+                    "venue": "佐賀",
+                    "race_name": "周防灘（すおうなだ）賞Ａ１・Ａ２",
+                    "grade": "準重賞",
+                    "field_size": 10,
+                    "popularity": 10,
+                    "finish": 6
+                  },
+                  {
+                    "date": "20260926",
+                    "venue": "佐賀",
+                    "race_name": "佐賀オータムダッシュＡ１・Ａ２",
+                    "grade": "準重賞",
+                    "field_size": 9,
+                    "popularity": 4,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20261018",
+                    "venue": "佐賀",
+                    "race_name": "統計の日賞Ａ１・Ａ２",
+                    "grade": "普通",
+                    "field_size": 7,
+                    "popularity": 3,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "佐賀",
+                    "race_name": "ＳＡＧＡリベンジャーズＡ１",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 6,
+                    "finish": 8
+                  }
+                ]
+              }
+            ],
+            "later_starts": 1,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 13,
+            "earlier_wins": 0
+          }
+        },
+        {
+          "umaban": 6,
+          "wakuban": 6,
+          "name": "ミッキークレスト",
+          "sex": "牡",
+          "age": 5,
+          "jockey": "飛田愛",
+          "jockey_belong": "佐賀",
+          "weight_carried": "56",
+          "trainer": "鮫島克",
+          "trainer_belong": "佐賀",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "ジャスタウェイ",
+          "dam": "ダヌスカズマイガール",
+          "broodmare_sire": "Shackleford",
+          "record_all": {
+            "1着": 4,
+            "2着": 1,
+            "3着": 2,
+            "着外": 7,
+            "starts": 14
+          },
+          "record_dirt_left": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 1,
+            "着外": 2,
+            "starts": 4
+          },
+          "record_dirt_right": {
+            "1着": 3,
+            "2着": 1,
+            "3着": 1,
+            "着外": 5,
+            "starts": 10
+          },
+          "record_venue": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [],
+          "last_run": {
+            "note": "直近6か月の地方に出走記録なし（休み明け・中央からの移籍初戦・デビュー戦のいずれか）"
+          },
+          "prev_opponents": null
+        },
+        {
+          "umaban": 7,
+          "wakuban": 7,
+          "name": "ムーンオブザエース",
+          "sex": "牡",
+          "age": 4,
+          "jockey": "川島拓",
+          "jockey_belong": "佐賀",
+          "weight_carried": "56",
+          "trainer": "土井道",
+          "trainer_belong": "佐賀",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "ニューイヤーズデイ",
+          "dam": "サマーヴィーナス",
+          "broodmare_sire": "ハーツクライ",
+          "record_all": {
+            "1着": 8,
+            "2着": 10,
+            "3着": 4,
+            "着外": 4,
+            "starts": 26
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 8,
+            "2着": 10,
+            "3着": 4,
+            "着外": 4,
+            "starts": 26
+          },
+          "record_venue": {
+            "1着": 8,
+            "2着": 10,
+            "3着": 4,
+            "着外": 4,
+            "starts": 26
+          },
+          "record_distance": {
+            "1着": 1,
+            "2着": 3,
+            "3着": 2,
+            "着外": 1,
+            "starts": 7
+          },
+          "best_time": "1:54.6",
+          "best_time_firm": "良1:55.3",
+          "recent_runs": [
+            {
+              "date": "20261114",
+              "venue": "佐賀",
+              "race_no": 4,
+              "race_name": "韓国岳（からくにだけ）特別Ａ１・Ａ２",
+              "grade": "特別",
+              "distance": 1860,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 11,
+              "umaban": 2,
+              "finish": 7,
+              "popularity": 5,
+              "time": "2034",
+              "margin": "1",
+              "last_3f": "40.0",
+              "jockey": "田中直",
+              "sire": "ニューイヤーズデイ",
+              "horse_weight": 512,
+              "corners": [
+                6,
+                7,
+                7,
+                7,
+                6,
+                5
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261017",
+              "venue": "佐賀",
+              "race_no": 4,
+              "race_name": "国見岳（くにみだけ）賞Ａ１・Ａ２",
+              "grade": "準重賞",
+              "distance": 1750,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 8,
+              "umaban": 4,
+              "finish": 2,
+              "popularity": 2,
+              "time": "1558",
+              "margin": "3",
+              "last_3f": "41.0",
+              "jockey": "川島拓",
+              "sire": "ニューイヤーズデイ",
+              "horse_weight": 504,
+              "corners": [
+                2,
+                2,
+                2,
+                2,
+                1,
+                1
+              ],
+              "style": "先行"
+            }
+          ],
+          "last_run": {
+            "finish": 7,
+            "style": "差し",
+            "distance": 1860,
+            "venue": "佐賀",
+            "jockey": "田中直",
+            "days_since": 28,
+            "distance_change": -110,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261114",
+            "venue": "佐賀",
+            "race_no": 4,
+            "race_name": "韓国岳（からくにだけ）特別Ａ１・Ａ２",
+            "self_finish": 7,
+            "self_time": "2034",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "フォードテソーロ",
+                "gap_to_self": -0.5,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260719",
+                    "venue": "高知",
+                    "race_name": "Ａ－２",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 4,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20260823",
+                    "venue": "佐賀",
+                    "race_name": "第６回 九州チャンピオンシップオープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 5,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "佐賀",
+                    "race_name": "第２８回 九州大賞典オープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 4
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "エイシンアンヴァル",
+                "gap_to_self": -0.3,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261129",
+                    "venue": "佐賀",
+                    "race_name": "第５回 鳥栖大賞オープン",
+                    "grade": "重賞",
+                    "field_size": 11,
+                    "popularity": 9,
+                    "finish": 8
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260823",
+                    "venue": "佐賀",
+                    "race_name": "第６回 九州チャンピオンシップオープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 6,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20260912",
+                    "venue": "佐賀",
+                    "race_name": "脊振山（せふりさん）特別Ａ１・Ａ２",
+                    "grade": "特別",
+                    "field_size": 9,
+                    "popularity": 4,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20260927",
+                    "venue": "佐賀",
+                    "race_name": "天山（てんざん）特別オープン",
+                    "grade": "特別",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "佐賀",
+                    "race_name": "第２８回 九州大賞典オープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 5,
+                    "finish": 6
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "ビキニボーイ",
+                "gap_to_self": -0.2,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261129",
+                    "venue": "佐賀",
+                    "race_name": "第５回 鳥栖大賞オープン",
+                    "grade": "重賞",
+                    "field_size": 11,
+                    "popularity": 8,
+                    "finish": 9
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260718",
+                    "venue": "佐賀",
+                    "race_name": "阿蘇山（あそさん）賞Ａ１",
+                    "grade": "準重賞",
+                    "field_size": 6,
+                    "popularity": 1,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260823",
+                    "venue": "佐賀",
+                    "race_name": "第６回 九州チャンピオンシップオープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 7
+                  },
+                  {
+                    "date": "20260927",
+                    "venue": "佐賀",
+                    "race_name": "天山（てんざん）特別オープン",
+                    "grade": "特別",
+                    "field_size": 12,
+                    "popularity": 2,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "佐賀",
+                    "race_name": "第２８回 九州大賞典オープン",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 4,
+                    "finish": 5
+                  }
+                ]
+              }
+            ],
+            "later_starts": 2,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 11,
+            "earlier_wins": 2
+          }
+        }
+      ],
+      "jra_horses": []
+    }
+  ]
+}
