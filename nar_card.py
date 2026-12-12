@@ -735,8 +735,11 @@ def main(argv=None):
                            'います（%s）。作り直します。', day, '、'.join(incomplete))
 
     try:
-        card = build_card(day, levels=levels, with_entries=not args.no_entries,
-                          opponent_fetcher=form_module.fetch_jra_recent_runs)
+        # 前走の相手は地方CSVだけで載せる（2026-12-12〜）。netkeiba の馬名検索は 12-12 から
+        # 403 が続き、その検索の多さが db.netkeiba の遮断の引き金になった疑いがある。
+        # 中央のカード（近走・血統）を巻き添えにしないため、相手のためには netkeiba へ出ていかない。
+        # JRA所属馬の近走（交流重賞で数頭）は従来どおり netkeiba から補う。
+        card = build_card(day, levels=levels, with_entries=not args.no_entries)
     except nar.NarError as exc:
         logger.error('%s', exc)
         return EXIT_ERROR

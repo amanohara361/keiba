@@ -56,7 +56,7 @@ permissions:
 jobs:
   card:
     runs-on: ubuntu-latest
-    timeout-minutes: 30      # 公式CSVだけなら実測15秒。2026-12-11〜 前走の相手を netkeiba で引くので1レース約2分増える
+    timeout-minutes: 30      # 公式CSVだけなら実測15秒（前走の相手を netkeiba で引いていた 12-11〜12 の名残りで余裕を残す）
 
     steps:
       - uses: actions/checkout@v4
