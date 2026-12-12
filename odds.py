@@ -40,6 +40,8 @@ STATUS_LABELS = {
     'middle': '発売中の途中経過',
     'result': '確定オッズ',
     'jra_official': '発売中の途中経過（JRA公式）',
+    'snavi': '発売中の途中経過（スポーツナビ）',
+    'snavi_result': '確定オッズ（スポーツナビ）',
 }
 
 # JRA 公式を正本にする券種（jra_official.parse_win の1ページに両方載っている）
@@ -163,7 +165,12 @@ def _jra_official_fetch(race_id):
     return jra_official.fetch_win_once(race_id)
 
 
-def fetch_tables(race_id, bet_types, fetcher=None, official=_DEFAULT):
+def _snavi_fetch(race_id):
+    import snavi_odds
+    return snavi_odds.fetch(race_id)
+
+
+def fetch_tables(race_id, bet_types, fetcher=None, official=_DEFAULT, backup=_DEFAULT):
     """指定した券種ぶんのオッズ表をまとめて取得する。
 
     買い目がまだ確定していない段階（bet_builder が候補の組み合わせを
@@ -173,11 +180,15 @@ def fetch_tables(race_id, bet_types, fetcher=None, official=_DEFAULT):
     戻り値は (券種ごとのオッズ表, メタ情報)。`collect()` はこれの薄いラッパー。
 
     単勝・複勝は official（既定は JRA 公式）を先に読み、取れなかった分だけ netkeiba で取る。
-    fetcher を差し替えたとき（テスト）は、本物の JRA 公式を叩かないよう既定では使わない。
+    それでも取れなければ backup（既定はスポーツナビの中間オッズ。2026-12-12〜）で取る。
+    fetcher を差し替えたとき（テスト）は、本物の JRA 公式・スポーツナビを叩かないよう既定では使わない。
     check.py は本物の `fetch` をそのまま渡してくるので、それは差し替えに数えない。
     """
+    real = fetcher in (None, fetch)
     if official is _DEFAULT:
-        official = _jra_official_fetch if fetcher in (None, fetch) else None
+        official = _jra_official_fetch if real else None
+    if backup is _DEFAULT:
+        backup = _snavi_fetch if real else None
     fetcher = fetcher or fetch
     needed = set(bet_types) | {'単勝'}
     tables = {}
@@ -215,6 +226,23 @@ def fetch_tables(race_id, bet_types, fetcher=None, official=_DEFAULT):
             'reason': result['reason'],
             'official_datetime': result['official_datetime'],
         }
+
+    # 単勝・複勝が JRA 公式でも netkeiba でも取れなければ、スポーツナビで取る。
+    missing = [t for t in OFFICIAL_TYPES if t in needed and t not in tables]
+    if missing and backup:
+        try:
+            parsed = backup(race_id)
+        except Exception as exc:   # ここでも検算全体は止めない
+            errors.append(f'{race_id} の単勝・複勝をスポーツナビからも取得できませんでした: {exc}')
+        else:
+            snavi = tables_from_jra_official(parsed)
+            status = 'snavi_result' if parsed.get('status') == '確定オッズ' else 'snavi'
+            for bet_type in missing:
+                if not snavi.get(bet_type):
+                    continue
+                tables[bet_type] = snavi[bet_type]
+                meta[bet_type] = {'status': status, 'reason': None,
+                                  'official_datetime': parsed.get('updated')}
 
     return tables, {
         'per_type': meta,
