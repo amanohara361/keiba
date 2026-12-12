@@ -259,6 +259,29 @@ def test_作りたてのカードは作り直さない(tmp_path, monkeypatch):
     assert card.card_age_hours(day, now=now) == pytest.approx(4.0)
 
 
+def _race_with_recent(filled):
+    entry = {'jockey': '騎手', 'kinryo': 57.0, 'sex': '牡',
+             'recent': [{'date': '2026/11/01', 'finish': 1}] if filled else [],
+             'pedigree': {'sire': 'キズナ'} if filled else {}}
+    return {'candidate': True, 'odds': {'1': 2.0},
+            'conditions': {'weather': '晴', 'turn': '右', 'race_terms': '定量'},
+            'entries': [entry]}
+
+
+def test_作り直しで近走が空になるなら前のカードを残す():
+    """2026-12-12、遅れた予備の定時実行が 403 で空のカードを上書きした。"""
+    old = {'races': [_race_with_recent(True)]}
+    new = {'races': [_race_with_recent(False)]}
+    assert card.newly_empty(old, new) == ['近走', '血統']
+
+
+def test_前も空なら作り直しを止めない():
+    old = {'races': [_race_with_recent(False)]}
+    new = {'races': [_race_with_recent(False)]}
+    assert card.newly_empty(old, new) == []
+    assert card.newly_empty(None, new) == []
+
+
 def test_カードが無ければ鮮度は分からない(tmp_path, monkeypatch):
     monkeypatch.setattr(card, 'CARDS_DIR', str(tmp_path))
     assert card.card_age_hours(date(2026, 8, 15)) is None
