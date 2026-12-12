@@ -787,6 +787,21 @@ def card_age_hours(day, now=None):
     return (now - made).total_seconds() / 3600.0
 
 
+def newly_empty(old, new):
+    """前のカードでは埋まっていたのに、新しいカードで空になった欄の表示名。
+
+    欄の空き具合は card_health と同じ物差しで測る。前のカードが無ければ空のリスト。
+    """
+    import card_health
+    if not old:
+        return []
+    before = {p['key'] for p in card_health.check(old)}
+    after = new.get('health')
+    if after is None:
+        after = card_health.check(new)
+    return [p['label'] for p in after if p['key'] not in before]
+
+
 def load_card(day):
     path = os.path.join(CARDS_DIR, f'{day.isoformat()}.json')
     if not os.path.exists(path):
@@ -1008,6 +1023,16 @@ def main(argv=None):
     card['health'] = card_health.check(card)
     for line in card_health.format_problems(card['health']):
         logger.warning('%s', line)
+
+    # 作り直しで中身が痩せるなら、前のカードを残す（2026-12-12）。
+    # 03:07 の予備が14:45まで遅れて当日に走り、db.netkeiba の 403 で近走・血統が
+    # 全部空のカードを、前夜の埋まったカードの上に書いてしまった。
+    worse = newly_empty(load_card(day), card)
+    if worse:
+        logger.warning('作り直したカードは %s が空になったので、前のカードを残します。',
+                       '・'.join(worse))
+        print(f"## {day} のカードは作り直しませんでした（{'・'.join(worse)} が新たに空）")
+        return EXIT_OK
 
     path = save_card(card)
     logger.info('カードを書き出しました: %s', path)
