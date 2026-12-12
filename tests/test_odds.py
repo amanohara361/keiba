@@ -196,3 +196,76 @@ def test_本物のfetchを渡されたときは既定でJRA公式を使う(monke
     tables, meta = odds.fetch_tables('202605050311', ['複勝'], odds.fetch)
     assert meta['status'] == 'jra_official'
     assert len(tables['単勝']) == 16
+
+
+# ----------------------------------------------------------------------
+# 3番手はスポーツナビの中間オッズ（2026-12-12〜）
+# JRA 公式がセッションから 403、netkeiba も 400 のとき、単勝・複勝が取れなくなる。
+# ----------------------------------------------------------------------
+
+import snavi_odds  # noqa: E402
+
+
+def _jf():
+    """2026-12-12 23:40 に取ったスポーツナビの阪神JF（202609050411）単勝・複勝。"""
+    with open(os.path.join(_FIX, 'snavi_odds_tfw_2609050411.html'), encoding='utf-8') as f:
+        return snavi_odds.parse(f.read())
+
+
+def test_スポーツナビの中間オッズを読む():
+    got = _jf()
+    assert got['status'] == '中間オッズ'
+    assert got['updated'] == '2026-12-12T23:40:18'
+    assert len(got['horses']) == 18
+    first = got['horses'][1]
+    assert first['name'] == 'ジーティーマイカ'
+    assert (first['win'], first['place_min'], first['place_max']) == (2.5, 1.6, 2.0)
+    assert got['horses'][9]['win'] == 3.4
+
+
+def test_スポーツナビのrace_idは先頭の20を落とす():
+    assert snavi_odds.short_id('202609050411') == '2609050411'
+    assert snavi_odds.short_id('2609050411') == '2609050411'
+    with pytest.raises(snavi_odds.SnaviError):
+        snavi_odds.short_id('2026')
+
+
+def test_JRA公式もnetkeibaも取れなければスポーツナビで取る():
+    def broken(race_id):
+        raise jra_official.JraFetchError('HTTP Error 403: Forbidden')
+    tables, meta = odds.fetch_tables('202609050411', ['複勝', '馬連'], _fetch_400,
+                                     official=broken, backup=lambda race_id: _jf())
+    assert set(tables) == {'単勝', '複勝'}
+    assert odds.win_odds_table(tables['単勝'])[1] == (2.5, 1)     # 人気は単勝の低い順
+    assert odds.odds_for(tables['複勝'], [1], '複勝') == 1.6
+    assert meta['status'] == 'snavi'
+    assert meta['official_datetime'] == '2026-12-12T23:40:18'
+    assert odds.STATUS_LABELS[meta['status']] == '発売中の途中経過（スポーツナビ）'
+
+
+def test_netkeibaで取れていればスポーツナビは叩かない():
+    def boom(race_id):
+        raise AssertionError('netkeiba で取れているのにスポーツナビを叩いた')
+    fetch, _ = _recording({'単勝': {'07': ['2.9', '', '1']}, '複勝': {'07': ['1.3', '1.6', '1']}})
+    _, meta = odds.fetch_tables('202601020811', ['複勝'], fetch, official=None, backup=boom)
+    assert meta['status'] == 'middle'
+
+
+def test_差し替えたfetcherでは既定で本物のスポーツナビを叩かない(monkeypatch):
+    def boom(race_id):
+        raise AssertionError('テストが本物のスポーツナビを叩こうとした')
+    monkeypatch.setattr(odds, '_snavi_fetch', boom)
+    monkeypatch.setattr(odds, '_jra_official_fetch', boom)
+    tables, _ = odds.fetch_tables('202605050311', ['複勝'], _fetch_400)
+    assert tables == {}
+
+
+def test_本物のfetchなら既定でスポーツナビまで降りる(monkeypatch):
+    def broken(race_id):
+        raise jra_official.JraFetchError('HTTP Error 403: Forbidden')
+    monkeypatch.setattr(odds, 'fetch', _fetch_400)
+    monkeypatch.setattr(odds, '_jra_official_fetch', broken)
+    monkeypatch.setattr(odds, '_snavi_fetch', lambda race_id: _jf())
+    tables, meta = odds.fetch_tables('202609050411', ['複勝'], odds.fetch)
+    assert meta['status'] == 'snavi' and len(tables['単勝']) == 18
+    assert any('スポーツナビ' not in e for e in meta['errors'])   # 上流2つの失敗は残る
