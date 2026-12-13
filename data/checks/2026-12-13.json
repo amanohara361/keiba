@@ -16249,5 +16249,668 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-13T15:34:55.974637+09:00",
+    "races": [
+      {
+        "race_id": "202607040411",
+        "name": "知立S",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "知立S: 既に発走しています（発走 15:10 / 現在 15:34）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202606050410",
+        "name": "師走S",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "師走S: 既に発走しています（発走 14:45 / 現在 15:34）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202606050411",
+        "name": "カペラS",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "カペラS: 既に発走しています（発走 15:20 / 現在 15:34）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202609050409",
+        "name": "オリオンS",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "オリオンS: 既に発走しています（発走 14:20 / 現在 15:34）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202609050410",
+        "name": "灘S",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "灘S: 既に発走しています（発走 15:00 / 現在 15:34）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202609050411",
+        "name": "阪神JF",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [
+          {
+            "bet": "単勝 9",
+            "odds": 3.1
+          },
+          {
+            "bet": "複勝 9",
+            "odds": 1.3
+          }
+        ],
+        "win_odds": {
+          "1": 2.8,
+          "2": 143.9,
+          "3": 19.6,
+          "4": 112.5,
+          "5": 20.8,
+          "6": 54.1,
+          "7": 7.7,
+          "8": 76.0,
+          "9": 3.1,
+          "10": 285.5,
+          "11": 204.6,
+          "12": 11.8,
+          "13": 23.6,
+          "14": 130.3,
+          "15": 47.1,
+          "16": 56.5,
+          "17": 9.2,
+          "18": 64.4
+        },
+        "win_ninki": {
+          "1": 1,
+          "2": 16,
+          "3": 6,
+          "4": 14,
+          "5": 7,
+          "6": 10,
+          "7": 3,
+          "8": 13,
+          "9": 2,
+          "10": 18,
+          "11": 17,
+          "12": 5,
+          "13": 8,
+          "14": 15,
+          "15": 9,
+          "16": 11,
+          "17": 4,
+          "18": 12
+        },
+        "priced_odds": {
+          "単勝": {
+            "9": 3.1
+          },
+          "馬連": {
+            "1-9": 4.6,
+            "7-9": 13.6,
+            "9-17": 14.9,
+            "3-9": 21.5,
+            "9-12": 16.2,
+            "9-13": 27.6,
+            "5-9": 22.8,
+            "6-9": 88.8
+          },
+          "ワイド": {
+            "1-9": 2.4,
+            "7-9": 5.0,
+            "9-17": 4.7,
+            "3-9": 7.2,
+            "9-12": 5.5,
+            "9-13": 8.9,
+            "5-9": 8.7,
+            "6-9": 20.5,
+            "1-7": 5.2
+          },
+          "3連複": {
+            "1-7-9": 13.2,
+            "1-9-17": 15.4,
+            "1-3-9": 21.0,
+            "1-9-12": 17.1,
+            "1-9-13": 26.7,
+            "1-5-9": 22.8,
+            "1-6-9": 80.7,
+            "7-9-17": 42.3,
+            "3-7-9": 60.6,
+            "7-9-12": 47.3,
+            "7-9-13": 73.7,
+            "5-7-9": 59.6,
+            "6-7-9": 224.2,
+            "3-9-17": 57.7,
+            "9-12-17": 45.0,
+            "9-13-17": 76.4,
+            "5-9-17": 65.1,
+            "6-9-17": 217.6,
+            "3-9-12": 68.6,
+            "3-9-13": 96.7,
+            "3-5-9": 90.2,
+            "3-6-9": 288.3,
+            "9-12-13": 85.8,
+            "5-9-12": 70.1,
+            "6-9-12": 264.2
+          }
+        },
+        "bet_note": "中央の固定形：◎9の単勝＋複勝（単勝3.1倍）。合成オッズ・期待値の基準は掛けません（第13章 2026-11-03）。 【参考：従来の組み立て】3連複 1-7-9・3連複 1-9-17・3連複 1-3-9（勝負度B／足切りなしなら勝負度B）。3連複 1-7-9 / 1-9-17 / 1-3-9（合成5.31倍・主観的中率22.94%・期待値1.22） ◎以外の保険（ワイド1-7、5.2倍）を試みましたが、追加後の合成オッズ2.63倍・期待値0.87が基準未達のため見送りました。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_ok",
+            "message": "阪神JF: 芝1600m / 天候:曇 / 馬場:良",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "fixed_form",
+            "message": "阪神JF: 中央の固定形（◎9の単勝＋複勝）。合成オッズ・期待値の基準は掛けません（第13章 2026-11-03）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "going": "良",
+          "weather": "曇",
+          "surface": "芝",
+          "distance": 1600,
+          "source": "jra_official"
+        },
+        "weights": {
+          "1": {
+            "weight": 460,
+            "diff": 6,
+            "age": 2
+          },
+          "3": {
+            "weight": 456,
+            "diff": -4,
+            "age": 2
+          },
+          "5": {
+            "weight": 464,
+            "diff": 4,
+            "age": 2
+          },
+          "6": {
+            "weight": 424,
+            "diff": 4,
+            "age": 2
+          },
+          "7": {
+            "weight": 450,
+            "diff": 6,
+            "age": 2
+          },
+          "9": {
+            "weight": 464,
+            "diff": -6,
+            "age": 2
+          },
+          "12": {
+            "weight": 438,
+            "diff": 2,
+            "age": 2
+          },
+          "13": {
+            "weight": 444,
+            "diff": -2,
+            "age": 2
+          },
+          "17": {
+            "weight": 500,
+            "diff": -2,
+            "age": 2
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "15時34分"
+            },
+            "複勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "15時34分"
+            },
+            "3連複": {
+              "status": "middle",
+              "reason": "result odds empty",
+              "official_datetime": "2026-12-13 15:34:37"
+            },
+            "ワイド": {
+              "status": "middle",
+              "reason": "result odds empty",
+              "official_datetime": "2026-12-13 15:34:37"
+            },
+            "馬連": {
+              "status": "middle",
+              "reason": "result odds empty",
+              "official_datetime": "2026-12-13 15:34:37"
+            }
+          },
+          "errors": [],
+          "status": "jra_official",
+          "official_datetime": "15時34分"
+        }
+      },
+      {
+        "race_id": "202612135506",
+        "name": "第３回 九州産グランプリ",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 1.7,
+          "2": 33.7,
+          "3": 4.6,
+          "4": 18.3,
+          "5": 15.0,
+          "6": 6.0,
+          "7": 39.0,
+          "8": 52.0,
+          "9": 59.4,
+          "10": 49.9,
+          "11": 32.0,
+          "12": 24.0
+        },
+        "win_ninki": {
+          "1": 1,
+          "2": 8,
+          "3": 2,
+          "4": 5,
+          "5": 4,
+          "6": 3,
+          "7": 9,
+          "8": 11,
+          "9": 12,
+          "10": 10,
+          "11": 7,
+          "12": 6
+        },
+        "priced_odds": {
+          "単勝": {
+            "1": 1.7
+          },
+          "馬連": {
+            "1-3": 4.6,
+            "1-2": 9.8,
+            "1-9": 42.7,
+            "1-4": 7.7,
+            "1-6": 4.1,
+            "1-12": 9.8,
+            "1-5": 27.4
+          },
+          "ワイド": {
+            "1-3": 2.1,
+            "1-2": 5.3,
+            "1-9": 12.4,
+            "1-4": 4.0,
+            "1-6": 1.5,
+            "1-12": 3.4,
+            "1-5": 9.6
+          },
+          "3連複": {
+            "1-2-3": 14.9,
+            "1-3-9": 33.7,
+            "1-3-4": 16.3,
+            "1-3-6": 6.1,
+            "1-3-12": 13.1,
+            "1-3-5": 27.3,
+            "1-2-9": 168.6,
+            "1-2-4": 40.8,
+            "1-2-6": 18.2,
+            "1-2-12": 34.6,
+            "1-2-5": 116.4,
+            "1-4-9": 152.5,
+            "1-6-9": 47.4,
+            "1-9-12": 128.1,
+            "1-5-9": 139.2,
+            "1-4-6": 9.2,
+            "1-4-12": 29.7,
+            "1-4-5": 125.6
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。第13章の基準を満たす案はありましたが、どれも上位印（◎○）を外して下位印（▲△）を残す形でした。印の序列を数値基準で上書きしないため見送り（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "第３回 九州産グランプリ: 馬場が「稍重」です（ダート1800m / 天候:雨 / 馬場:稍重）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第３回 九州産グランプリ: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1800,
+          "weather": "雨",
+          "going": "稍重"
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "2": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "3": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "4": {
+            "weight": null,
+            "diff": null,
+            "age": 7
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "6": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "12": {
+            "weight": null,
+            "diff": null,
+            "age": 7
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 66
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 132
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 66
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 220
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-13 15:35:00"
+        }
+      },
+      {
+        "race_id": "202612134608",
+        "name": "第６２回 中日杯３歳上",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 20.4,
+          "2": 76.6,
+          "3": 31.2,
+          "4": 5.8,
+          "5": 17.8,
+          "6": 11.6,
+          "7": 18.9,
+          "8": 5.7,
+          "9": 4.2,
+          "10": 6.9,
+          "11": 20.9,
+          "12": 5.3
+        },
+        "win_ninki": {
+          "1": 9,
+          "2": 12,
+          "3": 11,
+          "4": 4,
+          "5": 7,
+          "6": 6,
+          "7": 8,
+          "8": 3,
+          "9": 1,
+          "10": 5,
+          "11": 10,
+          "12": 2
+        },
+        "priced_odds": {
+          "ワイド": {
+            "9-11": 8.9,
+            "3-9": 14.1,
+            "1-9": 10.4,
+            "7-9": 5.8
+          },
+          "馬連": {
+            "9-11": 19.3,
+            "3-9": 82.1,
+            "1-9": 18.2,
+            "7-9": 21.4
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（市場オッズ無し。9・10・8が2000の直接対決で勝ち負けを分け合う拮抗で、1番人気の見立て（9か12か）も実オッズ待ち）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "第６２回 中日杯３歳上: 馬場が「不良」です（ダート2000m / 天候:曇 / 馬場:不良）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第６２回 中日杯３歳上: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 2000,
+          "weather": "曇",
+          "going": "不良"
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 7
+          },
+          "3": {
+            "weight": null,
+            "diff": null,
+            "age": 9
+          },
+          "6": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "7": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "10": {
+            "weight": null,
+            "diff": null,
+            "age": 7
+          },
+          "11": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "12": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 66
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 132
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 66
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 220
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-13 15:35:00"
+        }
+      }
+    ]
   }
 ]
