@@ -55,8 +55,30 @@ def test_勝率が無いレースは知らせない():
 
 
 def test_そろっていれば知らせない():
-    r = race({1: 0.3}, [{'umaban': 1, 'category': '条件', 'reason': 'a'}])
+    r = race({1: 0.3}, [{'umaban': 1, 'category': '条件', 'direction': '+', 'strength': 2,
+                         'reason': 'a'}])
     assert rc.check_race(r) == []
+
+
+def test_向きか強さが欠けた行の馬番を知らせる():
+    r = race({1: 0.3, 2: 0.2, 3: 0.1},
+             [{'umaban': 1, 'category': '条件', 'direction': '+', 'strength': 2, 'reason': 'a'},
+              {'umaban': 2, 'category': '状態', 'direction': '-', 'reason': 'b'},
+              {'umaban': 3, 'category': '馬場', 'strength': 1, 'reason': 'c'},
+              {'umaban': 3, 'category': '展開', 'reason': 'd'}])
+    assert rc.missing_weights(r) == [2, 3]
+    assert [n for n, _ in rc.check_race(r)] == [2, 3]
+
+
+def test_向きと強さの積を区分ごとに足す():
+    r = race({1: 0.3, 2: 0.2},
+             [{'umaban': 1, 'category': '状態', 'direction': '+', 'strength': 2, 'reason': 'a'},
+              {'umaban': 1, 'category': '状態', 'direction': '-', 'strength': 1, 'reason': 'b'},
+              {'umaban': 1, 'category': '馬場', 'direction': '+', 'strength': 3, 'reason': 'c'},
+              {'umaban': 2, 'category': '展開', 'direction': '-', 'strength': 2, 'reason': 'd'},
+              {'umaban': 2, 'category': '相手', 'reason': '欠け（数えない）'}])
+    assert rc.net_scores(r) == {1: {'状態': 1, '馬場': 3}, 2: {'展開': -2}}
+    assert rc.net_scores(r, categories=('状態', '馬場')) == {1: {'状態': 1, '馬場': 3}}
 
 
 def test_空データ():

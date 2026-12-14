@@ -7,7 +7,9 @@
 そこで理由を `win_reasons`（馬番・区分・理由）に分けて書く（`unmarked` と同じ作り）。
 
 1. 点検：`missing_reasons(race)` … 勝率を書いたのに理由の行が無い馬番。
+   `missing_weights(race)` … 向き（direction）か強さ（strength）が欠けた行の馬番（2026-12-14〜）。
    `make_bets.py --show` が呼んで知らせるだけ（終了コードは変えない）。
+   `net_scores(race)` … 馬ごとの「向き×強さ」の合計（区分別の係数を実績で推定するための材料）。
 2. 集計：`analyze` / `render_lines` … 確定結果のあるレースについて、`win_reasons` の
    **先頭の区分**ごとに、中央・地方別で頭数・勝ち・市場の見込み勝利数・回収率などを出す。
    週次レビューの観察節（review.py）。判定はしない。外部通信もしない
@@ -46,7 +48,33 @@ def check_race(race):
     if not race.win_reasons:
         return [(None, 'win_probabilities があるのに win_reasons が空です'
                        '（docs/朝タスク手順.md「勝率を動かした理由を書く」）')]
-    return [(n, f'{n}番の勝率に理由の区分がありません') for n in missing_reasons(race)]
+    out = [(n, f'{n}番の勝率に理由の区分がありません') for n in missing_reasons(race)]
+    out += [(n, f'{n}番の勝率理由に向き（direction）か強さ（strength）がありません')
+            for n in missing_weights(race)]
+    return out
+
+
+def missing_weights(race):
+    """win_reasons のうち direction か strength が欠けた行の馬番（重複なし・昇順）。"""
+    return sorted({w['umaban'] for w in race.win_reasons
+                   if 'direction' not in w or 'strength' not in w})
+
+
+def net_scores(race, categories=None):
+    """{馬番: {区分: Σ 向き×強さ}}。向きか強さが欠けた行は数えない。
+
+    categories を渡すとその区分だけ。係数は実績で推定する（初期値0）ので、ここでは足し合わせるだけ。
+    """
+    out = {}
+    for w in race.win_reasons:
+        if 'direction' not in w or 'strength' not in w:
+            continue
+        if categories is not None and w['category'] not in categories:
+            continue
+        sign = 1 if w['direction'] == '+' else -1
+        cell = out.setdefault(w['umaban'], {})
+        cell[w['category']] = cell.get(w['category'], 0) + sign * w['strength']
+    return out
 
 
 # ----------------------------------------------------------------------

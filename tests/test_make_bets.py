@@ -126,7 +126,19 @@ def test_show_理由の欄が空なら知らせる(tmp_path, monkeypatch, capsys
 
 def test_show_そろっていれば知らせない(tmp_path, monkeypatch, capsys):
     problems, out = _show(tmp_path, monkeypatch, capsys,
-                          [{'umaban': 1, 'category': '馬場', 'reason': 'a'},
-                           {'umaban': 2, 'category': '展開', 'reason': 'b'}])
+                          [{'umaban': 1, 'category': '馬場', 'direction': '+', 'strength': 2,
+                            'reason': 'a'},
+                           {'umaban': 2, 'category': '展開', 'direction': '-', 'strength': 1,
+                            'reason': 'b'}])
     assert '勝率理由' not in out
+    assert problems == 0
+
+
+def test_show_向きと強さの欠けを知らせる(tmp_path, monkeypatch, capsys):
+    problems, out = _show(tmp_path, monkeypatch, capsys,
+                          [{'umaban': 1, 'category': '馬場', 'direction': '+', 'strength': 2,
+                            'reason': 'a'},
+                           {'umaban': 2, 'category': '展開', 'reason': 'b'}])
+    assert '⚠ 勝率理由2: 2番の勝率理由に向き（direction）か強さ（strength）がありません' in out
+    assert '勝率理由1' not in out
     assert problems == 0

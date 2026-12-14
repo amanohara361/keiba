@@ -240,3 +240,42 @@ def test_書き出して読み戻しても勝率の理由が残る():
     assert r.to_dict()['win_reasons'] == wr
     back = race(M, win_reasons=r.to_dict()['win_reasons'])
     assert back.win_reasons == wr
+
+
+# 向きと強さ（2026-12-14 追加。任意欄）
+
+def test_向きと強さを読める():
+    r = race(M, win_reasons=[
+        {'umaban': 13, 'category': '状態', 'direction': '+', 'strength': 2, 'reason': '一変の追い切り'},
+        {'umaban': 4, 'category': '馬場', 'direction': '下げ', 'strength': '1', 'reason': '外差し不利'},
+        {'umaban': 5, 'category': '条件', 'direction': -1, 'strength': 3.0, 'reason': '距離'},
+        {'umaban': 6, 'category': '展開', 'direction': '－', 'strength': 1, 'reason': '全角'}])
+    assert [(w['direction'], w['strength']) for w in r.win_reasons] == \
+        [('+', 2), ('-', 1), ('-', 3), ('-', 1)]
+
+
+def test_向きと強さが無い古い形もそのまま読める():
+    r = race(M, win_reasons=[{'umaban': 13, 'category': '馬場', 'reason': 'x'}])
+    assert 'direction' not in r.win_reasons[0] and 'strength' not in r.win_reasons[0]
+    assert r.to_dict()['win_reasons'] == [{'umaban': 13, 'category': '馬場', 'reason': 'x'}]
+
+
+@pytest.mark.parametrize('bad', ['up', '0', 0, 2, True, '++'])
+def test_知らない向きは弾く(bad):
+    with pytest.raises(bets.BetsError):
+        race(M, win_reasons=[{'umaban': 1, 'category': '状態', 'direction': bad,
+                              'strength': 1, 'reason': 'x'}])
+
+
+@pytest.mark.parametrize('bad', [0, 4, -1, 2.5, '強', True])
+def test_範囲外の強さは弾く(bad):
+    with pytest.raises(bets.BetsError):
+        race(M, win_reasons=[{'umaban': 1, 'category': '状態', 'direction': '+',
+                              'strength': bad, 'reason': 'x'}])
+
+
+def test_書き出して読み戻しても向きと強さが残る():
+    wr = [{'umaban': 13, 'category': '状態', 'direction': '+', 'strength': 2, 'reason': 'a'}]
+    r = race(M, win_reasons=wr)
+    assert r.to_dict()['win_reasons'] == wr
+    assert race(M, win_reasons=r.to_dict()['win_reasons']).win_reasons == wr
