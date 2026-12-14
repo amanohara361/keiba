@@ -24,3 +24,6 @@ jobs:
 
       - name: テストを実行
         run: pytest -v
+
+      - name: キックの時計（kick_clock）のテスト
+        run: node --test kick_clock/test/plan.test.js
