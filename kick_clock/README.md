@@ -11,6 +11,8 @@ Routine 6本（検算キック3本・収集キック3本）と `check_follow.yml
 | `card.yml` | 金土 / 土日 | 21:07 / 01:07・03:07 |
 | `bias.yml` | 土日 | 11:37・21:37 |
 | `nar_card.yml` | 毎日 | 04:07・06:07 |
+| `nar_bias.yml` | 毎日 | 18:07・19:07（今は schedule だけで、遅れて着いていた） |
+| `review.yml` | 火 | 09:17（同上） |
 | `check.yml` | 土日（＋買い目に中央のレースがある日） | 10:07・12:07・13:07・14:07・15:07 |
 | `nar_check.yml` | 毎日 | 14:07・16:07・18:37・19:37 |
 | 検算（発走前） | 買い目のある日 | `data/bets/<日付>.json` の各レースの発走12分前（定時と4分以内なら定時に任せる） |
@@ -25,6 +27,8 @@ Routine 6本（検算キック3本・収集キック3本）と `check_follow.yml
    1週末ぶん、Cloudflare のログ（Workers → keiba-kick-clock → Logs）と、Actions の実行記録（Routine と目覚ましが起こした run）を照合する。
 2. **live（本番）**：`MODE = "live"` にして deploy し、**同じ日に** claude.ai の Routine 6本を無効にする（削除しない）。
    片方だけだと検算が二重になる（「問題なし」のメールが2通）か、無くなる。
+   `review.yml` は Routine が無いので、live 後は時計の起動と遅れて着く schedule の2回走り、週次メールが2通になる。
+   気になるなら `review.yml` の `schedule:` を外す（別PR）。`nar_bias.yml` は上書きなので二重でも害は無い。
 3. 数週問題なければ、Routine 6本を削除し、`check.yml` の `follow.py kick` と `check_follow.yml` を片付ける（別PR）。
 
 **戻し方**：`MODE = "off"`（ダッシュボードの変数を書き換えるだけで即時）にして、Routine 6本を有効に戻す。
