@@ -34,6 +34,7 @@ from datetime import date, timedelta
 
 import bet_builder
 import bet_gates
+import bet_rebuild
 import bet_type_map
 import bets
 import discipline
@@ -722,7 +723,98 @@ def render_stake_forms(t):
     return lines
 
 
-def review_race(race, result, check, prestart_check=None):
+# **券種別の組み方の立て直し案（案1〜5）の仮想記録（2026-12-14〜・決定ログ「券種別の組み方の立て直し案を仮想記録で回す」）。**
+# 実際の買い方（中央は◎単複の固定形）は変えず、bet_rebuild の組み立てで買っていたら、を数える。
+# 線（期待値1.1）・上限（1.6倍）は 2026-08〜12 のデータを見て決めたので、REBUILD_SINCE 以降を分けて出す。
+# 判定は回収率ではなく「土台の見込みより当たったか」と、1頭ごとの「市場の見込みより勝ったか」で見る。
+REBUILD_SINCE = date(2026, 12, 14)
+REF_SOURCE_LABELS = {'jra_official': 'JRA公式', 'card': '前夜のカード', '無し': '記録なし'}
+
+
+def _safe_reference_odds(day):
+    try:
+        return bet_rebuild.load_reference_odds(day)
+    except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
+        logger.exception('%s: 朝に見た単勝オッズを読めませんでした', day)
+        return {}
+
+
+def _safe_rebuild(race, result, prestart_check, reference):
+    """立て直し案の精算の失敗で週次レビュー全体を止めない。失敗・対象外は None。"""
+    try:
+        return bet_rebuild.settle(race, result, prestart_check, reference,
+                                  payout_for=results_module.payout_for)
+    except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
+        logger.exception('%s: 立て直し案の仮想記録の精算に失敗しました', getattr(race, 'race_id', '?'))
+        return None
+
+
+def rebuild_tracking(history, org='jra'):
+    """立て直し案を、後の期間（REBUILD_SINCE 以降）と通算に分けて足し上げる。失敗したら None。"""
+    try:
+        def side(since):
+            return bet_rebuild.tracking([
+                e['rebuild'] for day in history if since is None or day['date'] >= since
+                for e in day['entries']
+                if e['org'] == org and e['category'] not in NOT_SCORED and e.get('rebuild')])
+        return {'after': side(REBUILD_SINCE), 'all': side(None)}
+    except Exception:  # noqa: BLE001
+        logger.exception('立て直し案の仮想記録の集計に失敗しました')
+        return None
+
+
+def render_rebuild(t):
+    """週次レビュー .md の節。判定はしない、数字だけ。"""
+    if not t:
+        return []
+    since = REBUILD_SINCE.isoformat()
+    lines = [
+        f'## 仮想：券種別の組み方の立て直し案（{since}〜・観察中、実際には買っていない）', '',
+        '中央で発走前の検算があるレースで、bet_rebuild の組み立てで買っていたら、の成績（1点100円、確定払戻で精算）。'
+        f'土台の的中率＝min(市場のHarville, 払戻率÷オッズ)、持ち上げ＝主観を強さ{bet_rebuild.WEIGHT}・上げのみで混ぜた分'
+        f'（上限{bet_rebuild.LIFT_CAP}倍）、期待値{bet_rebuild.EV_LINE}以上・的中率{bet_rebuild.MIN_HIT_RATE:.0%}以上の中で的中率最大。'
+        '「土台の見込み」は買った組の土台の的中率の和で、実的中がこれを上回るかが主観の上げに情報があるかの物差し。'
+        f'{since} より前は◎軸以外の組の値段が残っていないので、軸が◎以外の案は単勝しか組めない。'
+        '朝に見た市場は data/morning_odds（JRA公式）、無いレースは前夜のカードの単勝。根拠は決定ログ 2026-12-14。', '',
+        f'| 組み方 | {since}〜 | 通算（参考） |', '|---|---|---|',
+    ]
+
+    def cell(v):
+        if not v['staked']:
+            return '0R'
+        types = '・'.join(f'{k}{n}' for k, n in sorted(v['by_type'].items()))
+        return (f"{v['races']}R {v['hits']}/{v['bets']}点（見込み{v['base']:.1f}） "
+                f"{v['staked']:,.0f}円→{v['returned']:,.0f}円 {_pct_or_dash(v['roi'])}"
+                f"（最大除く{_pct_or_dash(v['roi_drop_max'])}）［{types}］")
+    for name, label, *_ in bet_rebuild.VARIANTS:
+        lines.append(f"| {label} | {cell(t['after'][name])} | {cell(t['all'][name])} |")
+
+    def single(v):
+        if not v['horses']:
+            return '0頭'
+        z = '—' if v['z'] is None else f"{v['z']:+.1f}"
+        ratio = '—' if v['ratio'] is None else f"{v['ratio']:.2f}"
+        return (f"{v['horses']}頭 {v['wins']}勝（見込み{v['expected']:.1f}、比{ratio}、z {z}）"
+                f" 単勝{_pct_or_dash(v['roi'])}")
+    lift = bet_rebuild.SINGLE_LIFT
+    lines += [
+        f"| 1頭：持ち上げ{lift}倍以上（検算の市場で測る） | {single(t['after']['single_check'])} "
+        f"| {single(t['all']['single_check'])} |",
+        f"| 1頭：持ち上げ{lift}倍以上（朝に見た市場で測る） | {single(t['after']['single_ref'])} "
+        f"| {single(t['all']['single_ref'])} |",
+        '',
+        f"対象は中央の確定レース：{since} 以降 {t['after']['races']}R／通算 {t['all']['races']}R。"
+        'セルは「買ったレース数 当たり/点数（土台の見込み的中数） 賭け金→払戻 回収率（最大除く）［券種別のレース数］」。'
+        f"朝に見た市場の出どころ（{since}〜）：" + ('・'.join(
+            f'{REF_SOURCE_LABELS.get(k, k)}{n}R'
+            for k, n in sorted(t['after']['ref_sources'].items())) or 'まだ無し') + '。',
+        '判定の目安（決定ログ 2026-12-14）：1頭は朝に見た市場で測って100頭たまった時点で、比1.25以上かつ z 2以上。'
+        '組は300組たまった時点で、実的中÷土台の見込みが平均の持ち上げ以上。どちらも前半・後半で向きがそろうこと。', '',
+    ]
+    return lines
+
+
+def review_race(race, result, check, prestart_check=None, reference=None):
     """1レース分の評価をまとめる。結果が未確定なら分類だけ空にする。"""
     entry = {
         'race_id': race.race_id,
@@ -778,6 +870,7 @@ def review_race(race, result, check, prestart_check=None):
         'hedge_compare': hedge_partner_compare(race, result, prestart_check),
         'prestart_filter': prestart_filter(race, prestart_check),
         'stake_forms': _safe_stake_forms(race, result, prestart_check),
+        'rebuild': _safe_rebuild(race, result, prestart_check, reference),
         # 券種の解禁条件（bet_gates）の材料。印・人気・着順・単勝オッズを全馬分
         'horse_rows': bet_gates.horse_rows(race, result),
     })
@@ -1380,6 +1473,7 @@ def collect(days, fetcher=None, use_cache=True):
             continue
         checks = load_final_checks(day)
         prestart = load_prestart_checks(day)
+        references = _safe_reference_odds(day)
         entries = []
         for race in sheet.races:
             try:
@@ -1389,7 +1483,8 @@ def collect(days, fetcher=None, use_cache=True):
                 logger.warning('%s: %s', race.race_id, exc)
                 result = None
             entry = review_race(race, result, checks.get(race.race_id),
-                                prestart.get(race.race_id))
+                                prestart.get(race.race_id),
+                                references.get(str(race.race_id)))
             entry['legacy_buy'] = legacy_decision(day, entry, prestart.get(race.race_id))
             entry['legacy_buy_no_floor'] = legacy_decision(day, entry, prestart.get(race.race_id),
                                                            no_floor=True)
@@ -1946,7 +2041,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
            wg_lines=None, edge_lines=None, pending=None, nar_bias_lines=None,
            since_counts=None, jk_lines=None, gate_lines=None, map_lines=None,
            fixed_form=None, filters=None, reason_lines=None,
-           stake_form_report=None):
+           stake_form_report=None, rebuild_report=None):
     lines = []
     start, end = period
     lines.append(f'# 週次レビュー {start.isoformat()} 〜 {end.isoformat()}')
@@ -2036,6 +2131,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
         lines += render_fixed_form(fixed_form)
         lines += render_filters(filters)
         lines += render_stake_forms(stake_form_report)
+        lines += render_rebuild(rebuild_report)
         lines += render_simple_bets(week_by_org, total_by_org)
     lines += render_virtual_wide(week_summary, wide_since_summary, total_summary)
     lines += render_partner_popularity(week_summary, total_summary)
@@ -2331,6 +2427,7 @@ def main(argv=None):
     fixed_form = fixed_form_tracking(history, end, load_jra_races())
     filters = filter_tracking(history)
     stake_form_report = safe_stake_form_tracking(history)
+    rebuild_report = rebuild_tracking(history)
     map_lines = bet_type_map_report()
     reason_lines = reason_report()
     text = render(week, week_summary, total_summary, (start, end),
@@ -2341,7 +2438,7 @@ def main(argv=None):
                   nar_bias_lines=nar_bias_lines, since_counts=since_counts,
                   jk_lines=jk_lines, gate_lines=gate_lines, map_lines=map_lines,
                   fixed_form=fixed_form, filters=filters, reason_lines=reason_lines,
-                  stake_form_report=stake_form_report)
+                  stake_form_report=stake_form_report, rebuild_report=rebuild_report)
     path = write_review(text, end)
     logger.info('レビューを書き出しました: %s', path)
     print(text)

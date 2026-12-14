@@ -25,6 +25,7 @@ from datetime import date, datetime
 
 import bets
 import bet_builder
+import bet_rebuild
 import card_health
 import conditions as conditions_module
 import discipline
@@ -94,7 +95,8 @@ def _nar_odds_for(tables, numbers, bet_type):
     return nar_module.odds_for(tables, numbers, bet_type)
 
 
-def _build_race_bets(race, tables, odds_for, win_table=None, withdrawn=None):
+def _build_race_bets(race, tables, odds_for, win_table=None, withdrawn=None,
+                     reference_odds=None):
     """race.bets/confidence を実オッズで確定する（bet_builder、第13章）。
 
     印は朝タスクが確定済み。ここが決めるのは買い目だけ（2026-08-14ユーザー承認）。
@@ -133,6 +135,7 @@ def _build_race_bets(race, tables, odds_for, win_table=None, withdrawn=None):
     race.confidence = confidence
     race.bets = built_bets
     _price_axis_partner_pairs(race, lookup)
+    _price_rebuild_pairs(race, lookup, win_odds, withdrawn, reference_odds)
     return note, priced
 
 
@@ -159,6 +162,20 @@ def _price_axis_partner_pairs(race, lookup):
             continue
         for bet_type in AXIS_PARTNER_BET_TYPES:
             lookup(bet_type, [axis, umaban])
+
+
+def _price_rebuild_pairs(race, lookup, win_odds, withdrawn, reference_odds):
+    """券種別の立て直し案（案1〜5、bet_rebuild）が要る組のオッズも priced_odds に残す。**買い目は変えない。**
+
+    案4は◎以外の馬を軸にするので、◎軸の組しか値段を取らない今のままでは、週次レビューで
+    「こう買っていたら」を再現できない（2026-12-14）。券種の表は取得済みなので、追加の通信は無い。
+    仮想記録のための処理なので、失敗しても検算は止めない。
+    """
+    try:
+        bet_rebuild.price_for_check(race, lookup, win_odds, withdrawn or (), reference_odds)
+    except Exception:  # noqa: BLE001 - 仮想記録の値付けで本番の検算を止めない
+        logger.exception('%s: 立て直し案の値付けに失敗しました（買い目には影響しません）',
+                         getattr(race, 'race_id', '?'))
 
 
 def fetch_entries_jra_first(race_id):
@@ -238,6 +255,13 @@ def review_sheet(sheet, now, fetcher=None, conditions_fetcher=None,
     nar_data = _NarDay(sheet, nar_fetcher) if any(
         r.org == 'nar' for r in sheet.races) else None
 
+    # 朝に見た単勝オッズ（立て直し案の案5。仮想記録の値付けにだけ使う）
+    try:
+        references = bet_rebuild.load_reference_odds(sheet.date)
+    except Exception:  # noqa: BLE001 - 仮想記録のための読み込みで検算を止めない
+        logger.exception('朝に見た単勝オッズを読めませんでした（買い目には影響しません）')
+        references = {}
+
     verdicts = []
     for race in sheet.races:
         # 発走済みなら実オッズを取りに行かない（netkeibaは朝の値しか返さない）。
@@ -299,8 +323,9 @@ def review_sheet(sheet, now, fetcher=None, conditions_fetcher=None,
         # 組み合わせを試せるよう、買い目を先に決めずに券種の表だけ取る）。
         tables, meta = odds_module.fetch_tables(race.race_id, BUILD_BET_TYPES, fetcher)
         win_table = odds_module.win_odds_table(tables.get('単勝', {}))
-        bet_note, priced_odds = _build_race_bets(race, tables, _jra_odds_for, win_table,
-                                                 withdrawn)
+        bet_note, priced_odds = _build_race_bets(
+            race, tables, _jra_odds_for, win_table, withdrawn,
+            (references.get(str(race.race_id)) or {}).get('win_odds'))
         bet_odds = [_jra_odds_for(tables, bet.horses, bet.type)
                     for bet in race.bets]
         verdict = discipline.review_race(
