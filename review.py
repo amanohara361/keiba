@@ -2017,7 +2017,9 @@ def reason_report():
     """
     try:
         records = reason_check.collect(all_bet_days(), cached_result)
-        return reason_check.render_lines(reason_check.analyze(records))
+        return (reason_check.render_lines(reason_check.analyze(records))
+                + ['### コース適性の事前登録（係数1つ）', '']
+                + reason_check.course_fit_lines(reason_check.course_fit(records)))
     except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
         logger.exception('勝率の理由の区分別の集計に失敗しました')
         return None
