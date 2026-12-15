@@ -3811,5 +3811,200 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-15T20:28:12.276247+09:00",
+    "races": [
+      {
+        "race_id": "202612154709",
+        "name": "第１３回 ジュニアキング２歳・オープン",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第１３回 ジュニアキング２歳・オープン: 既に発走しています（発走 15:40 / 現在 20:28）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612154511",
+        "name": "スパーキングマイラーズチャレンジ（川崎マイラーズＴＲ）３歳上オープン",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "スパーキングマイラーズチャレンジ（川崎マイラーズＴＲ）３歳上オープン: 既に発走しています（発走 20:15 / 現在 20:28）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612154612",
+        "name": "あての木賞２歳主催者認定馬",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 12.6,
+          "2": 78.5,
+          "3": 6.8,
+          "4": 15.5,
+          "5": 33.2,
+          "6": 12.2,
+          "7": 34.6,
+          "8": 1.5,
+          "9": 8.4,
+          "10": 44.6,
+          "11": 89.6
+        },
+        "win_ninki": {
+          "1": 5,
+          "2": 10,
+          "3": 2,
+          "4": 6,
+          "5": 7,
+          "6": 4,
+          "7": 8,
+          "8": 1,
+          "9": 3,
+          "10": 9,
+          "11": 11
+        },
+        "priced_odds": {
+          "ワイド": {
+            "6-8": 3.2,
+            "8-10": 10.3,
+            "5-8": 6.7
+          },
+          "馬連": {
+            "6-8": 10.7,
+            "8-10": 30.3,
+            "5-8": 21.6
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（◎8は格上だが、2番手が3（追い込み・1500未勝利）、9（下級の牝馬戦しか好走が無い）、1（勝ち切れない）に割れ、馬単の並びを説明できない）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "あての木賞２歳主催者認定馬: 馬場が「不良」です（ダート1500m / 天候:曇 / 馬場:不良）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "あての木賞２歳主催者認定馬: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1500,
+          "weather": "曇",
+          "going": "不良"
+        },
+        "weights": {
+          "1": {
+            "weight": 431,
+            "diff": 3,
+            "age": 2
+          },
+          "3": {
+            "weight": 463,
+            "diff": 4,
+            "age": 2
+          },
+          "5": {
+            "weight": 448,
+            "diff": -6,
+            "age": 2
+          },
+          "6": {
+            "weight": 456,
+            "diff": 3,
+            "age": 2
+          },
+          "7": {
+            "weight": 472,
+            "diff": 3,
+            "age": 2
+          },
+          "8": {
+            "weight": 466,
+            "diff": 3,
+            "age": 2
+          },
+          "9": {
+            "weight": 437,
+            "diff": -11,
+            "age": 2
+          },
+          "10": {
+            "weight": 468,
+            "diff": -6,
+            "age": 2
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 11
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 11
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 55
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 110
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 55
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 165
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-15 20:28:14"
+        }
+      }
+    ]
   }
 ]
