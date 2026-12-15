@@ -32,6 +32,7 @@ from datetime import date, datetime, timedelta
 
 import form as form_module
 import nar
+import snavi_horse
 
 logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')
 logger = logging.getLogger(__name__)
@@ -259,50 +260,92 @@ def annotate(entries, history, day, distance=None):
     return entries
 
 
+# JRA所属馬の近走の取り先（2026-12-16〜）。上から順に試し、最初に取れたものを使う。
+#   sportsnavi … 馬を手元のデータ（中央のカード・data_jra）で特定し、スポーツナビの馬のページを読む。
+#                名前検索をしないので同名馬を取り違えにくく、netkeiba に負荷をかけない。
+#   netkeiba   … 従来の馬名検索（form.fetch_jra_recent_runs）。12-12 から 403 が続く。
+#   local      … 通信しない。中央のカードの近走（5走まで）＋ data_jra（07-26〜）。抜けがありうるので jra_partial を立てる。
+JRA_SOURCE_SPORTSNAVI = 'sportsnavi'
+JRA_SOURCE_NETKEIBA = 'netkeiba'
+JRA_SOURCE_LOCAL = 'local'
+
+_JRA_SOURCE_NOTE = {
+    JRA_SOURCE_SPORTSNAVI: 'スポーツナビの競走成績',
+    JRA_SOURCE_NETKEIBA: 'netkeibaの競走成績',
+    JRA_SOURCE_LOCAL: ('中央のカードと data_jra から組んだ近走（スポーツナビ・netkeibaに届かず。'
+                       '2026-07-26より前の走りと地方の走りが抜けることがある＝要確認）'),
+}
+
+
 def _annotate_jra_horse(entry, fetcher, sleep, day):
-    """交流重賞に出るJRA所属馬の近走をnetkeibaから補う。
+    """交流重賞に出るJRA所属馬の近走を補う。
 
     annotate() は地方のCSVに近走が無いJRA所属馬に定型文（「近走は別途あたること」）
-    を入れる。ここは「別途あたる」側の実装で、馬名からnetkeibaを検索し、
-    見つかれば jra_recent_runs に競走成績を入れて note を上書きする。
+    を入れる。ここは「別途あたる」側の実装で、見つかれば jra_recent_runs に
+    競走成績を入れて note を上書きする。
+
+    fetcher は1つの取り先（従来どおり netkeiba とみなす）か、(名前, 取り先) の並び。
+    並びは上から試し、最初に取れたものを使う（jra_source に残す）。どれも取れなければ、
+    1つでも「1頭に絞れない」と答えた取り先があれば unresolved、無ければ error。
 
     **馬名検索は同姓同名で複数該当することがある。1頭に絞れないときは
-    fetcher が None を返す設計にしてあり、その場合は定型文のまま何もしない
-    （推測で当てない。第12章「不明点は推測せず要確認と明記する」）。**
+    取り先が None を返す設計にしてあり、その場合は推測で当てない
+    （第12章「不明点は推測せず要確認と明記する」）。**
 
     ただし出馬表CSVは父名と馬齢を持っているので、それを手がかりとして渡す。
     突き合わせできる材料を使うのは推測ではない。2026-08-27の門別11R・
     ペンダント（オルフェーヴル産駒・2023年生）は、netkeibaに1997年生の
     同名馬がいるため名前だけでは割れて取りこぼしていた。
     """
-    sleep(JRA_REQUEST_INTERVAL)
+    sources = fetcher if isinstance(fetcher, (list, tuple)) else [(JRA_SOURCE_NETKEIBA, fetcher)]
     birth_year = None
     if entry.get('age'):
         # 馬齢は「年 − 生年」（2001年からの満年齢表記）。
         birth_year = day.year - entry['age']
-    # 一時的な取得失敗は1回だけ取り直す（2026-10-06、同じ馬が3分前は取れて
-    # 次の実行では取れなかった）。
-    for attempt in range(JRA_RETRIES + 1):
-        try:
-            runs = fetcher(entry['name'], sire=entry.get('sire'),
-                           birth_year=birth_year, limit=JRA_RECENT_RUNS)
+
+    runs, used, ambiguous, errors = None, None, False, []
+    for label, source in sources:
+        if label != JRA_SOURCE_LOCAL:
+            sleep(JRA_REQUEST_INTERVAL)
+        # 一時的な取得失敗は1回だけ取り直す（2026-10-06、同じ馬が3分前は取れて
+        # 次の実行では取れなかった）。手元に手がかりが無い（NotFoundLocally）のは取り直さない。
+        for attempt in range(JRA_RETRIES + 1):
+            try:
+                found = source(entry['name'], sire=entry.get('sire'),
+                               birth_year=birth_year, limit=JRA_RECENT_RUNS)
+                break
+            except form_module.FormError as exc:
+                if attempt < JRA_RETRIES and not isinstance(exc, snavi_horse.NotFoundLocally):
+                    sleep(JRA_REQUEST_INTERVAL * 2)
+                    continue
+                logger.warning('%s（JRA所属）の近走を %s から取得できませんでした: %s',
+                               entry['name'], label, exc)
+                errors.append(f'{label}: {exc}')
+                found = False
+                break
+        if found is None:
+            logger.warning('%s（JRA所属）は %s で馬を1頭に絞れませんでした', entry['name'], label)
+            ambiguous = True
+            continue
+        if found is not False:
+            runs, used = found, label
             break
-        except form_module.FormError as exc:
-            if attempt < JRA_RETRIES:
-                sleep(JRA_REQUEST_INTERVAL * 2)
-                continue
-            logger.warning('%s（JRA所属）の近走を取得できませんでした: %s', entry['name'], exc)
-            entry['jra_lookup'] = JRA_LOOKUP_ERROR
-            return
-    if runs is None:
-        logger.warning('%s（JRA所属）はnetkeibaで馬名を1頭に絞れませんでした', entry['name'])
-        entry['jra_lookup'] = JRA_LOOKUP_UNRESOLVED
+
+    if used is None:
+        entry['jra_lookup'] = JRA_LOOKUP_UNRESOLVED if ambiguous else JRA_LOOKUP_ERROR
+        if errors:
+            entry['jra_lookup_error'] = ' / '.join(errors)
         return
     entry['jra_lookup'] = JRA_LOOKUP_OK
     entry['jra_recent_runs'] = runs
-    note = ('中央（JRA）所属。netkeibaの競走成績を jra_recent_runs に入れた'
+    if len(sources) > 1:
+        entry['jra_source'] = used
+    if used == JRA_SOURCE_LOCAL:
+        entry['jra_partial'] = True
+    where = _JRA_SOURCE_NOTE.get(used, used)
+    note = (f'中央（JRA）所属。{where}を jra_recent_runs に入れた'
             if runs else
-            '中央（JRA）所属。netkeibaで馬は特定できたが競走成績が0件（新馬の可能性）')
+            f'中央（JRA）所属。{where}で馬は特定できたが競走成績が0件（新馬の可能性）')
 
     # **地方の近走がある馬の last_run を、注記だけの辞書で上書きしない。**
     # JRA所属でも交流重賞に遠征していれば地方のCSVに近走が残る。annotate() が
@@ -316,6 +359,24 @@ def _annotate_jra_horse(entry, fetcher, sleep, day):
         entry['last_run'] = dict(entry.get('last_run') or {}, note=note)
     else:
         entry['last_run'] = {'note': note}
+
+
+def jra_sources(day):
+    """実運用の取り先の並び（main() が使う）。手元のデータの索引は、使うときに1回だけ作る。"""
+    index = {}
+
+    def get_index():
+        if 'v' not in index:
+            index['v'] = snavi_horse.LocalIndex(day)
+        return index['v']
+
+    return [
+        (JRA_SOURCE_SPORTSNAVI,
+         lambda name, **kw: snavi_horse.fetch_recent_runs(name, get_index(), **kw)),
+        (JRA_SOURCE_NETKEIBA, form_module.fetch_jra_recent_runs),
+        (JRA_SOURCE_LOCAL,
+         lambda name, **kw: snavi_horse.local_recent_runs(name, get_index(), **kw)),
+    ]
 
 
 # ----------------------------------------------------------------------
@@ -509,7 +570,7 @@ def _fetch_months(fetch, day):
 
 
 def build_card(day, levels=('重賞', '準重賞'), with_entries=True, fetcher=None, today=None,
-               jra_fetcher=None, jra_sleep=None, opponent_fetcher=None):
+               jra_fetcher=None, jra_sleep=None, opponent_fetcher=None, jra_sources=None):
     """その日のカードを組む。
 
     fetcher はテスト用の差し替え口。`fetcher(type_, month)` が
@@ -519,6 +580,8 @@ def build_card(day, levels=('重賞', '準重賞'), with_entries=True, fetcher=N
     テストの通る道筋が日付をまたぐたびに変わり、テストの結果が壊れる**
     （2026-08-12に書いたテストが翌13日に失敗した）。
     jra_fetcher も同様にテスト用の差し替え口（既定は netkeiba への実アクセス）。
+    jra_sources は JRA所属馬の近走の取り先の並び（jra_sources() の形）。既定は None で jra_fetcher だけを使う。
+    実運用では main() がスポーツナビ → netkeiba → 手元のデータの並びを渡す。
     opponent_fetcher は前走の相手の全成績を netkeiba から引く口。**既定は None（引かない）**で、
     実運用では main() が渡す。テストが知らないうちに netkeiba へ出ていかないようにするため。
     """
@@ -566,10 +629,10 @@ def build_card(day, levels=('重賞', '準重賞'), with_entries=True, fetcher=N
             for entry in entries:
                 # 生年月日は近走の突き合わせにしか使わないので、カードには残さない。
                 entry.pop('birth', None)
-                # JRA所属馬は地方のCSVに近走が無いのが仕様。netkeibaを馬名で
-                # 検索できれば近走を補う（見つからなければ定型文のまま）。
+                # JRA所属馬は地方のCSVに近走が無いのが仕様。スポーツナビ・netkeiba・
+                # 手元のデータで近走を補う（見つからなければ定型文のまま）。
                 if entry.get('belongs_jra'):
-                    _annotate_jra_horse(entry, jra_fetcher, jra_sleep, day)
+                    _annotate_jra_horse(entry, jra_sources or jra_fetcher, jra_sleep, day)
             race['entries'] = entries
             # 交流重賞かどうか。中央馬が1頭でもいれば、そのレースの近走は
             # 地方のデータだけでは揃わない。判断側にそれを先に知らせる。
@@ -738,8 +801,9 @@ def main(argv=None):
         # 前走の相手は地方CSVだけで載せる（2026-12-12〜）。netkeiba の馬名検索は 12-12 から
         # 403 が続き、その検索の多さが db.netkeiba の遮断の引き金になった疑いがある。
         # 中央のカード（近走・血統）を巻き添えにしないため、相手のためには netkeiba へ出ていかない。
-        # JRA所属馬の近走（交流重賞で数頭）は従来どおり netkeiba から補う。
-        card = build_card(day, levels=levels, with_entries=not args.no_entries)
+        # JRA所属馬の近走（交流重賞で数頭）はスポーツナビ → netkeiba → 手元のデータの順に補う（2026-12-16〜）。
+        card = build_card(day, levels=levels, with_entries=not args.no_entries,
+                          jra_sources=jra_sources(day))
     except nar.NarError as exc:
         logger.error('%s', exc)
         return EXIT_ERROR

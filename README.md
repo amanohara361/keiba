@@ -155,6 +155,7 @@ review.py        週次レビューの集計（同上・月曜）
 card.py          中央の出馬表データ収集と1次スクリーニング（方針B の取得側）
 nar.py           地方の公式CSV（keiba.go.jp）の取得・解析・オッズ・確定結果
 nar_card.py      地方の当日カード作成（重賞・準重賞）と検算を回すかの判定
+snavi_horse.py   交流重賞の中央馬の近走をスポーツナビから取る（馬の特定は中央のカード・data_jra で行う）
 bets.py          買い目データの契約（スキーマ）と読み書き。org で主催者を持つ
 odds.py          中央の実オッズ取得（netkeiba API・action=update）
 bet_builder.py   印・中穴候補・実オッズから買い目と勝負度を組み立てる（第13章F案）
