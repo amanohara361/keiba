@@ -288,11 +288,15 @@ def build():
             wk_s = '目立つ差なし'
         else:
             wk_s = '—'
+        note = NOTES.get(k, '')
+        check = r.get('照合') or '未照合'
+        if not check.endswith('原表と一致'):
+            note = (note + '。' if note else '') + check
         name = f"{r['場']}{'芝' if r['芝ダ'] == '芝' else 'ダ'}{r['距離']}"
         if r.get('内外') in ('内', '外'):
             name += f"（{r['内外']}）"
         first = f"{r['1角まで_m']}m" if r.get('1角まで_m') else '—'
-        out.append(f"| {name} | {first} | {pat_s} | {fb_s} | {wk_s} | {'<br>'.join(shitsu) or '—'} | {NOTES.get(k, '')} |")
+        out.append(f"| {name} | {first} | {pat_s} | {fb_s} | {wk_s} | {'<br>'.join(shitsu) or '—'} | {note} |")
     missing = sorted((set(SHITSU) | set(HOJO)) - {key(r) for r in rows})
     if missing:
         raise SystemExit(f'SHITSU にあって raw に無いコース: {missing}')
