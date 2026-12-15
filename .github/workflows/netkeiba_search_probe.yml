@@ -1,0 +1,68 @@
+name: netkeiba 馬名検索の確認（1回限り）
+
+# 2026-12-16。馬名検索（?pid=horse_list）の 403 が「場所が変わった」のか「遮断」なのかを確かめる。
+# 取得は最大3回：トップページ（検索窓の送り先を読む）・今の検索ページ・新しい送り先（見つかれば）。
+# 確かめたら消す（PR #207 に一時的に入れる）。
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/netkeiba_search_probe.yml'
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 確認
+        run: |
+          python - <<'EOF'
+          import re, time, urllib.parse, urllib.request, urllib.error
+          import form
+          WORD = 'ウィンターブリーズ'
+
+          def get(url):
+              req = urllib.request.Request(url, headers={'User-Agent': form.UA})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, r.geturl(), dict(r.headers), r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, url, dict(e.headers), e.read()
+
+          def show(label, res):
+              code, final, headers, body = res
+              text = body.decode('euc_jp', errors='replace') if b'EUC' in body[:2000].upper() else body.decode('utf-8', errors='replace')
+              print(f'=== {label}: HTTP {code}  最終URL {final}')
+              for k in ('Server', 'X-Cache', 'Via', 'X-Amz-Cf-Id', 'Content-Type', 'Location'):
+                  if k in headers:
+                      print(f'  {k}: {headers[k]}')
+              title = re.search(r'<title>(.*?)</title>', text, re.S)
+              print('  title:', title.group(1).strip() if title else None)
+              print('  先頭:', re.sub(r'\s+', ' ', text[:400]))
+              return text
+
+          top = show('トップ', get('https://db.netkeiba.com/'))
+          forms = re.findall(r'<form[^>]*>', top)
+          print('  form:', forms[:8])
+          hints = sorted(set(re.findall(r'[\w./:?=&-]*(?:horse_list|search|word=)[\w./:?=&%-]*', top)))
+          print('  検索らしい文字列:', hints[:20])
+          time.sleep(2)
+
+          show('今の検索', get('https://db.netkeiba.com/?pid=horse_list&word=' + urllib.parse.quote(WORD)))
+          time.sleep(2)
+
+          # トップの検索窓が今の検索と違う送り先なら、そこを1回だけ試す。
+          action = None
+          for f in forms:
+              m = re.search(r'action="([^"]+)"', f)
+              if m and 'horse_list' not in m.group(1) and ('search' in m.group(1) or 'db.netkeiba' in m.group(1) or m.group(1).startswith('/')):
+                  action = urllib.parse.urljoin('https://db.netkeiba.com/', m.group(1))
+                  break
+          if action:
+              sep = '&' if '?' in action else '?'
+              show('新しい送り先', get(f'{action}{sep}word=' + urllib.parse.quote(WORD)))
+          else:
+              print('=== 新しい送り先：トップから見つからず（試していない）')
+          EOF
