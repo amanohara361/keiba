@@ -37,6 +37,7 @@ import bet_gates
 import bet_rebuild
 import bet_type_map
 import bets
+import deadlines
 import discipline
 import edge_check
 import jockey_edge
@@ -2439,6 +2440,11 @@ def main(argv=None):
                   jk_lines=jk_lines, gate_lines=gate_lines, map_lines=map_lines,
                   fixed_form=fixed_form, filters=filters, reason_lines=reason_lines,
                   stake_form_report=stake_form_report, rebuild_report=rebuild_report)
+    # 期限つきの宿題（2026-12-15）。期限が文章の中にしか無く、2回拾い損ねたので冒頭に出す。
+    deadline_lines = deadlines.report_lines(end, deadlines.load())
+    if deadline_lines:
+        head, sep, rest = text.partition('\n')
+        text = head + '\n\n' + '\n'.join(deadline_lines) + '\n' + sep + rest
     path = write_review(text, end)
     logger.info('レビューを書き出しました: %s', path)
     print(text)
@@ -2459,6 +2465,8 @@ def main(argv=None):
                            edge_line=edge_line, pending=pending,
                            since_counts=since_counts, gate_line=gate_line,
                            fixed_form=fixed_form, filters=filters)
+        if deadline_lines:
+            body = '\n'.join(deadline_lines) + '\n\n' + body
         if not mailer.send(subject, body):
             logger.error('メール送信に失敗しました')
             return EXIT_ERROR
