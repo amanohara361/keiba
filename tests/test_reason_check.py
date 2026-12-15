@@ -205,3 +205,68 @@ def test_届いたら判定の行が出る():
     assert fit['ready'] and fit['races'] == 300
     text = '\n'.join(rc.course_fit_lines(fit))
     assert 'β =' in text and '判定：' in text
+
+
+# ----------------------------------------------------------------------
+# コース適性の資質名（2026-12-16）
+# ----------------------------------------------------------------------
+
+import re  # noqa: E402
+
+
+@pytest.mark.parametrize('text, want', [
+    ('持続力（粘り）：阪神芝2000で好位から押し切り', '持続力（粘り）'),
+    ('持続力(ロングスパート):中山芝2000で3角からまくって2着', '持続力（ロングスパート）'),
+    ('パワー（洋芝）：函館で2勝', 'パワー（洋芝）'),
+    ('勝ちパターン：逃げ切り型のコースで逃げ馬', '勝ちパターン'),
+    ('持続力：まくり', None),          # 分けた語は括弧まで要る
+    ('パワー：坂', None),
+    ('中山芝2000：急坂の皐月賞3着', None),
+    ('先行力', None),
+    ('', None),
+])
+def test_資質名を読む(text, want):
+    assert rc.course_trait(text) == want
+
+
+def test_資質名の無いコース適性の行だけを返す():
+    r = race({1: 0.3, 2: 0.2, 3: 0.1}, win_reasons=[
+        {'umaban': 1, 'category': 'コース適性', 'direction': '+', 'strength': 2, 'reason': '器用さ：福島で2勝'},
+        {'umaban': 2, 'category': 'コース適性', 'direction': '+', 'strength': 1, 'reason': '中山が得意'},
+        {'umaban': 3, 'category': '展開', 'direction': '+', 'strength': 1, 'reason': '単騎で逃げ'},
+    ])
+    assert rc.bad_course_traits(r) == [2]
+
+
+def test_表の資質名はすべて決めた語():
+    """docs/コース特性.md・コース特性_地方.md の表に出る資質名が COURSE_TRAITS からはみ出さない。"""
+    here = os.path.join(os.path.dirname(__file__), '..', 'docs')
+    for name in ('コース特性.md', 'コース特性_地方.md'):
+        text = open(os.path.join(here, name), encoding='utf-8').read()
+        table = text.split('<!-- table:start -->')[1].split('<!-- table:end -->')[0]
+        for line in table.splitlines():
+            if not re.match(r'\| \S+(芝|ダ)', line):
+                continue
+            cell = [c.strip() for c in line.split('|')][6]
+            if cell == '—':
+                continue
+            for item in cell.split('<br>'):
+                word = re.sub(r'^[④⑤]補 ', '', item).split('【')[0]
+                assert word in rc.COURSE_TRAITS, (name, line[:40], word)
+
+
+def test_資質別とコース別の参考表():
+    wr = [{'umaban': 2, 'category': 'コース適性', 'direction': '+', 'strength': 2, 'reason': '器用さ：小回りで3勝'},
+          {'umaban': 3, 'category': 'コース適性', 'direction': '-', 'strength': 1, 'reason': '瞬発力：直線の長いコースで凡走'}]
+    res = result([(1, 2, 2.0), (2, 1, 4.0), (3, 3, 4.0)])
+    recs = [(CDAY, race({2: 0.3}, wr), res), (CDAY, race({2: 0.3}, wr), res),
+            (date(2026, 12, 13), race({2: 0.3}, wr), res)]   # 開始日前は数えない
+    bd = rc.course_breakdown(recs, course_of=lambda d, r: '福島芝2000')
+    assert bd['trait']['器用さ']['+'][:2] == [2, 2]
+    assert abs(bd['trait']['器用さ']['+'][2] - 0.5) < 1e-9      # 1/4 ÷ (1/2+1/4+1/4) が2R
+    assert bd['trait']['瞬発力']['-'][:2] == [2, 0]
+    assert bd['course']['福島芝2000']['+'][0] == 2
+    lines = rc.course_breakdown_lines(bd)
+    assert any(l.startswith('| 器用さ | 2頭 2勝/見込み0.5') for l in lines)
+    assert any(l.startswith('| 福島芝2000 |') for l in lines)
+    assert rc.course_breakdown_lines(rc.course_breakdown([])) == []
