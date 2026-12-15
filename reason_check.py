@@ -54,6 +54,28 @@ def check_race(race):
     return out
 
 
+# コース適性の reason の先頭に書く資質名（docs/コース特性.md「資質の語」。2026-12-16）。
+# 同じ語で中身が割れていた「持続力」「パワー」は括弧で分けた。資質別の内訳を後から出すために、
+# この先頭語が無い行は make_bets.py --show が止める（push の前に直す）。
+COURSE_TRAITS = ('先行力', '瞬発力', '持続力（ロングスパート）', '持続力（粘り）', 'スタミナ',
+                 'パワー（坂）', 'パワー（洋芝）', 'パワー（砂）', '器用さ', '勝ちパターン')
+
+
+def course_trait(reason):
+    """reason の先頭の資質名（「資質名：証拠」の形）。COURSE_TRAITS に無ければ None。"""
+    head = str(reason or '').replace(':', '：').split('：', 1)
+    if len(head) < 2:
+        return None
+    name = head[0].strip().replace('(', '（').replace(')', '）')
+    return name if name in COURSE_TRAITS else None
+
+
+def bad_course_traits(race):
+    """区分 コース適性 なのに reason の先頭が資質名でない行の馬番（重複なし・昇順）。"""
+    return sorted({w['umaban'] for w in race.win_reasons
+                   if w.get('category') == 'コース適性' and course_trait(w.get('reason')) is None})
+
+
 def missing_weights(race):
     """win_reasons のうち direction か strength が欠けた行の馬番（重複なし・昇順）。"""
     return sorted({w['umaban'] for w in race.win_reasons
@@ -324,3 +346,68 @@ def course_fit_lines(fit):
     return [head, '',
             f"- β = {fit['beta']:+.3f}（95%区間 {ci}）、前半 {b1:+.3f}・後半 {b2:+.3f}。対象 {fit['target']}R。",
             f'- 判定：{verdict}', '']
+
+
+# ----------------------------------------------------------------------
+# 参考表：コース適性の資質別・コース別（2026-12-16）。判定はしない。
+# ----------------------------------------------------------------------
+#
+# 事前登録の判定は上の係数1つだけ。ここは「どの資質・どのコースで効いていそうか」を眺める表で、
+# 300R でも1コース数レースしか無いので、ここから合否を決めない（分けて何本も判定すると偶然が当たって見える）。
+
+def course_breakdown(dated_races, course_of=None, org='jra', since=COURSE_SINCE):
+    """{'trait': {資質: cell}, 'course': {コース: cell}}。cell は向き別（'+'/'-'）の
+    頭数・勝ち・市場の見込み勝利数。course_of(day, race) がコース名を返す（無ければコース別は空）。"""
+    out = {'trait': {}, 'course': {}}
+    for day, race, result in dated_races:
+        if race.org != org or day < since or not race.win_probabilities:
+            continue
+        odds, ranks = final_odds_and_ranks(result)
+        if odds is None:
+            continue
+        inv = {n: 1.0 / o for n, o in odds.items() if o > 0}
+        total = sum(inv.values())
+        if total <= 0:
+            continue
+        course = course_of(day, race) if course_of else None
+        for w in race.win_reasons:
+            if w.get('category') != COURSE_CATEGORY or w['umaban'] not in inv:
+                continue
+            sign = w.get('direction') or '+'
+            p = inv[w['umaban']] / total
+            won = ranks.get(w['umaban']) == 1
+            keys = [('trait', course_trait(w.get('reason')) or '(資質名なし)')]
+            if course:
+                keys.append(('course', course))
+            for kind, k in keys:
+                cell = out[kind].setdefault(k, {'+': [0, 0, 0.0], '-': [0, 0, 0.0]})[sign]
+                cell[0] += 1
+                cell[1] += int(won)
+                cell[2] += p
+    return out
+
+
+def _bd_cell(c):
+    n, wins, exp = c
+    if not n:
+        return '—'
+    return f'{n}頭 {wins}勝/見込み{exp:.1f}' + (f'（{wins / exp:.2f}倍）' if exp > 0 else '')
+
+
+def course_breakdown_lines(bd, top_courses=15):
+    """週次レビューに載せる参考表。"""
+    if not bd['trait']:
+        return []
+    lines = ['参考表（判定はしない）。「倍」は勝ち数÷市場の見込み勝利数。上げた馬は1倍より上、下げた馬は1倍より下なら材料が合っている。', '',
+             '| 資質 | 上げた馬 | 下げた馬 |', '|---|---|---|']
+    order = [t for t in COURSE_TRAITS if t in bd['trait']] + [t for t in bd['trait'] if t not in COURSE_TRAITS]
+    for t in order:
+        c = bd['trait'][t]
+        lines.append(f"| {t} | {_bd_cell(c['+'])} | {_bd_cell(c['-'])} |")
+    if bd['course']:
+        lines += ['', f'コース別（材料を書いた頭数の多い順に{top_courses}まで）', '',
+                  '| コース | 上げた馬 | 下げた馬 |', '|---|---|---|']
+        ranked = sorted(bd['course'].items(), key=lambda kv: -(kv[1]['+'][0] + kv[1]['-'][0]))
+        for k, c in ranked[:top_courses]:
+            lines.append(f"| {k} | {_bd_cell(c['+'])} | {_bd_cell(c['-'])} |")
+    return lines + ['']

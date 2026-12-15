@@ -404,6 +404,7 @@ def show(day):
     problems = 0
     pace_problems = 0
     order_problems = 0
+    trait_problems = 0
     try:
         import bet_rebuild
         reference = bet_rebuild.load_reference_odds(day)
@@ -469,11 +470,20 @@ def show(day):
         for num, text in reason_check.check_race(race):
             print(f'    ⚠ 勝率理由{num}: {text}' if num else f'    ⚠ 勝率理由: {text}')
 
+        # コース適性の reason の先頭の資質名（2026-12-16）。資質別の内訳を後から出すため、problems に数える。
+        bad_traits = reason_check.bad_course_traits(race)
+        for num in bad_traits:
+            print(f'    ⚠ 勝率理由{num}: コース適性の reason は「資質名：証拠」で、資質名は '
+                  f'{"／".join(reason_check.COURSE_TRAITS)} のどれかにしてください')
+        if bad_traits:
+            problems += 1
+            trait_problems += 1
+
         if race.subjective_hit_rate:
             print(f'    （非推奨）subjective_hit_rate {race.subjective_hit_rate:.0%}'
                   ' … 2026-08-26に廃止。直前検算は読みません')
 
-    missing_wp = problems - pace_problems - order_problems
+    missing_wp = problems - pace_problems - order_problems - trait_problems
     if missing_wp > 0:
         print(f'\n  ⚠ win_probabilities の無いレースがあります（上の ⚠）。')
         print('  このまま push すると、その分の買い目は出ません。')
@@ -483,6 +493,9 @@ def show(day):
     if order_problems:
         print(f'\n  ⚠ {order_problems}件のレースで印の順と勝率の順が逆です。')
         print('  ◎は勝率がいちばん高い馬、印は◎≥○≥▲≥△の順にしてから push してください（docs/決定ログ.md 2026-12-15）。')
+    if trait_problems:
+        print(f'\n  ⚠ {trait_problems}件のレースでコース適性の資質名がありません。')
+        print('  reason を「持続力（粘り）：…」のように資質名から書いてから push してください（docs/コース特性.md）。')
     return problems
 
 

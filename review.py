@@ -36,6 +36,7 @@ import bet_builder
 import bet_gates
 import bet_rebuild
 import bet_type_map
+import card as card_module
 import bets
 import deadlines
 import discipline
@@ -2010,6 +2011,21 @@ def render_jockey_edge(jk_lines):
             + jk_lines + ['```', ''])
 
 
+_CARD_CACHE = {}
+
+
+def course_of_race(day, race):
+    """カード（data/cards/）から「場＋芝ダ＋距離（内外）」を引く。docs/コース特性.md の表の名前と同じ形。"""
+    if day not in _CARD_CACHE:
+        _CARD_CACHE[day] = card_module.load_card(day) or {}
+    for r in _CARD_CACHE[day].get('races', []):
+        if str(r.get('race_id')) == str(race.race_id):
+            surface = {'芝': '芝', 'ダート': 'ダ'}.get(r.get('surface'), r.get('surface') or '')
+            loop = (r.get('conditions') or {}).get('loop')
+            return f"{r.get('venue')}{surface}{r.get('distance')}" + (f'（{loop}）' if loop in ('内', '外') else '')
+    return None
+
+
 def reason_report():
     """勝率を動かした理由の区分別の集計（reason_check.py）を週次レビューに載せるための行。
 
@@ -2019,7 +2035,10 @@ def reason_report():
         records = reason_check.collect(all_bet_days(), cached_result)
         return (reason_check.render_lines(reason_check.analyze(records))
                 + ['### コース適性の事前登録（係数1つ）', '']
-                + reason_check.course_fit_lines(reason_check.course_fit(records)))
+                + reason_check.course_fit_lines(reason_check.course_fit(records))
+                + ['### コース適性の資質別・コース別（参考表）', '']
+                + reason_check.course_breakdown_lines(
+                    reason_check.course_breakdown(records, course_of=course_of_race)))
     except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
         logger.exception('勝率の理由の区分別の集計に失敗しました')
         return None
