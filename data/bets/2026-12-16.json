@@ -10,6 +10,8 @@
       "venue": "川崎",
       "race_no": 11,
       "start_time": "20:10",
+      "confidence": "C",
+      "subjective_hit_rate": null,
       "win_probabilities": {
         "5": 0.62,
         "11": 0.095,
