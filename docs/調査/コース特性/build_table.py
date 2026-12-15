@@ -122,6 +122,28 @@ SHITSU = {
     '函館ダート1700': ['先行力【説】直線が短く末脚だけで差すのは難しい'],
 }
 
+# 補助の資質（4・5つ目）。主の3つより軽く、win_reasons では強さ1まで。
+HOJO = {
+    '中山芝2000': ['スタミナ【説】序盤の上り坂での配分'],
+    '中京芝2000': ['瞬発力【形】直線412.5m'],
+    '中京芝2200': ['パワー【形】直線の上り坂約2m'],
+    '阪神芝2200': ['瞬発力【説】直線356.5mでトップスピードに乗れる瞬発力'],
+    '阪神ダート1200': ['パワー【形】残り200〜100mの上り'],
+    '中京ダート1800': ['スタミナ【説】無理な先行はバテる'],
+    '小倉ダート1700': ['スタミナ【説】スタミナとパワー'],
+    '函館芝1200': ['スタミナ【説】最後までバテない力'],
+    '札幌芝1500': ['スタミナ【説】中途半端に先行すると外を回される'],
+    '札幌芝2600': ['器用さ【形】直線266.1m・コーナー6回'],
+    '函館芝2600': ['器用さ【形】直線262.1m・コーナー6回'],
+    '京都芝3200': ['器用さ【説】コーナー6回'],
+}
+MAX_SHITSU = 5
+
+# 勝ちパターン：脚質別の勝率・連対率（%）が芝ダ別の中央値をこれだけ上回ったら、その型とする。
+NIGE_WIN = 5      # 逃げの勝率 +5pt 以上 → 逃げ切り
+SENKO_WIN = 3     # 先行の勝率 +3pt 以上 → 先行押し切り
+SASHI_REN = 4     # 差し＋追込の連対率の和 +4pt 以上 → 差し・追込が届く
+
 NOTES = {
     '京都芝1400': '内回り・外回りの両方がある。カードの `conditions.loop` で読み替える（数字は両方を混ぜた集計）',
     '京都芝1600': '同上（内回り・外回り）',
@@ -178,15 +200,47 @@ def waku(r):
     return p1, p2, (p1 - p2) / math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2)), n1 + n2
 
 
+def pattern(r, med, n):
+    """(表示, 型のリスト)。型は 逃げ切り／先行押し切り／差し／追込。"""
+    k = r.get('脚質') or {}
+    if not all(k.get(x) for x in ('逃げ', '先行', '差し', '追込')):
+        return '—', []
+    m = med[r['芝ダ']]
+    kinds = []
+    if k['逃げ'][0] >= m['逃げ'][0] + NIGE_WIN:
+        kinds.append('逃げ切り')
+    elif k['先行'][0] >= m['先行'][0] + SENKO_WIN:
+        kinds.append('先行押し切り')
+    if k['差し'][1] + k['追込'][1] >= m['差し'][1] + m['追込'][1] + SASHI_REN:
+        kinds.append('差し・追込')
+    rates = '・'.join(f"{x[0]}{k[x][0]:g}" for x in ('逃げ', '先行', '差し', '追込'))
+    rates += '<br>連対 ' + '・'.join(f"{x[0]}{k[x][1]:g}" for x in ('逃げ', '先行', '差し', '追込'))
+    if not kinds:
+        label = '標準'
+    elif n >= MIN_N:
+        label = '／'.join(kinds) + '【数】'
+    else:
+        label = '／'.join(kinds) + f'（{n}頭で参考）'
+        kinds = []
+    return f'{label}<br>勝率 {rates}', kinds
+
+
 def build():
     rows, _tracks = load()
     med = {s: statistics.median([v for v in (front_back(r) for r in rows if r['芝ダ'] == s) if v])
            for s in ('芝', 'ダート')}
+    kmed = {s: {x: [statistics.median([r['脚質'][x][i] for r in rows if r['芝ダ'] == s and (r.get('脚質') or {}).get(x)])
+                    for i in range(3)] for x in ('逃げ', '先行', '差し', '追込')} for s in ('芝', 'ダート')}
     rows.sort(key=lambda r: (TRACK_ORDER.index(r['場']), r['芝ダ'] != '芝', r['距離']))
     out = [f"前後比の中央値：芝 {med['芝']:.2f}・ダート {med['ダート']:.2f}"
            f"（中央値の {FRONT} 倍以上を「前寄り」、{BACK} 倍以下を「差し寄り」。{MIN_N}頭未満は【数】を付けない）", '',
-           '| コース | 1角まで | 前後比（集計） | 枠（集計・人気補正なし） | 重視する資質（根拠） | 注記 |',
-           '|---|---|---|---|---|---|']
+           '勝ちパターンの基準（脚質別の中央値、勝率／連対率%）：'
+           + '　'.join(f"{s}：" + '・'.join(f"{x}{kmed[s][x][0]:g}/{kmed[s][x][1]:g}" for x in ('逃げ', '先行', '差し', '追込'))
+                      for s in ('芝', 'ダート'))
+           + f'。逃げの勝率が+{NIGE_WIN}以上で「逃げ切り」、先行の勝率が+{SENKO_WIN}以上で「先行押し切り」、'
+             f'差しと追込の連対率の和が+{SASHI_REN}以上で「差し・追込」。', '',
+           '| コース | 1角まで | 勝ちパターン（集計） | 前後比（集計） | 枠（集計・人気補正なし） | 重視する資質（根拠。④⑤は補助） | 注記 |',
+           '|---|---|---|---|---|---|---|']
     for r in rows:
         k = key(r)
         fb, wk = front_back(r), waku(r)
@@ -216,6 +270,15 @@ def build():
                         shitsu[hit[0]] = shitsu[hit[0]].replace('【', '【数・', 1) + f'／前後比 {label}'
                     else:
                         shitsu.append(f'差し（瞬発力か持続力）【数】前後比 {label}')
+        pat_s, kinds = pattern(r, kmed, n)
+        hojo = list(HOJO.get(k, []))
+        names = {x.split('【')[0] for x in shitsu}
+        if any(x in kinds for x in ('逃げ切り', '先行押し切り')) and '先行力' not in names:
+            hojo.append(f"先行力【数】勝ちパターン {'／'.join(kinds)}")
+        if '差し・追込' in kinds and not names & {'瞬発力', '持続力'}:
+            hojo.append(f"瞬発力【数】勝ちパターン {'／'.join(kinds)}")
+        hojo = shitsu[3:] + hojo
+        shitsu = shitsu[:3] + [f'{"④⑤"[i]}補 {h}' for i, h in enumerate(hojo[:MAX_SHITSU - 3])]
         if k in WAKU_ADOPTED:
             wk_s = '→ `枠順の有利不利.md` の採用表を使う'
         elif wk and abs(wk[2]) >= WAKU_Z and n >= MIN_N:
@@ -229,8 +292,8 @@ def build():
         if r.get('内外') in ('内', '外'):
             name += f"（{r['内外']}）"
         first = f"{r['1角まで_m']}m" if r.get('1角まで_m') else '—'
-        out.append(f"| {name} | {first} | {fb_s} | {wk_s} | {'<br>'.join(shitsu) or '—'} | {NOTES.get(k, '')} |")
-    missing = sorted(set(SHITSU) - {key(r) for r in rows})
+        out.append(f"| {name} | {first} | {pat_s} | {fb_s} | {wk_s} | {'<br>'.join(shitsu) or '—'} | {NOTES.get(k, '')} |")
+    missing = sorted((set(SHITSU) | set(HOJO)) - {key(r) for r in rows})
     if missing:
         raise SystemExit(f'SHITSU にあって raw に無いコース: {missing}')
     return '\n'.join(out)
