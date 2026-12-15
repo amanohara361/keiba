@@ -1,0 +1,232 @@
+{
+  "race_id": "202609050411",
+  "finishing_order": [
+    {
+      "rank": 1,
+      "umaban": 1,
+      "name": "ジーティーマイカ",
+      "ninki": 1,
+      "odds": 2.7
+    },
+    {
+      "rank": 2,
+      "umaban": 5,
+      "name": "シルバーウィル",
+      "ninki": 6,
+      "odds": 17.0
+    },
+    {
+      "rank": 3,
+      "umaban": 9,
+      "name": "プルヴィナル",
+      "ninki": 2,
+      "odds": 3.2
+    },
+    {
+      "rank": 4,
+      "umaban": 7,
+      "name": "ルークウォーム",
+      "ninki": 3,
+      "odds": 7.9
+    },
+    {
+      "rank": 5,
+      "umaban": 2,
+      "name": "ラプチュラス",
+      "ninki": 15,
+      "odds": 149.0
+    },
+    {
+      "rank": 6,
+      "umaban": 8,
+      "name": "イモージェン",
+      "ninki": 12,
+      "odds": 69.7
+    },
+    {
+      "rank": 7,
+      "umaban": 6,
+      "name": "レイクイーン",
+      "ninki": 10,
+      "odds": 57.1
+    },
+    {
+      "rank": 8,
+      "umaban": 10,
+      "name": "タプティ",
+      "ninki": 18,
+      "odds": 284.4
+    },
+    {
+      "rank": 9,
+      "umaban": 4,
+      "name": "タンタフェリチア",
+      "ninki": 14,
+      "odds": 113.7
+    },
+    {
+      "rank": 10,
+      "umaban": 12,
+      "name": "リサナウト",
+      "ninki": 5,
+      "odds": 10.8
+    },
+    {
+      "rank": 11,
+      "umaban": 13,
+      "name": "フェリチタ",
+      "ninki": 8,
+      "odds": 26.4
+    },
+    {
+      "rank": 12,
+      "umaban": 11,
+      "name": "サルーミアモール",
+      "ninki": 17,
+      "odds": 239.6
+    },
+    {
+      "rank": 13,
+      "umaban": 3,
+      "name": "ローズサルーテ",
+      "ninki": 7,
+      "odds": 21.6
+    },
+    {
+      "rank": 14,
+      "umaban": 17,
+      "name": "シティオブドリーム",
+      "ninki": 4,
+      "odds": 9.3
+    },
+    {
+      "rank": 15,
+      "umaban": 16,
+      "name": "ビップヴィーナス",
+      "ninki": 11,
+      "odds": 63.4
+    },
+    {
+      "rank": 16,
+      "umaban": 14,
+      "name": "コスモハナミズキ",
+      "ninki": 16,
+      "odds": 151.5
+    },
+    {
+      "rank": 17,
+      "umaban": 18,
+      "name": "ワンダフルワールド",
+      "ninki": 13,
+      "odds": 72.7
+    },
+    {
+      "rank": 18,
+      "umaban": 15,
+      "name": "ラムラベイ",
+      "ninki": 9,
+      "odds": 44.3
+    }
+  ],
+  "non_finishers": [],
+  "payouts": {
+    "単勝": [
+      {
+        "combination": [
+          1
+        ],
+        "yen": 270
+      }
+    ],
+    "複勝": [
+      {
+        "combination": [
+          1
+        ],
+        "yen": 140
+      },
+      {
+        "combination": [
+          5
+        ],
+        "yen": 330
+      },
+      {
+        "combination": [
+          9
+        ],
+        "yen": 130
+      }
+    ],
+    "枠連": [
+      {
+        "combination": [
+          1,
+          3
+        ],
+        "yen": 1690
+      }
+    ],
+    "馬連": [
+      {
+        "combination": [
+          1,
+          5
+        ],
+        "yen": 2170
+      }
+    ],
+    "ワイド": [
+      {
+        "combination": [
+          1,
+          5
+        ],
+        "yen": 1020
+      },
+      {
+        "combination": [
+          1,
+          9
+        ],
+        "yen": 260
+      },
+      {
+        "combination": [
+          5,
+          9
+        ],
+        "yen": 900
+      }
+    ],
+    "馬単": [
+      {
+        "combination": [
+          1,
+          5
+        ],
+        "yen": 3230
+      }
+    ],
+    "3連複": [
+      {
+        "combination": [
+          1,
+          5,
+          9
+        ],
+        "yen": 2480
+      }
+    ],
+    "3連単": [
+      {
+        "combination": [
+          1,
+          5,
+          9
+        ],
+        "yen": 12890
+      }
+    ]
+  }
+}
