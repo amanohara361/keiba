@@ -5,7 +5,7 @@
       "due": "2026-12-08",
       "what": "思考の深さ（中央の印付け xhigh）の観察期間の判定：max に戻す／xhigh のまま／high に下げる",
       "source": "CLAUDE.md モデル選択指針・決定ログ「max を打ち切り xhigh へ」",
-      "done": "2026-12-15 xhigh で継続（ユーザー決定）。決定ログ 2026-12-15・CLAUDE.md"
+      "done": "2026-12-15 xhigh で継続（ユーザー決定）。決定ログ 2026-12-15（CLAUDE.md は Duet の整理で「xhigh・max は使わない」になった）"
     },
     {
       "due": "2026-12-15",
