@@ -52,6 +52,7 @@ from datetime import date
 import bets
 import nar
 import reason_check
+import mark_order
 import pace_check
 import unmarked_check
 from bets import Bet, BetSheet, BetsError, RaceBets
@@ -402,6 +403,12 @@ def show(day):
     print(f'\n{day} / 作成元 {sheet.source} / 作成 {sheet.generated_at or "不明"}')
     problems = 0
     pace_problems = 0
+    order_problems = 0
+    try:
+        import bet_rebuild
+        reference = bet_rebuild.load_reference_odds(day)
+    except Exception:   # 市場が読めなくても点検は書いた勝率どうしで続ける
+        reference = {}
     for race in sheet.races:
         marks = ' '.join(f"{m['mark']}{m['umaban']}" for m in race.marks)
         print(f'\n  【{race.name}】{race.venue or ""}{race.race_no or ""}R '
@@ -448,6 +455,16 @@ def show(day):
             problems += 1
             pace_problems += 1
 
+        # 印の順と勝率の順（2026-12-15 ユーザー決定）。problems に数える（push の前に直す）。
+        ref = reference.get(str(race.race_id)) if (race.org or 'jra') == 'jra' else None
+        order = mark_order.check_race(race, day, mark_order.market_from_odds(
+            ref['win_odds']) if ref else None)
+        for level, text in order:
+            print(f"    {'✓' if level == mark_order.OK else '⚠'} 印と勝率: {text}")
+        if mark_order.has_problem(order):
+            problems += 1
+            order_problems += 1
+
         # 勝率を動かした理由の区分の欠け（2026-11-11）。同じく知らせるだけ。
         for num, text in reason_check.check_race(race):
             print(f'    ⚠ 勝率理由{num}: {text}' if num else f'    ⚠ 勝率理由: {text}')
@@ -456,13 +473,16 @@ def show(day):
             print(f'    （非推奨）subjective_hit_rate {race.subjective_hit_rate:.0%}'
                   ' … 2026-08-26に廃止。直前検算は読みません')
 
-    missing_wp = problems - pace_problems
+    missing_wp = problems - pace_problems - order_problems
     if missing_wp > 0:
         print(f'\n  ⚠ win_probabilities の無いレースがあります（上の ⚠）。')
         print('  このまま push すると、その分の買い目は出ません。')
     if pace_problems:
         print(f'\n  ⚠ {pace_problems}件のレースで展開の分岐（pace_scenarios）が足りません。')
         print('  本線・速い・遅いの3つと、それぞれで浮く馬を印か partners に入れてから push してください。')
+    if order_problems:
+        print(f'\n  ⚠ {order_problems}件のレースで印の順と勝率の順が逆です。')
+        print('  ◎は勝率がいちばん高い馬、印は◎≥○≥▲≥△の順にしてから push してください（docs/決定ログ.md 2026-12-15）。')
     return problems
 
 
