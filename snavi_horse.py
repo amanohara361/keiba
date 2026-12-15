@@ -274,6 +274,59 @@ def parse_runs(page, limit=20):
     return runs
 
 
+def parse_pedigree(page):
+    """血統表から父・母・母父を読む（form.parse_pedigree と同じキー）。
+
+    2代目は「父の父・父の母・母の父・母の母」の順に並ぶので、母父は2代目の3つめ。
+    """
+    def cells(gen):
+        return [_text(c) for c in re.findall(
+            rf'class="hr-horsePedigree__{gen} hr-horsePedigree__{gen}--(?:sire|dam)"[^>]*>(.*?)</div>',
+            page, re.S)]
+    first, second = cells('gen1st'), cells('genSecond')
+    return {
+        'sire': first[0] if len(first) > 0 else None,
+        'dam': first[1] if len(first) > 1 else None,
+        'broodmare_sire': second[2] if len(second) > 2 else None,
+    }
+
+
+# 馬場状態の略記を、form.parse_going_record の正式名に戻す。
+GOING_FULL = {'良': '良', '稍': '稍重', '重': '重', '不': '不良'}
+
+
+def going_record(runs):
+    """近走から馬場状態別の着別度数を作る（form.parse_going_record と同じ形）。
+
+    スポーツナビの表には馬場状態の列が無く、data_jra で補えた JRA のレースだけが数に入る。
+    呼ぶ側は going_record_partial で「一部だけ」と分かるようにする。
+    """
+    record = {}
+    for run in runs:
+        going = GOING_FULL.get(run.get('going'))
+        if not going or not isinstance(run.get('rank'), int):
+            continue
+        counts = record.setdefault(going, [0, 0, 0, 0])
+        counts[min(run['rank'], 4) - 1] += 1
+    return record
+
+
+def card_fallback(horse_id, day, index, opener=None, limit=5):
+    """中央のカードの1頭分（近走・馬場別・血統）を、netkeiba の代わりにスポーツナビから組む。
+
+    horse_id は出馬表から分かっているので、特定の手間は無い。対象日以降の走りは落とす。
+    """
+    page = _fetch(HORSE_URL.format(horse_id=horse_id), opener=opener)
+    before = day.strftime('%Y%m%d')
+    runs = enrich([r for r in parse_runs(page, limit=999)
+                   if r.get('date', '').replace('/', '') < before], index)
+    return {
+        'recent': runs[:limit],
+        'going_record': going_record(runs),
+        'pedigree': parse_pedigree(page),
+    }
+
+
 def enrich(runs, index):
     """JRA のレースに data_jra の馬場状態・正式なレース名・前後半3Fを足す。"""
     for run in runs:

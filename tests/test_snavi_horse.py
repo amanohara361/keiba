@@ -316,3 +316,108 @@ def test_どれも取れなければ_error_と理由を残す():
     assert entry['jra_lookup'] == 'error'
     assert 'netkeiba: 403' in entry['jra_lookup_error']
     assert len(tries) == 1        # 手元に手がかりが無いのは取り直さない
+
+
+# ----------------------------------------------------------------------
+# 中央のカードの予備（2026-12-16〜）
+# ----------------------------------------------------------------------
+
+PED_PAGE = HORSE_PAGE.replace('''    <div class="hr-horsePedigree__gen1st hr-horsePedigree__gen1st--sire">
+      ホットロッドチャーリー
+    </div>
+</div></div>''', '''    <div class="hr-horsePedigree__gen1st hr-horsePedigree__gen1st--sire">
+      ホットロッドチャーリー
+    </div>
+    <div class="hr-horsePedigree__gen1st hr-horsePedigree__gen1st--dam">
+      <a href="/keiba/directory/horse/2012104168/">オメガハートソング</a>
+    </div>
+  </div>
+  <div class="hr-horsePedigree__genSecond">
+    <div class="hr-horsePedigree__genSecond hr-horsePedigree__genSecond--sire">Oxbow</div>
+    <div class="hr-horsePedigree__genSecond hr-horsePedigree__genSecond--dam">Indian Miss</div>
+    <div class="hr-horsePedigree__genSecond hr-horsePedigree__genSecond--sire">
+      <a href="/keiba/directory/horse/2000101517/">ゼンノロブロイ</a>
+    </div>
+    <div class="hr-horsePedigree__genSecond hr-horsePedigree__genSecond--dam">オメガアイランド</div>
+</div></div>''')
+
+
+def test_血統表から父_母_母父を読む():
+    assert snavi_horse.parse_pedigree(PED_PAGE) == {
+        'sire': 'ホットロッドチャーリー', 'dam': 'オメガハートソング', 'broodmare_sire': 'ゼンノロブロイ'}
+
+
+def test_カードの予備は対象日より前の走りだけで組み_馬場別は分かる分だけ数える(dirs):
+    opener = FakeOpener({'horse/2024106106/': PED_PAGE})
+    got = snavi_horse.card_fallback('2024106106', date(2026, 11, 29), _index(dirs, date(2026, 12, 16)),
+                                    opener=opener)
+    # 11-29 当日の走りは入れない（当日のカードに当日の結果が混ざらないように）。
+    assert [r['date'] for r in got['recent']] == ['2026/06/06']
+    assert got['going_record'] == {}            # 6/6 は data_jra に無く、馬場が分からない
+    assert got['pedigree']['broodmare_sire'] == 'ゼンノロブロイ'
+
+    got = snavi_horse.card_fallback('2024106106', date(2026, 12, 16), _index(dirs), opener=opener)
+    assert got['going_record'] == {'良': [0, 0, 0, 1]}   # 11-29 カトレアS 4着（良）
+
+
+def test_netkeibaが続けて落ちたら_その回は叩かず予備で埋める(monkeypatch):
+    import card
+    import form as form_module
+
+    entries = {n: {'horse_id': f'20241000{n:02d}', 'name': f'馬{n}'} for n in range(1, 6)}
+    monkeypatch.setattr(form_module, 'fetch_entries', lambda race_id, opener=None: entries)
+    netkeiba_calls = []
+
+    def blocked(url, opener=None):
+        netkeiba_calls.append(url)
+        raise form_module.FormError('HTTP Error 403: Forbidden')
+    monkeypatch.setattr(form_module, '_fetch', blocked)
+    monkeypatch.setattr(card, 'attach_equipment_and_training', lambda *a, **k: {})
+    used = []
+
+    def fallback(horse_id):
+        used.append(horse_id)
+        return {'recent': [{'date': '2026/11/29', 'rank': 1}], 'going_record': {},
+                'pedigree': {'sire': 'X'}}
+
+    out = card.build_entries('202606050811', sleep=lambda s: None, fallback=fallback)
+    assert len(netkeiba_calls) == card.NetkeibaBreaker.LIMIT    # 4頭目からは netkeiba に行かない
+    assert len(used) == 5
+    assert all(e['error'] is None and e['source'] == 'sportsnavi' for e in out)
+    assert all(e['going_record_partial'] for e in out)
+    assert '403' in out[0]['netkeiba_error']
+
+
+def test_予備も取れなければ従来どおり_errorを残す(monkeypatch):
+    import card
+    import form as form_module
+
+    monkeypatch.setattr(form_module, 'fetch_entries',
+                        lambda race_id, opener=None: {1: {'horse_id': '2024100001', 'name': '馬1'}})
+    monkeypatch.setattr(form_module, '_fetch',
+                        lambda url, opener=None: (_ for _ in ()).throw(form_module.FormError('403')))
+    monkeypatch.setattr(card, 'attach_equipment_and_training', lambda *a, **k: {})
+
+    def broken(horse_id):
+        raise form_module.FormError('スポーツナビにも届かない')
+
+    out = card.build_entries('202606050811', sleep=lambda s: None, fallback=broken)
+    assert out[0]['error'] == '403' and out[0]['recent'] == []
+    assert 'source' not in out[0]
+
+
+def test_予備で0走なら_取れたことにしない(monkeypatch):
+    """スポーツナビは地方の走りを載せない。地方からの転入馬が新馬に見えてしまう（12-13 ベストグリーン）。"""
+    import card
+    import form as form_module
+
+    monkeypatch.setattr(form_module, 'fetch_entries',
+                        lambda race_id, opener=None: {1: {'horse_id': '2024100001', 'name': '馬1'}})
+    monkeypatch.setattr(form_module, '_fetch',
+                        lambda url, opener=None: (_ for _ in ()).throw(form_module.FormError('403')))
+    monkeypatch.setattr(card, 'attach_equipment_and_training', lambda *a, **k: {})
+    out = card.build_entries('202606050811', sleep=lambda s: None,
+                             fallback=lambda horse_id: {'recent': [], 'going_record': {},
+                                                        'pedigree': {'sire': 'X'}})
+    assert out[0]['error'] and '要確認' in out[0]['error']
+    assert out[0]['pedigree'] == {'sire': 'X'}     # 血統は残す
