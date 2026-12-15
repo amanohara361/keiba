@@ -231,3 +231,96 @@ def render_lines(analysis):
         lines.append(_row('市場より下げた馬', block['down']))
         lines.append('')
     return lines
+
+
+# ----------------------------------------------------------------------
+# 事前登録：コース適性の係数1つ（2026-12-15、docs/決定ログ.md「コース特性表を採点に組み込む」）
+# ----------------------------------------------------------------------
+#
+# 中央で COURSE_SINCE 以降に win_probabilities を書いたレースが COURSE_TARGET_RACES に届いたら、
+# 確定単勝の市場勝率を土台（オフセット）にした条件付きロジットで、
+#   P(勝ち) ∝ 市場勝率 × exp(β × x)、x = その馬の「コース適性」の Σ 向き×強さ（行が無ければ 0）
+# の β を1つだけ推定する。判定は β>0・95%区間が0を含まない・前半と後半で β の符号がそろう、の3つ。
+# 判定の条件は後から動かさない（docs/追跡台帳.md「判定のルール」）。
+
+COURSE_CATEGORY = 'コース適性'
+COURSE_SINCE = date(2026, 12, 19)   # 朝の予想で書き始める日（運用に入れる週の土曜）
+COURSE_TARGET_RACES = 300
+
+
+def course_rows(dated_races, category=COURSE_CATEGORY, org='jra', since=COURSE_SINCE):
+    """[(日付, [(log 市場勝率, x, 勝ったか)])]。勝ち馬が1頭に決まらないレースは除く。"""
+    out = []
+    for day, race, result in dated_races:
+        if race.org != org or day < since or not race.win_probabilities:
+            continue
+        odds, ranks = final_odds_and_ranks(result)
+        if odds is None:
+            continue
+        inv = {n: 1.0 / o for n, o in odds.items() if o > 0}
+        total = sum(inv.values())
+        winners = [n for n, r in ranks.items() if r == 1 and n in inv]
+        if total <= 0 or len(winners) != 1:
+            continue
+        scores = net_scores(race, categories={category})
+        horses = [(math.log(inv[n] / total), scores.get(n, {}).get(category, 0), n == winners[0])
+                  for n in sorted(inv)]
+        out.append((day, horses))
+    return out
+
+
+def fit_one_coef(rows, iterations=50):
+    """オフセット付き条件付きロジットの係数1つ。戻り値 (β, 標準誤差) 。x が全部0なら (0.0, None)。"""
+    beta = 0.0
+    info = 0.0
+    for _ in range(iterations):
+        grad = info = 0.0
+        for _day, horses in rows:
+            s = [lp + beta * x for lp, x, _w in horses]
+            m = max(s)
+            e = [math.exp(v - m) for v in s]
+            tot = sum(e)
+            p = [v / tot for v in e]
+            mu = sum(pi * x for pi, (_lp, x, _w) in zip(p, horses))
+            var = sum(pi * (x - mu) ** 2 for pi, (_lp, x, _w) in zip(p, horses))
+            grad += next(x for _lp, x, w in horses if w) - mu
+            info += var
+        if info <= 0:
+            return 0.0, None
+        step = grad / info
+        beta += step
+        if abs(step) < 1e-9:
+            break
+    return beta, 1.0 / math.sqrt(info)
+
+
+def course_fit(dated_races, target=COURSE_TARGET_RACES):
+    """事前登録した判定。届く前は {'races': n, 'target': target, 'ready': False}。"""
+    rows = course_rows(dated_races)
+    out = {'races': len(rows), 'target': target, 'ready': len(rows) >= target,
+           'horses_with_x': sum(1 for _d, hs in rows for _lp, x, _w in hs if x)}
+    if not out['ready']:
+        return out
+    rows = sorted(rows, key=lambda r: r[0])[:target]
+    beta, se = fit_one_coef(rows)
+    half = len(rows) // 2
+    b1, _ = fit_one_coef(rows[:half])
+    b2, _ = fit_one_coef(rows[half:])
+    lo, hi = (beta - 1.96 * se, beta + 1.96 * se) if se else (None, None)
+    passed = bool(se) and beta > 0 and lo > 0 and b1 > 0 and b2 > 0
+    return {**out, 'beta': beta, 'se': se, 'ci': (lo, hi), 'halves': (b1, b2), 'passed': passed}
+
+
+def course_fit_lines(fit):
+    """週次レビューに載せる行。"""
+    head = (f'中央・{COURSE_SINCE.isoformat()}〜。`{COURSE_CATEGORY}` の材料（Σ 向き×強さ）が、確定単勝の市場勝率に'
+            f'上積みしているかを係数1つで見る。{COURSE_TARGET_RACES}R で1回だけ判定する（決定ログ 2026-12-15）。')
+    if not fit['ready']:
+        return [head, '', f"- 対象 {fit['races']}R / {fit['target']}R（材料を書いた馬 {fit['horses_with_x']}頭）。判定前。", '']
+    lo, hi = fit['ci']
+    b1, b2 = fit['halves']
+    verdict = '効く材料と認める（勝率への反映を会話で決める）' if fit['passed'] else '認めない（勝率の核にしない。記録は続けてよい）'
+    ci = f'{lo:+.3f}〜{hi:+.3f}' if lo is not None else '—'
+    return [head, '',
+            f"- β = {fit['beta']:+.3f}（95%区間 {ci}）、前半 {b1:+.3f}・後半 {b2:+.3f}。対象 {fit['target']}R。",
+            f'- 判定：{verdict}', '']

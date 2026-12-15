@@ -342,7 +342,8 @@ def _parse_unmarked(raw, context):
     return out
 
 
-WIN_REASON_CATEGORIES = ('馬場', '展開', '条件', '相手', '騎手陣営', '状態', '不利', 'その他')
+# コース適性 は 2026-12-15〜（docs/コース特性.md の「重視する資質」と馬の実績が合う／合わない材料。枠は含めない）。
+WIN_REASON_CATEGORIES = ('馬場', '展開', '条件', 'コース適性', '相手', '騎手陣営', '状態', '不利', 'その他')
 
 # 向き（direction）と強さ（strength）は 2026-12-14〜（docs/決定ログ.md「材料に向きと強さを足す」）。
 # 任意欄：書いていない古いファイルもそのまま読める。欠けは make_bets.py --show が知らせる（reason_check.py）。

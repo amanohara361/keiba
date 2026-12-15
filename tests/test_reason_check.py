@@ -125,3 +125,83 @@ def test_区分の無い馬は区分なしに入り_地方は別に数える():
 def test_確定オッズの無いレースは数えない():
     r = race({1: 0.5}, [{'umaban': 1, 'category': '馬場', 'reason': 'a'}])
     assert rc.analyze([(DAY, r, {'finishing_order': [{'rank': 1, 'umaban': 1}]})])['by_org'] == {}
+
+
+# ----------------------------------------------------------------------
+# コース適性の事前登録（係数1つ、2026-12-15）
+# ----------------------------------------------------------------------
+
+import math  # noqa: E402
+import random  # noqa: E402
+
+CDAY = date(2026, 12, 19)
+
+
+def test_コース適性は区分として通る():
+    r = race({1: 0.3}, win_reasons=[{'umaban': 1, 'category': 'コース適性', 'direction': '+',
+                                     'strength': 2, 'reason': '中山芝2000：急坂の皐月賞3着'}])
+    assert rc.net_scores(r, categories={'コース適性'}) == {1: {'コース適性': 2}}
+
+
+def test_コース適性の行は中央と開始日以降だけ():
+    wr = [{'umaban': 2, 'category': 'コース適性', 'direction': '+', 'strength': 2, 'reason': 'x'}]
+    res = result([(1, 1, 2.0), (2, 2, 4.0), (3, 3, 8.0)])
+    recs = [(CDAY, race({2: 0.3}, wr), res),
+            (date(2026, 12, 13), race({2: 0.3}, wr), res),
+            (CDAY, race({2: 0.3}, wr, org='nar'), res)]
+    rows = rc.course_rows(recs)
+    assert len(rows) == 1
+    day, horses = rows[0]
+    assert day == CDAY
+    assert [x for _lp, x, _w in horses] == [0, 2, 0]
+    assert [w for _lp, _x, w in horses] == [True, False, False]
+    assert abs(sum(math.exp(lp) for lp, _x, _w in horses) - 1) < 1e-9
+
+
+def test_係数1つの推定は真の値の近くに戻る():
+    rng = random.Random(0)
+    rows = []
+    for _ in range(3000):
+        lp = [math.log(p) for p in (0.4, 0.3, 0.2, 0.1)]
+        xs = [rng.choice((-1, 0, 0, 1, 2)) for _ in lp]
+        w = [math.exp(a + 0.4 * x) for a, x in zip(lp, xs)]
+        u, acc, win = rng.random() * sum(w), 0.0, 0
+        for i, v in enumerate(w):
+            acc += v
+            if u <= acc:
+                win = i
+                break
+        rows.append((CDAY, [(a, x, i == win) for i, (a, x) in enumerate(zip(lp, xs))]))
+    beta, se = rc.fit_one_coef(rows)
+    assert abs(beta - 0.4) < 3 * se
+    assert se < 0.1
+
+
+def test_材料が無ければ係数は0で区間なし():
+    rows = [(CDAY, [(math.log(0.5), 0, True), (math.log(0.5), 0, False)])]
+    assert rc.fit_one_coef(rows) == (0.0, None)
+
+
+def test_300Rに届くまでは判定しない():
+    res = result([(1, 1, 2.0), (2, 2, 4.0)])
+    recs = [(CDAY, race({1: 0.5}, [{'umaban': 1, 'category': 'コース適性', 'direction': '+',
+                                    'strength': 1, 'reason': 'x'}]), res)] * 5
+    fit = rc.course_fit(recs)
+    assert fit == {'races': 5, 'target': 300, 'ready': False, 'horses_with_x': 5}
+    assert '判定前' in '\n'.join(rc.course_fit_lines(fit))
+
+
+def test_届いたら判定の行が出る():
+    rng = random.Random(1)
+    recs = []
+    for i in range(300):
+        xs = {1: rng.choice((0, 1, 2)), 2: 0, 3: rng.choice((-1, 0))}
+        wr = [{'umaban': n, 'category': 'コース適性', 'direction': '+' if x > 0 else '-',
+               'strength': abs(x), 'reason': 'x'} for n, x in xs.items() if x]
+        winner = 1 if rng.random() < 0.5 else rng.choice((2, 3))
+        rows = [(n, 1 if n == winner else 2 + (n != 1), o) for n, o in ((1, 3.0), (2, 3.0), (3, 3.0))]
+        recs.append((CDAY, race({1: 0.4}, wr or None), result(rows)))
+    fit = rc.course_fit(recs)
+    assert fit['ready'] and fit['races'] == 300
+    text = '\n'.join(rc.course_fit_lines(fit))
+    assert 'β =' in text and '判定：' in text
