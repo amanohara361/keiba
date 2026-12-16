@@ -156,7 +156,8 @@ card.py          中央の出馬表データ収集と1次スクリーニング�
 nar.py           地方の公式CSV（keiba.go.jp）の取得・解析・オッズ・確定結果
 nar_card.py      地方の当日カード作成（重賞・準重賞）と検算を回すかの判定
 snavi_horse.py   交流重賞の中央馬の近走をスポーツナビから取る（馬の特定は中央のカード・data_jra で行う）
-snavi_card.py    中央のレース一覧・出馬表のスポーツナビの予備（netkeiba が弾かれたときだけ card.py が使う）
+jra_card.py      中央のカードの1番目の取り先：JRA公式の出馬表・馬のページ（レース一覧・競走条件・出馬表・近走・血統）
+snavi_card.py    中央のレース一覧・出馬表の2番目の取り先（スポーツナビ。JRA公式で読めなかったときに card.py が使う）
 bets.py          買い目データの契約（スキーマ）と読み書き。org で主催者を持つ
 odds.py          中央の実オッズ取得（netkeiba API・action=update）
 bet_builder.py   印・中穴候補・実オッズから買い目と勝負度を組み立てる（第13章F案）
