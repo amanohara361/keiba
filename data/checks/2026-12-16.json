@@ -1883,5 +1883,35 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-17T05:01:11.179103+09:00",
+    "races": [
+      {
+        "race_id": "202612164511",
+        "name": "第７７回 全日本２歳優駿【国際交流】JpnＩオープン",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第７７回 全日本２歳優駿【国際交流】JpnＩオープン: 既に発走しています（発走 20:10 / 現在 05:01）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      }
+    ]
   }
 ]
