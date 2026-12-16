@@ -205,3 +205,22 @@ def test_前走の相手の戦績も続けて落ちれば叩くのをやめる(m
     card.attach_prev_opponents(entries, past, sleep=lambda s: None, day=date(2026, 12, 13),
                                breaker=breaker)
     assert breaker.tripped and len(calls) == card.NetkeibaBreaker.LIMIT
+
+
+def test_単勝の概況はJRA公式が先_無ければnetkeiba(monkeypatch):
+    import jra_official
+    import odds as odds_module
+    with open(os.path.join(FIX, 'jra_odds_tanpuku_202605050311.html'), encoding='shift_jis', errors='replace') as f:
+        parsed = jra_official.parse_win(f.read())
+    netkeiba = []
+    monkeypatch.setattr(odds_module, 'fetch', lambda *a, **k: netkeiba.append(a) or {
+        'status': 'yoso', 'official_datetime': None, 'odds': {'01': ['2.0', '', '1'], '02': ['5.0', '', '2']}})
+    view = card.odds_view('202605050311', official=lambda rid: parsed)
+    assert view['status'] == 'jra_official' and netkeiba == []
+    best = min(h['win'] for h in parsed['horses'].values() if h['win'] is not None)
+    assert view['favourite'] == best and view['ninki'][min(view['win_odds'], key=view['win_odds'].get)] == 1
+
+    def not_on_sale(rid):
+        raise jra_official.JraError('オッズのメニューにこのレースがありません（発売前）')
+    view = card.odds_view('202605050311', official=not_on_sale)
+    assert view['status'] == 'yoso' and len(netkeiba) == 1

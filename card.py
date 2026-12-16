@@ -266,14 +266,36 @@ def screen(race, odds_view=None):
     return {'excluded': None, 'score': score, 'reasons': reasons, 'race_class': klass}
 
 
-def odds_view(race_id, opener=None):
-    """単勝オッズの概況。1次スクリーニングが見るのはここまで。"""
+def odds_view(race_id, opener=None, official=None):
+    """単勝オッズの概況。1次スクリーニングが見るのはここまで。
+
+    official は JRA 公式の単勝（`official(race_id)` が jra_official.parse_win の形を返す。実運用では
+    main() が jra_official.fetch_win_once を渡す。2026-12-16〜）。JRA は土曜のレースを金曜の夜から、
+    日曜のレースを土曜の夜から前日発売していて、前夜のカードの時刻には発売中のオッズが出ている
+    （12-11 21:26 の netkeiba は30レースとも middle だった）。まだ発売していないレースは JRA 公式の
+    オッズのページに無いので、netkeiba（予想オッズ）に回る。既定は None（netkeiba だけ）。
+    """
     import odds as odds_module
-    try:
-        table = odds_module.fetch(race_id, '単勝', opener=opener)
-    except Exception as exc:
-        logger.warning('%s の単勝オッズを取得できませんでした: %s', race_id, exc)
-        return None
+    table = None
+    if official:
+        try:
+            parsed = official(race_id)
+            table = {'status': 'jra_official',
+                     'official_datetime': (f"{bets.now_jst().date().isoformat()} "
+                                           f"{parsed['updated'].replace('時', ':').replace('分', '')}"
+                                           if parsed.get('updated') else None),
+                     'odds': odds_module.tables_from_jra_official(parsed)['単勝']}
+            if not odds_module.win_odds_table(table['odds']):
+                table = None
+        except Exception as exc:
+            logger.info('%s の単勝を JRA公式で読めませんでした（%s）。netkeiba で読みます', race_id, exc)
+            table = None
+    if table is None:
+        try:
+            table = odds_module.fetch(race_id, '単勝', opener=opener)
+        except Exception as exc:
+            logger.warning('%s の単勝オッズを取得できませんでした: %s', race_id, exc)
+            return None
 
     # 取消馬の除外と人気の取り出しは odds.py が既に持っている。
     win = odds_module.win_odds_table(table.get('odds') or {})
@@ -835,13 +857,15 @@ def pace_candidates(race, top=PACE_TOP):
 
 def build_card(day, limit=DEFAULT_CANDIDATES, opener=None, sleep=time.sleep,
                with_entries=True, fallback=None, list_fallback=None, entries_fallback=None,
-               list_first=None, conditions_first=None, entries_first=None, horse_first=None):
+               list_first=None, conditions_first=None, entries_first=None, horse_first=None,
+               odds_first=None):
     """fallback は build_entries と同じ（`fallback(horse_id, day)` の形で渡す。既定は None）。
 
     list_fallback・entries_fallback はレース一覧・出馬表の予備（snavi_card。既定は None）。
     *_first は netkeiba より先に試す取り先（2026-12-16〜。main() が JRA公式 → スポーツナビを渡す）。
       list_first・entries_first・horse_first は [(名前, fetch)]。horse_first の fetch は (horse_id, day)。
       conditions_first は fetch(race_id)。競走条件（牝馬限定・斤量の決め方・回り・内外）を返す。
+      odds_first は単勝の概況の取り先（odds_view の official）。
     """
     import conditions as conditions_module
     breaker = NetkeibaBreaker()
@@ -853,7 +877,7 @@ def build_card(day, limit=DEFAULT_CANDIDATES, opener=None, sleep=time.sleep,
         sleep(REQUEST_INTERVAL)
         view = None
         if not (race.get('surface') == '障' or '新馬' in (race.get('name') or '')):
-            view = odds_view(race['race_id'], opener=opener)
+            view = odds_view(race['race_id'], opener=opener, official=odds_first)
             # 競走条件（牝馬限定・ハンデ）は1次スクリーニングの加点に使うので、先に読む。
             # 予備経路（db.netkeiba.com）は候補に絞ってから当たる。
             sleep(REQUEST_INTERVAL)
@@ -1197,11 +1221,13 @@ def main(argv=None):
         # 取り先は JRA公式 → スポーツナビ → netkeiba（2026-12-16、ユーザー「公式から取れるならそっちが上」）。
         # netkeiba にしか無いもの（追い切り・前走の装備・前走の相手のその後）だけを netkeiba から読む。
         import jra_card
+        import jra_official
         import snavi_card
         card = build_card(day, limit=args.limit, with_entries=not args.no_entries,
                           list_first=[('jra', jra_card.fetch_race_list),
                                       ('sportsnavi', snavi_card.fetch_race_list)],
                           conditions_first=jra_card.fetch_conditions,
+                          odds_first=jra_official.fetch_win_once,
                           entries_first=[('jra', jra_card.fetch_entries),
                                          ('sportsnavi', snavi_card.fetch_entries)],
                           horse_first=[('jra', jra_card.card_horse),
