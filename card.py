@@ -145,12 +145,27 @@ def parse_race_list(page):
     return races
 
 
-def fetch_race_list(day, opener=None):
-    page = form_module._fetch(
-        RACE_LIST_URL.format(ymd=day.strftime('%Y%m%d')), opener=opener)
-    races = parse_race_list(page)
+def fetch_race_list(day, opener=None, fallback=None):
+    """その日の全レース。netkeiba で読めなければ fallback（スポーツナビ。2026-12-16〜）。
+
+    fallback は `fallback(day)` が card.parse_race_list と同じ形を返せばよい。既定は None
+    （テストが知らないうちに外へ出ていかないように。実運用では main() が渡す）。
+    """
+    try:
+        page = form_module._fetch(
+            RACE_LIST_URL.format(ymd=day.strftime('%Y%m%d')), opener=opener)
+        races = parse_race_list(page)
+        error = None if races else '開催が無い日かページ構造の変更'
+    except form_module.FormError as exc:
+        races, error = [], str(exc)
+    if not races and fallback:
+        logger.warning('%s のレース一覧を netkeiba で読めませんでした（%s）。スポーツナビで読みます', day, error)
+        try:
+            races = fallback(day)
+        except Exception as exc:
+            logger.warning('スポーツナビでもレース一覧を読めませんでした: %s', exc)
     if not races:
-        raise CardError(f'{day} のレース一覧を読めませんでした（開催が無い日かページ構造の変更）')
+        raise CardError(f'{day} のレース一覧を読めませんでした（{error}）')
     return races
 
 
@@ -304,7 +319,7 @@ class NetkeibaBreaker:
 
 
 def build_entries(race_id, opener=None, interval=HORSE_INTERVAL, sleep=time.sleep, day=None,
-                  fallback=None, breaker=None):
+                  fallback=None, breaker=None, entries_fallback=None):
     """出走各馬の事実を集める。評価はしない。
 
     fallback は netkeiba の成績・血統が取れなかった馬の予備（`fallback(horse_id)` が
@@ -312,7 +327,16 @@ def build_entries(race_id, opener=None, interval=HORSE_INTERVAL, sleep=time.slee
     既定は None（予備なし）で、テストが知らないうちに外へ出ていかないようにしている。
     """
     breaker = breaker or NetkeibaBreaker()
-    entries = form_module.fetch_entries(race_id, opener=opener)
+    try:
+        entries = form_module.fetch_entries(race_id, opener=opener)
+    except form_module.FormError as exc:
+        if not entries_fallback:
+            raise
+        # race.netkeiba の出馬表が読めなければ、スポーツナビの出馬表（2026-12-16〜）。
+        logger.warning('%s の出馬表を netkeiba で読めませんでした（%s）。スポーツナビで読みます', race_id, exc)
+        entries = entries_fallback(race_id)
+    if not entries and entries_fallback:
+        entries = entries_fallback(race_id)
     out = []
     for umaban in sorted(entries):
         entry = dict(entries[umaban])
@@ -749,12 +773,15 @@ def pace_candidates(race, top=PACE_TOP):
 
 
 def build_card(day, limit=DEFAULT_CANDIDATES, opener=None, sleep=time.sleep,
-               with_entries=True, fallback=None):
-    """fallback は build_entries と同じ（`fallback(horse_id, day)` の形で渡す。既定は None）。"""
+               with_entries=True, fallback=None, list_fallback=None, entries_fallback=None):
+    """fallback は build_entries と同じ（`fallback(horse_id, day)` の形で渡す。既定は None）。
+
+    list_fallback・entries_fallback はレース一覧・出馬表の予備（snavi_card。既定は None）。
+    """
     import conditions as conditions_module
     breaker = NetkeibaBreaker()
 
-    races = fetch_race_list(day, opener=opener)
+    races = fetch_race_list(day, opener=opener, fallback=list_fallback)
     logger.info('%s: %dレースを一覧しました', day, len(races))
 
     for race in races:
@@ -791,7 +818,10 @@ def build_card(day, limit=DEFAULT_CANDIDATES, opener=None, sleep=time.sleep,
         if with_entries:
             race['entries'] = build_entries(
                 race['race_id'], opener=opener, sleep=sleep, day=day, breaker=breaker,
-                fallback=(lambda horse_id: fallback(horse_id, day)) if fallback else None)
+                fallback=(lambda horse_id: fallback(horse_id, day)) if fallback else None,
+                entries_fallback=entries_fallback)
+            if race.get('field_size') is None and race['entries']:
+                race['field_size'] = len(race['entries'])   # スポーツナビの一覧には頭数が無い
             race['all_female'] = all_female(race['entries'])
             race['close_rivals'] = close_rivals(race, day)
             race['pace_candidates'] = pace_candidates(race)
@@ -1085,8 +1115,11 @@ def main(argv=None):
 
     try:
         # db.netkeiba が取れない馬は、スポーツナビで近走・血統を埋める（2026-12-16〜）。
+        import snavi_card
         card = build_card(day, limit=args.limit, with_entries=not args.no_entries,
-                          fallback=sportsnavi_fallback())
+                          fallback=sportsnavi_fallback(),
+                          list_fallback=snavi_card.fetch_race_list,
+                          entries_fallback=snavi_card.fetch_entries)
     except (CardError, form_module.FormError) as exc:
         # FormError はレース一覧の取得失敗（再試行しても取れなかった）。
         # 以前は CardError しか捕まえず、トレースバックで落ちていた（2026-11-08 添削 H2）。
