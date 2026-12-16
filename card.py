@@ -145,12 +145,24 @@ def parse_race_list(page):
     return races
 
 
-def fetch_race_list(day, opener=None, fallback=None):
-    """その日の全レース。netkeiba で読めなければ fallback（スポーツナビ。2026-12-16〜）。
+def fetch_race_list(day, opener=None, fallback=None, first=None):
+    """その日の全レース。
 
-    fallback は `fallback(day)` が card.parse_race_list と同じ形を返せばよい。既定は None
-    （テストが知らないうちに外へ出ていかないように。実運用では main() が渡す）。
+    first は netkeiba より先に試す取り先の並び（[(名前, fetch(day)), ...]。実運用では main() が
+    JRA公式 → スポーツナビを渡す。2026-12-16〜）。fallback は netkeiba で読めなかったときの予備。
+    どちらも既定は None（テストが知らないうちに外へ出ていかないように）。
     """
+    errors = []
+    for label, fetch in first or []:
+        try:
+            races = fetch(day)
+        except Exception as exc:
+            races = []
+            errors.append(f'{label}: {exc}')
+        if races:
+            return races
+        logger.warning('%s のレース一覧を %s で読めませんでした（%s）', day, label,
+                       errors[-1] if errors else '0件')
     try:
         page = form_module._fetch(
             RACE_LIST_URL.format(ymd=day.strftime('%Y%m%d')), opener=opener)
@@ -165,7 +177,7 @@ def fetch_race_list(day, opener=None, fallback=None):
         except Exception as exc:
             logger.warning('スポーツナビでもレース一覧を読めませんでした: %s', exc)
     if not races:
-        raise CardError(f'{day} のレース一覧を読めませんでした（{error}）')
+        raise CardError(f'{day} のレース一覧を読めませんでした（{"; ".join(errors + [str(error)])}）')
     return races
 
 
@@ -318,66 +330,104 @@ class NetkeibaBreaker:
                            '予備（スポーツナビ）だけで近走・血統を埋めます', self.LIMIT)
 
 
+def _netkeiba_horse(horse_id, opener, interval, sleep):
+    """db.netkeiba の競走成績と血統（別ページに分かれている。2026-08-11に確認）。"""
+    sleep(interval)
+    results_page = form_module._fetch(form_module.RESULT_URL.format(horse_id=horse_id), opener=opener)
+    going_record = form_module.parse_going_record(results_page)
+    recent = form_module.parse_recent_runs(results_page)
+    sleep(interval)
+    return {'going_record': going_record, 'recent': recent,
+            'pedigree': form_module.fetch_pedigree(horse_id, opener=opener)}
+
+
+def _entries_from(race_id, sources):
+    """出馬表を、並べた取り先の順に読む。どれも読めなければ最後の例外を投げる。"""
+    last = None
+    for label, fetch in sources:
+        try:
+            entries = fetch(race_id)
+        except Exception as exc:
+            last = exc
+            logger.warning('%s の出馬表を %s で読めませんでした（%s）', race_id, label, exc)
+            continue
+        if entries:
+            return entries
+        logger.warning('%s の出馬表が %s で0頭でした', race_id, label)
+    if last:
+        raise last
+    return {}
+
+
 def build_entries(race_id, opener=None, interval=HORSE_INTERVAL, sleep=time.sleep, day=None,
-                  fallback=None, breaker=None, entries_fallback=None):
+                  fallback=None, breaker=None, entries_fallback=None,
+                  entries_first=None, horse_first=None):
     """出走各馬の事実を集める。評価はしない。
 
-    fallback は netkeiba の成績・血統が取れなかった馬の予備（`fallback(horse_id)` が
-    {recent, going_record, pedigree} を返す。実運用では main() がスポーツナビを渡す）。
-    既定は None（予備なし）で、テストが知らないうちに外へ出ていかないようにしている。
+    取り先は「entries_first / horse_first → netkeiba → 予備（entries_fallback / fallback）」の順。
+    実運用では main() が JRA公式 → スポーツナビを first に渡し、netkeiba は最後になる（2026-12-16〜）。
+    horse_first は [(名前, fetch(horse_id))]。fetch は {recent, going_record, pedigree} を返す。
+    fallback は netkeiba の成績・血統が取れなかった馬の予備（`fallback(horse_id)`）。
+    既定はどれも None（netkeiba だけ）で、テストが知らないうちに外へ出ていかないようにしている。
     """
     breaker = breaker or NetkeibaBreaker()
-    try:
-        entries = form_module.fetch_entries(race_id, opener=opener)
-    except form_module.FormError as exc:
-        if not entries_fallback:
-            raise
-        # race.netkeiba の出馬表が読めなければ、スポーツナビの出馬表（2026-12-16〜）。
-        logger.warning('%s の出馬表を netkeiba で読めませんでした（%s）。スポーツナビで読みます', race_id, exc)
-        entries = entries_fallback(race_id)
-    if not entries and entries_fallback:
-        entries = entries_fallback(race_id)
+    sources = list(entries_first or [])
+    sources.append(('netkeiba', lambda rid: form_module.fetch_entries(rid, opener=opener)))
+    if entries_fallback:
+        sources.append(('sportsnavi', entries_fallback))
+    entries = _entries_from(race_id, sources)
     out = []
     for umaban in sorted(entries):
         entry = dict(entries[umaban])
         entry['umaban'] = umaban
-        # 競走成績と血統は別ページに分かれている（2026-08-11に確認）。
-        try:
+        jra_pedigree = entry.pop('pedigree', None)   # 出馬表に載っていた血統（JRA公式・スポーツナビ）
+        errors = {}
+
+        def netkeiba(horse_id):
             if breaker.tripped:
                 raise form_module.FormError('db.netkeiba が続けて取れないため、この回は取りに行っていません')
-            sleep(interval)
-            results_page = form_module._fetch(
-                form_module.RESULT_URL.format(horse_id=entry['horse_id']), opener=opener)
-            entry['going_record'] = form_module.parse_going_record(results_page)
-            entry['recent'] = form_module.parse_recent_runs(results_page)
-            sleep(interval)
-            entry['pedigree'] = form_module.fetch_pedigree(entry['horse_id'], opener=opener)
-            entry['error'] = None
-            breaker.ok()
-        except Exception as exc:
-            if not breaker.tripped:
+            try:
+                got = _netkeiba_horse(horse_id, opener, interval, sleep)
+            except Exception:
                 breaker.fail()
-            entry.update({'going_record': {}, 'recent': [], 'pedigree': {},
-                          'error': str(exc)})
-            if fallback and entry.get('horse_id'):
-                try:
+                raise
+            breaker.ok()
+            return got
+
+        horse_sources = list(horse_first or []) + [('netkeiba', netkeiba)]
+        if fallback:
+            horse_sources.append(('sportsnavi', fallback))
+        entry.update({'going_record': {}, 'recent': [], 'pedigree': jra_pedigree or {}, 'error': None})
+        for label, fetch in horse_sources:
+            if not entry.get('horse_id'):
+                break
+            try:
+                if label != 'netkeiba':
                     sleep(interval)
-                    entry.update(fallback(entry['horse_id']))
-                    # 何が予備から来たかを残す。馬場別の度数は data_jra で馬場が分かった
-                    # JRA のレースだけで数えているので、一部だけ（going_record_partial）。
-                    entry.update({'error': None, 'source': 'sportsnavi',
-                                  'netkeiba_error': str(exc), 'going_record_partial': True})
-                    if not entry['recent']:
-                        # スポーツナビは地方の走りを載せない。0走は「新馬」とも「地方から来た馬」とも
-                        # 読めるので、取れたことにしない（12-13 のベストグリーンは地方5走が0走になった）。
-                        entry['error'] = ('予備（スポーツナビ）で0走。スポーツナビは地方の走りを載せないので、'
-                                          '新馬でなければ近走は要確認')
-                except Exception as alt:
-                    logger.warning('%s の戦績を予備（スポーツナビ）でも取得できませんでした: %s',
-                                   entry.get('name'), alt)
-            if entry.get('error'):
-                # 1頭失敗しても残りは集める。欠けたことは残す。
-                logger.warning('%s の戦績を取得できませんでした: %s', entry.get('name'), exc)
+                got = fetch(entry['horse_id'])
+            except Exception as exc:
+                errors[label] = str(exc)
+                continue
+            entry.update(got)
+            if label != 'netkeiba':
+                entry['source'] = 'jra' if label == 'jra' else label
+            if label == 'sportsnavi':
+                # 馬場別の度数は data_jra で馬場が分かった JRA のレースだけで数えているので、一部だけ。
+                entry['going_record_partial'] = True
+                if not entry['recent']:
+                    # スポーツナビは地方の走りを載せない。0走は「新馬」とも「地方から来た馬」とも
+                    # 読めるので、取れたことにしない（12-13 のベストグリーンは地方5走が0走になった）。
+                    entry['error'] = ('予備（スポーツナビ）で0走。スポーツナビは地方の走りを載せないので、'
+                                      '新馬でなければ近走は要確認')
+            break
+        else:
+            # error は今までどおり netkeiba の失敗の文言。ほかの取り先の失敗は {名前}_error に残る。
+            entry['error'] = errors.get('netkeiba') or '; '.join(errors.values()) or '馬の番号が無い'
+            logger.warning('%s の戦績を取得できませんでした: %s', entry.get('name'), entry['error'])
+        for label, message in errors.items():
+            entry[f'{label}_error'] = message
+        if not entry['pedigree'] and jra_pedigree:
+            entry['pedigree'] = jra_pedigree
         out.append(entry)
     past = attach_equipment_and_training(race_id, out, opener=opener, interval=interval,
                                          sleep=sleep)
@@ -454,12 +504,16 @@ def attach_prev_opponents(entries, past, opener=None, interval=HORSE_INTERVAL,
 
     def result_of(race_id):
         if race_id not in results:
+            if breaker is not None and breaker.tripped:
+                return form_module.FormError('db.netkeiba が続けて取れないため、この回は取りに行っていません')
             try:
                 sleep(interval)
                 results[race_id] = form_module.fetch_result_horses(race_id, opener=opener)
             except Exception as exc:
                 logger.warning('前走 %s の結果を取得できませんでした: %s', race_id, exc)
                 results[race_id] = exc
+                if breaker is not None:
+                    breaker.fail()
         return results[race_id]
 
     def runs_of(horse_id):
@@ -472,9 +526,15 @@ def attach_prev_opponents(entries, past, opener=None, interval=HORSE_INTERVAL,
                 page = form_module._fetch(
                     form_module.RESULT_URL.format(horse_id=horse_id), opener=opener)
                 horse_runs[horse_id] = form_module.parse_recent_runs(page, limit=OPPONENT_RUNS)
+                if breaker is not None:
+                    breaker.ok()
             except Exception as exc:
+                # 近走を JRA公式から読むようになり、db.netkeiba に行くのはここだけになった（2026-12-16〜）。
+                # 遮断中に相手を1頭ずつ叩き続けないよう、失敗はここでも数える。
                 logger.warning('相手 %s の戦績を取得できませんでした: %s', horse_id, exc)
                 horse_runs[horse_id] = None
+                if breaker is not None:
+                    breaker.fail()
         return horse_runs[horse_id]
 
     for entry in entries:
@@ -560,7 +620,8 @@ def attach_equipment_and_training(race_id, entries, opener=None,
     取れなかった項目は None のまま残す（推測で埋めない。第12章）。
     """
     for entry in entries:
-        entry.update({'blinker': None, 'blinker_prev': None, 'blinker_change': None,
+        # 今回のブリンカーは JRA公式の出馬表にも載る（2026-12-16〜）。netkeiba の馬柱が読めれば上書きする。
+        entry.update({'blinker': entry.get('blinker'), 'blinker_prev': None, 'blinker_change': None,
                       'blinker_last_jra': None, 'oikiri': None})
 
     try:
@@ -773,15 +834,19 @@ def pace_candidates(race, top=PACE_TOP):
 
 
 def build_card(day, limit=DEFAULT_CANDIDATES, opener=None, sleep=time.sleep,
-               with_entries=True, fallback=None, list_fallback=None, entries_fallback=None):
+               with_entries=True, fallback=None, list_fallback=None, entries_fallback=None,
+               list_first=None, conditions_first=None, entries_first=None, horse_first=None):
     """fallback は build_entries と同じ（`fallback(horse_id, day)` の形で渡す。既定は None）。
 
     list_fallback・entries_fallback はレース一覧・出馬表の予備（snavi_card。既定は None）。
+    *_first は netkeiba より先に試す取り先（2026-12-16〜。main() が JRA公式 → スポーツナビを渡す）。
+      list_first・entries_first・horse_first は [(名前, fetch)]。horse_first の fetch は (horse_id, day)。
+      conditions_first は fetch(race_id)。競走条件（牝馬限定・斤量の決め方・回り・内外）を返す。
     """
     import conditions as conditions_module
     breaker = NetkeibaBreaker()
 
-    races = fetch_race_list(day, opener=opener, fallback=list_fallback)
+    races = fetch_race_list(day, opener=opener, fallback=list_fallback, first=list_first)
     logger.info('%s: %dレースを一覧しました', day, len(races))
 
     for race in races:
@@ -792,10 +857,20 @@ def build_card(day, limit=DEFAULT_CANDIDATES, opener=None, sleep=time.sleep,
             # 競走条件（牝馬限定・ハンデ）は1次スクリーニングの加点に使うので、先に読む。
             # 予備経路（db.netkeiba.com）は候補に絞ってから当たる。
             sleep(REQUEST_INTERVAL)
-            try:
-                race['conditions'] = conditions_module.fetch(race['race_id'], fallback=False)
-            except Exception as exc:
-                logger.warning('%s の競走条件を取得できませんでした: %s', race['race_id'], exc)
+            race['conditions'] = None
+            if conditions_first:
+                try:
+                    race['conditions'] = conditions_first(race['race_id'])
+                except Exception as exc:
+                    logger.warning('%s の競走条件を JRA公式で読めませんでした: %s', race['race_id'], exc)
+            if not race['conditions']:
+                try:
+                    race['conditions'] = conditions_module.fetch(race['race_id'], fallback=False)
+                except Exception as exc:
+                    logger.warning('%s の競走条件を取得できませんでした: %s', race['race_id'], exc)
+                    race.pop('conditions')
+            if race.get('turn') is None and (race.get('conditions') or {}).get('turn'):
+                race['turn'] = race['conditions']['turn']   # JRA公式の一覧には回りが無い
         race['odds'] = view
         race['screening'] = screen(race, view)
 
@@ -807,10 +882,13 @@ def build_card(day, limit=DEFAULT_CANDIDATES, opener=None, sleep=time.sleep,
         race['candidate'] = True
         if not (race.get('conditions') or {}).get('going'):
             try:
-                fetched = conditions_module.fetch(race['race_id'])
-                # 先に読んだ競走条件は残し、馬場など足りない項目だけ埋める。
+                # db.netkeiba の予備は確定した馬場を読むためのもの。前夜（まだ走っていない日）は
+                # 読んでも馬場が無いので行かない（遮断中の db を空振りで叩かない。2026-12-16）。
+                fetched = conditions_module.fetch(race['race_id'], fallback=day <= bets.now_jst().date())
+                # 先に読んだ競走条件（JRA公式）は残し、馬場・コース区分など足りない項目だけ埋める。
                 merged = dict(race.get('conditions') or {})
-                merged.update({k: v for k, v in fetched.items() if v is not None})
+                merged.update({k: v for k, v in fetched.items()
+                               if v is not None and merged.get(k) is None})
                 race['conditions'] = merged
             except Exception as exc:
                 logger.warning('%s の馬場を取得できませんでした: %s', race['race_id'], exc)
@@ -819,7 +897,9 @@ def build_card(day, limit=DEFAULT_CANDIDATES, opener=None, sleep=time.sleep,
             race['entries'] = build_entries(
                 race['race_id'], opener=opener, sleep=sleep, day=day, breaker=breaker,
                 fallback=(lambda horse_id: fallback(horse_id, day)) if fallback else None,
-                entries_fallback=entries_fallback)
+                entries_fallback=entries_fallback, entries_first=entries_first,
+                horse_first=[(label, (lambda f: lambda horse_id: f(horse_id, day))(fetch))
+                             for label, fetch in horse_first or []])
             if race.get('field_size') is None and race['entries']:
                 race['field_size'] = len(race['entries'])   # スポーツナビの一覧には頭数が無い
             race['all_female'] = all_female(race['entries'])
@@ -1114,12 +1194,18 @@ def main(argv=None):
             return EXIT_OK
 
     try:
-        # db.netkeiba が取れない馬は、スポーツナビで近走・血統を埋める（2026-12-16〜）。
+        # 取り先は JRA公式 → スポーツナビ → netkeiba（2026-12-16、ユーザー「公式から取れるならそっちが上」）。
+        # netkeiba にしか無いもの（追い切り・前走の装備・前走の相手のその後）だけを netkeiba から読む。
+        import jra_card
         import snavi_card
         card = build_card(day, limit=args.limit, with_entries=not args.no_entries,
-                          fallback=sportsnavi_fallback(),
-                          list_fallback=snavi_card.fetch_race_list,
-                          entries_fallback=snavi_card.fetch_entries)
+                          list_first=[('jra', jra_card.fetch_race_list),
+                                      ('sportsnavi', snavi_card.fetch_race_list)],
+                          conditions_first=jra_card.fetch_conditions,
+                          entries_first=[('jra', jra_card.fetch_entries),
+                                         ('sportsnavi', snavi_card.fetch_entries)],
+                          horse_first=[('jra', jra_card.card_horse),
+                                       ('sportsnavi', sportsnavi_fallback())])
     except (CardError, form_module.FormError) as exc:
         # FormError はレース一覧の取得失敗（再試行しても取れなかった）。
         # 以前は CardError しか捕まえず、トレースバックで落ちていた（2026-11-08 添削 H2）。
