@@ -1,0 +1,847 @@
+[
+  {
+    "checked_at": "2026-12-19T07:23:28.340761+09:00",
+    "races": [
+      {
+        "race_id": "202607040507",
+        "name": "3歳以上1勝クラス",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 18.3,
+          "2": 8.3,
+          "3": 6.6,
+          "4": 17.5,
+          "5": 12.8,
+          "6": 4.4,
+          "7": 8.9,
+          "8": 28.4,
+          "9": 30.3,
+          "10": 7.7,
+          "11": 49.9,
+          "12": 6.1,
+          "13": 57.1,
+          "14": 117.0,
+          "15": 52.0,
+          "16": 36.9
+        },
+        "win_ninki": {
+          "1": 9,
+          "2": 5,
+          "3": 3,
+          "4": 8,
+          "5": 7,
+          "6": 1,
+          "7": 6,
+          "8": 10,
+          "9": 11,
+          "10": 4,
+          "11": 13,
+          "12": 2,
+          "13": 15,
+          "14": 16,
+          "15": 14,
+          "16": 12
+        },
+        "priced_odds": {
+          "ワイド": {
+            "4-6": 22.1
+          },
+          "馬連": {
+            "4-6": 70.8
+          }
+        },
+        "bet_note": "朝の予想が見送りと判断（16頭の1勝牝馬限定で上位6頭が拮抗した混戦。◎6も1勝は6着0.7の1戦だけで、市場より下に見ている）。見送り（勝負度C）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（16頭の1勝牝馬限定で上位6頭が拮抗した混戦。◎6も1勝は6着0.7の1戦だけで、市場より下に見ている）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "3歳以上1勝クラス: 馬場が「稍重」です（ダート1800m / 天候:曇 / 馬場:稍重）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "3歳以上1勝クラス: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "going": "稍重",
+          "weather": "曇",
+          "surface": "ダート",
+          "distance": 1800,
+          "source": "jra_official"
+        },
+        "weights": {
+          "2": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "3": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "4": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "6": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "7": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "10": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "12": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時21分"
+            },
+            "複勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時21分"
+            },
+            "馬連": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時21分"
+            },
+            "ワイド": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時21分"
+            },
+            "3連複": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時21分"
+            }
+          },
+          "errors": [],
+          "status": "jra_official",
+          "official_datetime": "7時21分"
+        }
+      },
+      {
+        "race_id": "202607040509",
+        "name": "クリスマスローズS",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 13.7,
+          "2": 31.1,
+          "3": 28.9,
+          "4": 12.9,
+          "5": 2.7,
+          "6": 35.8,
+          "7": 5.3,
+          "8": 77.1,
+          "9": 7.2,
+          "10": 89.8,
+          "11": 3.5
+        },
+        "win_ninki": {
+          "1": 6,
+          "2": 8,
+          "3": 7,
+          "4": 5,
+          "5": 1,
+          "6": 9,
+          "7": 3,
+          "8": 10,
+          "9": 4,
+          "10": 11,
+          "11": 2
+        },
+        "priced_odds": {
+          "ワイド": {
+            "1-5": 13.1
+          },
+          "馬連": {
+            "1-5": 35.7
+          }
+        },
+        "bet_note": "朝の予想が見送りと判断（2歳OPで比較材料が薄い（◎5はキャリア2戦・5か月ぶり、9は1戦、3は地方の近走が無い）。◎は市場より少し下に見ている）。見送り（勝負度C）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（2歳OPで比較材料が薄い（◎5はキャリア2戦・5か月ぶり、9は1戦、3は地方の近走が無い）。◎は市場より少し下に見ている）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_ok",
+            "message": "クリスマスローズS: 芝1200m / 天候:曇 / 馬場:良",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "クリスマスローズS: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "going": "良",
+          "weather": "曇",
+          "surface": "芝",
+          "distance": 1200,
+          "source": "jra_official"
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "4": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "7": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "11": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            },
+            "複勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            },
+            "馬連": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            },
+            "ワイド": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            },
+            "3連複": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            }
+          },
+          "errors": [],
+          "status": "jra_official",
+          "official_datetime": "7時22分"
+        }
+      },
+      {
+        "race_id": "202607040511",
+        "name": "尾頭橋S",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 6.2,
+          "2": 13.5,
+          "3": 11.7,
+          "4": 19.8,
+          "5": 7.9,
+          "6": 2.8,
+          "7": 12.4,
+          "8": 11.0,
+          "9": 17.4,
+          "10": 9.4,
+          "11": 44.4,
+          "12": 22.2
+        },
+        "win_ninki": {
+          "1": 2,
+          "2": 8,
+          "3": 6,
+          "4": 10,
+          "5": 3,
+          "6": 1,
+          "7": 7,
+          "8": 5,
+          "9": 9,
+          "10": 4,
+          "11": 12,
+          "12": 11
+        },
+        "priced_odds": {
+          "ワイド": {
+            "6-8": 8.3,
+            "6-9": 9.1
+          },
+          "馬連": {
+            "6-8": 19.2,
+            "6-9": 23.1
+          }
+        },
+        "bet_note": "朝の予想が見送りと判断（◎6は3勝クラス1戦（4着0.4）で上積みの材料が無く市場どおり。2番手以下が拮抗）。見送り（勝負度C）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（◎6は3勝クラス1戦（4着0.4）で上積みの材料が無く市場どおり。2番手以下が拮抗）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "尾頭橋S: 馬場が「稍重」です（ダート1800m / 天候:曇 / 馬場:稍重）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "尾頭橋S: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "going": "稍重",
+          "weather": "曇",
+          "surface": "ダート",
+          "distance": 1800,
+          "source": "jra_official"
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "6": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "7": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "10": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時23分"
+            },
+            "複勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時23分"
+            },
+            "馬連": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時23分"
+            },
+            "ワイド": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時23分"
+            },
+            "3連複": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時23分"
+            }
+          },
+          "errors": [],
+          "status": "jra_official",
+          "official_datetime": "7時23分"
+        }
+      },
+      {
+        "race_id": "202606050511",
+        "name": "ターコイズステークス",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 13.3,
+          "2": 4.8,
+          "3": 72.6,
+          "4": 11.5,
+          "5": 41.8,
+          "6": 19.5,
+          "7": 70.9,
+          "8": 31.4,
+          "9": 41.8,
+          "10": 21.0,
+          "11": 19.6,
+          "12": 2.7,
+          "13": 13.7,
+          "14": 10.0,
+          "15": 40.3,
+          "16": 15.9
+        },
+        "win_ninki": {
+          "1": 5,
+          "2": 2,
+          "3": 16,
+          "4": 4,
+          "5": 13,
+          "6": 8,
+          "7": 15,
+          "8": 11,
+          "9": 13,
+          "10": 10,
+          "11": 9,
+          "12": 1,
+          "13": 6,
+          "14": 3,
+          "15": 12,
+          "16": 7
+        },
+        "priced_odds": {
+          "ワイド": {
+            "8-12": 11.4,
+            "11-12": 12.5
+          },
+          "馬連": {
+            "8-12": 29.7,
+            "11-12": 34.5
+          }
+        },
+        "bet_note": "朝の予想が見送りと判断（◎12は外枠の分だけ市場（2.7倍）より下げており単複に妙味が無い。3番手以下は勝率5〜8%で拮抗する16頭のハンデ戦で、芝は稍重から乾く途中なので馬場の前提も動く）。見送り（勝負度C）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（◎12は外枠の分だけ市場（2.7倍）より下げており単複に妙味が無い。3番手以下は勝率5〜8%で拮抗する16頭のハンデ戦で、芝は稍重から乾く途中なので馬場の前提も動く）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "ターコイズステークス: 馬場が「稍重」です（芝1600m / 天候:曇 / 馬場:稍重）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "ターコイズステークス: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "going": "稍重",
+          "weather": "曇",
+          "surface": "芝",
+          "distance": 1600,
+          "source": "jra_official"
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "2": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "4": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "11": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "12": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "13": {
+            "weight": null,
+            "diff": null,
+            "age": 7
+          },
+          "14": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            },
+            "複勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            },
+            "馬連": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            },
+            "ワイド": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            },
+            "3連複": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            }
+          },
+          "errors": [],
+          "status": "jra_official",
+          "official_datetime": "7時22分"
+        }
+      },
+      {
+        "race_id": "202609050509",
+        "name": "ポインセチアステークス",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 4.2,
+          "2": 66.7,
+          "3": 24.1,
+          "4": 14.4,
+          "5": 9.1,
+          "6": 13.2,
+          "7": 72.2,
+          "8": 3.1,
+          "9": 13.4,
+          "10": 9.6,
+          "11": 12.0,
+          "12": 8.5
+        },
+        "win_ninki": {
+          "1": 2,
+          "2": 11,
+          "3": 10,
+          "4": 9,
+          "5": 4,
+          "6": 7,
+          "7": 12,
+          "8": 1,
+          "9": 8,
+          "10": 5,
+          "11": 6,
+          "12": 3
+        },
+        "priced_odds": {
+          "ワイド": {
+            "8-9": 10.1,
+            "8-11": 5.7,
+            "6-8": 9.1
+          },
+          "馬連": {
+            "8-9": 30.8,
+            "8-11": 14.2,
+            "6-8": 32.0
+          }
+        },
+        "bet_note": "朝の予想が見送りと判断（2歳OPで大半が1〜2戦のキャリア。前走の相手も取れず、◎8は市場どおりで上積みが無い）。見送り（勝負度C）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（2歳OPで大半が1〜2戦のキャリア。前走の相手も取れず、◎8は市場どおりで上積みが無い）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "ポインセチアステークス: 馬場が「稍重」です（ダート1800m / 天候:曇 / 馬場:稍重）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "ポインセチアステークス: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "going": "稍重",
+          "weather": "曇",
+          "surface": "ダート",
+          "distance": 1800,
+          "source": "jra_official"
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "6": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "10": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "11": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "12": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            },
+            "複勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            },
+            "馬連": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            },
+            "ワイド": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            },
+            "3連複": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時22分"
+            }
+          },
+          "errors": [],
+          "status": "jra_official",
+          "official_datetime": "7時22分"
+        }
+      },
+      {
+        "race_id": "202609050511",
+        "name": "タンザナイトステークス",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 11.3,
+          "2": 57.1,
+          "3": 9.0,
+          "4": 98.8,
+          "5": 2.6,
+          "6": 25.3,
+          "7": 25.7,
+          "8": 13.8,
+          "9": 10.3,
+          "10": 34.7,
+          "11": 30.1,
+          "12": 7.6,
+          "13": 19.0,
+          "14": 12.8,
+          "15": 27.9,
+          "16": 30.1
+        },
+        "win_ninki": {
+          "1": 5,
+          "2": 15,
+          "3": 3,
+          "4": 16,
+          "5": 1,
+          "6": 9,
+          "7": 10,
+          "8": 7,
+          "9": 4,
+          "10": 14,
+          "11": 12,
+          "12": 2,
+          "13": 8,
+          "14": 6,
+          "15": 11,
+          "16": 12
+        },
+        "priced_odds": {
+          "ワイド": {
+            "5-14": 11.7
+          },
+          "馬連": {
+            "5-14": 21.4
+          }
+        },
+        "bet_note": "朝の予想が見送りと判断（◎5は10か月の休み明け・OP初で市場（2.5倍）よりやや低く見ており、◎の単複に上積みが無い）。見送り（勝負度C）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（◎5は10か月の休み明け・OP初で市場（2.5倍）よりやや低く見ており、◎の単複に上積みが無い）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_ok",
+            "message": "タンザナイトステークス: 芝1200m / 天候:曇 / 馬場:良",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "タンザナイトステークス: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "going": "良",
+          "weather": "曇",
+          "surface": "芝",
+          "distance": 1200,
+          "source": "jra_official"
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "3": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "12": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "14": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時04分"
+            },
+            "複勝": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時04分"
+            },
+            "馬連": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時23分"
+            },
+            "ワイド": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時23分"
+            },
+            "3連複": {
+              "status": "jra_official",
+              "reason": null,
+              "official_datetime": "7時23分"
+            }
+          },
+          "errors": [],
+          "status": "jra_official",
+          "official_datetime": "7時04分"
+        }
+      }
+    ]
+  }
+]
