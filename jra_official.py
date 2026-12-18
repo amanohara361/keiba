@@ -182,7 +182,118 @@ def parse_win(html):
 
 
 def fetch_win(race_id, opener=None):
-    return parse_win(_post('accessO.html', race_cname(race_id, opener=opener), opener=opener))
+    html = _post('accessO.html', race_cname(race_id, opener=opener), opener=opener)
+    _TYPE_LINKS[str(race_id)] = parse_type_links(html, race_id)
+    return parse_win(html)
+
+
+# ----------------------------------------------------------------------
+# 馬連・ワイド・馬単・3連複（2026-12-18〜。決定ログ 2026-12-17）
+# ----------------------------------------------------------------------
+# 単勝・複勝のページに、同じレースの券種ごとのページへのリンク（cname）が載っている。
+# 番号は 12-18 の前日発売で実物を確かめた：153 枠連・154 馬連・155 ワイド・156 馬単・
+# 157 3連複（全組み合わせが1ページ。末尾が `Z99`）・158 3連単。
+# 枠連・3連単は買い目の型に無いので読まない（3連単は再開の条件に届いたら足す。review.trifecta_ready）。
+PAIR_PAGES = {
+    '馬連': ('154', 'umaren'),
+    'ワイド': ('155', 'wide'),
+    '馬単': ('156', 'umatan'),
+    '3連複': ('157', 'fuku3'),
+}
+TYPE_LINK_RE = re.compile(r"pw15(\d)ouS3\d{2}\d{4}\d{2}\d{2}\d{2}\d{8}Z\d*/[0-9A-F]{2}")
+
+# race_id → {ページ番号: cname}。単勝・複勝のページを読んだときに控える。
+_TYPE_LINKS = {}
+
+
+def parse_type_links(html, race_id=None):
+    """単勝・複勝のページから、同じレースの券種ごとのページの cname を {'154': cname} で拾う。
+
+    ページには他のレースの単勝へのリンクも載っているので、race_id を渡したらそのレースのものだけ拾う。
+    """
+    found = {}
+    for m in TYPE_LINK_RE.finditer(html or ''):
+        if race_id and _race_id_of(m.group(0)) != str(race_id):
+            continue
+        found.setdefault('15' + m.group(1), m.group(0))
+    return found
+
+
+def _race_id_of(cname):
+    m = re.match(r'pw15\dou\w\d(\d{2})(\d{4})(\d{2})(\d{2})(\d{2})', cname)
+    if not m:
+        return None
+    jyo, year, kai, day, rr = m.groups()
+    return f'{year}{jyo}{kai}{day}{rr}'
+
+
+def parse_pairs(html, bet_type):
+    """馬連・ワイド・馬単・3連複のページを読む。
+
+    表は軸ごとに1つ：caption が軸の馬番（3連複は「1-2」）、行の見出しが相手の馬番。
+    戻り値：{'updated': '21時45分', 'odds': {(馬番, ...): 値}}。
+      値は馬連・馬単・3連複が オッズの文字、ワイドが (下限の文字, 上限の文字)。
+      馬単のキーは (1着, 2着) の順、それ以外は昇順。取消などで数字でないものも文字のまま残す
+      （数字かどうかは odds.odds_for が判断する）。空欄（馬単の同じ馬同士）は入れない。
+    """
+    if bet_type not in PAIR_PAGES:
+        raise JraError(f'JRA 公式から読む券種ではありません: {bet_type}')
+    cls = PAIR_PAGES[bet_type][1]
+    tables = re.findall(r'<table[^>]*class="[^"]*\b' + cls + r'\b[^"]*"[^>]*>(.*?)</table>', html, re.S)
+    if not tables:
+        raise JraError(f'{bet_type}の表が見つかりません（ページの書き方が変わった可能性）')
+    odds = {}
+    for table in tables:
+        cap = re.search(r'<caption>(.*?)</caption>', table, re.S)
+        axis = [int(x) for x in re.findall(r'\d+', _text(cap.group(1)) if cap else '')]
+        if not axis:
+            continue
+        for head, cell in re.findall(r'<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>', table, re.S):
+            other = _text(head)
+            if not other.isdigit():
+                continue
+            numbers = axis + [int(other)]
+            if len(set(numbers)) != len(numbers):
+                continue
+            key = tuple(numbers) if bet_type == '馬単' else tuple(sorted(numbers))
+            if bet_type == 'ワイド':
+                lo = re.search(r'class="min">([^<]*)<', cell)
+                hi = re.search(r'class="max">([^<]*)<', cell)
+                value = (lo.group(1).strip(), hi.group(1).strip()) if lo else (_text(cell), '')
+                if not value[0]:
+                    continue
+            else:
+                value = _text(cell)
+                if not value:
+                    continue
+            odds[key] = value
+    if not odds:
+        raise JraError(f'{bet_type}の表に組み合わせがありません（ページの書き方が変わった可能性）')
+    updated = re.search(r'(\d+時\d+分)現在オッズ', html)
+    return {'updated': updated.group(1) if updated else None, 'odds': odds}
+
+
+def fetch_pairs_once(race_id, bet_type):
+    """race_id の bet_type のオッズを JRA 公式から読む。
+
+    券種のページへのリンクは単勝・複勝のページにあるので、先にそれを（1回の実行で1度だけ）読む。
+    通信が届かなかったら、その実行の残りでは叩かない（fetch_win_once と同じ仕組み）。
+    """
+    race_id = str(race_id)
+    if bet_type not in PAIR_PAGES:
+        raise JraError(f'JRA 公式から読む券種ではありません: {bet_type}')
+    fetch_win_once(race_id)              # 届かなければここで JraError / JraFetchError
+    cname = (_TYPE_LINKS.get(race_id) or {}).get(PAIR_PAGES[bet_type][0])
+    if not cname:
+        raise JraError(f'{race_id} の{bet_type}のページへのリンクが単勝・複勝のページにありません')
+    if _DOWN:
+        raise JraError(f'この実行では JRA 公式に届かないため省略（{_DOWN[0]}）')
+    try:
+        html = _post('accessO.html', cname)
+    except JraFetchError as exc:
+        _DOWN.append(str(exc))
+        raise
+    return parse_pairs(html, bet_type)
 
 
 # 直前検算（check.py）は同じレースの単勝・複勝（odds.py）と馬体重（entries）を

@@ -46,6 +46,9 @@ STATUS_LABELS = {
 
 # JRA 公式を正本にする券種（jra_official.parse_win の1ページに両方載っている）
 OFFICIAL_TYPES = ('単勝', '複勝')
+# JRA 公式を正本にする組み合わせの券種（券種ごとに1ページ。jra_official.fetch_pairs_once。2026-12-18〜）
+# 3連単は買い目の型に無いので入れていない。再開の条件に届いたら足す（決定ログ 2026-12-17）。
+OFFICIAL_PAIR_TYPES = ('馬連', 'ワイド', '馬単', '3連複')
 
 _DEFAULT = object()
 
@@ -159,6 +162,41 @@ def tables_from_jra_official(parsed):
     return {'単勝': win, '複勝': place}
 
 
+def _odds_value(text):
+    try:
+        return float(str(text).replace(',', ''))
+    except (TypeError, ValueError):
+        return None
+
+
+def table_from_jra_pairs(parsed, bet_type):
+    """jra_official.parse_pairs の結果を、netkeiba API と同じ形の表にする。
+
+    netkeiba の形は 馬連・馬単・3連複 {'0102': [オッズ, '', 人気]}、ワイド {'0102': [下限, 上限, 人気]}。
+    人気は JRA 公式のページに無いので、オッズ（ワイドは下限）の低い順で付ける（単勝・複勝と同じ）。
+    数字でないもの（取消など）は取消の印（SCRATCHED）にして、買い目から外れるようにする。
+    """
+    rows = []
+    for numbers, value in (parsed.get('odds') or {}).items():
+        lo, hi = value if isinstance(value, tuple) else (value, '')
+        rows.append((key_of(numbers, bet_type), lo, hi, _odds_value(lo)))
+    prices = [price for *_, price in rows if price is not None]
+    table = {}
+    for key, lo, hi, price in rows:
+        if price is None:
+            table[key] = [SCRATCHED, '', '']
+            continue
+        ninki = str(1 + sum(1 for p in prices if p < price))
+        table[key] = [f'{price:.1f}', f'{_odds_value(hi):.1f}' if _odds_value(hi) is not None else '',
+                      ninki]
+    return table
+
+
+def _jra_official_pairs_fetch(race_id, bet_type):
+    import jra_official
+    return jra_official.fetch_pairs_once(race_id, bet_type)
+
+
 def _jra_official_fetch(race_id):
     # 通信が届かないときに残りのレースで叩かない仕組みと、馬体重との共用は jra_official 側にある。
     import jra_official
@@ -170,7 +208,8 @@ def _snavi_fetch(race_id):
     return snavi_odds.fetch(race_id)
 
 
-def fetch_tables(race_id, bet_types, fetcher=None, official=_DEFAULT, backup=_DEFAULT):
+def fetch_tables(race_id, bet_types, fetcher=None, official=_DEFAULT, backup=_DEFAULT,
+                 official_pairs=_DEFAULT):
     """指定した券種ぶんのオッズ表をまとめて取得する。
 
     買い目がまだ確定していない段階（bet_builder が候補の組み合わせを
@@ -180,6 +219,7 @@ def fetch_tables(race_id, bet_types, fetcher=None, official=_DEFAULT, backup=_DE
     戻り値は (券種ごとのオッズ表, メタ情報)。`collect()` はこれの薄いラッパー。
 
     単勝・複勝は official（既定は JRA 公式）を先に読み、取れなかった分だけ netkeiba で取る。
+    馬連・ワイド・馬単・3連複も official_pairs（既定は JRA 公式）を先に読み、取れなければ netkeiba（2026-12-18〜）。
     それでも取れなければ backup（既定はスポーツナビの中間オッズ。2026-12-12〜）で取る。
     fetcher を差し替えたとき（テスト）は、本物の JRA 公式・スポーツナビを叩かないよう既定では使わない。
     check.py は本物の `fetch` をそのまま渡してくるので、それは差し替えに数えない。
@@ -189,6 +229,8 @@ def fetch_tables(race_id, bet_types, fetcher=None, official=_DEFAULT, backup=_DE
         official = _jra_official_fetch if real else None
     if backup is _DEFAULT:
         backup = _snavi_fetch if real else None
+    if official_pairs is _DEFAULT:
+        official_pairs = _jra_official_pairs_fetch if real else None
     fetcher = fetcher or fetch
     needed = set(bet_types) | {'単勝'}
     tables = {}
@@ -213,6 +255,20 @@ def fetch_tables(race_id, bet_types, fetcher=None, official=_DEFAULT, backup=_DE
                     'reason': None,
                     'official_datetime': parsed.get('updated'),
                 }
+
+    for bet_type in [t for t in OFFICIAL_PAIR_TYPES if t in needed] if official_pairs else []:
+        try:
+            parsed = official_pairs(race_id, bet_type)
+        except Exception as exc:   # JRA 公式の失敗で検算全体を止めない（netkeiba へ回る）
+            errors.append(f'{race_id} の{bet_type}を JRA 公式から取得できませんでした'
+                          f'（netkeiba で取り直します）: {exc}')
+            continue
+        table = table_from_jra_pairs(parsed, bet_type)
+        if not table:              # 空の表は取れたに数えない
+            continue
+        tables[bet_type] = table
+        meta[bet_type] = {'status': 'jra_official', 'reason': None,
+                          'official_datetime': parsed.get('updated')}
 
     for bet_type in sorted(needed - set(tables)):
         try:

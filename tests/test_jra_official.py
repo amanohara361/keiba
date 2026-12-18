@@ -213,3 +213,88 @@ def test_ページの中身の問題では止めない(monkeypatch):
         with pytest.raises(jra_official.JraError):
             jra_official.fetch_win_once(race_id)
     assert calls == ['202605050708', '202605050710']
+
+
+# ----------------------------------------------------------------------
+# 馬連・ワイド・馬単・3連複（2026-12-18 の前日発売で取った実物。UTF-8 で切り詰めて保存）
+# ----------------------------------------------------------------------
+
+def utf8(name):
+    return raw(name).decode('utf-8')
+
+
+def test_券種のページへのリンクは同じレースのものだけ拾う():
+    html = utf8('jra_odds_links_202606050511.html')
+    links = jra_official.parse_type_links(html, '202606050511')
+    assert links['154'].startswith('pw154ouS306202605051120261219Z/')
+    assert links['157'].startswith('pw157ouS306202605051120261219Z99/')   # 3連複は全組み合わせで1ページ
+    assert set(links) >= {'153', '154', '155', '156', '157', '158'}
+    # 他のレースの単勝へのリンクは、そのレースの番号として拾わない
+    assert jra_official.parse_type_links(html, '202606050501') == {
+        '151': 'pw151ouS306202605050120261219Z/EB'}
+
+
+@pytest.mark.parametrize('name, bet_type, count', [
+    ('umaren', '馬連', 120),    # 16頭立て：16C2
+    ('wide', 'ワイド', 120),
+    ('umatan', '馬単', 240),    # 16×15
+    ('fuku3', '3連複', 560),    # 16C3
+])
+def test_組み合わせの券種を全部読む(name, bet_type, count):
+    got = jra_official.parse_pairs(utf8(f'jra_odds_{name}_202606050511.html'), bet_type)
+    assert len(got['odds']) == count
+    assert got['updated']
+
+
+def test_組み合わせの値():
+    page = lambda n: utf8(f'jra_odds_{n}_202606050511.html')   # noqa: E731
+    assert jra_official.parse_pairs(page('umaren'), '馬連')['odds'][(1, 2)] == '28.0'
+    assert jra_official.parse_pairs(page('wide'), 'ワイド')['odds'][(1, 2)] == ('9.5', '10.6')
+    assert jra_official.parse_pairs(page('fuku3'), '3連複')['odds'][(1, 2, 4)] == '91.6'
+    # 馬単は caption が1着。12番（単勝1番人気）→2番 のほうが 2番→12番 より安い
+    umatan = jra_official.parse_pairs(page('umatan'), '馬単')['odds']
+    assert umatan[(1, 2)] == '67.9'
+    assert float(umatan[(12, 2)]) < float(umatan[(2, 12)])
+
+
+def test_券種の表が無ければ書き方が変わったと言う():
+    with pytest.raises(jra_official.JraError, match='書き方が変わった'):
+        jra_official.parse_pairs('<html></html>', '馬連')
+    with pytest.raises(jra_official.JraError):
+        jra_official.parse_pairs('<html></html>', '3連単')     # 読まない券種
+
+
+def test_組み合わせの券種は単勝複勝のページのリンクから開く(monkeypatch):
+    posted = []
+    links = utf8('jra_odds_links_202606050511.html')
+
+    def fake_win(race_id, opener=None):
+        jra_official._TYPE_LINKS[race_id] = jra_official.parse_type_links(links, race_id)
+        return {'horses': {}}
+
+    def fake_post(page, value, **kwargs):
+        posted.append(value)
+        return utf8('jra_odds_umaren_202606050511.html')
+    monkeypatch.setattr(jra_official, 'fetch_win', fake_win)
+    monkeypatch.setattr(jra_official, '_post', fake_post)
+    got = jra_official.fetch_pairs_once('202606050511', '馬連')
+    assert posted == ['pw154ouS306202605051120261219Z/C9']
+    assert got['odds'][(1, 2)] == '28.0'
+
+
+def test_組み合わせの券種も届かなければ残りでは叩かない(monkeypatch):
+    def fake_win(race_id, opener=None):
+        jra_official._TYPE_LINKS[race_id] = {'154': 'pw154ouS306202605051120261219Z/C9',
+                                             '155': 'pw155ouS306202605051120261219Z/4D'}
+        return {'horses': {}}
+    calls = []
+
+    def unreachable(page, value, **kwargs):
+        calls.append(value)
+        raise jra_official.JraFetchError('timed out')
+    monkeypatch.setattr(jra_official, 'fetch_win', fake_win)
+    monkeypatch.setattr(jra_official, '_post', unreachable)
+    for bet_type in ('馬連', 'ワイド'):
+        with pytest.raises(jra_official.JraError):
+            jra_official.fetch_pairs_once('202606050511', bet_type)
+    assert len(calls) == 1

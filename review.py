@@ -94,6 +94,27 @@ PARTNER_BANDS = [
     ('long', '9番人気以下', 9, None),
 ]
 
+# 3連単を再開する条件（決定ログ 2026-10-14）：5〜8番人気の partners の連対率が、同じレースの
+# 同じ人気帯の全馬を3ポイント以上上回ったまま、100頭以上。届いたらメールの冒頭で知らせる。
+# 届いたら、判定・買い目の型と一緒に3連単のオッズ取得（JRA 公式・netkeiba）も速やかに足す
+# （2026-12-17 ユーザー「必要になったら速やかに三連単も追加すること」）。
+TRIFECTA_MIN_HEADS = 100
+TRIFECTA_MIN_EDGE = 0.03
+
+
+def trifecta_ready(total_summary):
+    """3連単の再開条件に届いたか。届いていれば (頭数, partners 連対率, 全馬の連対率) を返す。"""
+    bands = (total_summary or {}).get('partner_bands')
+    if not bands:
+        return None
+    mine, field = bands['partners']['mid'], bands['field']['mid']
+    if mine['n'] < TRIFECTA_MIN_HEADS or not field['n']:
+        return None
+    rate, base = mine['quin'] / mine['n'], field['quin'] / field['n']
+    if rate - base < TRIFECTA_MIN_EDGE:
+        return None
+    return mine['n'], rate, base
+
 # ◎以外の保険ワイド（bet_builder._axis_hedge）の相手を、印の順で選ぶか勝率の順で選ぶか（2026-10-27〜）。
 # 今は印の順（○▲△の先頭）。菊花賞では▲5（勝率0.075）が選ばれ、△10（0.13）なら当たっていた。
 # 9/16〜10/25 の136レースのうち相手が食い違った47レースでは、3着内は印の順11・勝率の順18、
@@ -2283,6 +2304,15 @@ def render_mail(week_summary, period, path, total_summary=None, collected=None,
         lines += [f'■ 道悪×馬体重：重・不良の傾きの区間が良と分かれました（重・不良 {wg_heavy}鞍）',
                   '  → 詳細ファイルの「道悪×相対馬体重」を見て、規則にするか改めて判断してください'
                   f'（判断済み：{weight_going.DECIDED}。決定ログ 2026-12-08）',
+                  '']
+
+    tri = trifecta_ready(total_summary)
+    if tri:
+        heads, rate, base = tri
+        lines += [f'■ 3連単の再開条件に届きました（中穴候補の5〜8番人気 {heads}頭・連対率 '
+                  f'{rate:.1%}／同じレースの全馬 {base:.1%}）',
+                  '  → 3連単「◎1着・5〜8番人気から2頭を2・3着」の判定・買い目の型と、'
+                  '3連単のオッズ取得を速やかに足してください（決定ログ 2026-10-14・2026-12-17）',
                   '']
 
     cp = (fixed_form or {}).get('checkpoint') or {}
