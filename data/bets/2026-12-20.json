@@ -1417,7 +1417,6 @@
     {
       "race_id": "202612205506",
       "org": "nar",
-      "source": "cloud-nar",
       "name": "第１回 佐賀２歳優駿オープン",
       "venue": "佐賀",
       "race_no": 6,
@@ -1678,7 +1677,6 @@
     {
       "race_id": "202612205406",
       "org": "nar",
-      "source": "cloud-nar",
       "name": "鏡川特別３歳以上Ｂ級以下",
       "venue": "高知",
       "race_no": 6,
