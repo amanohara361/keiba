@@ -224,3 +224,22 @@ def test_単勝の概況はJRA公式が先_無ければnetkeiba(monkeypatch):
         raise jra_official.JraError('オッズのメニューにこのレースがありません（発売前）')
     view = card.odds_view('202605050311', official=not_on_sale)
     assert view['status'] == 'yoso' and len(netkeiba) == 1
+
+
+def test_走る前の日の開催選択とレース選択も拾う():
+    """金曜の card.yml が見るのは走る前の日（drl00・dde01）。2026-12-20 朝の実物（中京）。
+
+    drl10・dde10 だけを拾っていたため、12-19・20 のカードは全レースがスポーツナビに回っていた。
+    """
+    days = jra_card.parse_menu(read('jra_shutuba_menu_20261220.html'))
+    assert sorted(days) == ['20261219', '20261220']
+    assert days['20261220'][0] == 'pw01drl00062026050620261220/D7'
+    assert len(days['20261220']) == 3
+    races = jra_card.parse_venue(read('jra_shutuba_venue_chukyo_20261220.html'))
+    assert len(races) == 12
+    by_no = {r['race_no']: r for r in races}
+    assert by_no[11]['race_id'] == '202607040611' and by_no[11]['name'] == 'コールドムーンS'
+    assert (by_no[11]['surface'], by_no[11]['distance'], by_no[11]['field_size']) == ('ダート', 1400, 16)
+    assert by_no[11]['start_time'] == '15:11'      # 時刻が変わったレース（<td class="time on"><strong>）
+    assert by_no[1]['start_time'] == '09:40'
+    assert jra_card._RACE_CNAMES['202607040611'].startswith('pw01dde0107202604061120261220/')
