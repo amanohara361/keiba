@@ -10,8 +10,8 @@ netkeiba（db.netkeiba）が 12-08 から Actions を CloudFront で遮断して
 たどり方（JRADB は cname を POST して開く。cname の末尾2桁はページごとの検査用の値で、
 こちらでは作れない。必ず1つ前のページのリンクから拾う）
   1. 出馬表の開催選択（accessD.html・cname=pw01dli00/F3）。今週の開催だけが載る
-  2. 開催場ごとのレース選択（pw01drl10{場}{年}{回}{日}{年月日}/xx）。発走時刻・レース名・格・コース・距離・頭数
-  3. 出馬表（pw01dde10{場}{年}{回}{日}{R}{年月日}/xx）。馬番・馬の番号・性齢・斤量・騎手・所属・
+  2. 開催場ごとのレース選択（pw01drl10 / 走る前の日は drl00 {場}{年}{回}{日}{年月日}/xx）。発走時刻・レース名・格・コース・距離・頭数
+  3. 出馬表（pw01dde10 / 走る前の日は dde01 {場}{年}{回}{日}{R}{年月日}/xx）。馬番・馬の番号・性齢・斤量・騎手・所属・
      ブリンカー・血統・競走条件（斤量の決め方・牝馬限定・回り・内外）と、近4走（通過順・上がり3F・着差つき）
   4. 馬のページ（accessU.html・pw01dud00{馬の番号}/xx）。全成績（地方・海外を含む）と母の母
 
@@ -125,8 +125,11 @@ def _klass(text):
 
 
 def _race_id_from(cname):
-    """出馬表・結果の cname（pw01dde10 / pw01sde10 ＋ 場・年・回・日・R・年月日）から race_id。"""
-    m = re.match(r'pw01[ds]de10(\d{2})(\d{4})(\d{2})(\d{2})(\d{2})(\d{8})/', cname or '')
+    """出馬表・結果の cname（pw01dde10 / pw01dde01 / pw01sde10 ＋ 場・年・回・日・R・年月日）から race_id。
+
+    走る前の日は出馬表が pw01dde01、走り終えた日は pw01dde10（2026-12-20 朝の実物で、12-19 が dde10・12-20 が dde01）。
+    """
+    m = re.match(r'pw01[ds]de(?:10|01)(\d{2})(\d{4})(\d{2})(\d{2})(\d{2})(\d{8})/', cname or '')
     if not m:
         return None
     venue, year, kai, nichi, race_no, _ = m.groups()
@@ -138,9 +141,13 @@ def _race_id_from(cname):
 # ----------------------------------------------------------------------
 
 def parse_menu(html):
-    """開催選択から {年月日(YYYYMMDD): [開催場のレース選択の cname, ...]}。"""
+    """開催選択から {年月日(YYYYMMDD): [開催場のレース選択の cname, ...]}。
+
+    走る前の日は pw01drl00、走り終えた日は pw01drl10。drl10 だけを拾っていたため、
+    金曜の card.yml では翌日の開催が見つからず、全レースがスポーツナビに回っていた（2026-12-19）。
+    """
     days = {}
-    for cname in re.findall(r"pw01drl10\d{2}\d{4}\d{2}\d{2}\d{8}/[0-9A-F]{2}", html):
+    for cname in re.findall(r"pw01drl(?:10|00)\d{2}\d{4}\d{2}\d{2}\d{8}/[0-9A-F]{2}", html):
         ymd = cname[-11:-3]
         if cname not in days.setdefault(ymd, []):
             days[ymd].append(cname)
@@ -152,12 +159,13 @@ def parse_venue(html):
     races = []
     body = html[html.find('<tbody'):] if '<tbody' in html else ''
     for row in re.findall(r'<tr>(.*?)</tr>', body, re.S):
-        link = re.search(r'(pw01dde10\d{20}/[0-9A-F]{2})', row)
+        link = re.search(r'(pw01dde(?:10|01)\d{20}/[0-9A-F]{2})', row)
         race_id = _race_id_from(link.group(1)) if link else None
         if not race_id:
             continue
         _RACE_CNAMES[race_id] = link.group(1)
-        time_cell = re.search(r'class="time">\s*(\d{1,2})時(\d{2})分', row)
+        # 発走時刻が変わったレースは <td class="time on"><strong>15時11分</strong> になる
+        time_cell = re.search(r'class="time[^"]*">\s*(?:<strong>)?\s*(\d{1,2})時(\d{2})分', row)
         name_cell = re.search(r'class="race_name">(.*?)</td>', row, re.S)
         divs = re.findall(r'<div[^>]*>([^<]*(?:<span[^>]*>.*?</span>)?[^<]*)</div>', name_cell.group(1), re.S) \
             if name_cell else []
