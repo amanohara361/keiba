@@ -20,7 +20,7 @@ test('平日・買い目なし：地方の収集と検算だけ（今の Routine
   assert.deepEqual(at(p, 'card.yml'), []);
   assert.deepEqual(at(p, 'bias.yml'), []);
   assert.deepEqual(at(p, 'nar_bias.yml'), ['18:07', '19:07']);
-  assert.deepEqual(at(p, 'review.yml'), ['09:17']); // 12/15 は火曜
+  assert.deepEqual(at(p, 'review.yml'), []); // 週次レビューは schedule のまま
 });
 
 test('金曜：中央カードの前夜 21:07', () => {

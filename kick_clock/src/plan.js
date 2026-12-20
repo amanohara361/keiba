@@ -6,7 +6,8 @@
 //   収集キック・地方カード  nar_card.yml  毎日 04:07 / 06:07
 //   検算キック・中央        check.yml     土日 10:07 / 12:07 / 13:07 / 14:07 / 15:07
 //   検算キック・地方 昼・夜 nar_check.yml 毎日 14:07 / 16:07 / 18:37 / 19:37
-// schedule だけで動いていた nar_bias.yml（毎日 18:07 / 19:07）・review.yml（火 09:17）も起こす。
+// schedule だけで動いていた nar_bias.yml（毎日 18:07 / 19:07）も起こす。
+// review.yml は起こさない（schedule と二重になると週次メールが2通届く。時刻の厳密さも要らない）。
 // に加えて、check_follow.yml（目覚まし）の役を引き取る：
 //   data/bets/<日付>.json の各レースの発走 LEAD 分前に検算を起こす（quiet=true）。
 //
@@ -25,9 +26,8 @@ export const FIXED_JOBS = [
   { name: 'card', workflow: 'card.yml', days: WEEKEND, times: ['01:07', '03:07'] },
   { name: 'bias', workflow: 'bias.yml', days: WEEKEND, times: ['11:37', '21:37'] },
   { name: 'nar_card', workflow: 'nar_card.yml', days: EVERYDAY, times: ['04:07', '06:07'] },
-  // 以下2本は Routine が無く schedule だけで動いていた（遅れて着く）。時計で定時に起こす。
+  // Routine が無く schedule だけで動いていた（遅れて着く）。時計で定時に起こす。上書きなので二重でも害は無い。
   { name: 'nar_bias', workflow: 'nar_bias.yml', days: EVERYDAY, times: ['18:07', '19:07'] },
-  { name: 'review', workflow: 'review.yml', days: [2], times: ['09:17'] },
   // 中央の検算は土日に加え、買い目ファイルに中央のレースがある日（祝日開催）も起こす。
   { name: 'check', workflow: 'check.yml', days: WEEKEND, org: 'jra',
     times: ['10:07', '12:07', '13:07', '14:07', '15:07'] },

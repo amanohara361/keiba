@@ -7,7 +7,7 @@ compatibility_date = "2026-12-01"
 crons = ["* * * * *"]
 
 [vars]
-MODE = "shadow"   # off / shadow / live。最初は shadow で Routine と並走して照合する
+MODE = "live"     # off / shadow / live。2026-12-20 に live へ（shadow で土日2日を照合済み）
 REPO = "amanohara361/keiba"
 REF = "main"
 
