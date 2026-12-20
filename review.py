@@ -36,7 +36,9 @@ import bet_builder
 import bet_gates
 import bet_rebuild
 import bet_type_map
+import card as card_module
 import bets
+import deadlines
 import discipline
 import edge_check
 import jockey_edge
@@ -91,6 +93,27 @@ PARTNER_BANDS = [
     ('mid', '5〜8番人気', 5, 8),
     ('long', '9番人気以下', 9, None),
 ]
+
+# 3連単を再開する条件（決定ログ 2026-10-14）：5〜8番人気の partners の連対率が、同じレースの
+# 同じ人気帯の全馬を3ポイント以上上回ったまま、100頭以上。届いたらメールの冒頭で知らせる。
+# 届いたら、判定・買い目の型と一緒に3連単のオッズ取得（JRA 公式・netkeiba）も速やかに足す
+# （2026-12-17 ユーザー「必要になったら速やかに三連単も追加すること」）。
+TRIFECTA_MIN_HEADS = 100
+TRIFECTA_MIN_EDGE = 0.03
+
+
+def trifecta_ready(total_summary):
+    """3連単の再開条件に届いたか。届いていれば (頭数, partners 連対率, 全馬の連対率) を返す。"""
+    bands = (total_summary or {}).get('partner_bands')
+    if not bands:
+        return None
+    mine, field = bands['partners']['mid'], bands['field']['mid']
+    if mine['n'] < TRIFECTA_MIN_HEADS or not field['n']:
+        return None
+    rate, base = mine['quin'] / mine['n'], field['quin'] / field['n']
+    if rate - base < TRIFECTA_MIN_EDGE:
+        return None
+    return mine['n'], rate, base
 
 # ◎以外の保険ワイド（bet_builder._axis_hedge）の相手を、印の順で選ぶか勝率の順で選ぶか（2026-10-27〜）。
 # 今は印の順（○▲△の先頭）。菊花賞では▲5（勝率0.075）が選ばれ、△10（0.13）なら当たっていた。
@@ -2009,6 +2032,21 @@ def render_jockey_edge(jk_lines):
             + jk_lines + ['```', ''])
 
 
+_CARD_CACHE = {}
+
+
+def course_of_race(day, race):
+    """カード（data/cards/）から「場＋芝ダ＋距離（内外）」を引く。docs/コース特性.md の表の名前と同じ形。"""
+    if day not in _CARD_CACHE:
+        _CARD_CACHE[day] = card_module.load_card(day) or {}
+    for r in _CARD_CACHE[day].get('races', []):
+        if str(r.get('race_id')) == str(race.race_id):
+            surface = {'芝': '芝', 'ダート': 'ダ'}.get(r.get('surface'), r.get('surface') or '')
+            loop = (r.get('conditions') or {}).get('loop')
+            return f"{r.get('venue')}{surface}{r.get('distance')}" + (f'（{loop}）' if loop in ('内', '外') else '')
+    return None
+
+
 def reason_report():
     """勝率を動かした理由の区分別の集計（reason_check.py）を週次レビューに載せるための行。
 
@@ -2016,7 +2054,12 @@ def reason_report():
     """
     try:
         records = reason_check.collect(all_bet_days(), cached_result)
-        return reason_check.render_lines(reason_check.analyze(records))
+        return (reason_check.render_lines(reason_check.analyze(records))
+                + ['### コース適性の事前登録（係数1つ）', '']
+                + reason_check.course_fit_lines(reason_check.course_fit(records))
+                + ['### コース適性の資質別・コース別（参考表）', '']
+                + reason_check.course_breakdown_lines(
+                    reason_check.course_breakdown(records, course_of=course_of_race)))
     except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
         logger.exception('勝率の理由の区分別の集計に失敗しました')
         return None
@@ -2263,6 +2306,15 @@ def render_mail(week_summary, period, path, total_summary=None, collected=None,
                   f'（判断済み：{weight_going.DECIDED}。決定ログ 2026-12-08）',
                   '']
 
+    tri = trifecta_ready(total_summary)
+    if tri:
+        heads, rate, base = tri
+        lines += [f'■ 3連単の再開条件に届きました（中穴候補の5〜8番人気 {heads}頭・連対率 '
+                  f'{rate:.1%}／同じレースの全馬 {base:.1%}）',
+                  '  → 3連単「◎1着・5〜8番人気から2頭を2・3着」の判定・買い目の型と、'
+                  '3連単のオッズ取得を速やかに足してください（決定ログ 2026-10-14・2026-12-17）',
+                  '']
+
     cp = (fixed_form or {}).get('checkpoint') or {}
     if cp.get('new') and cp.get('reached'):
         r = cp['reached']
@@ -2439,6 +2491,11 @@ def main(argv=None):
                   jk_lines=jk_lines, gate_lines=gate_lines, map_lines=map_lines,
                   fixed_form=fixed_form, filters=filters, reason_lines=reason_lines,
                   stake_form_report=stake_form_report, rebuild_report=rebuild_report)
+    # 期限つきの宿題（2026-12-15）。期限が文章の中にしか無く、2回拾い損ねたので冒頭に出す。
+    deadline_lines = deadlines.report_lines(end, deadlines.load())
+    if deadline_lines:
+        head, sep, rest = text.partition('\n')
+        text = head + '\n\n' + '\n'.join(deadline_lines) + '\n' + sep + rest
     path = write_review(text, end)
     logger.info('レビューを書き出しました: %s', path)
     print(text)
@@ -2459,6 +2516,8 @@ def main(argv=None):
                            edge_line=edge_line, pending=pending,
                            since_counts=since_counts, gate_line=gate_line,
                            fixed_form=fixed_form, filters=filters)
+        if deadline_lines:
+            body = '\n'.join(deadline_lines) + '\n\n' + body
         if not mailer.send(subject, body):
             logger.error('メール送信に失敗しました')
             return EXIT_ERROR

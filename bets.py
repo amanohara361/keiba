@@ -168,8 +168,9 @@ class RaceBets:
         # 注意点に2度昇格させても止まらなかった（検証ノート 2026-11-09週：深掘り10件中8件）。
         self.unmarked = unmarked or []
         # 勝率を動かした理由の区分（2026-11-11 ユーザー承認）。win_probabilities に書いた馬ごとの
-        # [{'umaban': 13, 'category': '馬場', 'reason': '...'}, ...]。1頭に複数行でよく、
-        # 主な理由を先頭に置く。区分は WIN_REASON_CATEGORIES。後で「どの区分の理由が
+        # [{'umaban': 13, 'category': '馬場', 'direction': '+', 'strength': 2, 'reason': '...'}, ...]。
+        # 1頭に複数行でよく、主な理由を先頭に置く。区分は WIN_REASON_CATEGORIES。
+        # direction・strength は 2026-12-14〜の任意欄（古いファイルには無い）。後で「どの区分の理由が
         # 市場に勝っているか」を測るための欄（reason_check.py）。欠けは make_bets.py --show が知らせる。
         self.win_reasons = win_reasons or []
         # 展開の分岐（2026-12-01 ユーザー指示「なんとかしろ」）。本線・速い・遅いの3つを
@@ -341,27 +342,69 @@ def _parse_unmarked(raw, context):
     return out
 
 
-WIN_REASON_CATEGORIES = ('馬場', '展開', '条件', '相手', '騎手陣営', '状態', '不利', 'その他')
+# コース適性 は 2026-12-15〜（docs/コース特性.md の「重視する資質」と馬の実績が合う／合わない材料。枠は含めない）。
+WIN_REASON_CATEGORIES = ('馬場', '展開', '条件', 'コース適性', '相手', '騎手陣営', '状態', '不利', 'その他')
+
+# 向き（direction）と強さ（strength）は 2026-12-14〜（docs/決定ログ.md「材料に向きと強さを足す」）。
+# 任意欄：書いていない古いファイルもそのまま読める。欠けは make_bets.py --show が知らせる（reason_check.py）。
+WIN_REASON_DIRECTIONS = {'+': '+', '-': '-', '上げ': '+', '下げ': '-', 1: '+', -1: '-'}
+WIN_REASON_STRENGTHS = (1, 2, 3)
+
+
+def _parse_direction(raw, where):
+    key = raw
+    if isinstance(raw, str):
+        key = raw.strip()
+        key = {'＋': '+', '－': '-', '−': '-'}.get(key, key)
+    elif isinstance(raw, bool):
+        key = None
+    try:
+        return WIN_REASON_DIRECTIONS[key]
+    except (KeyError, TypeError):
+        raise BetsError(f'{where}: direction は "+"（上げ）か "-"（下げ）です: {raw}')
+
+
+def _parse_strength(raw, where):
+    if isinstance(raw, bool):
+        raise BetsError(f'{where}: strength は 1・2・3 のどれかです: {raw}')
+    try:
+        value = int(raw)
+    except (TypeError, ValueError):
+        raise BetsError(f'{where}: strength は 1・2・3 のどれかです: {raw}')
+    if value != raw and str(value) != str(raw).strip():
+        raise BetsError(f'{where}: strength は 1・2・3 のどれかです: {raw}')
+    if value not in WIN_REASON_STRENGTHS:
+        raise BetsError(f'{where}: strength は 1・2・3 のどれかです: {raw}')
+    return value
 
 
 def _parse_win_reasons(raw, context):
-    """win_reasons（勝率を動かした理由の区分）を読む。category は WIN_REASON_CATEGORIES のどれか。"""
+    """win_reasons（勝率を動かした理由の区分）を読む。category は WIN_REASON_CATEGORIES のどれか。
+
+    direction（"+"/"-"）と strength（1〜3）は任意。書いてあれば形を確かめて残す。
+    """
     if raw is None:
         return []
     if not isinstance(raw, list):
         raise BetsError(f'{context}: win_reasons はリストです'
-                        '（[{"umaban": 13, "category": "馬場", "reason": "..."}]）')
+                        '（[{"umaban": 13, "category": "馬場", "direction": "+", "strength": 2, "reason": "..."}]）')
     out = []
     for w in raw:
         if not isinstance(w, dict):
             raise BetsError(f'{context}: win_reasons の各要素は {{"umaban", "category", "reason"}} の形です')
         umaban = int(_require(w, 'umaban', f'{context}の勝率理由'))
-        category = _require(w, 'category', f'{context}の勝率理由{umaban}')
+        where = f'{context}の勝率理由{umaban}'
+        category = _require(w, 'category', where)
         if category not in WIN_REASON_CATEGORIES:
-            raise BetsError(f'{context}の勝率理由{umaban}: category は '
+            raise BetsError(f'{where}: category は '
                             f'{"／".join(WIN_REASON_CATEGORIES)} のいずれかです: {category}')
-        out.append({'umaban': umaban, 'category': category,
-                    'reason': str(w.get('reason', ''))})
+        entry = {'umaban': umaban, 'category': category}
+        if w.get('direction') is not None:
+            entry['direction'] = _parse_direction(w['direction'], where)
+        if w.get('strength') is not None:
+            entry['strength'] = _parse_strength(w['strength'], where)
+        entry['reason'] = str(w.get('reason', ''))
+        out.append(entry)
     return out
 
 

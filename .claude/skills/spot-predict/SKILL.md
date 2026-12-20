@@ -60,7 +60,7 @@ description: >
    候補レースに印を打つ。** CLAUDE.mdの指示どおり、印付け本体は
    Agentツールで`model: "opus"`のサブエージェントに行わせる
    （`model: "opus"`・`effort: "xhigh"` を渡す。2026-11-09〜1か月の経過観察。CLAUDE.md）。渡す情報はカードの
-   出走馬データ一式と、可能なら`予想メソッド.md`の該当章（京都開催なら
+   出走馬データ一式と、可能なら`予想メソッド.md`の該当章（中央なら `docs/コース特性.md` の対象コースの行と「採点への入れ方」、京都開催なら
    `docs/コース特性_京都.md` も）。
    `marks`・`partners`・`win_probabilities`・`pace_scenarios`（展開の分岐：本線・速い・遅い。2026-12-01〜、`make_bets.py --show` が欠けを終了コード1で止める。書き方は`docs/朝タスク手順.md`「展開の分岐を書く」）まで埋める。**`bets`・
    `confidence`は書かない**（直前検算が実オッズで確定する。書き方の
@@ -69,7 +69,7 @@ description: >
 4. **`data/bets/{date}.json`に追記する。** 既にその日のファイルが
    あれば`races`を消さずに追記。`org`は`"jra"`（既定なので省略可）、
    `source`は`"claude-adhoc"`のように分かる値にしておく。
-   `python make_bets.py --show`で形式を確認してから、
+   `python make_bets.py --show`で形式を確認してから（2026-12-16〜、印は勝率の順。◎＝勝率最上位。逆なら「⚠ 印と勝率:」で終了コード1）、
    `git add data/bets/ data/cards/ && git commit && git push origin main`
    で**mainに直接**コミットする（PRは不要。データファイルのみ）。
 

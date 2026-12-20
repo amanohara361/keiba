@@ -134,3 +134,65 @@ def format_problems(problems):
 
 def subject_labels(problems):
     return '・'.join(p['label'] for p in problems[:4]) + ('ほか' if len(problems) > 4 else '')
+
+
+# ----------------------------------------------------------------------
+# 取り先の内訳（修理キック用。docs/修理キック手順.md）
+# ----------------------------------------------------------------------
+# 2026-12-19・20 のカードは JRA 公式を1件も読めず、全件スポーツナビに回っていた。
+# 予備に回る作りは空欄を出さないので、上の「欄の空き具合」では気づけない。
+# 取り先の内訳を数えて、1番目（jra）が半分未満なら「回っている」とする。
+
+PRIMARY = 'jra'
+MIN_PRIMARY = 0.5
+
+
+def sources(card):
+    """候補レースの取り先の内訳。修理キックが最初に読む。"""
+    from collections import Counter
+    races = [r for r in (card or {}).get('races') or [] if r.get('candidate')]
+    entries = [e for r in races for e in (r.get('entries') or [])]
+    empty = [e for e in entries if not e.get('recent')]
+    report = {
+        'generated_at': (card or {}).get('generated_at'),
+        'races': len(races),
+        'race_source': dict(Counter(r.get('source') for r in races)),
+        'entries': len(entries),
+        'entry_source': dict(Counter(e.get('source') for e in entries)),
+        'errors': sum(1 for e in entries if e.get('error')),
+        'empty_recent': len(empty),
+        'error_samples': sorted({str(e.get('error'))[:120] for e in entries if e.get('error')})[:5],
+        'jra_error_samples': sorted({str(e.get('jra_error'))[:120] for e in entries if e.get('jra_error')})[:5],
+    }
+    problems = []
+    if card is None:
+        problems.append('カードがありません')
+    elif not races or not entries:
+        problems.append('候補レースか出走馬がありません')
+    else:
+        for key, total in (('race_source', len(races)), ('entry_source', len(entries))):
+            primary = report[key].get(PRIMARY, 0)
+            if primary / total < MIN_PRIMARY:
+                problems.append(f'{key} の {PRIMARY} が {primary}/{total}（予備に回っている）')
+        if len(empty) / len(entries) >= MIN_FILLED:
+            problems.append(f'近走が空の馬が {len(empty)}/{len(entries)}')
+    report['problems'] = problems
+    report['verdict'] = 'OK' if not problems else ('BROKEN' if card is None or not entries else 'FALLBACK')
+    return report
+
+
+def main(argv=None):
+    import argparse
+    import sys
+    from datetime import date
+    ap = argparse.ArgumentParser(description='カードの取り先の内訳（修理キック用）')
+    ap.add_argument('date', help='YYYY-MM-DD')
+    args = ap.parse_args(argv)
+    report = sources(load(date.fromisoformat(args.date)))
+    json.dump(report, sys.stdout, ensure_ascii=False, indent=2)
+    print()
+    return 0 if report['verdict'] == 'OK' else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

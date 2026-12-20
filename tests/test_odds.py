@@ -269,3 +269,47 @@ def test_本物のfetchなら既定でスポーツナビまで降りる(monkeypa
     tables, meta = odds.fetch_tables('202609050411', ['複勝'], odds.fetch)
     assert meta['status'] == 'snavi' and len(tables['単勝']) == 18
     assert any('スポーツナビ' not in e for e in meta['errors'])   # 上流2つの失敗は残る
+
+
+def _pairs_from_fixture(race_id, bet_type):
+    names = {'馬連': 'umaren', 'ワイド': 'wide', '馬単': 'umatan', '3連複': 'fuku3'}
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures',
+                        f'jra_odds_{names[bet_type]}_202606050511.html')
+    with open(path, encoding='utf-8') as f:
+        return jra_official.parse_pairs(f.read(), bet_type)
+
+
+def test_馬連ワイド馬単3連複もJRA公式を先に読みnetkeibaは叩かない():
+    fetch, calls = _recording({'単勝': {'01': ['99.9', '', '1']}})
+    tables, meta = odds.fetch_tables('202606050511', ['馬連', 'ワイド', '馬単', '3連複'], fetch,
+                                     official=lambda race_id: _musashino(),
+                                     official_pairs=_pairs_from_fixture)
+    assert calls == []
+    assert odds.odds_for(tables['馬連'], [2, 1], '馬連') == 28.0
+    assert odds.odds_for(tables['ワイド'], [1, 2], 'ワイド') == 9.5          # netkeiba と同じく下限
+    assert tables['ワイド']['0102'][1] == '10.6'
+    assert odds.odds_for(tables['馬単'], [12, 2], '馬単') == 12.9           # 着順はそのまま
+    assert odds.odds_for(tables['馬単'], [2, 12], '馬単') == 14.9
+    assert odds.odds_for(tables['3連複'], [4, 2, 1], '3連複') == 91.6
+    assert tables['馬単']['1202'][2] == '1'                                 # 人気はオッズの低い順
+    for bet_type in ('馬連', 'ワイド', '馬単', '3連複'):
+        assert meta['per_type'][bet_type]['status'] == 'jra_official'
+    assert meta['errors'] == []
+
+
+def test_組み合わせの券種がJRA公式で取れなければnetkeibaで取り直す():
+    def broken(race_id, bet_type):
+        raise jra_official.JraError('リンクがありません')
+    fetch, calls = _recording({'馬連': {'0102': ['5.0', '', '1']}})
+    tables, meta = odds.fetch_tables('202606050511', ['馬連'], fetch,
+                                     official=lambda race_id: _musashino(), official_pairs=broken)
+    assert calls == ['馬連']
+    assert odds.odds_for(tables['馬連'], [1, 2], '馬連') == 5.0
+    assert meta['per_type']['馬連']['status'] == 'middle'
+    assert any('馬連を JRA 公式から取得できませんでした' in e for e in meta['errors'])
+
+
+def test_取消の組み合わせは買い目から外れる():
+    table = odds.table_from_jra_pairs({'odds': {(1, 2): '取消', (1, 3): '5.0'}}, '馬連')
+    assert odds.odds_for(table, [1, 2], '馬連') is None
+    assert odds.odds_for(table, [1, 3], '馬連') == 5.0

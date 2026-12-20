@@ -31,6 +31,7 @@ def _no_live_jra_official(monkeypatch):
     monkeypatch.setattr(jra_official, '_BABA_ONCE', [])
     monkeypatch.setattr(jra_official, '_WIN_ONCE', {})
     monkeypatch.setattr(jra_official, '_DOWN', [])
+    monkeypatch.setattr(jra_official, '_TYPE_LINKS', {})
 
 
 @pytest.fixture(autouse=True)

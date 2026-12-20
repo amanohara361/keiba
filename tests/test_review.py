@@ -756,3 +756,31 @@ def test_従来の判定別に単純な買い方を分けて出す():
     text = '\n'.join(review.render_simple_bets(by_org, by_org))
     assert '従来の組み立て（bet_builder）の判定別' in text
     assert '| 買う | 400%（1/1R）' in text
+
+
+def _with_mid(summary, heads, quin, field_heads, field_quin):
+    summary['partner_bands']['partners']['mid'].update(n=heads, quin=quin)
+    summary['partner_bands']['field']['mid'].update(n=field_heads, quin=field_quin)
+    return summary
+
+
+def test_3連単の再開条件に届いたらメール冒頭で知らせる():
+    # 決定ログ 2026-10-14：5〜8番人気の partners の連対率が全体を3ポイント以上上回ったまま100頭以上。
+    # 届いたら3連単のオッズ取得も速やかに足す（2026-12-17）。
+    period = (date(2026, 8, 3), date(2026, 8, 9))
+    week = review.summarize([])
+    total = _with_mid(review.summarize([]), 100, 15, 400, 48)   # 15.0% 対 12.0%
+    assert review.trifecta_ready(total) == (100, 0.15, 0.12)
+    body = review.render_mail(week, period, 'x.md', total_summary=total)
+    assert '3連単の再開条件に届きました' in body
+    assert '3連単のオッズ取得' in body
+
+
+def test_3連単の再開条件に届かなければ知らせない():
+    period = (date(2026, 8, 3), date(2026, 8, 9))
+    week = review.summarize([])
+    few = _with_mid(review.summarize([]), 99, 20, 400, 48)        # 頭数が足りない
+    thin = _with_mid(review.summarize([]), 200, 29, 400, 48)      # 14.5% 対 12.0%（差2.5ポイント）
+    for total in (few, thin):
+        assert review.trifecta_ready(total) is None
+        assert '3連単の再開条件' not in review.render_mail(week, period, 'x.md', total_summary=total)
