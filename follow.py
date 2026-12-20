@@ -56,6 +56,12 @@ FIXED_TIMES_ENABLED = False
 FIXED_TIMES = {'jra': ('12:07', '13:07', '14:07', '15:07'),
                'nar': ('16:07', '18:37', '19:37')}
 
+# **検算から目覚ましを起こすか（2026-12-20〜 False）。** 発走12分前の検算は、外部の時計
+# （kick_clock/、Cloudflare Workers Cron）が起こすようになった。ここを True のままにすると、
+# data/bets/ への push や遅れて着いた schedule の検算が目覚ましを起こし、発走前の検算が二重になる。
+# 時計を止めて目覚ましに戻すときは True にする（kick_clock/README.md「戻し方」）。
+KICK_ENABLED = False
+
 FIXED, POST = 'fixed', 'post'   # 起こす検算の種類。POST（発走前）は「問題なし」を送らない
 
 CHECK_WORKFLOW = {'jra': 'check.yml', 'nar': 'nar_check.yml'}
@@ -209,7 +215,10 @@ def main(argv=None):
         for t, kind in plan(load_races(day), now, args.org):
             print(t.strftime('%H:%M'), '定時' if kind == FIXED else '発走前')
     elif args.command == 'kick':
-        kick(day, now, args.org)
+        if not KICK_ENABLED:
+            print('発走前の検算は外部の時計（kick_clock/）が起こすので、目覚ましは起こしません')
+        else:
+            kick(day, now, args.org)
     else:
         run(day, now, args.org)
     return 0

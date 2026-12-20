@@ -1,0 +1,15 @@
+name = "keiba-kick-clock"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# 毎分1回（UTC 指定だが毎分なので JST でも同じ）。無料プランの Cron は1アカウント5本まで、これで1本。
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+MODE = "live"     # off / shadow / live。2026-12-20 に live へ（shadow で土日2日を照合済み）
+REPO = "amanohara361/keiba"
+REF = "main"
+
+[observability]
+enabled = true
