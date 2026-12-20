@@ -115,3 +115,30 @@ def test_欄が読めていなければ検算メールの件名で知らせる(t
     assert exit_code == check.EXIT_OK          # 発注は止めない。知らせるだけ
     assert [s for s, _ in sent] == ['【要確認】カードの欄が読めていません（回り）']
     assert '回り（turn）：全部空' in sent[0][1]
+
+
+def _src_card(race_src, entry_srcs, recent=True):
+    entries = [{'source': s, 'recent': [{'x': 1}] if recent else [], 'error': None} for s in entry_srcs]
+    return {'races': [{'candidate': True, 'source': race_src, 'entries': entries}]}
+
+
+def test_取り先がjraならOK():
+    r = card_health.sources(_src_card('jra', ['jra'] * 9 + ['sportsnavi']))
+    assert r['verdict'] == 'OK' and r['problems'] == []
+
+
+def test_予備に回っていればFALLBACK():
+    # 2026-12-19・20：全件スポーツナビ。空欄は出ないので check() では気づけなかった
+    card = _src_card('sportsnavi', ['sportsnavi'] * 10)
+    r = card_health.sources(card)
+    assert r['verdict'] == 'FALLBACK' and len(r['problems']) == 2
+
+
+def test_カードが無ければBROKEN():
+    assert card_health.sources(None)['verdict'] == 'BROKEN'
+    assert card_health.sources({'races': [{'candidate': True, 'entries': []}]})['verdict'] == 'BROKEN'
+
+
+def test_近走が空ばかりなら知らせる():
+    r = card_health.sources(_src_card('jra', ['jra'] * 4, recent=False))
+    assert r['verdict'] == 'FALLBACK' and '近走が空' in r['problems'][0]

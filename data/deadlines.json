@@ -108,6 +108,12 @@
       "what": "12-25（金）の card.yml で、中央のカードの race.source・entries[].source が jra になったか（直した後の初回）。sportsnavi・netkeiba に回った件数と理由",
       "source": "決定ログ 2026-12-20「中央のカードを JRA 公式から読めていなかった」",
       "done": null
+    },
+    {
+      "due": "2026-12-27",
+      "what": "修理キック・中央カードの初回（12-25・26 の 22:37）が動いたか：Routine の実行記録、card_health の判定、何かした回のメールと決定ログ",
+      "source": "決定ログ 2026-12-20「修理キック」",
+      "done": null
     }
   ]
 }

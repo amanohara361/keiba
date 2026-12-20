@@ -1,0 +1,42 @@
+name: 通知メール
+
+# セッション（修理キックなど）にはメールの認証情報が無いので、
+# 件名と本文を渡してこのワークフローに送らせる。docs/修理キック手順.md
+
+on:
+  workflow_dispatch:
+    inputs:
+      subject:
+        description: '件名'
+        required: true
+      body:
+        description: '本文'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: メールを送る
+        env:
+          SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          SENDER_PASSWORD: ${{ secrets.SENDER_PASSWORD }}
+          RECEIVER_EMAIL: ${{ secrets.RECEIVER_EMAIL }}
+          INPUT_SUBJECT: ${{ inputs.subject }}
+          INPUT_BODY: ${{ inputs.body }}
+        run: |
+          python -c "
+          import os, sys, mailer
+          ok = mailer.Mailer().send('[keiba] ' + os.environ['INPUT_SUBJECT'], os.environ['INPUT_BODY'])
+          sys.exit(0 if ok is not False else 1)
+          "
