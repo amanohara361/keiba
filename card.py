@@ -455,7 +455,22 @@ def build_entries(race_id, opener=None, interval=HORSE_INTERVAL, sleep=time.slee
                                          sleep=sleep)
     attach_prev_opponents(out, past, opener=opener, interval=interval, sleep=sleep, day=day,
                           breaker=breaker)
+    attach_jra_laps(out)
     return out
+
+
+def attach_jra_laps(entries):
+    """近走のうちGⅠ（JRA公式の各馬ラップがあるレース）に recent[].lap を付ける（2026-12-22 ユーザー承認）。
+
+    data/jra_laps/ は jra_laps.yml が GⅠの翌日に作る。取りに行かず、手元のファイルを読むだけ。
+    付け損ねてもカード作りは止めない。
+    """
+    try:
+        import jra_laps
+        return jra_laps.attach(entries)
+    except Exception as exc:
+        logger.warning('各馬ラップを付けられませんでした: %s', exc)
+        return 0
 
 
 # ----------------------------------------------------------------------
