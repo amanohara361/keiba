@@ -42,6 +42,7 @@ import deadlines
 import discipline
 import edge_check
 import jockey_edge
+import leader_check
 import nar as nar_module
 import nar_csv
 import reason_check
@@ -2065,6 +2066,26 @@ def reason_report():
         return None
 
 
+def leader_report(period, jra_races):
+    """朝に書いた先頭の馬が当たったか（leader_check.py）を週次レビューに載せるための行。
+
+    集計に失敗しても週次レビュー全体を落とさないよう、例外はここで止めて None を返す。
+    """
+    try:
+        return leader_check.render_lines(leader_check.collect(all_bet_days(), jra_races), *period)
+    except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
+        logger.exception('先頭に立つ馬の的中の集計に失敗しました')
+        return None
+
+
+def render_leader(leader_lines):
+    if not leader_lines:
+        return []
+    return (['## 朝に書いた先頭の馬は当たったか（中央・観察中・2026-12-02〜）', '',
+             '`leader_check.py` の出力。根拠は決定ログ 2026-12-22。', '']
+            + leader_lines)
+
+
 def render_reasons(reason_lines):
     if not reason_lines:
         return []
@@ -2084,7 +2105,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
            wg_lines=None, edge_lines=None, pending=None, nar_bias_lines=None,
            since_counts=None, jk_lines=None, gate_lines=None, map_lines=None,
            fixed_form=None, filters=None, reason_lines=None,
-           stake_form_report=None, rebuild_report=None):
+           stake_form_report=None, rebuild_report=None, leader_lines=None):
     lines = []
     start, end = period
     lines.append(f'# 週次レビュー {start.isoformat()} 〜 {end.isoformat()}')
@@ -2185,6 +2206,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
     lines += render_jockey_edge(jk_lines)
     lines += render_edge(edge_lines)
     lines += render_reasons(reason_lines)
+    lines += render_leader(leader_lines)
     lines += render_pending(pending)
 
     # --- しきい値カウンタ ---
@@ -2476,12 +2498,14 @@ def main(argv=None):
     nar_bias_lines, _ = nar_bias_report(week)
     since_counts = since_counts_for(history)
     gate_lines, gate_line = gate_report(history, start)
-    fixed_form = fixed_form_tracking(history, end, load_jra_races())
+    jra_races = load_jra_races()
+    fixed_form = fixed_form_tracking(history, end, jra_races)
     filters = filter_tracking(history)
     stake_form_report = safe_stake_form_tracking(history)
     rebuild_report = rebuild_tracking(history)
     map_lines = bet_type_map_report()
     reason_lines = reason_report()
+    leader_lines = leader_report((start, end), jra_races)
     text = render(week, week_summary, total_summary, (start, end),
                   since_summary=since_summary,
                   week_by_org=week_by_org, total_by_org=total_by_org,
@@ -2490,6 +2514,7 @@ def main(argv=None):
                   nar_bias_lines=nar_bias_lines, since_counts=since_counts,
                   jk_lines=jk_lines, gate_lines=gate_lines, map_lines=map_lines,
                   fixed_form=fixed_form, filters=filters, reason_lines=reason_lines,
+                  leader_lines=leader_lines,
                   stake_form_report=stake_form_report, rebuild_report=rebuild_report)
     # 期限つきの宿題（2026-12-15）。期限が文章の中にしか無く、2回拾い損ねたので冒頭に出す。
     deadline_lines = deadlines.report_lines(end, deadlines.load())
