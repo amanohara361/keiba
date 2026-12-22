@@ -54,6 +54,10 @@ def going_text(entry, going):
     """今日の馬場が分かればその成績、分からなければ4つ全部。"""
     gr = entry.get('going_record') or {}
     g = uc._full_going(going) if going else None
+    if entry.get('going_record_partial'):
+        # スポーツナビ由来は直近の数走しか数えていない（12-19・20 は1頭平均1.5走）。「経験なし」と読ませない。
+        return (f'{g} {_rec(gr.get(g)) if gr.get(g) else "不明"}（一部の走りだけ・通算は不明）' if g
+                else '一部の走りだけ（通算は不明）')
     if g:
         return f'{g} {_rec(gr.get(g)) if gr.get(g) else "経験なし"}'
     return ' '.join(f'{k} {_rec(gr.get(k))}' for k in GOINGS if gr.get(k))

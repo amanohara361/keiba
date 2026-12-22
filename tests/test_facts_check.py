@@ -7,6 +7,7 @@ import pytest
 
 import bets
 import facts_check as fc
+import facts_sheet
 
 DAY = date(2026, 12, 26)
 
@@ -66,6 +67,14 @@ def test_馬場は経験の無さに触れたときだけ通る():
     card = _card(e, going='稍重')
     assert fc.has_problem(fc.check_race(_race(win_reasons=_reason('重賞は初めて')), card, DAY))
     assert not fc.has_problem(fc.check_race(_race(win_reasons=_reason('稍重は経験なし')), card, DAY))
+
+
+def test_成績が一部だけの馬は経験なしと決めつけない():
+    e = _entry(jockey='武豊', going_record_partial=True)
+    card = _card(e, going='稍重')
+    assert '経験なし' not in facts_sheet.going_text(e, '稍重')
+    assert '不明' in facts_sheet.going_text(e, '稍重')
+    assert fc.check_race(_race(), card, DAY) == []
 
 
 def test_本命以外と地方と開始前は見ない():
