@@ -1,0 +1,173 @@
+{
+  "race_id": "202612205506",
+  "finishing_order": [
+    {
+      "rank": 1,
+      "umaban": 5,
+      "name": "リケアルンバ",
+      "ninki": 1,
+      "odds": 1.0
+    },
+    {
+      "rank": 2,
+      "umaban": 9,
+      "name": "テムグロリア",
+      "ninki": 3,
+      "odds": 24.3
+    },
+    {
+      "rank": 3,
+      "umaban": 6,
+      "name": "ブラックタイクーン",
+      "ninki": 6,
+      "odds": 31.1
+    },
+    {
+      "rank": 4,
+      "umaban": 1,
+      "name": "タカヨシ",
+      "ninki": 2,
+      "odds": 7.9
+    },
+    {
+      "rank": 5,
+      "umaban": 7,
+      "name": "クインテットホープ",
+      "ninki": 9,
+      "odds": 141.0
+    },
+    {
+      "rank": 6,
+      "umaban": 11,
+      "name": "スターオブヴェイズ",
+      "ninki": 4,
+      "odds": 26.0
+    },
+    {
+      "rank": 7,
+      "umaban": 3,
+      "name": "ブリーズホープ",
+      "ninki": 7,
+      "odds": 37.2
+    },
+    {
+      "rank": 8,
+      "umaban": 10,
+      "name": "ブリージンウェイ",
+      "ninki": 8,
+      "odds": 54.2
+    },
+    {
+      "rank": 9,
+      "umaban": 4,
+      "name": "ダバイオスカー",
+      "ninki": 5,
+      "odds": 26.2
+    },
+    {
+      "rank": 10,
+      "umaban": 2,
+      "name": "ミヤノグッドリー",
+      "ninki": 10,
+      "odds": 264.8
+    },
+    {
+      "rank": 11,
+      "umaban": 8,
+      "name": "ワンダフルリング",
+      "ninki": 11,
+      "odds": 393.1
+    }
+  ],
+  "payouts": {
+    "単勝": [
+      {
+        "combination": [
+          5
+        ],
+        "yen": 100
+      }
+    ],
+    "複勝": [
+      {
+        "combination": [
+          5
+        ],
+        "yen": 100
+      },
+      {
+        "combination": [
+          9
+        ],
+        "yen": 210
+      },
+      {
+        "combination": [
+          6
+        ],
+        "yen": 240
+      }
+    ],
+    "馬連": [
+      {
+        "combination": [
+          5,
+          9
+        ],
+        "yen": 860
+      }
+    ],
+    "馬単": [
+      {
+        "combination": [
+          5,
+          9
+        ],
+        "yen": 880
+      }
+    ],
+    "ワイド": [
+      {
+        "combination": [
+          5,
+          9
+        ],
+        "yen": 360
+      },
+      {
+        "combination": [
+          5,
+          6
+        ],
+        "yen": 270
+      },
+      {
+        "combination": [
+          6,
+          9
+        ],
+        "yen": 1800
+      }
+    ],
+    "3連複": [
+      {
+        "combination": [
+          5,
+          6,
+          9
+        ],
+        "yen": 1970
+      }
+    ],
+    "3連単": [
+      {
+        "combination": [
+          5,
+          9,
+          6
+        ],
+        "yen": 3860
+      }
+    ]
+  }
+}
