@@ -88,7 +88,7 @@ description: >
    - ユーザーが「昼の見直しもして」と頼んだときだけ、`bias.yml` を
      `workflow_dispatch`（`workflow_id: "bias.yml"`, `ref: "main"`,
      `inputs: {"date": "YYYYMMDD"}`。手動起動は当日経路の `jra_bias.py live` を走らせる）
-     で起こし、`docs/昼の見直し手順.md` のトリガー（T1〜T3）どおりに直す。
+     で起こし、`docs/昼の見直し手順.md` のトリガー（T1〜T3）どおりに直す（馬場で動かす幅は `going_slope.py`）。
    - 夜の蓄積は、2026-11-24 から平日も `bias.yml` の schedule（21:37 JST）が拾う。
      **その日の `data/cards/{date}.json` がある日だけ**動くので、手順2でカードを作っておけば何もしなくてよい。
      以前は土日だけで、2026-10-12 は京都3鞍、2026-11-23 は24鞍が `data_jra/` から抜けた
