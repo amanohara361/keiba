@@ -69,7 +69,7 @@ description: >
 4. **`data/bets/{date}.json`に追記する。** 既にその日のファイルが
    あれば`races`を消さずに追記。`org`は`"jra"`（既定なので省略可）、
    `source`は`"claude-adhoc"`のように分かる値にしておく。
-   `python make_bets.py --show`で形式を確認してから（2026-12-16〜、印は勝率の順。◎＝勝率最上位。逆なら「⚠ 印と勝率:」で終了コード1）、
+   `python make_bets.py --show`で形式を確認してから（2026-12-16〜、印は勝率の順。◎＝勝率最上位。逆なら「⚠ 印と勝率:」で終了コード1。中央は「⚠ ◎の事実」も終了コード1＝`docs/朝タスク手順.md`「◎の事実を確かめる」）、
    `git add data/bets/ data/cards/ && git commit && git push origin main`
    で**mainに直接**コミットする（PRは不要。データファイルのみ）。
 

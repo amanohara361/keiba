@@ -52,6 +52,7 @@ from datetime import date
 import bets
 import nar
 import reason_check
+import facts_check
 import mark_order
 import pace_check
 import unmarked_check
@@ -404,6 +405,7 @@ def show(day):
     problems = 0
     pace_problems = 0
     order_problems = 0
+    fact_problems = 0
     trait_problems = 0
     try:
         import bet_rebuild
@@ -466,6 +468,14 @@ def show(day):
             problems += 1
             order_problems += 1
 
+        # 事実の表の大事な行を◎の理由で扱ったか（2026-12-22）。problems に数える（push の前に直す）。
+        facts = facts_check.check_race(race, card_race, day)
+        for num, kind, text, level in facts:
+            print(f"    {'✓' if level == facts_check.OK else '⚠'} ◎の事実{num}（{kind}）: {text}")
+        if facts_check.has_problem(facts):
+            problems += 1
+            fact_problems += 1
+
         # 勝率を動かした理由の区分の欠け（2026-11-11）。同じく知らせるだけ。
         for num, text in reason_check.check_race(race):
             print(f'    ⚠ 勝率理由{num}: {text}' if num else f'    ⚠ 勝率理由: {text}')
@@ -483,7 +493,7 @@ def show(day):
             print(f'    （非推奨）subjective_hit_rate {race.subjective_hit_rate:.0%}'
                   ' … 2026-08-26に廃止。直前検算は読みません')
 
-    missing_wp = problems - pace_problems - order_problems - trait_problems
+    missing_wp = problems - pace_problems - order_problems - fact_problems - trait_problems
     if missing_wp > 0:
         print(f'\n  ⚠ win_probabilities の無いレースがあります（上の ⚠）。')
         print('  このまま push すると、その分の買い目は出ません。')
@@ -493,6 +503,9 @@ def show(day):
     if order_problems:
         print(f'\n  ⚠ {order_problems}件のレースで印の順と勝率の順が逆です。')
         print('  ◎は勝率がいちばん高い馬、印は◎≥○≥▲≥△の順にしてから push してください（docs/決定ログ.md 2026-12-15）。')
+    if fact_problems:
+        print(f'\n  ⚠ {fact_problems}件のレースで、◎の乗り替わり・馬場の経験なし・斤量・ブリンカーに触れていません。')
+        print('  win_reasons か fact_checks に書いてから push してください（docs/朝タスク手順.md「◎の事実を確かめる」）。')
     if trait_problems:
         print(f'\n  ⚠ {trait_problems}件のレースでコース適性の資質名がありません。')
         print('  reason を「持続力（粘り）：…」のように資質名から書いてから push してください（docs/コース特性.md）。')

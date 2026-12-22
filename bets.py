@@ -114,7 +114,7 @@ class RaceBets:
                  confidence=None, subjective_hit_rate=None, venue=None, race_no=None,
                  note='', org='jra', partners=None, win_probabilities=None,
                  revisions=None, skip_reason=None, unmarked=None, win_reasons=None,
-                 pace_scenarios=None):
+                 pace_scenarios=None, fact_checks=None):
         self.race_id = str(race_id)
         self.name = name
         self.start_time = start_time          # "15:25"
@@ -179,6 +179,9 @@ class RaceBets:
         # 逃げ馬が行けない／遅くなる側や、そこで浮く馬が印に入らない外れが5週続いた
         # （検証ノート 2026-11-30週：深掘り9件中7件）。点検は pace_check.py。
         self.pace_scenarios = pace_scenarios or []
+        # 事実の表の大事な行を「見たが勝率を動かさない」と書く欄（2026-12-22）。
+        # [{'umaban': 5, 'fact': '乗り替わり', 'reason': '...'}, ...]。fact は FACT_KINDS。点検は facts_check.py。
+        self.fact_checks = fact_checks or []
 
         if org not in self.ORGS:
             raise BetsError(f'org は {"／".join(self.ORGS)} のいずれかです: {org}')
@@ -264,6 +267,7 @@ class RaceBets:
             **({'unmarked': self.unmarked} if self.unmarked else {}),
             **({'win_reasons': self.win_reasons} if self.win_reasons else {}),
             **({'pace_scenarios': self.pace_scenarios} if self.pace_scenarios else {}),
+            **({'fact_checks': self.fact_checks} if self.fact_checks else {}),
         }
 
 
@@ -408,6 +412,28 @@ def _parse_win_reasons(raw, context):
     return out
 
 
+FACT_KINDS = ('乗り替わり', '馬場', '斤量', 'ブリンカー')
+
+
+def _parse_fact_checks(raw, context):
+    """fact_checks（事実の表を見たが勝率を動かさない理由）を読む。fact は FACT_KINDS のどれか。"""
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        raise BetsError(f'{context}: fact_checks はリストです'
+                        '（[{"umaban": 5, "fact": "乗り替わり", "reason": "..."}]）')
+    out = []
+    for f in raw:
+        if not isinstance(f, dict):
+            raise BetsError(f'{context}: fact_checks の各要素は {{"umaban", "fact", "reason"}} の形です')
+        umaban = int(_require(f, 'umaban', f'{context}の事実の確認'))
+        fact = _require(f, 'fact', f'{context}の事実の確認{umaban}')
+        if fact not in FACT_KINDS:
+            raise BetsError(f'{context}の事実の確認{umaban}: fact は {"／".join(FACT_KINDS)} のいずれかです: {fact}')
+        out.append({'umaban': umaban, 'fact': fact, 'reason': str(f.get('reason') or '')})
+    return out
+
+
 PACE_CASES = ('本線', '速い', '遅い')
 
 
@@ -501,6 +527,7 @@ def parse_sheet(payload):
             unmarked=_parse_unmarked(raw.get('unmarked'), context),
             win_reasons=_parse_win_reasons(raw.get('win_reasons'), context),
             pace_scenarios=_parse_pace_scenarios(raw.get('pace_scenarios'), context),
+            fact_checks=_parse_fact_checks(raw.get('fact_checks'), context),
         ))
 
     return BetSheet(
