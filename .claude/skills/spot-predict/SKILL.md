@@ -69,7 +69,7 @@ description: >
 4. **`data/bets/{date}.json`に追記する。** 既にその日のファイルが
    あれば`races`を消さずに追記。`org`は`"jra"`（既定なので省略可）、
    `source`は`"claude-adhoc"`のように分かる値にしておく。
-   `python make_bets.py --show`で形式を確認してから（2026-12-16〜、印は勝率の順。◎＝勝率最上位。逆なら「⚠ 印と勝率:」で終了コード1）、
+   `python make_bets.py --show`で形式を確認してから（2026-12-16〜、印は勝率の順。◎＝勝率最上位。逆なら「⚠ 印と勝率:」で終了コード1。中央は「⚠ ◎の事実」も終了コード1＝`docs/朝タスク手順.md`「◎の事実を確かめる」）、
    `git add data/bets/ data/cards/ && git commit && git push origin main`
    で**mainに直接**コミットする（PRは不要。データファイルのみ）。
 
@@ -88,7 +88,7 @@ description: >
    - ユーザーが「昼の見直しもして」と頼んだときだけ、`bias.yml` を
      `workflow_dispatch`（`workflow_id: "bias.yml"`, `ref: "main"`,
      `inputs: {"date": "YYYYMMDD"}`。手動起動は当日経路の `jra_bias.py live` を走らせる）
-     で起こし、`docs/昼の見直し手順.md` のトリガー（T1〜T3）どおりに直す。
+     で起こし、`docs/昼の見直し手順.md` のトリガー（T1〜T3）どおりに直す（馬場で動かす幅は `going_slope.py`）。
    - 夜の蓄積は、2026-11-24 から平日も `bias.yml` の schedule（21:37 JST）が拾う。
      **その日の `data/cards/{date}.json` がある日だけ**動くので、手順2でカードを作っておけば何もしなくてよい。
      以前は土日だけで、2026-10-12 は京都3鞍、2026-11-23 は24鞍が `data_jra/` から抜けた
