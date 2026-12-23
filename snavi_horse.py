@@ -10,6 +10,9 @@
        - 中央のカード（data/cards/*.json）に同じ名前の馬がいれば、その horse_id。
        - いなければ中央の結果の蓄積（data_jra/）で同じ名前の馬が走ったいちばん新しいレースを探し、
          スポーツナビの結果ページの馬リンクから horse_id を読む（netkeiba と同じ10桁）。
+       - それも無ければ、過去の重賞の蓄積（data/trends/races/）の horse_id、
+         カードの近走の「勝ち馬（自分が勝った走りでは2着馬）」の欄に名前が出る中央のレースの順に探す
+         （2026-12-23、名古屋大賞典の中央馬3頭がここにしか載っておらず、近走が空になった）。
   2. スポーツナビの馬のページ（`keiba/directory/horse/{horse_id}/`）の「出走レース」を読む。
      JRA・地方・海外の全成績が載る。父と生年月日も載るので、出馬表CSVの父・馬齢と突き合わせる。
   3. JRA のレースは data_jra/ から馬場状態・正式なレース名・前後半3Fを補う
@@ -36,10 +39,12 @@ import urllib.error
 import urllib.request
 
 from form import FormError
+from jra_card import VENUE_CODES
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 CARDS_DIR = os.path.join(BASE, 'data', 'cards')
 RESULTS_DIR = os.path.join(BASE, 'data_jra')
+TRENDS_DIR = os.path.join(BASE, 'data', 'trends', 'races')
 
 RESULT_URL = 'https://sports.yahoo.co.jp/keiba/race/result/{short}'
 HORSE_URL = 'https://sports.yahoo.co.jp/keiba/directory/horse/{horse_id}/'
@@ -97,6 +102,16 @@ def _seconds(text):
 # 手元のデータ（中央のカード・data_jra）
 # ----------------------------------------------------------------------
 
+def _race_id_from_run(run):
+    """カードの近走（date・meeting「3東京4」・race_no）から中央の race_id を組む。地方・海外は None。"""
+    m = re.fullmatch(r'(\d{1,2})(\D+)(\d{1,2})', str(run.get('meeting') or ''))
+    date = re.match(r'(\d{4})/\d{2}/\d{2}$', str(run.get('date') or ''))
+    code = VENUE_CODES.get(m.group(2)) if m else None
+    if not (code and date and run.get('race_no')):
+        return None
+    return f'{date.group(1)}{code}{int(m.group(1)):02d}{int(m.group(3)):02d}{int(run["race_no"]):02d}'
+
+
 class LocalIndex:
     """中央のカードと data_jra を名前で引けるようにしたもの。1回のカード作成で1つ作る。
 
@@ -104,10 +119,12 @@ class LocalIndex:
     カードを作り直したときに中身が日によって変わってしまう。
     """
 
-    def __init__(self, before, cards_dir=CARDS_DIR, results_dir=RESULTS_DIR):
+    def __init__(self, before, cards_dir=CARDS_DIR, results_dir=RESULTS_DIR, trends_dir=TRENDS_DIR):
         self.before = before.strftime('%Y%m%d')
         self.card_entries = {}   # 名前 → [(日付, entry)]
         self.card_ids = {}       # 名前 → {horse_id}（出走馬に加え、前走の相手など horse_id つきで載った馬すべて）
+        self.trend_ids = {}      # 名前 → {horse_id}（data/trends/races の出走馬）
+        self.winner_races = {}   # 名前 → {(日付, race_id)}（カードの近走の winner 欄に出る中央のレース）
         self.result_rows = {}    # 名前 → [(日付, race, horse)]
         self.races = {}          # race_id → race（data_jra の1レース）
         self.result_dates = set()
@@ -146,6 +163,18 @@ class LocalIndex:
                     if horse.get('馬名'):
                         self.result_rows.setdefault(_norm(horse['馬名']), []).append((day, race, horse))
 
+        for path in sorted(glob.glob(os.path.join(trends_dir, '*.json'))):
+            try:
+                with open(path, encoding='utf-8') as f:
+                    race = json.load(f)
+            except (OSError, json.JSONDecodeError):
+                continue
+            if not isinstance(race, dict) or not '' < str(race.get('date') or '') < self.before:
+                continue
+            for horse in race.get('runners') or []:
+                if horse.get('name') and re.fullmatch(r'\d{10}', str(horse.get('horse_id') or '')):
+                    self.trend_ids.setdefault(_norm(horse['name']), set()).add(str(horse['horse_id']))
+
     def _collect_ids(self, node):
         """カードのどこかに name と horse_id の組で載っている馬を拾う。
 
@@ -156,6 +185,12 @@ class LocalIndex:
         if isinstance(node, dict):
             if node.get('name') and re.fullmatch(r'\d{10}', str(node.get('horse_id') or '')):
                 self.card_ids.setdefault(_norm(node['name']), set()).add(str(node['horse_id']))
+            if node.get('winner'):
+                race_id = _race_id_from_run(node)
+                if race_id:
+                    # 自分が勝った走りでは、2着馬が括弧つきで入る。どちらも同じレースの出走馬。
+                    winner = _norm(str(node['winner'])).strip('()')
+                    self.winner_races.setdefault(winner, set()).add((node['date'], race_id))
             for value in node.values():
                 self._collect_ids(value)
         elif isinstance(node, list):
@@ -169,6 +204,15 @@ class LocalIndex:
     def latest_race_id(self, name):
         rows = self.result_rows.get(_norm(name)) or []
         return str(max(rows, key=lambda r: r[0])[1]['race_id']) if rows else None
+
+    def fallback_ids(self, name):
+        """過去の重賞の蓄積に載っていた horse_id。カードと data_jra に手がかりが無いときに使う。"""
+        return set(self.trend_ids.get(_norm(name), set()))
+
+    def winner_race_id(self, name):
+        """カードの近走の winner 欄に名前が出る中央のレースのうち、いちばん新しいもの。"""
+        races = self.winner_races.get(_norm(name))
+        return max(races)[1] if races else None
 
     def known(self, name):
         key = _norm(name)
@@ -364,12 +408,16 @@ def fetch_recent_runs(name, index, sire=None, birth_year=None, limit=20, opener=
     if not ids:
         race_id = index.latest_race_id(name)
         if not race_id:
+            ids = sorted(index.fallback_ids(name))
+            race_id = None if ids else index.winner_race_id(name)
+        if not ids and not race_id:
             raise NotFoundLocally(f'{name} は中央のカードにも data_jra にもいません')
-        page = _fetch(RESULT_URL.format(short=race_id[2:]), opener=opener)
-        horse_id = horse_id_from_result(page, name)
-        if not horse_id:
-            return None
-        ids = [horse_id]
+        if not ids:
+            page = _fetch(RESULT_URL.format(short=race_id[2:]), opener=opener)
+            horse_id = horse_id_from_result(page, name)
+            if not horse_id:
+                return None
+            ids = [horse_id]
     if len(ids) > MAX_CANDIDATES:
         return None
     # 同じ名前の馬が複数いれば、父と生年が出馬表と合う馬だけを残す（突き合わせで、推測ではない）。

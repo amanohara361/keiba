@@ -113,7 +113,8 @@ def dirs(tmp_path):
 
 def _index(dirs, before=date(2026, 12, 16)):
     cards, results = dirs
-    return snavi_horse.LocalIndex(before, cards_dir=str(cards), results_dir=str(results))
+    return snavi_horse.LocalIndex(before, cards_dir=str(cards), results_dir=str(results),
+                                  trends_dir=str(cards.parent / 'trends'))
 
 
 class FakeOpener:
@@ -228,6 +229,58 @@ def test_前走の相手として載った馬も_horse_idで引ける(dirs):
         encoding='utf-8')
     index = _index(dirs)
     assert index.horse_ids('テストブリーズ') == {'2024106106'}
+
+
+def _only_winner_column(dirs, winner, meeting='5東京8', card='2026-12-06'):
+    cards, results = dirs
+    (results / '20261129_東京.json').unlink()
+    run = {'date': '2026/11/29', 'meeting': meeting, 'race_no': 9, 'winner': winner}
+    (cards / f'{card}.json').write_text(json.dumps(
+        {'races': [{'entries': [{'name': '別の馬', 'horse_id': '2024100001', 'recent': [run]}]}]},
+        ensure_ascii=False), encoding='utf-8')
+
+
+@pytest.mark.parametrize('winner', ['テストブリーズ', '(テストブリーズ)'])
+def test_カードの勝ち馬の欄にしか名前が無くても_結果ページから特定する(dirs, winner):
+    """2026-12-23 名古屋大賞典のワンダーディーン・ロンギングフォユー。"""
+    _only_winner_column(dirs, winner)
+    opener = FakeOpener({'race/result/2605050809': RESULT_PAGE, 'horse/2024106106': HORSE_PAGE})
+    assert snavi_horse.fetch_recent_runs('テストブリーズ', _index(dirs), opener=opener)
+    assert len(opener.urls) == 2
+
+
+def test_勝ち馬の欄でも_父や生年が合わなければ当てない(dirs):
+    _only_winner_column(dirs, 'テストブリーズ')
+    opener = FakeOpener({'race/result/2605050809': RESULT_PAGE, 'horse/2024106106': HORSE_PAGE})
+    assert snavi_horse.fetch_recent_runs('テストブリーズ', _index(dirs), sire='オルフェーヴル',
+                                         opener=opener) is None
+
+
+@pytest.mark.parametrize('kw', [{'winner': 'テストブリーズ', 'meeting': '大井'},
+                                {'winner': 'メイショウテストブリーズ'},
+                                {'winner': 'テストブリーズ', 'card': '2026-12-20'}])
+def test_勝ち馬の欄が地方_別の馬_対象日以降なら使わない(dirs, kw):
+    _only_winner_column(dirs, **kw)
+    with pytest.raises(snavi_horse.NotFoundLocally):
+        snavi_horse.fetch_recent_runs('テストブリーズ', _index(dirs), opener=FakeOpener({}))
+
+
+@pytest.mark.parametrize('day,found', [('20251207', True), ('20261220', False)])
+def test_過去の重賞の蓄積にある_horse_idを使う(dirs, day, found):
+    """2026-12-23 名古屋大賞典のナルカミ。対象日以降のレースは使わない。"""
+    cards, results = dirs
+    (results / '20261129_東京.json').unlink()
+    trends = cards.parent / 'trends'
+    trends.mkdir()
+    (trends / '202507050211.json').write_text(json.dumps(
+        {'date': day, 'runners': [{'name': 'テストブリーズ', 'horse_id': '2024106106'}]},
+        ensure_ascii=False), encoding='utf-8')
+    opener = FakeOpener({'horse/2024106106': HORSE_PAGE})
+    if found:
+        assert snavi_horse.fetch_recent_runs('テストブリーズ', _index(dirs), opener=opener)
+    else:
+        with pytest.raises(snavi_horse.NotFoundLocally):
+            snavi_horse.fetch_recent_runs('テストブリーズ', _index(dirs), opener=opener)
 
 
 def test_手元に手がかりが無ければ_NotFoundLocally(dirs):
