@@ -5,7 +5,8 @@
 **方針B（朝タスクのクラウド化）の取得側。判断は一切しない。**
 
   GitHub Actions（ここ）          Claude のセッション（判断側）
-  netkeiba に到達できる            netkeiba に到達できない
+  JRA公式→スポーツナビ→netkeiba    netkeiba には届かない（JRA公式は届く）
+  の順に読む                       ので、ここが作れない日は自分で回せる
   事実を集める・機械的に絞る        7ステップで印を打つ
   ↓                                ↓
   data/cards/YYYY-MM-DD.json ─読む→ data/bets/YYYY-MM-DD.json
