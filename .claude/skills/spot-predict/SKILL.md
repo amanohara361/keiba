@@ -3,7 +3,7 @@ name: spot-predict
 description: >
   自動化の対象外にある単発レースを、ユーザーが「〜があるから予想して」と
   投げたときに予想するためのスキル。対象は主に2種類：(1) 祝日・振替開催など、
-  土日限定の定時実行（card.yml・朝の予想Routine・check.yml）が拾わない中央
+  土日限定の定時実行（card.yml・朝の予想Routine）が拾わない中央
   （JRA）のレース、(2) 凱旋門賞・ブリーダーズカップ・ドバイワールドカップ等、
   年に数回しかない海外の重賞。「◯◯（レース名）を予想して」「祝日だけど
   中央のレースがあるから見て」「海外のGIを予想して」といった発言で使う。
@@ -15,7 +15,7 @@ description: >
 
 ## なぜこのスキルがあるか
 
-このシステムの自動化（`card.yml`・「朝の予想」Routine・`check.yml`）は
+このシステムの自動化（`card.yml`・「朝の予想」Routine）は
 **土日のJRA**と**毎日のNAR**を前提に組まれている。年に数回しかない
 海外重賞や、祝日・台風による振替開催のような「土日ではないJRA開催日」は、
 このcronの外側にある。
@@ -48,18 +48,17 @@ description: >
    発走時刻を過ぎていないか必ず確認する。
 
 2. **カードが無ければ`card.yml`を手動起動する。**
-   `mcp__github__actions_run_trigger`（`method: run_workflow`）で
-   `workflow_id: "card.yml"`, `ref: "main"`,
-   `inputs: {"date": "YYYY-MM-DD"}` を渡す。workflow_dispatchは定時実行と
+   `gh api -X POST repos/amanohara361/keiba/actions/workflows/card.yml/dispatches -f ref=main -f 'inputs[date]=YYYY-MM-DD'`
+   を実行する。workflow_dispatchは定時実行と
    違い遅延しない（数秒〜数十秒で終わる）。終わったら
-   `mcp__github__actions_list`（`list_workflow_runs`）で完了を確認し、
+   `gh api 'repos/amanohara361/keiba/actions/workflows/card.yml/runs?per_page=5'` で完了を確認し、
    `git pull origin main`する。
    - すでに`data/cards/{date}.json`があり新しければこの手順は不要。
 
 3. **`data/cards/{date}.json`を読み、`予想メソッド.md`の7ステップで
    候補レースに印を打つ。** CLAUDE.mdの指示どおり、印付け本体は
    Agentツールで`model: "opus"`のサブエージェントに行わせる
-   （`model: "opus"`・`effort: "xhigh"` を渡す。2026-11-09〜1か月の経過観察。CLAUDE.md）。渡す情報はカードの
+   （`model: "opus"`・`effort: "xhigh"` を渡す。CLAUDE.md）。渡す情報はカードの
    出走馬データ一式と、可能なら`予想メソッド.md`の該当章（中央なら `docs/コース特性.md` の対象コースの行と「採点への入れ方」、京都開催なら
    `docs/コース特性_京都.md` も）。
    `marks`・`partners`・`win_probabilities`・`pace_scenarios`（展開の分岐：本線・速い・遅い。2026-12-01〜、`make_bets.py --show` が欠けを終了コード1で止める。書き方は`docs/朝タスク手順.md`「展開の分岐を書く」）まで埋める。**`bets`・
@@ -70,7 +69,7 @@ description: >
    あれば`races`を消さずに追記。`org`は`"jra"`（既定なので省略可）、
    `source`は`"claude-adhoc"`のように分かる値にしておく。
    `python make_bets.py --show`で形式を確認してから（2026-12-16〜、印は勝率の順。◎＝勝率最上位。逆なら「⚠ 印と勝率:」で終了コード1。中央は「⚠ ◎の事実」も終了コード1＝`docs/朝タスク手順.md`「◎の事実を確かめる」）、
-   `git add data/bets/ data/cards/ && git commit && git push origin main`
+   `git add data/bets/ && git commit && git push origin main`
    で**mainに直接**コミットする（PRは不要。データファイルのみ）。
 
 5. **pushした時点で`check.yml`が自動発火する**（`data/bets/**`への
@@ -112,12 +111,11 @@ API・公式CSVを前提にしており、海外ブックメーカーのオッ�
    海外レースは深夜〜早朝JSTになることが多い。
 
 2. **WebSearchで出走馬・枠順・近走成績・馬場想定・オッズの論調を集める。**
-   WebFetch・curl が届くのは、環境の許可リストに入れたドメイン（2026-10-13 時点で
-   netkeiba・スポーツナビ・keiba.go.jp・スポニチ）だけ。海外の主催者・ブックメーカーの
+   WebFetch・curl が届くのは、環境の許可リストに入れたドメインだけ。海外の主催者・ブックメーカーの
    サイトは入っていないので、基本は WebSearch の検索結果スニペットで集める。
    取れなかった情報は無理に埋めず「要確認」と明記する。
 
-3. **Agentツールで`model: "opus"`のサブエージェントに7ステップの
+3. **Agentツールで`model: "opus"`・`effort: "xhigh"`のサブエージェントに7ステップの
    印付けをさせる。** 渡す情報は集めた出走馬情報・馬場想定・
    （分かれば）市場オッズ傾向。海外レースは第5章・第6章（ダート・
    夏競馬）等、日本特有の章は基本適用外である点に注意。
