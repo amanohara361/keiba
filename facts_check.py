@@ -38,8 +38,9 @@ def key_facts(entry, card_race):
     jockey = facts_sheet.jockey_text(entry)
     if '乗り替わり' in jockey:
         out.append(('乗り替わり', f'騎手 {jockey}'))
-    going = uc.today_conditions(card_race).get('going')
-    if going and entry.get('going_record') and '経験なし' in facts_sheet.going_text(entry, going):
+    today = uc.today_conditions(card_race)
+    going, surface = today.get('going'), today.get('surface')
+    if going and entry.get('going_record') and '経験なし' in facts_sheet.going_text(entry, going, surface):
         out.append(('馬場', f'今日の{uc._full_going(going)}は経験なし'))
     now = facts_sheet._num(entry.get('kinryo'))
     recent = entry.get('recent') or []

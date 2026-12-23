@@ -38,6 +38,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 
+import form
 from form import FormError
 from jra_card import VENUE_CODES
 
@@ -355,6 +356,12 @@ def going_record(runs):
     return record
 
 
+def going_by_surface(runs):
+    """芝ダ別・馬場状態別の着別度数（form.tally_by_surface の形）。"""
+    return form.tally_by_surface(
+        (run.get('surface'), GOING_FULL.get(run.get('going')), run.get('rank')) for run in runs)
+
+
 def card_fallback(horse_id, day, index, opener=None, limit=5):
     """中央のカードの1頭分（近走・馬場別・血統）を、netkeiba の代わりにスポーツナビから組む。
 
@@ -367,6 +374,7 @@ def card_fallback(horse_id, day, index, opener=None, limit=5):
     return {
         'recent': runs[:limit],
         'going_record': going_record(runs),
+        'going_record_by_surface': going_by_surface(runs),
         'pedigree': parse_pedigree(page),
     }
 

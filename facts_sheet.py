@@ -50,17 +50,21 @@ def _rec(rec):
     return '-'.join(str(x) for x in rec) if rec else '—'
 
 
-def going_text(entry, going):
-    """今日の馬場が分かればその成績、分からなければ4つ全部。"""
-    gr = entry.get('going_record') or {}
+def going_text(entry, going, surface=None):
+    """今日の馬場が分かればその成績、分からなければ4つ全部。今回と同じ芝ダの成績だけを出す。"""
+    gr, split = uc.going_record_for(entry, surface)
     g = uc._full_going(going) if going else None
     if entry.get('going_record_partial'):
         # スポーツナビ由来は直近の数走しか数えていない（12-19・20 は1頭平均1.5走）。「経験なし」と読ませない。
         return (f'{g} {_rec(gr.get(g)) if gr.get(g) else "不明"}（一部の走りだけ・通算は不明）' if g
                 else '一部の走りだけ（通算は不明）')
+    # 芝ダ別が無い古いカードは、混ざっていることが分かるように書く。
+    head = f'{"ダート" if surface == "ダ" else surface}の' if split else ''
+    tail = '' if split or not gr else '（芝ダ込み）'
     if g:
-        return f'{g} {_rec(gr.get(g)) if gr.get(g) else "経験なし"}'
-    return ' '.join(f'{k} {_rec(gr.get(k))}' for k in GOINGS if gr.get(k))
+        return f'{head}{g} {_rec(gr.get(g)) if gr.get(g) else "経験なし"}{tail}'
+    text = ' '.join(f'{k} {_rec(gr.get(k))}' for k in GOINGS if gr.get(k))
+    return f'{head}{text}{tail}' if text else ''
 
 
 def kinryo_text(entry):
@@ -149,7 +153,7 @@ def race_sheet(card_race, odds=None):
         parts.append(f'斤量{kinryo_text(e)}')
         parts.append(f'騎手 {jockey_text(e)}')
         parts.append(f'追い切り{oikiri_text(e)}')
-        g = going_text(e, going)
+        g = going_text(e, going, today.get('surface'))
         if g:
             parts.append(f'馬場 {g}')
         if u in ranks:

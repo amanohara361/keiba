@@ -66,3 +66,13 @@ def test_no_comments_and_unknown_going():
 def test_going_without_experience():
     race = _race([_entry(1, going={'良': [1, 0, 0, 0]})], going='重')
     assert '馬場 重 経験なし' in facts_sheet.race_sheet(race)
+
+
+def test_馬場の成績は今回の芝ダだけを出す():
+    """芝のレースに、ダートの重の1走が「重 0-0-0-1」と出ていた（2026-12-13 知立S）。"""
+    e = _entry(1, going={'良': [3, 1, 0, 12], '重': [0, 0, 0, 1]})
+    assert facts_sheet.going_text(e, '重', '芝') == '重 0-0-0-1（芝ダ込み）'      # 古いカード
+    e['going_record_by_surface'] = {'芝': {'良': [3, 1, 0, 12]}, 'ダート': {'重': [0, 0, 0, 1]}}
+    assert facts_sheet.going_text(e, '重', '芝') == '芝の重 経験なし'
+    assert facts_sheet.going_text(e, '重', 'ダ') == 'ダートの重 0-0-0-1'
+    assert '芝の重 経験なし' in facts_sheet.race_sheet(_race([e], going='重'))

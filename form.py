@@ -335,31 +335,64 @@ def _column_index(header_cells):
     return index
 
 
-def parse_going_record(page):
-    """競走成績から馬場状態別の着別度数を作る。
+def tally_by_surface(runs):
+    """[(芝ダ, 馬場の正式名, 着順の数字), ...] を {'芝': {'良': [1着, 2着, 3着, 着外]}, 'ダート': {...}} にする。
 
-    戻り値は {'良': [1着, 2着, 3着, 着外], ...}。出走が無い馬場は入らない。
+    芝の重とダートの重は別の条件なので混ぜない（2026-12-23）。芝ダが分からない走りは数えない。
+    1走も数えられなければ空の辞書。
     """
+    out = {}
+    for surface, going, rank in runs:
+        text = surface or ''
+        key = '障' if '障' in text else '芝' if '芝' in text else 'ダート' if 'ダ' in text else None
+        if not key or not going or not isinstance(rank, int):
+            continue
+        counts = out.setdefault(key, {}).setdefault(going, [0, 0, 0, 0])
+        counts[min(rank, 4) - 1] += 1
+    return out
+
+
+def _result_rows(page):
+    """競走成績の表を (列の位置, 行の一覧) で返す。読めなければ ({}, [])。"""
     table = re.search(
         r'<table[^>]*class="[^"]*db_h_race_results[^"]*"[^>]*>(.*?)</table>', page, re.S)
     if not table:
-        return {}
-
+        return {}, []
     rows = []
     for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', table.group(1), re.S):
         cells = [strip_tags(c) for c in
                  re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>', tr, re.S)]
         if cells:
             rows.append(cells)
-    if len(rows) < 2:
-        return {}
+    return (_column_index(rows[0]), rows[1:]) if len(rows) >= 2 else ({}, [])
 
-    index = _column_index(rows[0])
+
+def parse_going_by_surface(page):
+    """競走成績から、芝ダ別・馬場状態別の着別度数を作る（tally_by_surface の形）。"""
+    index, rows = _result_rows(page)
+    if not {'着順', '馬場', '距離'} <= set(index):
+        return {}
+    runs = []
+    for cells in rows:
+        if len(cells) <= max(index['着順'], index['馬場'], index['距離']):
+            continue
+        rank = cells[index['着順']].strip()
+        runs.append((cells[index['距離']], GOING_ABBR.get(cells[index['馬場']].strip()),
+                     int(rank) if rank.isdigit() else None))
+    return tally_by_surface(runs)
+
+
+def parse_going_record(page):
+    """競走成績から馬場状態別の着別度数を作る（芝ダ込み。芝ダ別は parse_going_by_surface）。
+
+    戻り値は {'良': [1着, 2着, 3着, 着外], ...}。出走が無い馬場は入らない。
+    """
+    index, rows = _result_rows(page)
     if '着順' not in index or '馬場' not in index:
         return {}
 
     record = {}
-    for cells in rows[1:]:
+    for cells in rows:
         if len(cells) <= max(index['着順'], index['馬場']):
             continue
         going = GOING_ABBR.get(cells[index['馬場']].strip())
@@ -708,13 +741,13 @@ def collect(race_id, umabans, opener=None, interval=REQUEST_INTERVAL, sleep=time
     for umaban in umabans:
         entry = entries.get(umaban)
         if not entry:
-            out[umaban] = {'record': {}, 'error': '出馬表に見つかりません'}
+            out[umaban] = {'record': {}, 'by_surface': {}, 'error': '出馬表に見つかりません'}
             continue
         sleep(interval)
         try:
-            record = fetch_going_record(entry['horse_id'], opener=opener)
-            error = None
+            page = _fetch(RESULT_URL.format(horse_id=entry['horse_id']), opener=opener)
+            record, by_surface, error = parse_going_record(page), parse_going_by_surface(page), None
         except FormError as exc:
-            record, error = {}, str(exc)
-        out[umaban] = {**entry, 'record': record, 'error': error}
+            record, by_surface, error = {}, {}, str(exc)
+        out[umaban] = {**entry, 'record': record, 'by_surface': by_surface, 'error': error}
     return out

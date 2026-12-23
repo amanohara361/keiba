@@ -439,7 +439,8 @@ def check_going_experience(race, conditions, forms):
     """
     import form as form_module
 
-    going = (conditions or {}).get('going')
+    going, surface = (conditions or {}).get('going'), (conditions or {}).get('surface') or ''
+    key = '芝' if '芝' in surface else 'ダート' if 'ダ' in surface else None
     if not going or going not in form_module.GOING_LEVELS[1:] or not forms:
         return []
 
@@ -450,12 +451,14 @@ def check_going_experience(race, conditions, forms):
             record = entry.get('record') or {}
             if not record:
                 continue
+            if key and entry.get('by_surface'):
+                record = entry['by_surface'].get(key) or {}   # 芝の重とダートの重は混ぜない
             if not form_module.has_experience(record, going):
                 findings.append(Finding(
                     WARN, 'no_going_experience',
                     f'{race.name}: {mark}{umaban}番 {entry.get("name", "")} は'
                     f'「{going}」での出走がありません'
-                    f'（{form_module.summarise(record, going)}）',
+                    f'（{form_module.summarise(record, going) if record else key + "の出走なし"}）',
                     '当該馬場の適性が未知数です。'
                     '軸に据えてよいかを第6章・第12章に照らして確認してください。',
                 ))

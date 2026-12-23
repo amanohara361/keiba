@@ -27,6 +27,7 @@ import re
 import urllib.parse
 import urllib.request
 
+import form
 from form import FormError
 from jra_official import UA   # 名乗りは検算と同じ（docs/決定ログ.md 2026-12-12）
 
@@ -470,6 +471,12 @@ def going_record(runs):
     return record
 
 
+def going_by_surface(runs):
+    """芝ダ別・馬場状態別の着別度数（form.tally_by_surface の形）。"""
+    return form.tally_by_surface(
+        (run.get('surface'), GOING_FULL.get(run.get('going')), run.get('rank')) for run in runs)
+
+
 def merge_past(runs, past):
     """馬のページの走りに、出馬表の近4走だけにある項目（通過順・上がり3F・着差・馬番・場名つき）を足す。"""
     by_date = {run['date']: run for run in past}
@@ -502,6 +509,7 @@ def card_horse(horse_id, day, opener=None, limit=5):
     return {
         'recent': runs[:limit],
         'going_record': going_record(runs),
+        'going_record_by_surface': going_by_surface(runs),
         'pedigree': {'sire': pedigree.get('sire'), 'dam': pedigree.get('dam'),
                      'broodmare_sire': pedigree.get('broodmare_sire'),
                      **({'broodmare_dam': pedigree['broodmare_dam']} if 'broodmare_dam' in pedigree else {})},

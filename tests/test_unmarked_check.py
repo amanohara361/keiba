@@ -239,3 +239,11 @@ def test_oikiri_note_mismatch():
     card = {'entries': [{'umaban': 3, 'oikiri': {'rank': 'B'}}, {'umaban': 4, 'oikiri': {'rank': 'A'}},
                         {'umaban': 1, 'oikiri': {'rank': 'C'}}, {'umaban': 12, 'oikiri': {'rank': 'A'}}]}
     assert uc.check_oikiri_note(r, card) == [(3, 'note は追い切りC、カードはB。カードの oikiri.rank を写してください')]
+
+
+def test_好転材料の馬場は_負けた走りと今回の芝ダを混ぜない():
+    card = upturn_card()
+    card['entries'][0]['going_record_by_surface'] = {
+        '芝': {'稍重': [0, 0, 0, 2]}, 'ダート': {'良': [2, 3, 0, 7]}}   # 良の好走はダートだけ
+    r = race(unmarked=[{'umaban': 10, 'reason': '七夕賞6着1.2。', 'loss_date': '2026/07/12'}])
+    assert not any('今日の良' in text for _, text, _ in uc.check_upturn_levels(r, card))

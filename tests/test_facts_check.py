@@ -89,3 +89,9 @@ def test_欄は保存しても残り_種類の間違いは弾く():
     assert _race(fact_checks=ack).to_dict()['fact_checks'] == ack
     with pytest.raises(bets.BetsError):
         _race(fact_checks=[{'umaban': 5, 'fact': '天気', 'reason': 'x'}])
+
+
+def test_別の芝ダの成績しか無ければ経験なしとして扱う():
+    e = _entry(jockey='武豊', going_record={'重': [1, 0, 0, 0]},
+               going_record_by_surface={'ダート': {'重': [1, 0, 0, 0]}})
+    assert [k for k, _ in fc.key_facts(e, _card(e, going='重'))] == ['馬場']
