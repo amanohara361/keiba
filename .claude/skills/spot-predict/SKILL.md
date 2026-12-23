@@ -50,7 +50,7 @@ description: >
 2. **カードが無ければ`card.yml`を手動起動する。**
    `gh api -X POST repos/amanohara361/keiba/actions/workflows/card.yml/dispatches -f ref=main -f 'inputs[date]=YYYY-MM-DD'`
    を実行する。workflow_dispatchは定時実行と
-   違い遅延しない（数秒〜数十秒で終わる）。終わったら
+   違い遅延せず、すぐ始まる。カードを作るときは10〜20分ほどかかる（新しいカードが既にあれば数十秒で終わる）。終わったら
    `gh api 'repos/amanohara361/keiba/actions/workflows/card.yml/runs?per_page=5'` で完了を確認し、
    `git pull origin main`する。
    - すでに`data/cards/{date}.json`があり新しければこの手順は不要。
