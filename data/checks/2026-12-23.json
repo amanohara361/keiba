@@ -2298,5 +2298,170 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-23T19:24:14.137387+09:00",
+    "races": [
+      {
+        "race_id": "202612234211",
+        "name": "第64回 ゴールドカップ",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第64回 ゴールドカップ: 既に発走しています（発走 17:45 / 現在 19:24）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612234810",
+        "name": "第49回 名古屋大賞典 JpnIII",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 209.8,
+          "2": 2.9,
+          "3": 159.1,
+          "4": 450.9,
+          "5": 433.4,
+          "6": 15.1,
+          "7": 4.2,
+          "8": 408.6,
+          "9": 8.7,
+          "10": 8.3,
+          "11": 6.3,
+          "12": 5.1
+        },
+        "win_ninki": {
+          "1": 9,
+          "2": 1,
+          "3": 8,
+          "4": 12,
+          "5": 11,
+          "6": 7,
+          "7": 2,
+          "8": 10,
+          "9": 6,
+          "10": 5,
+          "11": 4,
+          "12": 3
+        },
+        "priced_odds": {
+          "ワイド": {
+            "7-9": 4.1,
+            "6-7": 6.4
+          },
+          "馬連": {
+            "7-9": 13.4,
+            "6-7": 28.5
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（上位4頭の勝率が0.15〜0.205に固まり、上位2頭が抜けていない混戦）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "第49回 名古屋大賞典 JpnIII: 馬場が「稍重」です（ダート2000m / 天候:雨 / 馬場:稍重）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第49回 名古屋大賞典 JpnIII: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 2000,
+          "weather": "雨",
+          "going": "稍重"
+        },
+        "weights": {
+          "2": {
+            "weight": 473,
+            "diff": 6,
+            "age": 3
+          },
+          "6": {
+            "weight": 515,
+            "diff": -5,
+            "age": 6
+          },
+          "7": {
+            "weight": 502,
+            "diff": 8,
+            "age": 6
+          },
+          "9": {
+            "weight": 501,
+            "diff": 14,
+            "age": 4
+          },
+          "10": {
+            "weight": 505,
+            "diff": 6,
+            "age": 7
+          },
+          "11": {
+            "weight": 491,
+            "diff": 8,
+            "age": 3
+          },
+          "12": {
+            "weight": 518,
+            "diff": -4,
+            "age": 4
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 66
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 132
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 66
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 220
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-23 19:24:15"
+        }
+      }
+    ]
   }
 ]
