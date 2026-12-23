@@ -360,7 +360,8 @@ def _netkeiba_horse(horse_id, opener, interval, sleep):
     going_record = form_module.parse_going_record(results_page)
     recent = form_module.parse_recent_runs(results_page)
     sleep(interval)
-    return {'going_record': going_record, 'recent': recent,
+    return {'going_record': going_record,
+            'going_record_by_surface': form_module.parse_going_by_surface(results_page), 'recent': recent,
             'pedigree': form_module.fetch_pedigree(horse_id, opener=opener)}
 
 

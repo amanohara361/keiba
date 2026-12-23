@@ -262,6 +262,19 @@ def _surface_key(text):
     return '芝' if '芝' in text else ('ダ' if 'ダ' in text else None)
 
 
+def going_record_for(entry, surface):
+    """(その芝ダの馬場別成績, 芝ダ別に分かれているか)。
+
+    芝の重とダートの重は別の条件なので、カードに芝ダ別の成績（going_record_by_surface、2026-12-23〜）が
+    あればそれだけを使う。古いカードと、今回の芝ダが分からないときは、芝ダ込みの going_record を返す。
+    """
+    by_surface = (entry or {}).get('going_record_by_surface')
+    key = _surface_key(surface)
+    if by_surface and key:
+        return by_surface.get({'ダ': 'ダート'}.get(key, key)) or {}, True
+    return (entry or {}).get('going_record') or {}, False
+
+
 def _jockey_name(text):
     return re.sub(r'^[△▲☆◇★]', '', (text or '').strip()).replace('．', '').replace('.', '')[:2]
 
@@ -287,12 +300,13 @@ def upturn_materials(entry, card_race, loss_date=None):
 
     # ① 今日の馬場の成績と、負けた走り（なければ前走）の馬場
     g_today = _full_going(today.get('going'))
-    rec = entry.get('going_record') or {}
     ref = next((r for r in recent if _digits(r.get('date')) == _digits(loss_date)), None) if loss_date else None
     ref = ref or last
     g_ref = _full_going(ref.get('going')) if ref else None
     if g_today and g_ref and g_today != g_ref:
-        r_today, r_ref = rec.get(g_today), rec.get(g_ref)
+        # 今日の成績は今回の芝ダ、負けた走りの成績はその走りの芝ダで引く（混ぜない）。
+        r_today = going_record_for(entry, today.get('surface'))[0].get(g_today)
+        r_ref = going_record_for(entry, ref.get('surface'))[0].get(g_ref)
         if r_today and sum(r_today) >= GOING_MIN_RUNS and _rate(r_today) is not None:
             if _rate(r_ref) is None or _rate(r_today) - _rate(r_ref) >= GOING_RATE_GAP:
                 out.append(f'馬場：今日の{g_today} {_rec_text(r_today)}、'

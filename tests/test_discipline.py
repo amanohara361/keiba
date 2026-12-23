@@ -2021,3 +2021,23 @@ def test_全部取れていればpartialは出ない():
     race = make_race(bets=[Bet('馬連', [7, 11]), Bet('馬連', [7, 14])])
     codes = [f.code for f in review(race, bet_odds=[11.2, 13.1]).findings]
     assert 'partial_odds' not in codes
+
+
+def test_馬場別成績は芝ダを分けて数える():
+    import form
+    got = form.parse_going_by_surface(HORSE_RESULTS)
+    total = {}
+    for record in got.values():
+        for going, counts in record.items():
+            total[going] = [a + b for a, b in zip(total.get(going, [0] * 4), counts)]
+    assert total == form.parse_going_record(HORSE_RESULTS)
+    assert set(form.tally_by_surface([('芝', '重', 1), ('ダ1800', '重', 7), (None, '重', 1)])) == {'芝', 'ダート'}
+
+
+@pytest.mark.parametrize('surface,warned', [('芝', 1), ('ダート', 0)])
+def test_ダートの重の実績で芝の重を経験ありにしない(surface, warned):
+    race = make_race(marks=marks_of(items=[('◎', 2)]), bets=[])
+    forms = {2: {'name': 'テスト', 'record': {'重': [1, 0, 0, 0]},
+                 'by_surface': {'ダート': {'重': [1, 0, 0, 0]}}}}
+    found = discipline.check_going_experience(race, {'going': '重', 'surface': surface}, forms)
+    assert len(found) == warned

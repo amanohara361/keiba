@@ -6,13 +6,15 @@
 動かした向きに情報が無かった（上げた33頭も下げた32頭も人気なり）。動かす幅を機械で決める。
 
 - 良・稍重は動かさない。重・不良のときだけ動かす。
-- 適性＝道悪（稍重・重・不良）の3着内率を、その馬自身の通算の率へ5走分寄せて、通算との差を取る。
+- 適性＝**今回と同じ芝ダ・同じ馬場（重なら重だけ、不良なら不良だけ）**の3着内率を、その馬自身の同じ芝ダの通算の率へ
+  5走分寄せて、通算との差を取る。稍重・重・不良や、芝とダートをまとめない（2026-12-23。それまでは全部まとめていた）。
   1〜2走の好走・凡走ではほとんど動かず、道悪の経験が無い馬は0（上げも下げもしない）。
 - 倍率＝exp(SLOPE×適性)。上下 CAP まで。
-- 馬場別成績が一部の走りだけの馬（going_record_partial）は動かさない。
+- 馬場別成績が一部の走りだけの馬（going_record_partial）と、芝ダ別の成績が無い古いカードの馬は動かさない。
 
 SLOPE は測った値よりかなり小さい。カードのあるダートの重・不良14Rでは係数 9.7（95% 2.6〜15以上）だったが、
 カードに載らなかった51R（data_jra の過去走だけで計算）では −4.5（−12.7〜3.3）と逆向きで、確かめられていない。
+どちらも、道悪と芝ダをまとめていた頃の適性で測った値。今の適性では測っていない。
 
 使い方：
     python going_slope.py 2026-12-26 202606050611 重
@@ -34,31 +36,30 @@ SHRINK = 5       # 道悪の成績を通算へ寄せる走数
 BASE_RUNS = 4    # 通算の3着内率を 25% へ寄せる走数
 BASE_RATE = 0.25
 HEAVY = ('重', '不良')
-WET = ('稍重', '重', '不良')
 
 
-def aptitude(entry):
-    """道悪の3着内率 − 通算の3着内率（少ない走りは0へ寄せる）。分からなければ0。"""
-    rec = (entry or {}).get('going_record') or {}
-    if not rec or entry.get('going_record_partial'):
+def aptitude(entry, going, surface):
+    """今回と同じ芝ダ・同じ馬場の3着内率 − 同じ芝ダの通算の3着内率（少ない走りは0へ寄せる）。分からなければ0。"""
+    rec, split = uc.going_record_for(entry, surface)
+    if not rec or not split or entry.get('going_record_partial'):
         return 0.0
     runs = sum(sum(v) for v in rec.values())
     base = (sum(sum(v[:3]) for v in rec.values()) + BASE_RATE * BASE_RUNS) / (runs + BASE_RUNS)
-    wet = [rec[k] for k in WET if rec.get(k)]
-    n = sum(sum(v) for v in wet)
-    return (sum(sum(v[:3]) for v in wet) + SHRINK * base) / (n + SHRINK) - base
+    same = rec.get(uc._full_going(going)) or [0, 0, 0, 0]
+    return (sum(same[:3]) + SHRINK * base) / (sum(same) + SHRINK) - base
 
 
-def factor(entry, going):
+def factor(entry, going, surface):
     if uc._full_going(going) not in HEAVY:
         return 1.0
-    return min(1 + CAP, max(1 - CAP, math.exp(SLOPE * aptitude(entry))))
+    return min(1 + CAP, max(1 - CAP, math.exp(SLOPE * aptitude(entry, going, surface))))
 
 
 def apply(probabilities, card_race, going):
     """{馬番: 勝率} に倍率を掛け、合計を元のまま保つ。"""
     entries = {e.get('umaban'): e for e in (card_race or {}).get('entries') or []}
-    raw = {k: v * factor(entries.get(k) or {}, going) for k, v in probabilities.items()}
+    surface = uc.today_conditions(card_race).get('surface')
+    raw = {k: v * factor(entries.get(k) or {}, going, surface) for k, v in probabilities.items()}
     total = sum(raw.values())
     scale = sum(probabilities.values()) / total if total else 1.0
     return {k: v * scale for k, v in raw.items()}
@@ -69,11 +70,12 @@ def table(race, card_race, going, market):
     before = mark_order.probabilities(race, market)
     after = apply(before, card_race, going)
     entries = {e.get('umaban'): e for e in (card_race or {}).get('entries') or []}
+    surface = uc.today_conditions(card_race).get('surface')
 
     def ranks(p):
         return {k: i for i, k in enumerate(sorted(p, key=lambda k: (-p[k], k)), 1)}
     rb, ra = ranks(before), ranks(after)
-    return [(k, race.mark_of(k) or '無', before[k], factor(entries.get(k) or {}, going), after[k], rb[k], ra[k])
+    return [(k, race.mark_of(k) or '無', before[k], factor(entries.get(k) or {}, going, surface), after[k], rb[k], ra[k])
             for k in sorted(after, key=ra.get)]
 
 
