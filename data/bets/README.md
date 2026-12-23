@@ -84,7 +84,7 @@
 | `marks` | ✅ | `◎○▲△`。△は複数可。`steps` は任意（下記） |
 | `partners` | | 中穴候補。`[{"umaban": 9, "reason": "..."}]`。朝タスクが書く（下記） |
 | `bets` | | 券種は `単勝` `複勝` `馬連` `ワイド` `馬単` `3連複`。**朝タスクは書かない** |
-| `revisions` | | 昼の見直しで印・主観勝率を書き換えた履歴。`at` `trigger` `reason` `marks_before`（必須）と `win_probabilities_before`。**朝タスクは書かない。**書き換える前の値を残し、朝の印と見直し後の印の成績を後から比べるために使う（`docs/昼の見直し手順.md`） |
+| `revisions` | | 昼の見直しで印・主観勝率を書き換えた履歴。`at` `trigger` `reason` `marks_before`（必須）と `win_probabilities_before`。地方の人気馬チェックは `market_win_probabilities`（その時点の市場の勝率）も入れ、据え置いたレースにも残す（`docs/地方の人気馬チェック手順.md`）。**朝タスクは書かない。**書き換える前の値を残し、朝の印と見直し後の印の成績を後から比べるために使う（`docs/昼の見直し手順.md`） |
 | `unmarked` | | **無印にした理由**（2026-11-11〜）。`[{"umaban": 13, "reason": "...", "loss_date": "2026/07/30"}]`。負けを理由にするときは `loss_date` にその走りの日付。朝タスクが書く（下記） |
 | `win_reasons` | | **勝率を動かした理由の区分**（2026-11-11〜）。`[{"umaban": 13, "category": "馬場", "direction": "+", "strength": 2, "reason": "..."}]`。`category` は 馬場／展開／条件／相手／騎手陣営／状態／不利／その他。`direction`（`"+"`/`"-"`）と `strength`（1〜3）は 2026-12-14〜の任意欄。1頭に複数行可（主な理由を先頭）。朝タスクが書く（下記） |
 | `pace_scenarios` | | **展開の分岐**（2026-12-01〜）。`[{"case": "本線", "leader": [14], "favored": [3, 4], "note": "..."}]`。`case` は 本線／速い／遅い の3つをそろえる。「遅い」は `leader` 必須。各分岐の `favored` の1頭以上を印か partners に入れる（入れないなら `note` に理由）。印のあるレースで欠けると `make_bets.py --show` が終了コード1（`pace_check.py`）。書き方は `docs/朝タスク手順.md`「展開の分岐を書く」 |
