@@ -373,5 +373,35 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-24T18:38:11.013366+09:00",
+    "races": [
+      {
+        "race_id": "202612245011",
+        "name": "第26回 兵庫ゴールドトロフィー JpnIII",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第26回 兵庫ゴールドトロフィー JpnIII: 既に発走しています（発走 16:15 / 現在 18:38）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      }
+    ]
   }
 ]
