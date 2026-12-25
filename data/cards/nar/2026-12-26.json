@@ -1,0 +1,3929 @@
+{
+  "date": "2026-12-26",
+  "org": "nar",
+  "generated_at": "2026-12-26T04:08:30+09:00",
+  "source": "keiba.go.jp 公式データダウンロード",
+  "levels": [
+    "重賞",
+    "準重賞"
+  ],
+  "race_count": 36,
+  "history_months": 6,
+  "history_note": null,
+  "races": [
+    {
+      "race_id": "202612265405",
+      "org": "nar",
+      "date": "20261226",
+      "venue": "高知",
+      "race_no": 5,
+      "name": "第４８回 金の鞍賞（ゴールデンバローズ賞）２歳２歳",
+      "grade": "重賞",
+      "start_time": "17:15",
+      "surface": "ダート",
+      "turn": "右",
+      "distance": 1400,
+      "field_size": 12,
+      "condition": "サラブレッド系　２歳 定量",
+      "weather": "",
+      "going": "",
+      "prize_1st": 8000000,
+      "has_furlong_times": false,
+      "candidate": true,
+      "entries": [
+        {
+          "umaban": 1,
+          "wakuban": 1,
+          "name": "ブラックカレント",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "多田誠",
+          "jockey_belong": "高知",
+          "weight_carried": "56",
+          "trainer": "工藤真",
+          "trainer_belong": "高知",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "オーヴァルエース",
+          "dam": "メイショウクノイチ",
+          "broodmare_sire": "エンパイアメーカー",
+          "record_all": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 0,
+            "着外": 0,
+            "starts": 2
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 0,
+            "着外": 0,
+            "starts": 2
+          },
+          "record_venue": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 0,
+            "着外": 0,
+            "starts": 2
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261128",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "２歳－３",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 10,
+              "umaban": 6,
+              "finish": 1,
+              "popularity": 1,
+              "time": "1262",
+              "margin": null,
+              "last_3f": "39.9",
+              "jockey": "多田誠",
+              "sire": "オーヴァルエース",
+              "horse_weight": 433,
+              "corners": [
+                3,
+                2,
+                2,
+                2
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20261115",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "２歳新馬",
+              "grade": "特別",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 6,
+              "umaban": 1,
+              "finish": 2,
+              "popularity": 2,
+              "time": "1243",
+              "margin": "3",
+              "last_3f": "39.0",
+              "jockey": "多田誠",
+              "sire": "オーヴァルエース",
+              "horse_weight": 434,
+              "corners": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "style": "先行"
+            }
+          ],
+          "last_run": {
+            "finish": 1,
+            "style": "先行",
+            "distance": 1300,
+            "venue": "高知",
+            "jockey": "多田誠",
+            "days_since": 28,
+            "distance_change": 100,
+            "jockey_change": false
+          },
+          "prev_opponents": {
+            "date": "20261128",
+            "venue": "高知",
+            "race_no": 1,
+            "race_name": "２歳－３",
+            "self_finish": 1,
+            "self_time": "1262",
+            "opponents": [
+              {
+                "finish": 2,
+                "name": "インプレッション",
+                "gap_to_self": 0.9,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261212",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 2,
+                    "finish": 2
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20261101",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 7,
+                    "popularity": 4,
+                    "finish": 3
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "オーシンホエール",
+                "gap_to_self": 1.3,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261018",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 8,
+                    "popularity": 3,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "高知",
+                    "race_name": "２歳－５",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 1,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261115",
+                    "venue": "高知",
+                    "race_name": "２歳－４",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 2,
+                    "finish": 2
+                  }
+                ]
+              },
+              {
+                "finish": 4,
+                "name": "ヤマシュウ",
+                "gap_to_self": 1.5,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261212",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 5,
+                    "finish": 7
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260726",
+                    "venue": "高知",
+                    "race_name": "２歳新馬　壱",
+                    "grade": "特別",
+                    "field_size": 7,
+                    "popularity": 5,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20260905",
+                    "venue": "高知",
+                    "race_name": "徳島県ミルクとすだち特別２歳－４",
+                    "grade": "特別",
+                    "field_size": 8,
+                    "popularity": 3,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20260920",
+                    "venue": "高知",
+                    "race_name": "グルス特別２歳－３",
+                    "grade": "特別",
+                    "field_size": 8,
+                    "popularity": 7,
+                    "finish": 8
+                  },
+                  {
+                    "date": "20261004",
+                    "venue": "高知",
+                    "race_name": "２歳－４",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 8,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261018",
+                    "venue": "高知",
+                    "race_name": "２歳－４",
+                    "grade": "普通",
+                    "field_size": 6,
+                    "popularity": 5,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261031",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 7,
+                    "popularity": 6,
+                    "finish": 6
+                  },
+                  {
+                    "date": "20261115",
+                    "venue": "高知",
+                    "race_name": "２歳－４",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 5,
+                    "finish": 4
+                  }
+                ]
+              }
+            ],
+            "later_starts": 2,
+            "later_wins": 0,
+            "later_top3": 1,
+            "earlier_starts": 11,
+            "earlier_wins": 0
+          }
+        },
+        {
+          "umaban": 2,
+          "wakuban": 2,
+          "name": "シンメドリーム",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "宮川実",
+          "jockey_belong": "高知",
+          "weight_carried": "56",
+          "trainer": "打越勇",
+          "trainer_belong": "高知",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "ゴールドドリーム",
+          "dam": "ドリームメダリスト",
+          "broodmare_sire": "サウスヴィグラス",
+          "record_all": {
+            "1着": 2,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 2
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 2,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 2
+          },
+          "record_venue": {
+            "1着": 2,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 2
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261212",
+              "venue": "高知",
+              "race_no": 2,
+              "race_name": "２歳－２",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 9,
+              "umaban": 8,
+              "finish": 1,
+              "popularity": 1,
+              "time": "1261",
+              "margin": null,
+              "last_3f": "39.3",
+              "jockey": "井上瑛",
+              "sire": "ゴールドドリーム",
+              "horse_weight": 486,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20261129",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "２歳新馬",
+              "grade": "特別",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 6,
+              "umaban": 6,
+              "finish": 1,
+              "popularity": 1,
+              "time": "1249",
+              "margin": null,
+              "last_3f": "40.2",
+              "jockey": "永森大",
+              "sire": "ゴールドドリーム",
+              "horse_weight": 490,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            }
+          ],
+          "last_run": {
+            "finish": 1,
+            "style": "逃げ",
+            "distance": 1300,
+            "venue": "高知",
+            "jockey": "井上瑛",
+            "days_since": 14,
+            "distance_change": 100,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261212",
+            "venue": "高知",
+            "race_no": 2,
+            "race_name": "２歳－２",
+            "self_finish": 1,
+            "self_time": "1261",
+            "opponents": [
+              {
+                "finish": 2,
+                "name": "ルビーグラス",
+                "gap_to_self": 1.5,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260813",
+                    "venue": "門別",
+                    "race_name": "ＪＲＡ認定フレッシュチャレンジ２歳新馬",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 6,
+                    "finish": 6
+                  },
+                  {
+                    "date": "20260826",
+                    "venue": "門別",
+                    "race_name": "２歳牝馬　未勝利",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 8,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20260909",
+                    "venue": "門別",
+                    "race_name": "２歳牝馬　未勝利",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260922",
+                    "venue": "門別",
+                    "race_name": "２歳牝馬　未勝利",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261007",
+                    "venue": "門別",
+                    "race_name": "２歳　３組",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 8
+                  },
+                  {
+                    "date": "20261021",
+                    "venue": "門別",
+                    "race_name": "グランシャリオドリーム７５ ２歳３組",
+                    "grade": "特別",
+                    "field_size": 12,
+                    "popularity": 7,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261128",
+                    "venue": "高知",
+                    "race_name": "２歳－２",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 1,
+                    "finish": 3
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "ウィルマティック",
+                "gap_to_self": 2.2,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260715",
+                    "venue": "門別",
+                    "race_name": "ＪＲＡ認定フレッシュチャレンジ２歳新馬",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 8,
+                    "finish": 7
+                  },
+                  {
+                    "date": "20260805",
+                    "venue": "門別",
+                    "race_name": "２歳　未勝利",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 5,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20260818",
+                    "venue": "門別",
+                    "race_name": "２歳　未勝利",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 5,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20260908",
+                    "venue": "門別",
+                    "race_name": "２歳　未勝利",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 6,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261014",
+                    "venue": "門別",
+                    "race_name": "２歳　３組",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 11,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20261028",
+                    "venue": "門別",
+                    "race_name": "２歳　３組",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 5,
+                    "finish": 6
+                  },
+                  {
+                    "date": "20261112",
+                    "venue": "門別",
+                    "race_name": "来年も応援ホッカイドウ競馬特別２歳３組",
+                    "grade": "特別",
+                    "field_size": 15,
+                    "popularity": 13,
+                    "finish": 10
+                  }
+                ]
+              },
+              {
+                "finish": 4,
+                "name": "ブラックパトロール",
+                "gap_to_self": 2.4,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260726",
+                    "venue": "高知",
+                    "race_name": "２歳新馬　壱",
+                    "grade": "特別",
+                    "field_size": 7,
+                    "popularity": 2,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260906",
+                    "venue": "高知",
+                    "race_name": "えひめ道後特別２歳－３",
+                    "grade": "特別",
+                    "field_size": 9,
+                    "popularity": 6,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20260922",
+                    "venue": "高知",
+                    "race_name": "ラケルタ特別２歳－２",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 3,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20261004",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 3,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20261017",
+                    "venue": "高知",
+                    "race_name": "愛媛県いしづち特別２歳－３",
+                    "grade": "普通",
+                    "field_size": 7,
+                    "popularity": 5,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20261031",
+                    "venue": "高知",
+                    "race_name": "２歳－２",
+                    "grade": "普通",
+                    "field_size": 6,
+                    "popularity": 6,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 9,
+                    "finish": 9
+                  },
+                  {
+                    "date": "20261128",
+                    "venue": "高知",
+                    "race_name": "２歳－２",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 8,
+                    "finish": 9
+                  }
+                ]
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 22,
+            "earlier_wins": 2
+          }
+        },
+        {
+          "umaban": 3,
+          "wakuban": 3,
+          "name": "ジャックアーサー",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "吉原寛",
+          "jockey_belong": "金沢",
+          "weight_carried": "56",
+          "trainer": "打越勇",
+          "trainer_belong": "高知",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "Jack Christopher",
+          "dam": "Osheen",
+          "broodmare_sire": "Arch",
+          "record_all": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 1,
+            "着外": 1,
+            "starts": 3
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 1,
+            "着外": 1,
+            "starts": 3
+          },
+          "record_venue": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 1,
+            "着外": 0,
+            "starts": 2
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 1,
+            "着外": 0,
+            "starts": 1
+          },
+          "best_time": "1:31.3",
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261126",
+              "venue": "園田",
+              "race_no": 11,
+              "race_name": "第２８回 兵庫ジュニアグランプリJpnII２歳登録馬",
+              "grade": "重賞",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 12,
+              "umaban": 10,
+              "finish": 9,
+              "popularity": 10,
+              "time": "1316",
+              "margin": "クビ",
+              "last_3f": "40.1",
+              "jockey": "吉村智",
+              "sire": "Jack Christopher",
+              "horse_weight": 483,
+              "corners": [
+                9,
+                9,
+                9,
+                10
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20261025",
+              "venue": "高知",
+              "race_no": 6,
+              "race_name": "第４回 ネクストスター高知２歳２歳",
+              "grade": "重賞",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 12,
+              "umaban": 11,
+              "finish": 3,
+              "popularity": 2,
+              "time": "1313",
+              "margin": "3",
+              "last_3f": "38.6",
+              "jockey": "吉原寛",
+              "sire": "Jack Christopher",
+              "horse_weight": 492,
+              "corners": [
+                7,
+                10,
+                11,
+                11
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20260920",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "２歳新馬",
+              "grade": "特別",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 5,
+              "umaban": 4,
+              "finish": 1,
+              "popularity": 1,
+              "time": "1263",
+              "margin": null,
+              "last_3f": "39.3",
+              "jockey": "井上瑛",
+              "sire": "Jack Christopher",
+              "horse_weight": 488,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            }
+          ],
+          "last_run": {
+            "finish": 9,
+            "style": "追い込み",
+            "distance": 1400,
+            "venue": "園田",
+            "jockey": "吉村智",
+            "days_since": 30,
+            "distance_change": 0,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261126",
+            "venue": "園田",
+            "race_no": 11,
+            "race_name": "第２８回 兵庫ジュニアグランプリJpnII２歳登録馬",
+            "self_finish": 9,
+            "self_time": "1316",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "ワンスフォーユー",
+                "gap_to_self": -2.4,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": []
+              },
+              {
+                "finish": 2,
+                "name": "エランヴィータ",
+                "gap_to_self": -1.8,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261216",
+                    "venue": "川崎",
+                    "race_name": "第７７回 全日本２歳優駿【国際交流】JpnＩオープン",
+                    "grade": "重賞",
+                    "field_size": 14,
+                    "popularity": 4,
+                    "finish": 4
+                  }
+                ],
+                "earlier_runs": []
+              },
+              {
+                "finish": 3,
+                "name": "エイシンスクルド",
+                "gap_to_self": -1.4,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260701",
+                    "venue": "門別",
+                    "race_name": "ＪＲＡ認定アタックチャレンジ２歳未勝利",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 3,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20260715",
+                    "venue": "門別",
+                    "race_name": "２歳牝馬　未勝利",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 1,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260729",
+                    "venue": "門別",
+                    "race_name": "北海道きたやさい賞２歳牝馬未勝利",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20260819",
+                    "venue": "門別",
+                    "race_name": "ＪＲＡ認定アタックチャレンジ２歳未勝利",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 1,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20260903",
+                    "venue": "門別",
+                    "race_name": "ＪＲＡ認定ウィナーズチャレンジ４ ２歳オープン",
+                    "grade": "特別",
+                    "field_size": 12,
+                    "popularity": 4,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20260916",
+                    "venue": "門別",
+                    "race_name": "ＪＲＡ認定ウィナーズチャレンジ６ ２歳オープン",
+                    "grade": "特別",
+                    "field_size": 8,
+                    "popularity": 1,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261001",
+                    "venue": "門別",
+                    "race_name": "第４回 ネクストスター門別（イスラボニータ賞）２歳オープン",
+                    "grade": "重賞",
+                    "field_size": 14,
+                    "popularity": 8,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20261029",
+                    "venue": "門別",
+                    "race_name": "第２９回 エーデルワイス賞JpnIII２歳牝馬オープン",
+                    "grade": "重賞",
+                    "field_size": 14,
+                    "popularity": 9,
+                    "finish": 4
+                  }
+                ]
+              }
+            ],
+            "later_starts": 1,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 8,
+            "earlier_wins": 3
+          }
+        },
+        {
+          "umaban": 4,
+          "wakuban": 4,
+          "name": "フユノライ",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "加藤翔",
+          "jockey_belong": "高知",
+          "weight_carried": "56",
+          "trainer": "田中守",
+          "trainer_belong": "高知",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "ミスチヴィアスアレックス",
+          "dam": "ロミウ",
+          "broodmare_sire": "クロフネ",
+          "record_all": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 1,
+            "着外": 0,
+            "starts": 2
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 1,
+            "着外": 0,
+            "starts": 2
+          },
+          "record_venue": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 1,
+            "着外": 0,
+            "starts": 2
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261101",
+              "venue": "高知",
+              "race_no": 3,
+              "race_name": "２歳－４",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 9,
+              "umaban": 8,
+              "finish": 1,
+              "popularity": 1,
+              "time": "1264",
+              "margin": null,
+              "last_3f": "39.3",
+              "jockey": "新庄海",
+              "sire": "ミスチヴィアスアレックス",
+              "horse_weight": 448,
+              "corners": [
+                3,
+                3,
+                2,
+                1
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20261018",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "２歳新馬",
+              "grade": "特別",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 8,
+              "umaban": 1,
+              "finish": 3,
+              "popularity": 2,
+              "time": "1285",
+              "margin": "3",
+              "last_3f": "41.4",
+              "jockey": "近藤翔",
+              "sire": "ミスチヴィアスアレックス",
+              "horse_weight": 460,
+              "corners": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "style": "先行"
+            }
+          ],
+          "last_run": {
+            "finish": 1,
+            "style": "先行",
+            "distance": 1300,
+            "venue": "高知",
+            "jockey": "新庄海",
+            "days_since": 55,
+            "distance_change": 100,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261101",
+            "venue": "高知",
+            "race_no": 3,
+            "race_name": "２歳－４",
+            "self_finish": 1,
+            "self_time": "1264",
+            "opponents": [
+              {
+                "finish": 2,
+                "name": "マッコトムーディ",
+                "gap_to_self": 1.8,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　土佐寒蘭特別２歳２歳高知デビュー馬",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 6,
+                    "finish": 1
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20261018",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 8,
+                    "popularity": 5,
+                    "finish": 2
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "シシマル",
+                "gap_to_self": 2.1,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261115",
+                    "venue": "高知",
+                    "race_name": "２歳－４",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 3,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261128",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 3,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20261212",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 8,
+                    "finish": 8
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260719",
+                    "venue": "高知",
+                    "race_name": "キグナス特別２歳－２",
+                    "grade": "特別",
+                    "field_size": 11,
+                    "popularity": 8,
+                    "finish": 7
+                  },
+                  {
+                    "date": "20260920",
+                    "venue": "高知",
+                    "race_name": "カシオペア特別２歳－４",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 1,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261003",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　潮菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 10,
+                    "popularity": 9,
+                    "finish": 7
+                  },
+                  {
+                    "date": "20261018",
+                    "venue": "高知",
+                    "race_name": "２歳－４",
+                    "grade": "普通",
+                    "field_size": 6,
+                    "popularity": 4,
+                    "finish": 5
+                  }
+                ]
+              },
+              {
+                "finish": 4,
+                "name": "ケープポイント",
+                "gap_to_self": 2.2,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261115",
+                    "venue": "高知",
+                    "race_name": "２歳－４",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 4,
+                    "finish": 6
+                  },
+                  {
+                    "date": "20261128",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 8,
+                    "finish": 8
+                  },
+                  {
+                    "date": "20261213",
+                    "venue": "高知",
+                    "race_name": "２歳－４",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 4,
+                    "finish": 7
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260906",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 5,
+                    "finish": 3
+                  }
+                ]
+              }
+            ],
+            "later_starts": 7,
+            "later_wins": 1,
+            "later_top3": 2,
+            "earlier_starts": 6,
+            "earlier_wins": 0
+          }
+        },
+        {
+          "umaban": 5,
+          "wakuban": 5,
+          "name": "ハルガキタ",
+          "sex": "牝",
+          "age": 2,
+          "jockey": "岡遼太",
+          "jockey_belong": "高知",
+          "weight_carried": "55",
+          "trainer": "國澤輝",
+          "trainer_belong": "高知",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "ダノンプレミアム",
+          "dam": "ツァーリーナ",
+          "broodmare_sire": "エンパイアメーカー",
+          "record_all": {
+            "1着": 3,
+            "2着": 2,
+            "3着": 0,
+            "着外": 1,
+            "starts": 6
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 3,
+            "2着": 2,
+            "3着": 0,
+            "着外": 1,
+            "starts": 6
+          },
+          "record_venue": {
+            "1着": 3,
+            "2着": 2,
+            "3着": 0,
+            "着外": 1,
+            "starts": 6
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261213",
+              "venue": "高知",
+              "race_no": 3,
+              "race_name": "高知を駆けぬけろ特別２歳－１",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 9,
+              "umaban": 8,
+              "finish": 2,
+              "popularity": 1,
+              "time": "1267",
+              "margin": "4",
+              "last_3f": "40.1",
+              "jockey": "岡遼太",
+              "sire": "ダノンプレミアム",
+              "horse_weight": 427,
+              "corners": [
+                4,
+                4,
+                5,
+                4
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261114",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "２歳－３",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 10,
+              "umaban": 9,
+              "finish": 1,
+              "popularity": 3,
+              "time": "1268",
+              "margin": null,
+              "last_3f": "41.1",
+              "jockey": "岡遼太",
+              "sire": "ダノンプレミアム",
+              "horse_weight": 435,
+              "corners": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20261031",
+              "venue": "高知",
+              "race_no": 2,
+              "race_name": "２歳－２",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 6,
+              "umaban": 6,
+              "finish": 1,
+              "popularity": 4,
+              "time": "1269",
+              "margin": null,
+              "last_3f": "40.4",
+              "jockey": "岡遼太",
+              "sire": "ダノンプレミアム",
+              "horse_weight": 438,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20261004",
+              "venue": "高知",
+              "race_no": 3,
+              "race_name": "２歳－３",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 10,
+              "umaban": 9,
+              "finish": 1,
+              "popularity": 10,
+              "time": "1256",
+              "margin": null,
+              "last_3f": "40.8",
+              "jockey": "木村直",
+              "sire": "ダノンプレミアム",
+              "horse_weight": 439,
+              "corners": [
+                2,
+                1,
+                1,
+                1
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20260912",
+              "venue": "高知",
+              "race_no": 5,
+              "race_name": "ＪＲＡ認定　堆金菊特別２歳２歳",
+              "grade": "準重賞",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 11,
+              "umaban": 5,
+              "finish": 11,
+              "popularity": 7,
+              "time": "1290",
+              "margin": "3/4",
+              "last_3f": "43.6",
+              "jockey": "井上瑛",
+              "sire": "ダノンプレミアム",
+              "horse_weight": 452,
+              "corners": [
+                2,
+                3,
+                2,
+                9
+              ],
+              "style": "先行"
+            }
+          ],
+          "last_run": {
+            "finish": 2,
+            "style": "差し",
+            "distance": 1300,
+            "venue": "高知",
+            "jockey": "岡遼太",
+            "days_since": 13,
+            "distance_change": 100,
+            "jockey_change": false
+          },
+          "prev_opponents": {
+            "date": "20261213",
+            "venue": "高知",
+            "race_no": 3,
+            "race_name": "高知を駆けぬけろ特別２歳－１",
+            "self_finish": 2,
+            "self_time": "1267",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "ベアマグナム",
+                "gap_to_self": -0.8,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260906",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261003",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　潮菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 10,
+                    "popularity": 2,
+                    "finish": 8
+                  },
+                  {
+                    "date": "20261025",
+                    "venue": "高知",
+                    "race_name": "第４回 ネクストスター高知２歳２歳",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 9,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 1,
+                    "finish": 3
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "アントルシャ",
+                "gap_to_self": 0.1,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261018",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 8,
+                    "popularity": 4,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "高知",
+                    "race_name": "２歳－５",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　土佐寒蘭特別２歳２歳高知デビュー馬",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 2
+                  }
+                ]
+              },
+              {
+                "finish": 4,
+                "name": "アルタモジアナ",
+                "gap_to_self": 0.7,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260719",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20260912",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　堆金菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 7
+                  },
+                  {
+                    "date": "20261003",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　潮菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 10,
+                    "popularity": 4,
+                    "finish": 6
+                  },
+                  {
+                    "date": "20261025",
+                    "venue": "高知",
+                    "race_name": "第４回 ネクストスター高知２歳２歳",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 7,
+                    "finish": 8
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　土佐寒蘭特別２歳２歳高知デビュー馬",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 3,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261128",
+                    "venue": "高知",
+                    "race_name": "２歳－２",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 2
+                  }
+                ]
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 13,
+            "earlier_wins": 3
+          }
+        },
+        {
+          "umaban": 6,
+          "wakuban": 5,
+          "name": "スパイスタウン",
+          "sex": "牝",
+          "age": 2,
+          "jockey": "郷間勇",
+          "jockey_belong": "高知",
+          "weight_carried": "55",
+          "trainer": "田中守",
+          "trainer_belong": "高知",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "マテラスカイ",
+          "dam": "ダノンボヌール",
+          "broodmare_sire": "ダノンシャンティ",
+          "record_all": {
+            "1着": 0,
+            "2着": 3,
+            "3着": 1,
+            "着外": 1,
+            "starts": 5
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 0,
+            "2着": 3,
+            "3着": 1,
+            "着外": 1,
+            "starts": 5
+          },
+          "record_venue": {
+            "1着": 0,
+            "2着": 3,
+            "3着": 1,
+            "着外": 1,
+            "starts": 5
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261114",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "２歳－３",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 10,
+              "umaban": 5,
+              "finish": 4,
+              "popularity": 4,
+              "time": "1281",
+              "margin": "クビ",
+              "last_3f": "41.3",
+              "jockey": "新庄海",
+              "sire": "マテラスカイ",
+              "horse_weight": 426,
+              "corners": [
+                8,
+                8,
+                8,
+                9
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20261031",
+              "venue": "高知",
+              "race_no": 2,
+              "race_name": "２歳－２",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 6,
+              "umaban": 2,
+              "finish": 3,
+              "popularity": 3,
+              "time": "1275",
+              "margin": "3/4",
+              "last_3f": "39.9",
+              "jockey": "新庄海",
+              "sire": "マテラスカイ",
+              "horse_weight": 434,
+              "corners": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20261017",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "愛媛県いしづち特別２歳－３",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 7,
+              "umaban": 6,
+              "finish": 2,
+              "popularity": 2,
+              "time": "1283",
+              "margin": "2",
+              "last_3f": "42.6",
+              "jockey": "新庄海",
+              "sire": "マテラスカイ",
+              "horse_weight": 434,
+              "corners": [
+                3,
+                3,
+                3,
+                2
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261004",
+              "venue": "高知",
+              "race_no": 3,
+              "race_name": "２歳－３",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 10,
+              "umaban": 5,
+              "finish": 2,
+              "popularity": 7,
+              "time": "1257",
+              "margin": "3/4",
+              "last_3f": "40.5",
+              "jockey": "新庄海",
+              "sire": "マテラスカイ",
+              "horse_weight": 445,
+              "corners": [
+                5,
+                4,
+                4,
+                5
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20260920",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "２歳新馬",
+              "grade": "特別",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 5,
+              "umaban": 5,
+              "finish": 2,
+              "popularity": 2,
+              "time": "1283",
+              "margin": "大差",
+              "last_3f": "41.2",
+              "jockey": "赤岡修",
+              "sire": "マテラスカイ",
+              "horse_weight": 438,
+              "corners": [
+                3,
+                3,
+                2,
+                2
+              ],
+              "style": "差し"
+            }
+          ],
+          "last_run": {
+            "finish": 4,
+            "style": "追い込み",
+            "distance": 1300,
+            "venue": "高知",
+            "jockey": "新庄海",
+            "days_since": 42,
+            "distance_change": 100,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261114",
+            "venue": "高知",
+            "race_no": 1,
+            "race_name": "２歳－３",
+            "self_finish": 4,
+            "self_time": "1281",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "ハルガキタ",
+                "gap_to_self": -1.3,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261213",
+                    "venue": "高知",
+                    "race_name": "高知を駆けぬけろ特別２歳－１",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 1,
+                    "finish": 2
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260719",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 3,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260912",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　堆金菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 7,
+                    "finish": 11
+                  },
+                  {
+                    "date": "20261004",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 10,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261031",
+                    "venue": "高知",
+                    "race_name": "２歳－２",
+                    "grade": "普通",
+                    "field_size": 6,
+                    "popularity": 4,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "マカイエンセ",
+                "gap_to_self": -0.8,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261213",
+                    "venue": "高知",
+                    "race_name": "高知を駆けぬけろ特別２歳－１",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 4,
+                    "finish": 5
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260714",
+                    "venue": "門別",
+                    "race_name": "２歳　未勝利",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 2,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20260728",
+                    "venue": "門別",
+                    "race_name": "２歳　未勝利",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260811",
+                    "venue": "門別",
+                    "race_name": "２歳　未勝利",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 3,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20260901",
+                    "venue": "門別",
+                    "race_name": "日高山脈襟裳十勝国立公園賞２歳未勝利",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 2,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260922",
+                    "venue": "門別",
+                    "race_name": "２歳　未勝利",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 2,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261006",
+                    "venue": "門別",
+                    "race_name": "２歳　未勝利",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 1,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261028",
+                    "venue": "門別",
+                    "race_name": "２歳　３組",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 4,
+                    "finish": 9
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "ベアマグナム",
+                "gap_to_self": 0.0,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261213",
+                    "venue": "高知",
+                    "race_name": "高知を駆けぬけろ特別２歳－１",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 3,
+                    "finish": 1
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260906",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261003",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　潮菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 10,
+                    "popularity": 2,
+                    "finish": 8
+                  },
+                  {
+                    "date": "20261025",
+                    "venue": "高知",
+                    "race_name": "第４回 ネクストスター高知２歳２歳",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 9,
+                    "finish": 2
+                  }
+                ]
+              }
+            ],
+            "later_starts": 3,
+            "later_wins": 1,
+            "later_top3": 2,
+            "earlier_starts": 14,
+            "earlier_wins": 4
+          }
+        },
+        {
+          "umaban": 7,
+          "wakuban": 6,
+          "name": "ダディダ",
+          "sex": "牝",
+          "age": 2,
+          "jockey": "山崎雅",
+          "jockey_belong": "高知",
+          "weight_carried": "55",
+          "trainer": "細川忠",
+          "trainer_belong": "高知",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "モーニン",
+          "dam": "サウスクイーン",
+          "broodmare_sire": "アイルハヴアナザー",
+          "record_all": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 3,
+            "着外": 4,
+            "starts": 7
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 3,
+            "着外": 4,
+            "starts": 7
+          },
+          "record_venue": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 3,
+            "着外": 4,
+            "starts": 7
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 1,
+            "着外": 1,
+            "starts": 2
+          },
+          "best_time": "1:31.8",
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261213",
+              "venue": "高知",
+              "race_no": 3,
+              "race_name": "高知を駆けぬけろ特別２歳－１",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 9,
+              "umaban": 7,
+              "finish": 7,
+              "popularity": 6,
+              "time": "1289",
+              "margin": "1",
+              "last_3f": "41.9",
+              "jockey": "山崎雅",
+              "sire": "モーニン",
+              "horse_weight": 393,
+              "corners": [
+                7,
+                7,
+                7,
+                7
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20261114",
+              "venue": "高知",
+              "race_no": 4,
+              "race_name": "ＪＲＡ認定　土佐寒蘭特別２歳２歳高知デビュー馬",
+              "grade": "準重賞",
+              "distance": 1600,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 11,
+              "umaban": 4,
+              "finish": 9,
+              "popularity": 7,
+              "time": "1510",
+              "margin": "クビ",
+              "last_3f": "43.9",
+              "jockey": "岡遼太",
+              "sire": "モーニン",
+              "horse_weight": 392,
+              "corners": [
+                3,
+                3,
+                3,
+                5
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20261025",
+              "venue": "高知",
+              "race_no": 6,
+              "race_name": "第４回 ネクストスター高知２歳２歳",
+              "grade": "重賞",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 12,
+              "umaban": 6,
+              "finish": 5,
+              "popularity": 4,
+              "time": "1318",
+              "margin": "1.1/2",
+              "last_3f": "40.4",
+              "jockey": "宮川実",
+              "sire": "モーニン",
+              "horse_weight": 390,
+              "corners": [
+                6,
+                6,
+                7,
+                7
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261003",
+              "venue": "高知",
+              "race_no": 5,
+              "race_name": "ＪＲＡ認定　潮菊特別２歳２歳",
+              "grade": "準重賞",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 10,
+              "umaban": 7,
+              "finish": 3,
+              "popularity": 7,
+              "time": "1349",
+              "margin": "クビ",
+              "last_3f": "40.3",
+              "jockey": "井上瑛",
+              "sire": "モーニン",
+              "horse_weight": 396,
+              "corners": [
+                6,
+                6,
+                4,
+                4
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20260912",
+              "venue": "高知",
+              "race_no": 5,
+              "race_name": "ＪＲＡ認定　堆金菊特別２歳２歳",
+              "grade": "準重賞",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 11,
+              "umaban": 8,
+              "finish": 5,
+              "popularity": 8,
+              "time": "1270",
+              "margin": "1/2",
+              "last_3f": "41.2",
+              "jockey": "大澤誠",
+              "sire": "モーニン",
+              "horse_weight": 407,
+              "corners": [
+                3,
+                5,
+                5,
+                7
+              ],
+              "style": "先行"
+            }
+          ],
+          "last_run": {
+            "finish": 7,
+            "style": "追い込み",
+            "distance": 1300,
+            "venue": "高知",
+            "jockey": "山崎雅",
+            "days_since": 13,
+            "distance_change": 100,
+            "jockey_change": false
+          },
+          "prev_opponents": {
+            "date": "20261213",
+            "venue": "高知",
+            "race_no": 3,
+            "race_name": "高知を駆けぬけろ特別２歳－１",
+            "self_finish": 7,
+            "self_time": "1289",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "ベアマグナム",
+                "gap_to_self": -3.0,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260906",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261003",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　潮菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 10,
+                    "popularity": 2,
+                    "finish": 8
+                  },
+                  {
+                    "date": "20261025",
+                    "venue": "高知",
+                    "race_name": "第４回 ネクストスター高知２歳２歳",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 9,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 1,
+                    "finish": 3
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "ハルガキタ",
+                "gap_to_self": -2.2,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260719",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 3,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260912",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　堆金菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 7,
+                    "finish": 11
+                  },
+                  {
+                    "date": "20261004",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 10,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261031",
+                    "venue": "高知",
+                    "race_name": "２歳－２",
+                    "grade": "普通",
+                    "field_size": 6,
+                    "popularity": 4,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 3,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "アントルシャ",
+                "gap_to_self": -2.1,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261018",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 8,
+                    "popularity": 4,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "高知",
+                    "race_name": "２歳－５",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　土佐寒蘭特別２歳２歳高知デビュー馬",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 2
+                  }
+                ]
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 12,
+            "earlier_wins": 5
+          }
+        },
+        {
+          "umaban": 8,
+          "wakuban": 6,
+          "name": "アルタモジアナ",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "岡村卓",
+          "jockey_belong": "高知",
+          "weight_carried": "56",
+          "trainer": "雑賀正",
+          "trainer_belong": "高知",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "モジアナフレイバー",
+          "dam": "デルマアツヒメ",
+          "broodmare_sire": "トワイニング",
+          "record_all": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 1,
+            "着外": 4,
+            "starts": 7
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 1,
+            "着外": 4,
+            "starts": 7
+          },
+          "record_venue": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 1,
+            "着外": 4,
+            "starts": 7
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 2,
+            "starts": 2
+          },
+          "best_time": "1:32.0",
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261213",
+              "venue": "高知",
+              "race_no": 3,
+              "race_name": "高知を駆けぬけろ特別２歳－１",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 9,
+              "umaban": 6,
+              "finish": 4,
+              "popularity": 2,
+              "time": "1274",
+              "margin": "3",
+              "last_3f": "41.1",
+              "jockey": "永森大",
+              "sire": "モジアナフレイバー",
+              "horse_weight": 449,
+              "corners": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20261128",
+              "venue": "高知",
+              "race_no": 2,
+              "race_name": "２歳－２",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 11,
+              "umaban": 7,
+              "finish": 2,
+              "popularity": 2,
+              "time": "1263",
+              "margin": "1.1/2",
+              "last_3f": "42.3",
+              "jockey": "永森大",
+              "sire": "モジアナフレイバー",
+              "horse_weight": 458,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20261114",
+              "venue": "高知",
+              "race_no": 4,
+              "race_name": "ＪＲＡ認定　土佐寒蘭特別２歳２歳高知デビュー馬",
+              "grade": "準重賞",
+              "distance": 1600,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 11,
+              "umaban": 2,
+              "finish": 3,
+              "popularity": 3,
+              "time": "1502",
+              "margin": "1/2",
+              "last_3f": "43.9",
+              "jockey": "永森大",
+              "sire": "モジアナフレイバー",
+              "horse_weight": 453,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20261025",
+              "venue": "高知",
+              "race_no": 6,
+              "race_name": "第４回 ネクストスター高知２歳２歳",
+              "grade": "重賞",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 12,
+              "umaban": 5,
+              "finish": 8,
+              "popularity": 7,
+              "time": "1320",
+              "margin": "クビ",
+              "last_3f": "40.7",
+              "jockey": "永森大",
+              "sire": "モジアナフレイバー",
+              "horse_weight": 451,
+              "corners": [
+                5,
+                5,
+                5,
+                4
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261003",
+              "venue": "高知",
+              "race_no": 5,
+              "race_name": "ＪＲＡ認定　潮菊特別２歳２歳",
+              "grade": "準重賞",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 10,
+              "umaban": 3,
+              "finish": 6,
+              "popularity": 4,
+              "time": "1358",
+              "margin": "ハナ",
+              "last_3f": "41.0",
+              "jockey": "永森大",
+              "sire": "モジアナフレイバー",
+              "horse_weight": 450,
+              "corners": [
+                5,
+                5,
+                6,
+                5
+              ],
+              "style": "差し"
+            }
+          ],
+          "last_run": {
+            "finish": 4,
+            "style": "先行",
+            "distance": 1300,
+            "venue": "高知",
+            "jockey": "永森大",
+            "days_since": 13,
+            "distance_change": 100,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261213",
+            "venue": "高知",
+            "race_no": 3,
+            "race_name": "高知を駆けぬけろ特別２歳－１",
+            "self_finish": 4,
+            "self_time": "1274",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "ベアマグナム",
+                "gap_to_self": -1.5,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260906",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261003",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　潮菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 10,
+                    "popularity": 2,
+                    "finish": 8
+                  },
+                  {
+                    "date": "20261025",
+                    "venue": "高知",
+                    "race_name": "第４回 ネクストスター高知２歳２歳",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 9,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 1,
+                    "finish": 3
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "ハルガキタ",
+                "gap_to_self": -0.7,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260719",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 3,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260912",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　堆金菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 7,
+                    "finish": 11
+                  },
+                  {
+                    "date": "20261004",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 10,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261031",
+                    "venue": "高知",
+                    "race_name": "２歳－２",
+                    "grade": "普通",
+                    "field_size": 6,
+                    "popularity": 4,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 3,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "アントルシャ",
+                "gap_to_self": -0.6,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261018",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 8,
+                    "popularity": 4,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "高知",
+                    "race_name": "２歳－５",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　土佐寒蘭特別２歳２歳高知デビュー馬",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 2
+                  }
+                ]
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 12,
+            "earlier_wins": 5
+          }
+        },
+        {
+          "umaban": 9,
+          "wakuban": 7,
+          "name": "ドルチェフォルト",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "井上瑛",
+          "jockey_belong": "高知",
+          "weight_carried": "56",
+          "trainer": "打越勇",
+          "trainer_belong": "高知",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "スマートファルコン",
+          "dam": "チョコダイスキ",
+          "broodmare_sire": "アグネスデジタル",
+          "record_all": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 1
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 1
+          },
+          "record_venue": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 1
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261115",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "２歳新馬",
+              "grade": "特別",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 6,
+              "umaban": 5,
+              "finish": 1,
+              "popularity": 1,
+              "time": "1237",
+              "margin": null,
+              "last_3f": "38.6",
+              "jockey": "井上瑛",
+              "sire": "スマートファルコン",
+              "horse_weight": 448,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            }
+          ],
+          "last_run": {
+            "finish": 1,
+            "style": "逃げ",
+            "distance": 1300,
+            "venue": "高知",
+            "jockey": "井上瑛",
+            "days_since": 41,
+            "distance_change": 100,
+            "jockey_change": false
+          },
+          "prev_opponents": {
+            "date": "20261115",
+            "venue": "高知",
+            "race_no": 1,
+            "race_name": "２歳新馬",
+            "self_finish": 1,
+            "self_time": "1237",
+            "opponents": [
+              {
+                "finish": 2,
+                "name": "ブラックカレント",
+                "gap_to_self": 0.6,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261128",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 1,
+                    "finish": 1
+                  }
+                ],
+                "earlier_runs": []
+              },
+              {
+                "finish": 3,
+                "name": "コパノスカーレット",
+                "gap_to_self": 2.8,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261213",
+                    "venue": "高知",
+                    "race_name": "２歳－４",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 2,
+                    "finish": 6
+                  }
+                ],
+                "earlier_runs": []
+              },
+              {
+                "finish": 4,
+                "name": "ホーリーオリーブ",
+                "gap_to_self": 2.9,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261129",
+                    "venue": "高知",
+                    "race_name": "２歳－４",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 1,
+                    "finish": 3
+                  }
+                ],
+                "earlier_runs": []
+              }
+            ],
+            "later_starts": 3,
+            "later_wins": 1,
+            "later_top3": 2,
+            "earlier_starts": 0,
+            "earlier_wins": 0
+          }
+        },
+        {
+          "umaban": 10,
+          "wakuban": 7,
+          "name": "ベアマグナム",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "赤岡修",
+          "jockey_belong": "高知",
+          "weight_carried": "56",
+          "trainer": "田中譲",
+          "trainer_belong": "高知",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "モズアスコット",
+          "dam": "キリエ",
+          "broodmare_sire": "ブライアンズタイム",
+          "record_all": {
+            "1着": 2,
+            "2着": 1,
+            "3着": 1,
+            "着外": 1,
+            "starts": 5
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 2,
+            "2着": 1,
+            "3着": 1,
+            "着外": 1,
+            "starts": 5
+          },
+          "record_venue": {
+            "1着": 2,
+            "2着": 1,
+            "3着": 1,
+            "着外": 1,
+            "starts": 5
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 1,
+            "3着": 0,
+            "着外": 1,
+            "starts": 2
+          },
+          "best_time": "1:30.6",
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261213",
+              "venue": "高知",
+              "race_no": 3,
+              "race_name": "高知を駆けぬけろ特別２歳－１",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 9,
+              "umaban": 9,
+              "finish": 1,
+              "popularity": 3,
+              "time": "1259",
+              "margin": null,
+              "last_3f": "39.6",
+              "jockey": "井上瑛",
+              "sire": "モズアスコット",
+              "horse_weight": 469,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20261114",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "２歳－３",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 10,
+              "umaban": 1,
+              "finish": 3,
+              "popularity": 1,
+              "time": "1281",
+              "margin": "4",
+              "last_3f": "42.4",
+              "jockey": "多田誠",
+              "sire": "モズアスコット",
+              "horse_weight": 471,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20261025",
+              "venue": "高知",
+              "race_no": 6,
+              "race_name": "第４回 ネクストスター高知２歳２歳",
+              "grade": "重賞",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 12,
+              "umaban": 3,
+              "finish": 2,
+              "popularity": 9,
+              "time": "1306",
+              "margin": "3",
+              "last_3f": "39.8",
+              "jockey": "井上瑛",
+              "sire": "モズアスコット",
+              "horse_weight": 464,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20261003",
+              "venue": "高知",
+              "race_no": 5,
+              "race_name": "ＪＲＡ認定　潮菊特別２歳２歳",
+              "grade": "準重賞",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 10,
+              "umaban": 1,
+              "finish": 8,
+              "popularity": 2,
+              "time": "1372",
+              "margin": "6",
+              "last_3f": "43.5",
+              "jockey": "野畑凌",
+              "sire": "モズアスコット",
+              "horse_weight": 471,
+              "corners": [
+                1,
+                1,
+                3,
+                3
+              ],
+              "style": "逃げ"
+            },
+            {
+              "date": "20260906",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "２歳新馬",
+              "grade": "特別",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 6,
+              "umaban": 3,
+              "finish": 1,
+              "popularity": 2,
+              "time": "1271",
+              "margin": null,
+              "last_3f": "41.5",
+              "jockey": "赤岡修",
+              "sire": "モズアスコット",
+              "horse_weight": 474,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            }
+          ],
+          "last_run": {
+            "finish": 1,
+            "style": "逃げ",
+            "distance": 1300,
+            "venue": "高知",
+            "jockey": "井上瑛",
+            "days_since": 13,
+            "distance_change": 100,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261213",
+            "venue": "高知",
+            "race_no": 3,
+            "race_name": "高知を駆けぬけろ特別２歳－１",
+            "self_finish": 1,
+            "self_time": "1259",
+            "opponents": [
+              {
+                "finish": 2,
+                "name": "ハルガキタ",
+                "gap_to_self": 0.8,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260719",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 3,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260912",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　堆金菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 7,
+                    "finish": 11
+                  },
+                  {
+                    "date": "20261004",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 10,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261031",
+                    "venue": "高知",
+                    "race_name": "２歳－２",
+                    "grade": "普通",
+                    "field_size": 6,
+                    "popularity": 4,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 3,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "アントルシャ",
+                "gap_to_self": 0.9,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261018",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 8,
+                    "popularity": 4,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "高知",
+                    "race_name": "２歳－５",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　土佐寒蘭特別２歳２歳高知デビュー馬",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 2
+                  }
+                ]
+              },
+              {
+                "finish": 4,
+                "name": "アルタモジアナ",
+                "gap_to_self": 1.5,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260719",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20260912",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　堆金菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 7
+                  },
+                  {
+                    "date": "20261003",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　潮菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 10,
+                    "popularity": 4,
+                    "finish": 6
+                  },
+                  {
+                    "date": "20261025",
+                    "venue": "高知",
+                    "race_name": "第４回 ネクストスター高知２歳２歳",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 7,
+                    "finish": 8
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　土佐寒蘭特別２歳２歳高知デビュー馬",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 3,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261128",
+                    "venue": "高知",
+                    "race_name": "２歳－２",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 2
+                  }
+                ]
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 14,
+            "earlier_wins": 5
+          }
+        },
+        {
+          "umaban": 11,
+          "wakuban": 8,
+          "name": "ロイヤルクォーク",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "畑中信",
+          "jockey_belong": "高知",
+          "weight_carried": "56",
+          "trainer": "別府真",
+          "trainer_belong": "高知",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "ダノンレジェンド",
+          "dam": "テトラクォーク",
+          "broodmare_sire": "ノヴェリスト",
+          "record_all": {
+            "1着": 1,
+            "2着": 2,
+            "3着": 2,
+            "着外": 6,
+            "starts": 11
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 1,
+            "2着": 2,
+            "3着": 2,
+            "着外": 6,
+            "starts": 11
+          },
+          "record_venue": {
+            "1着": 1,
+            "2着": 2,
+            "3着": 2,
+            "着外": 6,
+            "starts": 11
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 2,
+            "starts": 2
+          },
+          "best_time": "1:32.9",
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261213",
+              "venue": "高知",
+              "race_no": 3,
+              "race_name": "高知を駆けぬけろ特別２歳－１",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 9,
+              "umaban": 2,
+              "finish": 6,
+              "popularity": 7,
+              "time": "1287",
+              "margin": "3",
+              "last_3f": "41.8",
+              "jockey": "郷間勇",
+              "sire": "ダノンレジェンド",
+              "horse_weight": 411,
+              "corners": [
+                5,
+                5,
+                6,
+                6
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261128",
+              "venue": "高知",
+              "race_no": 2,
+              "race_name": "２歳－２",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 11,
+              "umaban": 5,
+              "finish": 5,
+              "popularity": 5,
+              "time": "1270",
+              "margin": "1/2",
+              "last_3f": "40.9",
+              "jockey": "郷間勇",
+              "sire": "ダノンレジェンド",
+              "horse_weight": 411,
+              "corners": [
+                6,
+                6,
+                5,
+                6
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261114",
+              "venue": "高知",
+              "race_no": 4,
+              "race_name": "ＪＲＡ認定　土佐寒蘭特別２歳２歳高知デビュー馬",
+              "grade": "準重賞",
+              "distance": 1600,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 11,
+              "umaban": 9,
+              "finish": 8,
+              "popularity": 9,
+              "time": "1509",
+              "margin": "ハナ",
+              "last_3f": "43.6",
+              "jockey": "郷間勇",
+              "sire": "ダノンレジェンド",
+              "horse_weight": 408,
+              "corners": [
+                6,
+                6,
+                5,
+                7
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261031",
+              "venue": "高知",
+              "race_no": 2,
+              "race_name": "２歳－２",
+              "grade": "普通",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 6,
+              "umaban": 3,
+              "finish": 4,
+              "popularity": 2,
+              "time": "1276",
+              "margin": "1/2",
+              "last_3f": "40.9",
+              "jockey": "郷間勇",
+              "sire": "ダノンレジェンド",
+              "horse_weight": 408,
+              "corners": [
+                2,
+                3,
+                3,
+                3
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20261025",
+              "venue": "高知",
+              "race_no": 6,
+              "race_name": "第４回 ネクストスター高知２歳２歳",
+              "grade": "重賞",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 12,
+              "umaban": 10,
+              "finish": 11,
+              "popularity": 8,
+              "time": "1329",
+              "margin": "2.1/2",
+              "last_3f": "40.8",
+              "jockey": "郷間勇",
+              "sire": "ダノンレジェンド",
+              "horse_weight": 413,
+              "corners": [
+                10,
+                9,
+                9,
+                8
+              ],
+              "style": "追い込み"
+            }
+          ],
+          "last_run": {
+            "finish": 6,
+            "style": "差し",
+            "distance": 1300,
+            "venue": "高知",
+            "jockey": "郷間勇",
+            "days_since": 13,
+            "distance_change": 100,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261213",
+            "venue": "高知",
+            "race_no": 3,
+            "race_name": "高知を駆けぬけろ特別２歳－１",
+            "self_finish": 6,
+            "self_time": "1287",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "ベアマグナム",
+                "gap_to_self": -2.8,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260906",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261003",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　潮菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 10,
+                    "popularity": 2,
+                    "finish": 8
+                  },
+                  {
+                    "date": "20261025",
+                    "venue": "高知",
+                    "race_name": "第４回 ネクストスター高知２歳２歳",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 9,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 1,
+                    "finish": 3
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "ハルガキタ",
+                "gap_to_self": -2.0,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260719",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 3,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260912",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　堆金菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 7,
+                    "finish": 11
+                  },
+                  {
+                    "date": "20261004",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 10,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261031",
+                    "venue": "高知",
+                    "race_name": "２歳－２",
+                    "grade": "普通",
+                    "field_size": 6,
+                    "popularity": 4,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "２歳－３",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 3,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "アントルシャ",
+                "gap_to_self": -1.9,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261018",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 8,
+                    "popularity": 4,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "高知",
+                    "race_name": "２歳－５",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261114",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　土佐寒蘭特別２歳２歳高知デビュー馬",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 2
+                  }
+                ]
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 12,
+            "earlier_wins": 5
+          }
+        },
+        {
+          "umaban": 12,
+          "wakuban": 8,
+          "name": "ナインスマイル",
+          "sex": "牝",
+          "age": 2,
+          "jockey": "新庄海",
+          "jockey_belong": "兵庫",
+          "weight_carried": "55",
+          "trainer": "那俄哲",
+          "trainer_belong": "高知",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "サトノクラウン",
+          "dam": "ナチュラリスト",
+          "broodmare_sire": "ハーツクライ",
+          "record_all": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 1,
+            "着外": 5,
+            "starts": 8
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 1,
+            "着外": 5,
+            "starts": 8
+          },
+          "record_venue": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 1,
+            "着外": 5,
+            "starts": 8
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 1,
+            "3着": 0,
+            "着外": 1,
+            "starts": 2
+          },
+          "best_time": "1:31.5",
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261114",
+              "venue": "高知",
+              "race_no": 4,
+              "race_name": "ＪＲＡ認定　土佐寒蘭特別２歳２歳高知デビュー馬",
+              "grade": "準重賞",
+              "distance": 1600,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 11,
+              "umaban": 3,
+              "finish": 7,
+              "popularity": 5,
+              "time": "1509",
+              "margin": "1.1/2",
+              "last_3f": "43.3",
+              "jockey": "新庄海",
+              "sire": "サトノクラウン",
+              "horse_weight": 431,
+              "corners": [
+                7,
+                7,
+                8,
+                8
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261025",
+              "venue": "高知",
+              "race_no": 6,
+              "race_name": "第４回 ネクストスター高知２歳２歳",
+              "grade": "重賞",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 12,
+              "umaban": 2,
+              "finish": 4,
+              "popularity": 5,
+              "time": "1315",
+              "margin": "1",
+              "last_3f": "39.9",
+              "jockey": "新庄海",
+              "sire": "サトノクラウン",
+              "horse_weight": 431,
+              "corners": [
+                9,
+                7,
+                6,
+                6
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20261003",
+              "venue": "高知",
+              "race_no": 5,
+              "race_name": "ＪＲＡ認定　潮菊特別２歳２歳",
+              "grade": "準重賞",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 10,
+              "umaban": 4,
+              "finish": 2,
+              "popularity": 6,
+              "time": "1349",
+              "margin": "6",
+              "last_3f": "41.4",
+              "jockey": "多田誠",
+              "sire": "サトノクラウン",
+              "horse_weight": 431,
+              "corners": [
+                10,
+                7,
+                2,
+                2
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20260922",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "ラケルタ特別２歳－２",
+              "grade": "特別",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 6,
+              "umaban": 2,
+              "finish": 3,
+              "popularity": 5,
+              "time": "1289",
+              "margin": "2",
+              "last_3f": "41.9",
+              "jockey": "新庄海",
+              "sire": "サトノクラウン",
+              "horse_weight": 432,
+              "corners": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20260905",
+              "venue": "高知",
+              "race_no": 1,
+              "race_name": "徳島県ミルクとすだち特別２歳－４",
+              "grade": "特別",
+              "distance": 1300,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 8,
+              "umaban": 1,
+              "finish": 1,
+              "popularity": 6,
+              "time": "1288",
+              "margin": null,
+              "last_3f": "40.8",
+              "jockey": "新庄海",
+              "sire": "サトノクラウン",
+              "horse_weight": 434,
+              "corners": [
+                8,
+                7,
+                8,
+                6
+              ],
+              "style": "追い込み"
+            }
+          ],
+          "last_run": {
+            "finish": 7,
+            "style": "差し",
+            "distance": 1600,
+            "venue": "高知",
+            "jockey": "新庄海",
+            "days_since": 42,
+            "distance_change": -200,
+            "jockey_change": false
+          },
+          "prev_opponents": {
+            "date": "20261114",
+            "venue": "高知",
+            "race_no": 4,
+            "race_name": "ＪＲＡ認定　土佐寒蘭特別２歳２歳高知デビュー馬",
+            "self_finish": 7,
+            "self_time": "1509",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "マッコトムーディ",
+                "gap_to_self": -0.9,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261018",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 8,
+                    "popularity": 5,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "高知",
+                    "race_name": "２歳－４",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 2,
+                    "finish": 2
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "アントルシャ",
+                "gap_to_self": -0.8,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261213",
+                    "venue": "高知",
+                    "race_name": "高知を駆けぬけろ特別２歳－１",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 5,
+                    "finish": 3
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20261018",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 8,
+                    "popularity": 4,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20261101",
+                    "venue": "高知",
+                    "race_name": "２歳－５",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 2,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "アルタモジアナ",
+                "gap_to_self": -0.7,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261128",
+                    "venue": "高知",
+                    "race_name": "２歳－２",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261213",
+                    "venue": "高知",
+                    "race_name": "高知を駆けぬけろ特別２歳－１",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 2,
+                    "finish": 4
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260719",
+                    "venue": "高知",
+                    "race_name": "２歳新馬",
+                    "grade": "特別",
+                    "field_size": 6,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20260912",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　堆金菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 7
+                  },
+                  {
+                    "date": "20261003",
+                    "venue": "高知",
+                    "race_name": "ＪＲＡ認定　潮菊特別２歳２歳",
+                    "grade": "準重賞",
+                    "field_size": 10,
+                    "popularity": 4,
+                    "finish": 6
+                  },
+                  {
+                    "date": "20261025",
+                    "venue": "高知",
+                    "race_name": "第４回 ネクストスター高知２歳２歳",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 7,
+                    "finish": 8
+                  }
+                ]
+              }
+            ],
+            "later_starts": 3,
+            "later_wins": 0,
+            "later_top3": 2,
+            "earlier_starts": 8,
+            "earlier_wins": 2
+          }
+        }
+      ],
+      "jra_horses": []
+    }
+  ]
+}
