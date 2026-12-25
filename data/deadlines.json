@@ -107,7 +107,7 @@
       "due": "2026-12-26",
       "what": "12-25（金）の card.yml で、中央のカードの race.source・entries[].source が jra になったか（直した後の初回）。sportsnavi・netkeiba に回った件数と理由。あわせて going_record_partial が付かず、馬場別成績が通算に戻ったか（12-19・20 は1頭平均1.5走。12-13 までは14.4走）",
       "source": "決定ログ 2026-12-20「中央のカードを JRA 公式から読めていなかった」",
-      "done": null
+      "done": "2026-12-26 なった：race.source 24/24 が jra、entries 75頭のうち jra 74・sportsnavi 1（阪神8R ウィエダンド、JRA公式の馬のページが503）、going_record_partial 1頭、馬場別成績は1頭平均13.4走（通算に戻った）。ただし別の不具合で、馬名の前にマル外・マル地の印がある5頭（中山12R 4・13、阪神7R 4・6・11）が entries から落ちていた。朝の予想タスクが PR #235 で直し、カードは JRA公式から5頭を足した（source: session）"
     },
     {
       "due": "2026-12-27",
