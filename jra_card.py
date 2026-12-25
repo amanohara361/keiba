@@ -328,7 +328,9 @@ def parse_shutuba(html):
     body = html[html.find('<tbody'):] if '<tbody' in html else ''
     for row in re.findall(r'<tr[^>]*>(.*?)</tr>', body, re.S):
         num = re.search(r'<td class="num">\s*(\d+)', row)
-        horse = re.search(r'class="name"><a href="[^"]*CNAME=(pw01dud00(\d{10})/[0-9A-F]{2})">([^<]+)</a>', row)
+        # 馬名の前にマル外・マル地などの印（<span class="horse_icon">）が付く馬がいる（2026-12-26 阪神7R で3頭落ちた）
+        horse = re.search(r'class="name">(?:\s*<span class="horse_icon">.*?</span>)?\s*'
+                          r'<a href="[^"]*CNAME=(pw01dud00(\d{10})/[0-9A-F]{2})">([^<]+)</a>', row, re.S)
         if not num or not horse:
             continue
         horse_id = horse.group(2)
