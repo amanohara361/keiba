@@ -81,6 +81,18 @@ def test_出馬表の各馬と近4走():
     assert jra_card._HORSE_CNAMES['2024107165'] == 'pw01dud002024107165/47'
 
 
+def test_馬名の前にマル外_マル地の印があっても落とさない():
+    # 2026-12-26 阪神7R：マル外・マル地の3頭（1番人気を含む）がカードから落ちていた
+    html = read('jra_shutuba_202609050411.html').replace(
+        'class="name"><a href="/JRADB/accessU.html?CNAME=pw01dud002024107165/47">',
+        'class="name"><span class="horse_icon"><img src="/JRADB/img/kigo/maru-gai.png" alt="マルガイ"></span>'
+        '<a href="/JRADB/accessU.html?CNAME=pw01dud002024107165/47">')
+    assert 'maru-gai' in html
+    entries = jra_card.parse_shutuba(html)['entries']
+    assert entries[1]['name'] == 'ジーティーマイカ'
+    assert len(entries) == len(jra_card.parse_shutuba(read('jra_shutuba_202609050411.html'))['entries'])
+
+
 def test_馬のページ_障害も地方も数え_取消は数えない():
     parsed = jra_card.parse_horse(read('jra_horse_2018102576.html'))
     assert parsed['pedigree']['broodmare_dam']
