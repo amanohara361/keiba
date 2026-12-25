@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "generated_at": "2026-12-25T21:15:53+09:00",
+ "generated_at": "2026-12-26T06:23:48+09:00",
  "source": "actions",
  "note": "1次スクリーニングまでが機械の担当。2次選別（7ステップ）と印は予想メソッド第14章に従って判断側が行う。",
  "races": [
@@ -17,8 +17,8 @@
    "grade": null,
    "source": "jra",
    "conditions": {
-    "going": "不良",
-    "weather": "曇",
+    "going": null,
+    "weather": null,
     "surface": "ダート",
     "distance": 1200,
     "female_only": true,
@@ -32,2139 +32,53 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:07",
-    "favourite": 4.9,
-    "spread": 2.8,
+    "official_datetime": "2026-12-26 6:16",
+    "favourite": 2.9,
+    "spread": 9.2,
     "win_odds": {
-     "1": 7.1,
-     "2": 88.1,
-     "3": 37.7,
-     "4": 24.6,
-     "5": 23.8,
-     "6": 29.3,
-     "7": 30.9,
-     "8": 100.3,
-     "9": 7.7,
-     "10": 4.9,
-     "11": 88.1,
-     "12": 38.7,
-     "13": 5.2,
-     "14": 5.1,
-     "15": 12.5,
-     "16": 12.2
+     "1": 12.1,
+     "2": 124.1,
+     "3": 25.2,
+     "4": 73.3,
+     "5": 18.4,
+     "6": 25.4,
+     "7": 80.0,
+     "8": 83.7,
+     "9": 10.4,
+     "10": 5.6,
+     "11": 140.0,
+     "12": 40.0,
+     "13": 3.8,
+     "14": 2.9,
+     "15": 32.2,
+     "16": 18.0
     },
     "ninki": {
-     "1": 4,
-     "2": 14,
-     "3": 12,
-     "4": 9,
-     "5": 8,
-     "6": 10,
-     "7": 11,
-     "8": 16,
-     "9": 5,
-     "10": 1,
-     "11": 14,
-     "12": 13,
-     "13": 3,
-     "14": 2,
-     "15": 7,
+     "1": 5,
+     "2": 15,
+     "3": 8,
+     "4": 12,
+     "5": 7,
+     "6": 9,
+     "7": 13,
+     "8": 14,
+     "9": 4,
+     "10": 3,
+     "11": 16,
+     "12": 11,
+     "13": 2,
+     "14": 1,
+     "15": 10,
      "16": 6
     }
    },
    "screening": {
     "excluded": null,
-    "score": 0,
+    "score": -2,
     "reasons": [
-     "未勝利（戦績が薄く比較材料に乏しい）",
-     "上位人気が割れている（1〜5番人気の差 2.8倍）"
+     "未勝利（戦績が薄く比較材料に乏しい）"
     ],
     "race_class": "未勝利"
-   },
-   "candidate": true,
-   "entries": [
-    {
-     "horse_id": "2024107347",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "プリンセスロッティ",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 55.0,
-     "jockey": "岩田望来",
-     "blinker": false,
-     "umaban": 1,
-     "going_record": {
-      "良": [
-       0,
-       0,
-       0,
-       3
-      ],
-      "稍重": [
-       0,
-       0,
-       0,
-       1
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/11/15",
-       "source": "jra",
-       "race_id": "202603030401",
-       "race_no": 1,
-       "meeting": "3福島4",
-       "race": "2歳未勝利",
-       "rank": 8,
-       "field_size": 16,
-       "umaban": 13,
-       "ninki": 12,
-       "jockey": "石田拓郎",
-       "kinryo": 53.0,
-       "distance": 1150,
-       "surface": "ダート",
-       "time": "1:10.4",
-       "going": "良",
-       "weight": 444,
-       "passing": "4-5",
-       "last3f": 38.5,
-       "winner": "エコロメジャー",
-       "margin": "1.2"
-      },
-      {
-       "date": "2026/09/27",
-       "source": "jra",
-       "race_id": "202606040901",
-       "race_no": 1,
-       "meeting": "4中山9",
-       "race": "2歳未勝利",
-       "rank": 9,
-       "field_size": 15,
-       "umaban": 5,
-       "ninki": 9,
-       "jockey": "佐藤翔馬",
-       "kinryo": 52.0,
-       "distance": 1200,
-       "surface": "ダート",
-       "time": "1:13.8",
-       "going": "稍",
-       "weight": 436,
-       "passing": "3-3",
-       "last3f": 39.4,
-       "winner": "マリノエスプレッソ",
-       "margin": "2.2"
-      },
-      {
-       "date": "2026/07/18",
-       "source": "jra",
-       "race_id": "202603020701",
-       "race_no": 1,
-       "meeting": "2福島7",
-       "race": "2歳未勝利",
-       "rank": 10,
-       "field_size": 12,
-       "umaban": 11,
-       "ninki": 5,
-       "jockey": "谷原柚希",
-       "kinryo": 51.0,
-       "distance": 1200,
-       "surface": "芝",
-       "time": "1:11.8",
-       "going": "良",
-       "weight": 428,
-       "passing": "1-2",
-       "last3f": 37.9,
-       "winner": "ショウナンハーヴェ",
-       "margin": "2.2"
-      },
-      {
-       "date": "2026/06/28",
-       "source": "jra",
-       "race_id": "202603020204",
-       "race_no": 4,
-       "meeting": "2福島2",
-       "race": "2歳新馬",
-       "rank": 6,
-       "field_size": 14,
-       "umaban": 6,
-       "ninki": 3,
-       "jockey": "戸崎圭太",
-       "kinryo": 55.0,
-       "distance": 1200,
-       "surface": "芝",
-       "time": "1:10.5",
-       "going": "良",
-       "weight": 438,
-       "passing": "5-4",
-       "last3f": 35.6,
-       "winner": "ジーティーマイカ",
-       "margin": "2.1"
-      }
-     ],
-     "pedigree": {
-      "sire": "タワーオブロンドン",
-      "dam": "プリンセスプリンセス",
-      "broodmare_sire": "Discreet Cat",
-      "broodmare_dam": "Chez La Femme"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "ダート": {
-       "良": [
-        0,
-        0,
-        0,
-        1
-       ],
-       "稍重": [
-        0,
-        0,
-        0,
-        1
-       ]
-      },
-      "芝": {
-       "良": [
-        0,
-        0,
-        0,
-        2
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "出来は良",
-      "rank": "B"
-     },
-     "prev_opponents": {
-      "race_id": "202603030401",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024104146",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "リオビーチ",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 52.0,
-     "jockey": "▲佐藤翔馬",
-     "blinker": false,
-     "umaban": 2,
-     "going_record": {
-      "稍重": [
-       0,
-       0,
-       0,
-       2
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/11/23",
-       "source": "jra",
-       "race_id": "202603030601",
-       "race_no": 1,
-       "meeting": "3福島6",
-       "race": "2歳未勝利",
-       "rank": 13,
-       "field_size": 16,
-       "umaban": 8,
-       "ninki": 13,
-       "jockey": "武藤雅",
-       "kinryo": 55.0,
-       "distance": 1150,
-       "surface": "ダート",
-       "time": "1:11.1",
-       "going": "稍",
-       "weight": 404,
-       "passing": "13-13",
-       "last3f": 37.8,
-       "winner": "サノノソルジャー",
-       "margin": "2.4"
-      },
-      {
-       "date": "2026/09/27",
-       "source": "jra",
-       "race_id": "202606040904",
-       "race_no": 4,
-       "meeting": "4中山9",
-       "race": "2歳新馬",
-       "rank": 7,
-       "field_size": 15,
-       "umaban": 15,
-       "ninki": 15,
-       "jockey": "武藤雅",
-       "kinryo": 55.0,
-       "distance": 1200,
-       "surface": "芝",
-       "time": "1:12.0",
-       "going": "稍",
-       "weight": 412,
-       "passing": "7-8",
-       "last3f": 36.2,
-       "winner": "ミエノヴィヴィッド",
-       "margin": "2.1"
-      }
-     ],
-     "pedigree": {
-      "sire": "ビーチパトロール",
-      "dam": "ハイデフィニション",
-      "broodmare_sire": "アグネスデジタル",
-      "broodmare_dam": "マイネマリエ"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "ダート": {
-       "稍重": [
-        0,
-        0,
-        0,
-        1
-       ]
-      },
-      "芝": {
-       "稍重": [
-        0,
-        0,
-        0,
-        1
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "目立たず",
-      "rank": "C"
-     },
-     "prev_opponents": {
-      "race_id": "202603030601",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024104736",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "パルセノスミハ",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 55.0,
-     "jockey": "丹内祐次",
-     "blinker": true,
-     "umaban": 3,
-     "going_record": {
-      "良": [
-       0,
-       0,
-       0,
-       4
-      ],
-      "稍重": [
-       0,
-       0,
-       0,
-       1
-      ],
-      "重": [
-       0,
-       0,
-       0,
-       1
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/12/06",
-       "source": "jra",
-       "race_id": "202606050201",
-       "race_no": 1,
-       "meeting": "5中山2",
-       "race": "2歳未勝利",
-       "rank": 8,
-       "field_size": 16,
-       "umaban": 15,
-       "ninki": 11,
-       "jockey": "丹内祐次",
-       "kinryo": 55.0,
-       "distance": 1200,
-       "surface": "ダート",
-       "time": "1:13.2",
-       "going": "良",
-       "weight": 430,
-       "passing": "2-2",
-       "last3f": 38.5,
-       "winner": "ブルドッグドン",
-       "margin": "0.8"
-      },
-      {
-       "date": "2026/10/17",
-       "source": "jra",
-       "race_id": "202605040601",
-       "race_no": 1,
-       "meeting": "4東京6",
-       "race": "2歳未勝利",
-       "rank": 8,
-       "field_size": 12,
-       "umaban": 8,
-       "ninki": 5,
-       "jockey": "木幡巧也",
-       "kinryo": 55.0,
-       "distance": 1400,
-       "surface": "ダート",
-       "time": "1:28.5",
-       "going": "良",
-       "weight": 432,
-       "passing": "4-6",
-       "last3f": 39.3,
-       "winner": "ピウモッソ",
-       "margin": "2.8"
-      },
-      {
-       "date": "2026/09/27",
-       "source": "jra",
-       "race_id": "202606040901",
-       "race_no": 1,
-       "meeting": "4中山9",
-       "race": "2歳未勝利",
-       "rank": 7,
-       "field_size": 15,
-       "umaban": 16,
-       "ninki": 8,
-       "jockey": "佐々木大輔",
-       "kinryo": 55.0,
-       "distance": 1200,
-       "surface": "ダート",
-       "time": "1:13.7",
-       "going": "稍",
-       "weight": 424,
-       "passing": "3-5",
-       "last3f": 39.3,
-       "winner": "マリノエスプレッソ",
-       "margin": "2.1"
-      },
-      {
-       "date": "2026/09/05",
-       "source": "jra",
-       "race_id": "202606040103",
-       "race_no": 3,
-       "meeting": "4中山1",
-       "race": "2歳未勝利",
-       "rank": 6,
-       "field_size": 10,
-       "umaban": 2,
-       "ninki": 6,
-       "jockey": "内田博幸",
-       "kinryo": 55.0,
-       "distance": 1800,
-       "surface": "ダート",
-       "time": "1:56.6",
-       "going": "重",
-       "weight": 420,
-       "passing": "1-1-1-1",
-       "last3f": 41.4,
-       "winner": "マイセイバー",
-       "margin": "1.5"
-      },
-      {
-       "date": "2026/08/16",
-       "source": "jra",
-       "race_id": "202604020803",
-       "race_no": 3,
-       "meeting": "2新潟8",
-       "race": "2歳未勝利",
-       "surface": "ダート",
-       "distance": 1200,
-       "going": "良",
-       "field_size": 15,
-       "ninki": 9,
-       "rank": 6,
-       "jockey": "江田照男",
-       "kinryo": 55.0,
-       "weight": 426,
-       "time": "1:13.7",
-       "winner": "ラキアーヴェ"
-      }
-     ],
-     "pedigree": {
-      "sire": "ヘニーヒューズ",
-      "dam": "リニューワブル",
-      "broodmare_sire": "Bernardini",
-      "broodmare_dam": "Biofuel"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "ダート": {
-       "良": [
-        0,
-        0,
-        0,
-        3
-       ],
-       "稍重": [
-        0,
-        0,
-        0,
-        1
-       ],
-       "重": [
-        0,
-        0,
-        0,
-        1
-       ]
-      },
-      "芝": {
-       "良": [
-        0,
-        0,
-        0,
-        1
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": true,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "動き一息",
-      "rank": "D"
-     },
-     "prev_opponents": {
-      "race_id": "202606050201",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024105234",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "キタノメアリー",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 52.0,
-     "jockey": "▲遠藤汰月",
-     "blinker": false,
-     "umaban": 4,
-     "going_record": {
-      "良": [
-       0,
-       0,
-       0,
-       1
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/11/30",
-       "source": "jra",
-       "race_id": "202605050906",
-       "race_no": 6,
-       "meeting": "5東京9",
-       "race": "2歳新馬",
-       "rank": 6,
-       "field_size": 11,
-       "umaban": 3,
-       "ninki": 10,
-       "jockey": "遠藤汰月",
-       "kinryo": 52.0,
-       "distance": 1400,
-       "surface": "ダート",
-       "time": "1:29.7",
-       "going": "良",
-       "weight": 408,
-       "passing": "5-4",
-       "last3f": 38.0,
-       "winner": "イチネンハナグミ",
-       "margin": "2.7"
-      }
-     ],
-     "pedigree": {
-      "sire": "フィレンツェファイア",
-      "dam": "ローリング",
-      "broodmare_sire": "California Chrome",
-      "broodmare_dam": "Warbling"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "ダート": {
-       "良": [
-        0,
-        0,
-        0,
-        1
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "動き平凡",
-      "rank": "D"
-     },
-     "prev_opponents": {
-      "race_id": "202605050906",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024103794",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "クアヒネ",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 55.0,
-     "jockey": "大野拓弥",
-     "blinker": false,
-     "umaban": 5,
-     "going_record": {
-      "良": [
-       0,
-       0,
-       1,
-       1
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/11/14",
-       "source": "jra",
-       "race_id": "202605050301",
-       "race_no": 1,
-       "meeting": "5東京3",
-       "race": "2歳未勝利",
-       "rank": 9,
-       "field_size": 14,
-       "umaban": 11,
-       "ninki": 6,
-       "jockey": "大野拓弥",
-       "kinryo": 55.0,
-       "distance": 1400,
-       "surface": "ダート",
-       "time": "1:27.0",
-       "going": "良",
-       "weight": 448,
-       "passing": "14-12",
-       "last3f": 37.5,
-       "winner": "リアスブルー",
-       "margin": "1.5"
-      },
-      {
-       "date": "2026/10/17",
-       "source": "jra",
-       "race_id": "202604040105",
-       "race_no": 5,
-       "meeting": "4新潟1",
-       "race": "2歳新馬",
-       "rank": 3,
-       "field_size": 15,
-       "umaban": 15,
-       "ninki": 8,
-       "jockey": "横山琉人",
-       "kinryo": 55.0,
-       "distance": 1200,
-       "surface": "ダート",
-       "time": "1:14.0",
-       "going": "良",
-       "weight": 436,
-       "passing": "8-5",
-       "last3f": 37.6,
-       "winner": "セイラルレモン",
-       "margin": "0.7"
-      }
-     ],
-     "pedigree": {
-      "sire": "ゴールドドリーム",
-      "dam": "セルフィーバイブス",
-      "broodmare_sire": "キングカメハメハ",
-      "broodmare_dam": "ミリオンセラー2"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "ダート": {
-       "良": [
-        0,
-        0,
-        1,
-        1
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "素軽い",
-      "rank": "B"
-     },
-     "prev_opponents": {
-      "race_id": "202605050301",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024102680",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "エスシーザラ",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 55.0,
-     "jockey": "杉原誠人",
-     "blinker": false,
-     "umaban": 6,
-     "going_record": {
-      "良": [
-       0,
-       0,
-       0,
-       1
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/11/07",
-       "source": "jra",
-       "race_id": "202603030105",
-       "race_no": 5,
-       "meeting": "3福島1",
-       "race": "2歳新馬",
-       "rank": 7,
-       "field_size": 16,
-       "umaban": 16,
-       "ninki": 7,
-       "jockey": "永島まなみ",
-       "kinryo": 53.0,
-       "distance": 1200,
-       "surface": "芝",
-       "time": "1:11.3",
-       "going": "良",
-       "weight": 434,
-       "passing": "10-10",
-       "last3f": 35.2,
-       "winner": "ツクバディーヴァ",
-       "margin": "1.2"
-      }
-     ],
-     "pedigree": {
-      "sire": "アメリカンペイトリオット",
-      "dam": "エスシーハンコック",
-      "broodmare_sire": "ダイワメジャー",
-      "broodmare_dam": "アグネスカルミア"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "芝": {
-       "良": [
-        0,
-        0,
-        0,
-        1
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "一歩前進",
-      "rank": "B"
-     },
-     "prev_opponents": {
-      "race_id": "202603030105",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024103032",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "ゴクラクチョウカ",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 55.0,
-     "jockey": "黛弘人",
-     "blinker": false,
-     "umaban": 7,
-     "going_record": {
-      "良": [
-       0,
-       0,
-       0,
-       2
-      ],
-      "不良": [
-       0,
-       0,
-       0,
-       1
-      ],
-      "重": [
-       0,
-       0,
-       0,
-       1
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/12/05",
-       "source": "jra",
-       "race_id": "202606050102",
-       "race_no": 2,
-       "meeting": "5中山1",
-       "race": "2歳未勝利",
-       "rank": 9,
-       "field_size": 11,
-       "umaban": 3,
-       "ninki": 11,
-       "jockey": "黛弘人",
-       "kinryo": 55.0,
-       "distance": 1800,
-       "surface": "ダート",
-       "time": "1:57.6",
-       "going": "良",
-       "weight": 442,
-       "passing": "4-4-5-7",
-       "last3f": 40.2,
-       "winner": "リアンフィル",
-       "margin": "1.5"
-      },
-      {
-       "date": "2026/11/21",
-       "source": "jra",
-       "race_id": "202603030501",
-       "race_no": 1,
-       "meeting": "3福島5",
-       "race": "2歳未勝利",
-       "rank": 10,
-       "field_size": 15,
-       "umaban": 8,
-       "ninki": 15,
-       "jockey": "遠藤汰月",
-       "kinryo": 52.0,
-       "distance": 1700,
-       "surface": "ダート",
-       "time": "1:47.0",
-       "going": "不",
-       "weight": 442,
-       "passing": "9-10-11-11",
-       "last3f": 39.0,
-       "winner": "ネージュドレーヴ",
-       "margin": "2.4"
-      },
-      {
-       "date": "2026/10/04",
-       "source": "jra",
-       "race_id": "202605040201",
-       "race_no": 1,
-       "meeting": "4東京2",
-       "race": "2歳未勝利",
-       "rank": 12,
-       "field_size": 12,
-       "umaban": 7,
-       "ninki": 12,
-       "jockey": "石神深道",
-       "kinryo": 53.0,
-       "distance": 1800,
-       "surface": "芝",
-       "time": "1:49.6",
-       "going": "良",
-       "weight": 446,
-       "passing": "3-6-6",
-       "last3f": 36.6,
-       "winner": "ダノンダックス",
-       "margin": "2.9"
-      },
-      {
-       "date": "2026/09/22",
-       "source": "jra",
-       "race_id": "202606040706",
-       "race_no": 6,
-       "meeting": "4中山7",
-       "race": "2歳新馬",
-       "rank": 7,
-       "field_size": 8,
-       "umaban": 7,
-       "ninki": 8,
-       "jockey": "柴田大知",
-       "kinryo": 55.0,
-       "distance": 2000,
-       "surface": "芝",
-       "time": "2:10.3",
-       "going": "重",
-       "weight": 444,
-       "passing": "7-7-7-7",
-       "last3f": 40.7,
-       "winner": "ネオロマーネ",
-       "margin": "5.2"
-      }
-     ],
-     "pedigree": {
-      "sire": "チュウワウィザード",
-      "dam": "イナズママンボ",
-      "broodmare_sire": "スズカマンボ",
-      "broodmare_dam": "ケイエスホノカ"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "ダート": {
-       "良": [
-        0,
-        0,
-        0,
-        1
-       ],
-       "不良": [
-        0,
-        0,
-        0,
-        1
-       ]
-      },
-      "芝": {
-       "良": [
-        0,
-        0,
-        0,
-        1
-       ],
-       "重": [
-        0,
-        0,
-        0,
-        1
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "変わらず",
-      "rank": "C"
-     },
-     "prev_opponents": {
-      "race_id": "202606050102",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024101797",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "カーテシー",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 55.0,
-     "jockey": "江田照男",
-     "blinker": false,
-     "umaban": 8,
-     "going_record": {
-      "稍重": [
-       0,
-       0,
-       0,
-       1
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/11/28",
-       "source": "jra",
-       "race_id": "202605050704",
-       "race_no": 4,
-       "meeting": "5東京7",
-       "race": "2歳新馬",
-       "rank": 9,
-       "field_size": 10,
-       "umaban": 9,
-       "ninki": 6,
-       "jockey": "遠藤汰月",
-       "kinryo": 52.0,
-       "distance": 1400,
-       "surface": "ダート",
-       "time": "1:28.7",
-       "going": "稍",
-       "weight": 394,
-       "passing": "9-9",
-       "last3f": 38.1,
-       "winner": "レイワブライト",
-       "margin": "1.8"
-      }
-     ],
-     "pedigree": {
-      "sire": "タリスマニック",
-      "dam": "トゥニーポート",
-      "broodmare_sire": "ステイゴールド",
-      "broodmare_dam": "ピサノロッセル"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "ダート": {
-       "稍重": [
-        0,
-        0,
-        0,
-        1
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "気配平凡",
-      "rank": "C"
-     },
-     "prev_opponents": {
-      "race_id": "202605050704",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024103284",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "アブリコース",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 55.0,
-     "jockey": "原優介",
-     "blinker": false,
-     "umaban": 9,
-     "going_record": {
-      "良": [
-       0,
-       0,
-       0,
-       3
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/11/01",
-       "source": "jra",
-       "race_id": "202605041102",
-       "race_no": 2,
-       "meeting": "4東京11",
-       "race": "2歳未勝利",
-       "rank": 7,
-       "field_size": 16,
-       "umaban": 5,
-       "ninki": 9,
-       "jockey": "田辺裕信",
-       "kinryo": 55.0,
-       "distance": 1400,
-       "surface": "ダート",
-       "time": "1:26.7",
-       "going": "良",
-       "weight": 470,
-       "passing": "10-10",
-       "last3f": 37.1,
-       "winner": "タマモキャスケット",
-       "margin": "0.8"
-      },
-      {
-       "date": "2026/10/17",
-       "source": "jra",
-       "race_id": "202605040601",
-       "race_no": 1,
-       "meeting": "4東京6",
-       "race": "2歳未勝利",
-       "rank": 6,
-       "field_size": 12,
-       "umaban": 10,
-       "ninki": 4,
-       "jockey": "原優介",
-       "kinryo": 55.0,
-       "distance": 1400,
-       "surface": "ダート",
-       "time": "1:27.6",
-       "going": "良",
-       "weight": 466,
-       "passing": "11-9",
-       "last3f": 37.4,
-       "winner": "ピウモッソ",
-       "margin": "1.9"
-      },
-      {
-       "date": "2026/08/09",
-       "source": "jra",
-       "race_id": "202601010605",
-       "race_no": 5,
-       "meeting": "1札幌6",
-       "race": "2歳新馬",
-       "rank": 13,
-       "field_size": 13,
-       "umaban": 2,
-       "ninki": 5,
-       "jockey": "小林美駒",
-       "kinryo": 52.0,
-       "distance": 1500,
-       "surface": "芝",
-       "time": "1:39.5",
-       "going": "良",
-       "weight": 468,
-       "passing": "12-13-13",
-       "last3f": 41.5,
-       "winner": "ウィエダンド",
-       "margin": "10.3"
-      }
-     ],
-     "pedigree": {
-      "sire": "パイロ",
-      "dam": "スクウェアセイル",
-      "broodmare_sire": "トゥザワールド",
-      "broodmare_dam": "カラベルラティーナ"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "ダート": {
-       "良": [
-        0,
-        0,
-        0,
-        2
-       ]
-      },
-      "芝": {
-       "良": [
-        0,
-        0,
-        0,
-        1
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "気配上昇",
-      "rank": "B"
-     },
-     "prev_opponents": {
-      "race_id": "202605041102",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024102626",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "アルパイングリーン",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 55.0,
-     "jockey": "菊沢一樹",
-     "blinker": false,
-     "umaban": 10,
-     "going_record": {
-      "良": [
-       0,
-       0,
-       0,
-       1
-      ],
-      "稍重": [
-       0,
-       0,
-       0,
-       1
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/11/15",
-       "source": "jra",
-       "race_id": "202605050403",
-       "race_no": 3,
-       "meeting": "5東京4",
-       "race": "2歳未勝利",
-       "rank": 4,
-       "field_size": 16,
-       "umaban": 15,
-       "ninki": 5,
-       "jockey": "M.デムーロ",
-       "kinryo": 55.0,
-       "distance": 1400,
-       "surface": "芝",
-       "time": "1:23.8",
-       "going": "良",
-       "weight": 456,
-       "passing": "8-8",
-       "last3f": 34.1,
-       "winner": "ドミナートル",
-       "margin": "0.5"
-      },
-      {
-       "date": "2026/10/25",
-       "source": "jra",
-       "race_id": "202605040906",
-       "race_no": 6,
-       "meeting": "4東京9",
-       "race": "2歳新馬",
-       "rank": 4,
-       "field_size": 16,
-       "umaban": 12,
-       "ninki": 3,
-       "jockey": "M.デムーロ",
-       "kinryo": 55.0,
-       "distance": 1400,
-       "surface": "芝",
-       "time": "1:23.2",
-       "going": "稍",
-       "weight": 454,
-       "passing": "3-3",
-       "last3f": 34.7,
-       "winner": "ミストヴェール",
-       "margin": "0.7"
-      }
-     ],
-     "pedigree": {
-      "sire": "グレーターロンドン",
-      "dam": "スパイチャクラ",
-      "broodmare_sire": "Shamardal",
-      "broodmare_dam": "グリーンアイズ2"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "芝": {
-       "良": [
-        0,
-        0,
-        0,
-        1
-       ],
-       "稍重": [
-        0,
-        0,
-        0,
-        1
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "まずまず",
-      "rank": "C"
-     },
-     "prev_opponents": {
-      "race_id": "202606050402",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024104998",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "カンタベリーアップ",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 52.0,
-     "jockey": "▲水沼元輝",
-     "blinker": false,
-     "umaban": 11,
-     "going_record": {
-      "良": [
-       0,
-       0,
-       0,
-       3
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/11/22",
-       "source": "jra",
-       "race_id": "202605050501",
-       "race_no": 1,
-       "meeting": "5東京5",
-       "race": "2歳未勝利",
-       "rank": 15,
-       "field_size": 16,
-       "umaban": 1,
-       "ninki": 14,
-       "jockey": "古川吉洋",
-       "kinryo": 55.0,
-       "distance": 1300,
-       "surface": "ダート",
-       "time": "1:21.9",
-       "going": "良",
-       "weight": 442,
-       "passing": "9-10",
-       "last3f": 38.3,
-       "winner": "サザンキンレンカ",
-       "margin": "2.0"
-      },
-      {
-       "date": "2026/11/01",
-       "source": "jra",
-       "race_id": "202605041102",
-       "race_no": 2,
-       "meeting": "4東京11",
-       "race": "2歳未勝利",
-       "rank": 12,
-       "field_size": 16,
-       "umaban": 12,
-       "ninki": 15,
-       "jockey": "野中悠太郎",
-       "kinryo": 55.0,
-       "distance": 1400,
-       "surface": "ダート",
-       "time": "1:28.2",
-       "going": "良",
-       "weight": 434,
-       "passing": "9-9",
-       "last3f": 38.8,
-       "winner": "タマモキャスケット",
-       "margin": "2.3"
-      },
-      {
-       "date": "2026/10/12",
-       "source": "jra",
-       "race_id": "202605040506",
-       "race_no": 6,
-       "meeting": "4東京5",
-       "race": "2歳新馬",
-       "rank": 9,
-       "field_size": 16,
-       "umaban": 13,
-       "ninki": 13,
-       "jockey": "野中悠太郎",
-       "kinryo": 55.0,
-       "distance": 1300,
-       "surface": "ダート",
-       "time": "1:22.8",
-       "going": "良",
-       "weight": 438,
-       "passing": "16-15",
-       "last3f": 37.2,
-       "winner": "グラスラリー",
-       "margin": "2.2"
-      }
-     ],
-     "pedigree": {
-      "sire": "ホークビル",
-      "dam": "コパノアーデン",
-      "broodmare_sire": "スウェプトオーヴァーボード",
-      "broodmare_dam": "ショップインミラノ"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "ダート": {
-       "良": [
-        0,
-        0,
-        0,
-        3
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "いま一息",
-      "rank": "D"
-     },
-     "prev_opponents": {
-      "race_id": "202605050501",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024100678",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "シジマ",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 55.0,
-     "jockey": "石橋脩",
-     "blinker": false,
-     "umaban": 12,
-     "going_record": {
-      "良": [
-       0,
-       0,
-       0,
-       2
-      ],
-      "重": [
-       0,
-       0,
-       0,
-       1
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/11/23",
-       "source": "jra",
-       "race_id": "202603030606",
-       "race_no": 6,
-       "meeting": "3福島6",
-       "race": "2歳未勝利",
-       "rank": 15,
-       "field_size": 16,
-       "umaban": 16,
-       "ninki": 12,
-       "jockey": "石川裕紀人",
-       "kinryo": 55.0,
-       "distance": 1200,
-       "surface": "芝",
-       "time": "1:13.3",
-       "going": "良",
-       "weight": 440,
-       "passing": "2-2",
-       "last3f": 38.7,
-       "winner": "ロジパンドラ",
-       "margin": "2.5"
-      },
-      {
-       "date": "2026/09/22",
-       "source": "jra",
-       "race_id": "202606040702",
-       "race_no": 2,
-       "meeting": "4中山7",
-       "race": "2歳未勝利",
-       "rank": 7,
-       "field_size": 14,
-       "umaban": 7,
-       "ninki": 6,
-       "jockey": "石橋脩",
-       "kinryo": 55.0,
-       "distance": 1200,
-       "surface": "芝",
-       "time": "1:12.1",
-       "going": "重",
-       "weight": 436,
-       "passing": "3-3",
-       "last3f": 36.9,
-       "winner": "バタフライ",
-       "margin": "1.3"
-      },
-      {
-       "date": "2026/08/09",
-       "source": "jra",
-       "race_id": "202604020602",
-       "race_no": 2,
-       "meeting": "2新潟6",
-       "race": "2歳新馬",
-       "rank": 6,
-       "field_size": 11,
-       "umaban": 10,
-       "ninki": 4,
-       "jockey": "岩田望来",
-       "kinryo": 55.0,
-       "distance": 1200,
-       "surface": "芝",
-       "time": "1:10.3",
-       "going": "良",
-       "weight": 436,
-       "passing": "2-3",
-       "last3f": 35.4,
-       "winner": "イスクメル",
-       "margin": "0.8"
-      }
-     ],
-     "pedigree": {
-      "sire": "アメリカンペイトリオット",
-      "dam": "ハッシュ",
-      "broodmare_sire": "コマンズ",
-      "broodmare_dam": "サイレント"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "芝": {
-       "良": [
-        0,
-        0,
-        0,
-        2
-       ],
-       "重": [
-        0,
-        0,
-        0,
-        1
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "変わらず",
-      "rank": "C"
-     },
-     "prev_opponents": {
-      "race_id": "202603030606",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024104749",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "ノーブルエース",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 55.0,
-     "jockey": "佐々木大輔",
-     "blinker": false,
-     "umaban": 13,
-     "going_record": {
-      "良": [
-       0,
-       0,
-       0,
-       1
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/11/28",
-       "source": "jra",
-       "race_id": "202605050705",
-       "race_no": 5,
-       "meeting": "5東京7",
-       "race": "2歳新馬",
-       "rank": 4,
-       "field_size": 12,
-       "umaban": 11,
-       "ninki": 9,
-       "jockey": "佐々木大輔",
-       "kinryo": 55.0,
-       "distance": 1400,
-       "surface": "芝",
-       "time": "1:24.0",
-       "going": "良",
-       "weight": 482,
-       "passing": "3-3",
-       "last3f": 34.8,
-       "winner": "デカントラップ",
-       "margin": "0.5"
-      }
-     ],
-     "pedigree": {
-      "sire": "ロジャーバローズ",
-      "dam": "アイラブリリ",
-      "broodmare_sire": "ストラヴィンスキー",
-      "broodmare_dam": "チーキーガールズ"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "芝": {
-       "良": [
-        0,
-        0,
-        0,
-        1
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "一歩前進",
-      "rank": "B"
-     },
-     "prev_opponents": {
-      "race_id": "202605050705",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024106790",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "シュネルアステリア",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 55.0,
-     "jockey": "木幡巧也",
-     "blinker": false,
-     "umaban": 14,
-     "going_record": {
-      "良": [
-       0,
-       0,
-       1,
-       1
-      ],
-      "稍重": [
-       0,
-       0,
-       0,
-       2
-      ],
-      "重": [
-       0,
-       0,
-       0,
-       1
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/12/05",
-       "source": "jra",
-       "race_id": "202606050101",
-       "race_no": 1,
-       "meeting": "5中山1",
-       "race": "2歳未勝利",
-       "rank": 3,
-       "field_size": 13,
-       "umaban": 5,
-       "ninki": 5,
-       "jockey": "木幡巧也",
-       "kinryo": 55.0,
-       "distance": 1200,
-       "surface": "ダート",
-       "time": "1:12.2",
-       "going": "良",
-       "weight": 460,
-       "passing": "1-1",
-       "last3f": 37.2,
-       "winner": "ケッパレ",
-       "margin": "0.3"
-      },
-      {
-       "date": "2026/11/15",
-       "source": "jra",
-       "race_id": "202603030401",
-       "race_no": 1,
-       "meeting": "3福島4",
-       "race": "2歳未勝利",
-       "rank": 6,
-       "field_size": 16,
-       "umaban": 1,
-       "ninki": 8,
-       "jockey": "富田暁",
-       "kinryo": 55.0,
-       "distance": 1150,
-       "surface": "ダート",
-       "time": "1:10.1",
-       "going": "良",
-       "weight": 458,
-       "passing": "4-4",
-       "last3f": 38.2,
-       "winner": "エコロメジャー",
-       "margin": "0.9"
-      },
-      {
-       "date": "2026/09/27",
-       "source": "jra",
-       "race_id": "202606040901",
-       "race_no": 1,
-       "meeting": "4中山9",
-       "race": "2歳未勝利",
-       "rank": 5,
-       "field_size": 15,
-       "umaban": 15,
-       "ninki": 11,
-       "jockey": "木幡巧也",
-       "kinryo": 55.0,
-       "distance": 1200,
-       "surface": "ダート",
-       "time": "1:13.0",
-       "going": "稍",
-       "weight": 448,
-       "passing": "6-6",
-       "last3f": 38.4,
-       "winner": "マリノエスプレッソ",
-       "margin": "1.4"
-      },
-      {
-       "date": "2026/09/13",
-       "source": "jra",
-       "race_id": "202606040403",
-       "race_no": 3,
-       "meeting": "4中山4",
-       "race": "2歳未勝利",
-       "rank": 7,
-       "field_size": 16,
-       "umaban": 13,
-       "ninki": 16,
-       "jockey": "木幡巧也",
-       "kinryo": 55.0,
-       "distance": 1200,
-       "surface": "ダート",
-       "time": "1:13.1",
-       "going": "重",
-       "weight": 450,
-       "passing": "4-3",
-       "last3f": 39.0,
-       "winner": "アレックスケー",
-       "margin": "1.5"
-      },
-      {
-       "date": "2026/06/14",
-       "source": "jra",
-       "race_id": "202605030404",
-       "race_no": 4,
-       "meeting": "3東京4",
-       "race": "2歳新馬",
-       "surface": "ダート",
-       "distance": 1400,
-       "going": "稍",
-       "field_size": 14,
-       "ninki": 11,
-       "rank": 11,
-       "jockey": "石橋脩",
-       "kinryo": 55.0,
-       "weight": 448,
-       "time": "1:29.2",
-       "winner": "ユイノエスポワール"
-      }
-     ],
-     "pedigree": {
-      "sire": "アメリカンペイトリオット",
-      "dam": "バアゼルザウバー",
-      "broodmare_sire": "シンボリクリスエス",
-      "broodmare_dam": "ダイヤモンドピサ"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "ダート": {
-       "良": [
-        0,
-        0,
-        1,
-        1
-       ],
-       "稍重": [
-        0,
-        0,
-        0,
-        2
-       ],
-       "重": [
-        0,
-        0,
-        0,
-        1
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "変わらず",
-      "rank": "C"
-     },
-     "prev_opponents": {
-      "race_id": "202606050101",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024105131",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "シュアシング",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 55.0,
-     "jockey": "横山琉人",
-     "blinker": false,
-     "umaban": 15,
-     "going_record": {
-      "重": [
-       0,
-       0,
-       0,
-       1
-      ],
-      "良": [
-       0,
-       0,
-       0,
-       3
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/09/22",
-       "source": "jra",
-       "race_id": "202606040703",
-       "race_no": 3,
-       "meeting": "4中山7",
-       "race": "2歳未勝利",
-       "rank": 9,
-       "field_size": 11,
-       "umaban": 4,
-       "ninki": 6,
-       "jockey": "武藤雅",
-       "kinryo": 55.0,
-       "distance": 1200,
-       "surface": "ダート",
-       "time": "1:14.7",
-       "going": "重",
-       "weight": 438,
-       "passing": "5-7",
-       "last3f": 39.9,
-       "winner": "モミスケ",
-       "margin": "2.6"
-      },
-      {
-       "date": "2026/08/23",
-       "source": "jra",
-       "race_id": "202604030201",
-       "race_no": 1,
-       "meeting": "3新潟2",
-       "race": "2歳未勝利",
-       "rank": 6,
-       "field_size": 12,
-       "umaban": 8,
-       "ninki": 11,
-       "jockey": "武藤雅",
-       "kinryo": 55.0,
-       "distance": 1400,
-       "surface": "芝",
-       "time": "1:23.2",
-       "going": "良",
-       "weight": 436,
-       "passing": "2-2",
-       "last3f": 36.2,
-       "winner": "ノーセット",
-       "margin": "1.5"
-      },
-      {
-       "date": "2026/08/08",
-       "source": "jra",
-       "race_id": "202604020501",
-       "race_no": 1,
-       "meeting": "2新潟5",
-       "race": "2歳未勝利",
-       "rank": 12,
-       "field_size": 13,
-       "umaban": 4,
-       "ninki": 11,
-       "jockey": "佐藤翔馬",
-       "kinryo": 52.0,
-       "distance": 1400,
-       "surface": "芝",
-       "time": "1:23.4",
-       "going": "良",
-       "weight": 430,
-       "passing": "8-8",
-       "last3f": 36.3,
-       "winner": "グルーヴェンス",
-       "margin": "1.7"
-      },
-      {
-       "date": "2026/06/06",
-       "source": "jra",
-       "race_id": "202605030104",
-       "race_no": 4,
-       "meeting": "3東京1",
-       "race": "2歳新馬",
-       "rank": 7,
-       "field_size": 7,
-       "umaban": 1,
-       "ninki": 7,
-       "jockey": "石川裕紀人",
-       "kinryo": 55.0,
-       "distance": 1400,
-       "surface": "芝",
-       "time": "1:23.6",
-       "going": "良",
-       "weight": 436,
-       "passing": "3-3",
-       "last3f": 35.8,
-       "winner": "ラードンチェイス",
-       "margin": "1.4"
-      }
-     ],
-     "pedigree": {
-      "sire": "ジャンダルム",
-      "dam": "アクチュアリー",
-      "broodmare_sire": "ジョーカプチーノ",
-      "broodmare_dam": "インシスト"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "ダート": {
-       "重": [
-        0,
-        0,
-        0,
-        1
-       ]
-      },
-      "芝": {
-       "良": [
-        0,
-        0,
-        0,
-        3
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "仕上るも",
-      "rank": "C"
-     },
-     "prev_opponents": {
-      "race_id": "202606040703",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    },
-    {
-     "horse_id": "2024102463",
-     "age": 2,
-     "sex": "牝",
-     "affiliation": "美浦",
-     "name": "エレガントステップ",
-     "weight": null,
-     "weight_diff": null,
-     "kinryo": 55.0,
-     "jockey": "柴田大知",
-     "blinker": false,
-     "umaban": 16,
-     "going_record": {
-      "良": [
-       0,
-       0,
-       0,
-       3
-      ]
-     },
-     "recent": [
-      {
-       "date": "2026/10/24",
-       "source": "jra",
-       "race_id": "202605040801",
-       "race_no": 1,
-       "meeting": "4東京8",
-       "race": "2歳未勝利",
-       "rank": 7,
-       "field_size": 14,
-       "umaban": 1,
-       "ninki": 10,
-       "jockey": "柴田大知",
-       "kinryo": 55.0,
-       "distance": 1400,
-       "surface": "ダート",
-       "time": "1:27.4",
-       "going": "良",
-       "weight": 442,
-       "passing": "1-1",
-       "last3f": 39.0,
-       "winner": "スターフラッシュ",
-       "margin": "2.1"
-      },
-      {
-       "date": "2026/08/01",
-       "source": "jra",
-       "race_id": "202604020301",
-       "race_no": 1,
-       "meeting": "2新潟3",
-       "race": "2歳未勝利",
-       "rank": 9,
-       "field_size": 11,
-       "umaban": 3,
-       "ninki": 11,
-       "jockey": "柴田大知",
-       "kinryo": 55.0,
-       "distance": 1000,
-       "surface": "芝",
-       "time": "57.4",
-       "going": "良",
-       "weight": 434,
-       "last3f": 34.5,
-       "winner": "エストレアボニータ",
-       "margin": "0.4"
-      },
-      {
-       "date": "2026/07/05",
-       "source": "jra",
-       "race_id": "202603020406",
-       "race_no": 6,
-       "meeting": "2福島4",
-       "race": "2歳新馬",
-       "rank": 11,
-       "field_size": 13,
-       "umaban": 6,
-       "ninki": 9,
-       "jockey": "柴田大知",
-       "kinryo": 55.0,
-       "distance": 1200,
-       "surface": "芝",
-       "time": "1:12.1",
-       "going": "良",
-       "weight": 434,
-       "passing": "10-11",
-       "last3f": 35.8,
-       "winner": "ピクニックマーチ",
-       "margin": "1.9"
-      }
-     ],
-     "pedigree": {
-      "sire": "フォーウィールドライブ",
-      "dam": "パシュート",
-      "broodmare_sire": "キングヘイロー",
-      "broodmare_dam": "クリスタルヴィオレ"
-     },
-     "error": null,
-     "going_record_by_surface": {
-      "ダート": {
-       "良": [
-        0,
-        0,
-        0,
-        1
-       ]
-      },
-      "芝": {
-       "良": [
-        0,
-        0,
-        0,
-        2
-       ]
-      }
-     },
-     "source": "jra",
-     "blinker_prev": false,
-     "blinker_change": "same",
-     "blinker_last_jra": null,
-     "oikiri": {
-      "critic": "多少良化",
-      "rank": "C"
-     },
-     "prev_opponents": {
-      "race_id": "202605040801",
-      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
-     }
-    }
-   ],
-   "all_female": true,
-   "close_rivals": [],
-   "pace_candidates": {
-    "method": "直近3走の初角位置（0＝先頭、1＝最後方）を新しい順に3:2:1で重み付けした平均の小さい順",
-    "top": [
-     {
-      "umaban": 12,
-      "name": "シジマ",
-      "first_corners": [
-       "2/16",
-       "3/14",
-       "2/11"
-      ],
-      "score": 0.101,
-      "notes": []
-     },
-     {
-      "umaban": 14,
-      "name": "シュネルアステリア",
-      "first_corners": [
-       "1/13",
-       "4/16",
-       "6/15"
-      ],
-      "score": 0.126,
-      "notes": []
-     },
-     {
-      "umaban": 1,
-      "name": "プリンセスロッティ",
-      "first_corners": [
-       "4/16",
-       "3/15",
-       "1/12"
-      ],
-      "score": 0.148,
-      "notes": [
-       "1150からの距離延長"
-      ]
-     },
-     {
-      "umaban": 3,
-      "name": "パルセノスミハ",
-      "first_corners": [
-       "2/16",
-       "4/12",
-       "3/15"
-      ],
-      "score": 0.148,
-      "notes": []
-     },
-     {
-      "umaban": 13,
-      "name": "ノーブルエース",
-      "first_corners": [
-       "3/12"
-      ],
-      "score": 0.182,
-      "notes": []
-     }
-    ],
-    "watch": [
-     {
-      "umaban": 2,
-      "name": "リオビーチ",
-      "first_corners": [
-       "13/16",
-       "7/15"
-      ],
-      "score": 0.651,
-      "notes": [
-       "1150からの距離延長"
-      ]
-     }
-    ],
-    "unknown": []
    }
   },
   {
@@ -2195,44 +109,44 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:06",
-    "favourite": 4.9,
-    "spread": 3.4,
+    "official_datetime": "2026-12-26 6:14",
+    "favourite": 3.9,
+    "spread": 5.8,
     "win_odds": {
-     "1": 4.9,
-     "2": 73.3,
-     "3": 34.2,
-     "4": 10.0,
-     "5": 125.0,
-     "6": 7.4,
-     "7": 55.9,
-     "8": 36.0,
-     "9": 78.7,
-     "10": 9.9,
-     "11": 7.4,
-     "12": 14.0,
-     "13": 9.3,
-     "14": 6.1,
-     "15": 8.3,
-     "16": 85.0
+     "1": 10.5,
+     "2": 60.9,
+     "3": 42.3,
+     "4": 11.3,
+     "5": 83.3,
+     "6": 9.7,
+     "7": 90.7,
+     "8": 38.0,
+     "9": 97.3,
+     "10": 4.7,
+     "11": 3.9,
+     "12": 13.7,
+     "13": 7.0,
+     "14": 9.4,
+     "15": 14.9,
+     "16": 62.9
     },
     "ninki": {
-     "1": 1,
-     "2": 13,
-     "3": 10,
-     "4": 8,
-     "5": 16,
-     "6": 3,
-     "7": 12,
-     "8": 11,
-     "9": 14,
-     "10": 7,
-     "11": 3,
-     "12": 9,
-     "13": 6,
-     "14": 2,
-     "15": 5,
-     "16": 15
+     "1": 6,
+     "2": 12,
+     "3": 11,
+     "4": 7,
+     "5": 14,
+     "6": 5,
+     "7": 15,
+     "8": 10,
+     "9": 16,
+     "10": 2,
+     "11": 1,
+     "12": 8,
+     "13": 3,
+     "14": 4,
+     "15": 9,
+     "16": 13
     }
    },
    "screening": {
@@ -2272,44 +186,44 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:06",
-    "favourite": 3.0,
-    "spread": 12.1,
+    "official_datetime": "2026-12-26 6:15",
+    "favourite": 2.0,
+    "spread": 13.4,
     "win_odds": {
-     "1": 126.2,
-     "2": 3.0,
-     "3": 44.5,
-     "4": 40.9,
-     "5": 19.4,
-     "6": 54.1,
-     "7": 24.0,
-     "8": 58.2,
-     "9": 38.8,
-     "10": 19.4,
-     "11": 15.1,
-     "12": 52.2,
-     "13": 6.0,
-     "14": 3.9,
-     "15": 58.2,
-     "16": 7.3
+     "1": 150.7,
+     "2": 2.0,
+     "3": 75.8,
+     "4": 51.7,
+     "5": 24.9,
+     "6": 58.0,
+     "7": 30.5,
+     "8": 71.4,
+     "9": 50.2,
+     "10": 15.4,
+     "11": 49.0,
+     "12": 118.8,
+     "13": 7.5,
+     "14": 6.5,
+     "15": 109.4,
+     "16": 4.9
     },
     "ninki": {
      "1": 16,
      "2": 1,
-     "3": 11,
+     "3": 13,
      "4": 10,
      "5": 6,
-     "6": 13,
-     "7": 8,
-     "8": 14,
+     "6": 11,
+     "7": 7,
+     "8": 12,
      "9": 9,
-     "10": 6,
-     "11": 5,
-     "12": 12,
-     "13": 3,
-     "14": 2,
+     "10": 5,
+     "11": 8,
+     "12": 15,
+     "13": 4,
+     "14": 3,
      "15": 14,
-     "16": 4
+     "16": 2
     }
    },
    "screening": {
@@ -2349,47 +263,47 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:06",
-    "favourite": 2.1,
-    "spread": 12.5,
+    "official_datetime": "2026-12-26 6:15",
+    "favourite": 3.4,
+    "spread": 4.3,
     "win_odds": {
-     "1": 43.1,
-     "2": 10.9,
-     "3": 15.8,
-     "4": 5.2,
-     "5": 47.9,
-     "6": 70.0,
-     "7": 47.1,
-     "8": 38.6,
-     "9": 71.9,
-     "10": 92.5,
-     "11": 32.8,
-     "12": 14.6,
-     "13": 28.4,
-     "14": 2.1,
-     "15": 136.3,
-     "16": 51.8,
-     "17": 7.7,
-     "18": 36.4
+     "1": 28.5,
+     "2": 7.2,
+     "3": 7.7,
+     "4": 3.4,
+     "5": 53.6,
+     "6": 125.2,
+     "7": 66.3,
+     "8": 60.1,
+     "9": 78.4,
+     "10": 108.7,
+     "11": 30.9,
+     "12": 30.9,
+     "13": 46.6,
+     "14": 5.0,
+     "15": 140.9,
+     "16": 70.4,
+     "17": 4.0,
+     "18": 45.5
     },
     "ninki": {
-     "1": 11,
+     "1": 6,
      "2": 4,
-     "3": 6,
-     "4": 2,
-     "5": 13,
-     "6": 15,
-     "7": 12,
-     "8": 10,
-     "9": 16,
-     "10": 17,
-     "11": 8,
-     "12": 5,
-     "13": 7,
-     "14": 1,
+     "3": 5,
+     "4": 1,
+     "5": 11,
+     "6": 17,
+     "7": 13,
+     "8": 12,
+     "9": 15,
+     "10": 16,
+     "11": 7,
+     "12": 7,
+     "13": 10,
+     "14": 3,
      "15": 18,
      "16": 14,
-     "17": 3,
+     "17": 2,
      "18": 9
     }
    },
@@ -2430,44 +344,44 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:07",
-    "favourite": 3.5,
-    "spread": 6.0,
+    "official_datetime": "2026-12-26 6:15",
+    "favourite": 4.3,
+    "spread": 5.8,
     "win_odds": {
-     "1": 9.4,
-     "2": 9.5,
-     "3": 17.2,
-     "4": 3.5,
-     "5": 12.3,
-     "6": 37.0,
-     "7": 32.1,
-     "8": 6.1,
-     "9": 49.1,
-     "10": 15.3,
-     "11": 19.0,
+     "1": 10.3,
+     "2": 5.3,
+     "3": 26.2,
+     "4": 4.3,
+     "5": 16.1,
+     "6": 28.8,
+     "7": 46.2,
+     "8": 4.4,
+     "9": 88.9,
+     "10": 10.1,
+     "11": 23.8,
      "12": 41.7,
-     "13": 70.1,
-     "14": 31.6,
-     "15": 5.3,
-     "16": 130.9
+     "13": 49.7,
+     "14": 33.7,
+     "15": 9.3,
+     "16": 49.2
     },
     "ninki": {
-     "1": 4,
-     "2": 5,
-     "3": 8,
+     "1": 6,
+     "2": 3,
+     "3": 9,
      "4": 1,
-     "5": 6,
-     "6": 12,
-     "7": 11,
-     "8": 3,
-     "9": 14,
-     "10": 7,
-     "11": 9,
-     "12": 13,
+     "5": 7,
+     "6": 10,
+     "7": 13,
+     "8": 2,
+     "9": 16,
+     "10": 5,
+     "11": 8,
+     "12": 12,
      "13": 15,
-     "14": 10,
-     "15": 2,
-     "16": 16
+     "14": 11,
+     "15": 4,
+     "16": 14
     }
    },
    "screening": {
@@ -2505,43 +419,43 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:07",
-    "favourite": 4.6,
-    "spread": 9.8,
+    "official_datetime": "2026-12-26 6:16",
+    "favourite": 4.0,
+    "spread": 7.7,
     "win_odds": {
-     "1": 19.5,
-     "2": 16.0,
-     "3": 14.6,
-     "4": 20.4,
-     "5": 16.0,
-     "6": 18.8,
-     "7": 28.8,
-     "8": 36.2,
-     "9": 4.9,
-     "10": 27.9,
-     "11": 11.1,
-     "12": 32.6,
-     "13": 4.6,
-     "14": 14.4,
-     "15": 16.5,
-     "16": 7.2
+     "1": 11.7,
+     "2": 17.9,
+     "3": 12.1,
+     "4": 22.5,
+     "5": 16.3,
+     "6": 44.8,
+     "7": 34.5,
+     "8": 43.3,
+     "9": 4.0,
+     "10": 48.3,
+     "11": 13.0,
+     "12": 38.4,
+     "13": 5.5,
+     "14": 21.1,
+     "15": 10.9,
+     "16": 6.2
     },
     "ninki": {
-     "1": 11,
-     "2": 7,
+     "1": 5,
+     "2": 9,
      "3": 6,
-     "4": 12,
-     "5": 7,
-     "6": 10,
-     "7": 14,
-     "8": 16,
-     "9": 2,
-     "10": 13,
-     "11": 4,
-     "12": 15,
-     "13": 1,
-     "14": 5,
-     "15": 9,
+     "4": 11,
+     "5": 8,
+     "6": 15,
+     "7": 12,
+     "8": 14,
+     "9": 1,
+     "10": 16,
+     "11": 7,
+     "12": 13,
+     "13": 2,
+     "14": 10,
+     "15": 4,
      "16": 3
     }
    },
@@ -2580,47 +494,47 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:07",
-    "favourite": 5.5,
-    "spread": 5.2,
+    "official_datetime": "2026-12-26 6:16",
+    "favourite": 4.0,
+    "spread": 6.2,
     "win_odds": {
-     "1": 63.3,
-     "2": 13.0,
-     "3": 15.6,
-     "4": 33.3,
-     "5": 5.5,
-     "6": 23.8,
-     "7": 18.9,
-     "8": 10.7,
-     "9": 34.6,
-     "10": 5.8,
-     "11": 20.6,
-     "12": 19.7,
-     "13": 108.0,
-     "14": 114.8,
-     "15": 6.2,
-     "16": 5.9,
-     "17": 21.3,
-     "18": 183.6
+     "1": 38.7,
+     "2": 23.8,
+     "3": 16.4,
+     "4": 30.7,
+     "5": 7.3,
+     "6": 29.3,
+     "7": 19.5,
+     "8": 25.0,
+     "9": 10.3,
+     "10": 4.0,
+     "11": 23.6,
+     "12": 10.2,
+     "13": 75.2,
+     "14": 102.7,
+     "15": 7.6,
+     "16": 6.5,
+     "17": 31.7,
+     "18": 137.0
     },
     "ninki": {
      "1": 15,
-     "2": 6,
+     "2": 10,
      "3": 7,
      "4": 13,
-     "5": 1,
+     "5": 3,
      "6": 12,
      "7": 8,
-     "8": 5,
-     "9": 14,
-     "10": 2,
-     "11": 10,
-     "12": 9,
+     "8": 11,
+     "9": 6,
+     "10": 1,
+     "11": 9,
+     "12": 5,
      "13": 16,
      "14": 17,
      "15": 4,
-     "16": 3,
-     "17": 11,
+     "16": 2,
+     "17": 14,
      "18": 18
     }
    },
@@ -2661,44 +575,44 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:07",
-    "favourite": 3.0,
-    "spread": 9.2,
+    "official_datetime": "2026-12-26 6:13",
+    "favourite": 3.1,
+    "spread": 5.9,
     "win_odds": {
-     "1": 39.7,
-     "2": 9.0,
-     "3": 3.0,
-     "4": 12.4,
-     "5": 18.6,
-     "6": 17.1,
-     "7": 10.5,
-     "8": 70.0,
-     "9": 43.2,
-     "10": 52.5,
-     "11": 12.2,
-     "12": 5.7,
-     "13": 15.0,
-     "14": 15.9,
-     "15": 35.8,
-     "16": 39.7
+     "1": 40.7,
+     "2": 7.8,
+     "3": 3.1,
+     "4": 15.8,
+     "5": 10.3,
+     "6": 8.2,
+     "7": 12.8,
+     "8": 107.2,
+     "9": 50.6,
+     "10": 51.3,
+     "11": 13.2,
+     "12": 8.5,
+     "13": 37.6,
+     "14": 9.0,
+     "15": 44.0,
+     "16": 44.4
     },
     "ninki": {
-     "1": 12,
-     "2": 3,
+     "1": 11,
+     "2": 2,
      "3": 1,
-     "4": 6,
-     "5": 10,
-     "6": 9,
-     "7": 4,
+     "4": 9,
+     "5": 6,
+     "6": 3,
+     "7": 7,
      "8": 16,
      "9": 14,
      "10": 15,
-     "11": 5,
-     "12": 2,
-     "13": 7,
-     "14": 8,
-     "15": 11,
-     "16": 12
+     "11": 8,
+     "12": 4,
+     "13": 10,
+     "14": 5,
+     "15": 12,
+     "16": 13
     }
    },
    "screening": {
@@ -2738,44 +652,44 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:08",
-    "favourite": 3.5,
-    "spread": 4.7,
+    "official_datetime": "2026-12-26 6:13",
+    "favourite": 3.9,
+    "spread": 4.8,
     "win_odds": {
-     "1": 7.5,
-     "2": 5.6,
-     "3": 100.1,
-     "4": 12.5,
-     "5": 8.2,
-     "6": 72.3,
-     "7": 45.6,
-     "8": 3.5,
-     "9": 5.9,
-     "10": 16.8,
-     "11": 65.1,
-     "12": 11.6,
-     "13": 55.4,
-     "14": 31.0,
-     "15": 56.6,
-     "16": 65.1
+     "1": 8.7,
+     "2": 7.4,
+     "3": 48.6,
+     "4": 10.1,
+     "5": 13.0,
+     "6": 49.7,
+     "7": 57.9,
+     "8": 3.9,
+     "9": 4.4,
+     "10": 28.6,
+     "11": 39.8,
+     "12": 8.3,
+     "13": 42.4,
+     "14": 22.6,
+     "15": 92.9,
+     "16": 32.5
     },
     "ninki": {
-     "1": 4,
-     "2": 2,
-     "3": 16,
-     "4": 7,
-     "5": 5,
-     "6": 15,
-     "7": 10,
+     "1": 5,
+     "2": 3,
+     "3": 13,
+     "4": 6,
+     "5": 7,
+     "6": 14,
+     "7": 15,
      "8": 1,
-     "9": 3,
-     "10": 8,
-     "11": 13,
-     "12": 6,
-     "13": 11,
-     "14": 9,
-     "15": 12,
-     "16": 13
+     "9": 2,
+     "10": 9,
+     "11": 11,
+     "12": 4,
+     "13": 12,
+     "14": 8,
+     "15": 16,
+     "16": 10
     }
    },
    "screening": {
@@ -2833,45 +747,45 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:05",
-    "favourite": 2.7,
-    "spread": 9.9,
+    "official_datetime": "2026-12-26 6:14",
+    "favourite": 2.9,
+    "spread": 11.3,
     "win_odds": {
-     "1": 8.6,
-     "2": 2.9,
-     "3": 12.6,
-     "4": 2.7,
-     "5": 233.3,
-     "6": 26.9,
-     "7": 194.1,
-     "8": 266.0,
-     "9": 222.6,
-     "10": 52.5,
-     "11": 18.4,
-     "12": 48.0,
-     "13": 44.5,
-     "14": 26.1,
-     "15": 7.2,
-     "16": 253.4,
-     "17": 336.3
+     "1": 7.7,
+     "2": 3.1,
+     "3": 16.0,
+     "4": 2.9,
+     "5": 199.1,
+     "6": 42.4,
+     "7": 154.6,
+     "8": 203.6,
+     "9": 154.3,
+     "10": 37.8,
+     "11": 14.2,
+     "12": 51.9,
+     "13": 37.0,
+     "14": 24.6,
+     "15": 6.0,
+     "16": 211.1,
+     "17": 305.0
     },
     "ninki": {
      "1": 4,
      "2": 2,
-     "3": 5,
+     "3": 6,
      "4": 1,
      "5": 14,
-     "6": 8,
-     "7": 12,
-     "8": 16,
-     "9": 13,
-     "10": 11,
-     "11": 6,
-     "12": 10,
-     "13": 9,
+     "6": 10,
+     "7": 13,
+     "8": 15,
+     "9": 12,
+     "10": 9,
+     "11": 5,
+     "12": 11,
+     "13": 8,
      "14": 7,
      "15": 3,
-     "16": 15,
+     "16": 16,
      "17": 17
     }
    },
@@ -5255,44 +3169,44 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:06",
-    "favourite": 2.7,
-    "spread": 7.1,
+    "official_datetime": "2026-12-26 6:14",
+    "favourite": 3.6,
+    "spread": 7.4,
     "win_odds": {
-     "1": 8.8,
-     "2": 43.3,
-     "3": 2.7,
-     "4": 112.1,
-     "5": 13.7,
-     "6": 79.2,
-     "7": 28.5,
-     "8": 24.6,
-     "9": 17.0,
-     "10": 24.0,
-     "11": 8.0,
-     "12": 30.3,
-     "13": 12.4,
-     "14": 9.8,
-     "15": 39.1,
-     "16": 8.7
+     "1": 10.3,
+     "2": 22.2,
+     "3": 3.6,
+     "4": 72.0,
+     "5": 14.9,
+     "6": 78.2,
+     "7": 43.9,
+     "8": 44.2,
+     "9": 13.3,
+     "10": 27.3,
+     "11": 10.4,
+     "12": 12.7,
+     "13": 13.4,
+     "14": 4.9,
+     "15": 22.5,
+     "16": 11.0
     },
     "ninki": {
-     "1": 4,
-     "2": 14,
+     "1": 3,
+     "2": 10,
      "3": 1,
-     "4": 16,
-     "5": 7,
-     "6": 15,
-     "7": 11,
-     "8": 10,
-     "9": 8,
-     "10": 9,
-     "11": 2,
-     "12": 12,
-     "13": 6,
-     "14": 5,
-     "15": 13,
-     "16": 3
+     "4": 15,
+     "5": 9,
+     "6": 16,
+     "7": 13,
+     "8": 14,
+     "9": 7,
+     "10": 12,
+     "11": 4,
+     "12": 6,
+     "13": 8,
+     "14": 2,
+     "15": 11,
+     "16": 5
     }
    },
    "screening": {
@@ -7870,44 +5784,44 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:08",
-    "favourite": 2.1,
-    "spread": 11.0,
+    "official_datetime": "2026-12-26 6:16",
+    "favourite": 2.8,
+    "spread": 10.0,
     "win_odds": {
-     "1": 28.2,
-     "2": 9.8,
-     "3": 82.1,
-     "4": 4.6,
-     "5": 88.0,
-     "6": 147.8,
-     "7": 88.0,
-     "8": 57.7,
-     "9": 27.3,
-     "10": 2.1,
-     "11": 194.5,
-     "12": 13.1,
-     "13": 17.6,
-     "14": 5.4,
-     "15": 82.1,
-     "16": 78.6
+     "1": 17.6,
+     "2": 12.8,
+     "3": 110.0,
+     "4": 4.3,
+     "5": 104.9,
+     "6": 145.1,
+     "7": 69.7,
+     "8": 47.0,
+     "9": 66.4,
+     "10": 2.8,
+     "11": 147.5,
+     "12": 13.8,
+     "13": 6.2,
+     "14": 5.1,
+     "15": 86.3,
+     "16": 102.8
     },
     "ninki": {
-     "1": 8,
-     "2": 4,
-     "3": 11,
+     "1": 7,
+     "2": 5,
+     "3": 14,
      "4": 2,
      "5": 13,
      "6": 15,
-     "7": 13,
-     "8": 9,
-     "9": 7,
+     "7": 10,
+     "8": 8,
+     "9": 9,
      "10": 1,
      "11": 16,
-     "12": 5,
-     "13": 6,
+     "12": 6,
+     "13": 4,
      "14": 3,
      "15": 11,
-     "16": 10
+     "16": 12
     }
    },
    "screening": {
@@ -7947,48 +5861,48 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:06",
-    "favourite": 4.2,
-    "spread": 6.1,
+    "official_datetime": "2026-12-26 6:15",
+    "favourite": 3.1,
+    "spread": 6.9,
     "win_odds": {
-     "1": 15.9,
-     "2": 44.1,
-     "3": 4.7,
-     "4": 4.6,
-     "5": 35.9,
-     "6": 90.9,
-     "7": 57.0,
-     "8": 171.2,
-     "9": 4.2,
-     "10": 10.3,
-     "11": 26.9,
-     "12": 207.9,
-     "13": 13.7,
-     "14": 7.4,
-     "15": 46.2,
-     "16": 126.5,
-     "17": 76.6,
-     "18": 19.5
+     "1": 9.5,
+     "2": 67.2,
+     "3": 3.1,
+     "4": 6.1,
+     "5": 66.3,
+     "6": 125.2,
+     "7": 60.6,
+     "8": 188.5,
+     "9": 3.8,
+     "10": 19.0,
+     "11": 30.9,
+     "12": 307.1,
+     "13": 10.8,
+     "14": 10.0,
+     "15": 34.9,
+     "16": 179.6,
+     "17": 165.5,
+     "18": 34.1
     },
     "ninki": {
-     "1": 7,
-     "2": 11,
-     "3": 3,
-     "4": 2,
-     "5": 10,
-     "6": 15,
-     "7": 13,
+     "1": 4,
+     "2": 13,
+     "3": 1,
+     "4": 3,
+     "5": 12,
+     "6": 14,
+     "7": 11,
      "8": 17,
-     "9": 1,
-     "10": 5,
-     "11": 9,
+     "9": 2,
+     "10": 7,
+     "11": 8,
      "12": 18,
      "13": 6,
-     "14": 4,
-     "15": 12,
+     "14": 5,
+     "15": 10,
      "16": 16,
-     "17": 14,
-     "18": 8
+     "17": 15,
+     "18": 9
     }
    },
    "screening": {
@@ -8028,39 +5942,39 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:06",
+    "official_datetime": "2026-12-26 6:15",
     "favourite": 1.2,
-    "spread": 16.9,
+    "spread": 16.5,
     "win_odds": {
      "1": 15.7,
-     "2": 45.9,
-     "3": 48.9,
-     "4": 17.0,
-     "5": 41.6,
-     "6": 57.6,
-     "7": 45.9,
-     "8": 10.0,
-     "9": 32.6,
-     "10": 118.4,
-     "11": 18.1,
-     "12": 62.4,
-     "13": 68.1,
+     "2": 52.4,
+     "3": 75.3,
+     "4": 14.4,
+     "5": 28.5,
+     "6": 103.0,
+     "7": 68.4,
+     "8": 8.8,
+     "9": 22.1,
+     "10": 106.9,
+     "11": 17.7,
+     "12": 126.2,
+     "13": 147.8,
      "14": 1.2
     },
     "ninki": {
-     "1": 3,
+     "1": 4,
      "2": 8,
      "3": 10,
-     "4": 4,
+     "4": 3,
      "5": 7,
      "6": 11,
-     "7": 8,
+     "7": 9,
      "8": 2,
      "9": 6,
-     "10": 14,
+     "10": 12,
      "11": 5,
-     "12": 12,
-     "13": 13,
+     "12": 13,
+     "13": 14,
      "14": 1
     }
    },
@@ -8102,48 +6016,48 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:07",
-    "favourite": 3.9,
-    "spread": 6.2,
+    "official_datetime": "2026-12-26 6:15",
+    "favourite": 2.3,
+    "spread": 11.3,
     "win_odds": {
-     "1": 6.5,
-     "2": 91.7,
-     "3": 10.6,
-     "4": 35.4,
-     "5": 104.0,
-     "6": 4.6,
-     "7": 12.1,
-     "8": 3.9,
-     "9": 43.3,
-     "10": 9.0,
-     "11": 15.2,
-     "12": 10.1,
-     "13": 26.4,
-     "14": 86.6,
-     "15": 52.0,
-     "16": 195.0,
-     "17": 195.0,
-     "18": 42.1
+     "1": 6.9,
+     "2": 103.7,
+     "3": 16.5,
+     "4": 26.9,
+     "5": 200.0,
+     "6": 4.5,
+     "7": 17.0,
+     "8": 2.3,
+     "9": 94.6,
+     "10": 9.1,
+     "11": 73.3,
+     "12": 13.6,
+     "13": 24.8,
+     "14": 76.5,
+     "15": 133.3,
+     "16": 225.8,
+     "17": 145.8,
+     "18": 61.6
     },
     "ninki": {
      "1": 3,
-     "2": 15,
+     "2": 14,
      "3": 6,
-     "4": 10,
-     "5": 16,
+     "4": 9,
+     "5": 17,
      "6": 2,
      "7": 7,
      "8": 1,
-     "9": 12,
+     "9": 13,
      "10": 4,
-     "11": 8,
+     "11": 11,
      "12": 5,
-     "13": 9,
-     "14": 14,
-     "15": 13,
-     "16": 17,
-     "17": 17,
-     "18": 11
+     "13": 8,
+     "14": 12,
+     "15": 15,
+     "16": 18,
+     "17": 16,
+     "18": 10
     }
    },
    "screening": {
@@ -8183,34 +6097,34 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:07",
-    "favourite": 3.0,
-    "spread": 10.0,
+    "official_datetime": "2026-12-26 6:15",
+    "favourite": 2.4,
+    "spread": 11.9,
     "win_odds": {
-     "1": 17.4,
-     "2": 13.0,
-     "3": 6.8,
-     "4": 40.4,
-     "5": 23.4,
-     "6": 3.4,
-     "7": 6.8,
-     "8": 25.4,
-     "9": 3.0,
-     "10": 25.4,
-     "11": 15.4
+     "1": 23.8,
+     "2": 16.8,
+     "3": 6.0,
+     "4": 15.6,
+     "5": 43.4,
+     "6": 5.0,
+     "7": 7.5,
+     "8": 27.3,
+     "9": 2.4,
+     "10": 22.1,
+     "11": 14.3
     },
     "ninki": {
-     "1": 7,
-     "2": 5,
+     "1": 9,
+     "2": 7,
      "3": 3,
-     "4": 11,
-     "5": 8,
+     "4": 6,
+     "5": 11,
      "6": 2,
-     "7": 3,
-     "8": 9,
+     "7": 4,
+     "8": 10,
      "9": 1,
-     "10": 9,
-     "11": 6
+     "10": 8,
+     "11": 5
     }
    },
    "screening": {
@@ -8248,42 +6162,42 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:07",
-    "favourite": 3.7,
-    "spread": 5.5,
+    "official_datetime": "2026-12-26 6:16",
+    "favourite": 3.2,
+    "spread": 7.4,
     "win_odds": {
-     "1": 16.9,
-     "2": 8.5,
-     "3": 9.2,
-     "4": 18.2,
-     "5": 26.1,
-     "6": 23.0,
-     "7": 3.7,
-     "8": 30.2,
-     "9": 12.5,
-     "10": 24.2,
-     "11": 64.5,
-     "12": 19.3,
-     "13": 9.2,
-     "14": 10.8,
-     "15": 7.0
+     "1": 25.2,
+     "2": 7.9,
+     "3": 10.0,
+     "4": 32.5,
+     "5": 16.1,
+     "6": 19.4,
+     "7": 3.2,
+     "8": 37.5,
+     "9": 6.9,
+     "10": 25.3,
+     "11": 118.8,
+     "12": 17.2,
+     "13": 15.5,
+     "14": 10.6,
+     "15": 10.6
     },
     "ninki": {
-     "1": 8,
+     "1": 11,
      "2": 3,
      "3": 4,
-     "4": 9,
-     "5": 13,
-     "6": 11,
+     "4": 13,
+     "5": 8,
+     "6": 10,
      "7": 1,
      "8": 14,
-     "9": 7,
+     "9": 2,
      "10": 12,
      "11": 15,
-     "12": 10,
-     "13": 4,
-     "14": 6,
-     "15": 2
+     "12": 9,
+     "13": 7,
+     "14": 5,
+     "15": 5
     }
    },
    "screening": {
@@ -8321,40 +6235,40 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:08",
-    "favourite": 1.9,
-    "spread": 27.8,
+    "official_datetime": "2026-12-26 6:16",
+    "favourite": 2.9,
+    "spread": 9.0,
     "win_odds": {
-     "1": 16.4,
-     "2": 73.3,
-     "3": 29.7,
-     "4": 6.6,
-     "5": 93.3,
-     "6": 76.0,
-     "7": 64.1,
-     "8": 85.5,
-     "9": 34.8,
-     "10": 30.2,
-     "11": 3.0,
-     "12": 52.6,
-     "13": 1.9,
-     "14": 136.9
+     "1": 23.4,
+     "2": 46.1,
+     "3": 10.5,
+     "4": 2.9,
+     "5": 57.2,
+     "6": 53.4,
+     "7": 50.5,
+     "8": 38.6,
+     "9": 14.2,
+     "10": 11.9,
+     "11": 4.7,
+     "12": 12.7,
+     "13": 4.8,
+     "14": 52.3
     },
     "ninki": {
-     "1": 4,
+     "1": 8,
      "2": 10,
-     "3": 5,
-     "4": 3,
-     "5": 13,
-     "6": 11,
-     "7": 9,
-     "8": 12,
+     "3": 4,
+     "4": 1,
+     "5": 14,
+     "6": 13,
+     "7": 11,
+     "8": 9,
      "9": 7,
-     "10": 6,
+     "10": 5,
      "11": 2,
-     "12": 8,
-     "13": 1,
-     "14": 14
+     "12": 6,
+     "13": 3,
+     "14": 12
     }
    },
    "screening": {
@@ -10626,8 +8540,8 @@
    "grade": "1勝",
    "source": "jra",
    "conditions": {
-    "going": null,
-    "weather": null,
+    "going": "稍重",
+    "weather": "雨",
     "surface": "芝",
     "distance": 1400,
     "female_only": false,
@@ -10635,41 +8549,999 @@
     "race_terms": "2歳 1勝クラス （混合）（特指） 馬齢",
     "turn": "右",
     "loop": null,
-    "rail": null,
+    "rail": "B",
     "course_note": "芝・右",
     "source": "jra"
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:08",
-    "favourite": 3.3,
-    "spread": 3.9,
+    "official_datetime": "2026-12-26 6:17",
+    "favourite": 3.6,
+    "spread": 2.2,
     "win_odds": {
-     "1": 3.3,
-     "2": 42.2,
-     "3": 4.8,
-     "4": 7.2,
-     "5": 4.9,
-     "6": 3.3,
-     "7": 11.6
+     "1": 5.0,
+     "2": 28.5,
+     "3": 5.6,
+     "4": 5.8,
+     "5": 4.1,
+     "6": 3.6,
+     "7": 6.4
     },
     "ninki": {
-     "1": 1,
+     "1": 3,
      "2": 7,
-     "3": 3,
+     "3": 4,
      "4": 5,
-     "5": 4,
+     "5": 2,
      "6": 1,
      "7": 6
     }
    },
    "screening": {
     "excluded": null,
-    "score": -2,
+    "score": 0,
     "reasons": [
-     "1勝（戦績が薄く比較材料に乏しい）"
+     "1勝（戦績が薄く比較材料に乏しい）",
+     "上位人気が割れている（1〜5番人気の差 2.2倍）"
     ],
     "race_class": "1勝"
+   },
+   "candidate": true,
+   "entries": [
+    {
+     "horse_id": "2024106173",
+     "age": 2,
+     "sex": "牝",
+     "affiliation": "栗東",
+     "name": "ルミナレーヌ",
+     "weight": null,
+     "weight_diff": null,
+     "kinryo": 55.0,
+     "jockey": "横山典弘",
+     "blinker": false,
+     "umaban": 1,
+     "going_record": {
+      "重": [
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "recent": [
+      {
+       "date": "2026/11/15",
+       "source": "jra",
+       "race_id": "202608050405",
+       "race_no": 5,
+       "meeting": "5京都4",
+       "race": "2歳新馬",
+       "rank": 1,
+       "field_size": 18,
+       "umaban": 8,
+       "ninki": 6,
+       "jockey": "横山典弘",
+       "kinryo": 55.0,
+       "distance": 1600,
+       "surface": "芝",
+       "time": "1:35.5",
+       "going": "重",
+       "weight": 424,
+       "passing": "8-7",
+       "last3f": 35.5,
+       "winner": "ナジュム",
+       "margin": "0.0"
+      }
+     ],
+     "pedigree": {
+      "sire": "スワーヴリチャード",
+      "dam": "イルミナル",
+      "broodmare_sire": "ロードカナロア",
+      "broodmare_dam": "クルミナル"
+     },
+     "error": null,
+     "going_record_by_surface": {
+      "芝": {
+       "重": [
+        1,
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "source": "jra",
+     "blinker_prev": false,
+     "blinker_change": "same",
+     "blinker_last_jra": null,
+     "oikiri": {
+      "critic": "出来は良",
+      "rank": "B"
+     },
+     "prev_opponents": {
+      "race_id": "202608050405",
+      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
+     }
+    },
+    {
+     "horse_id": "2024100498",
+     "age": 2,
+     "sex": "牡",
+     "affiliation": "栗東",
+     "name": "ニドヅケキンシ",
+     "weight": null,
+     "weight_diff": null,
+     "kinryo": 56.0,
+     "jockey": "城戸義政",
+     "blinker": false,
+     "umaban": 2,
+     "going_record": {
+      "稍重": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "良": [
+       0,
+       0,
+       0,
+       3
+      ],
+      "重": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "recent": [
+      {
+       "date": "2026/12/20",
+       "source": "jra",
+       "race_id": "202609050602",
+       "race_no": 2,
+       "meeting": "5阪神6",
+       "race": "2歳未勝利",
+       "rank": 7,
+       "field_size": 16,
+       "umaban": 4,
+       "ninki": 15,
+       "jockey": "原優介",
+       "kinryo": 56.0,
+       "distance": 1200,
+       "surface": "ダート",
+       "time": "1:13.9",
+       "going": "稍",
+       "weight": 486,
+       "passing": "7-7",
+       "last3f": 37.8,
+       "winner": "キュウダイメ",
+       "margin": "1.3"
+      },
+      {
+       "date": "2026/10/03",
+       "source": "jra",
+       "race_id": "202608040101",
+       "race_no": 1,
+       "meeting": "4京都1",
+       "race": "2歳未勝利",
+       "rank": 14,
+       "field_size": 15,
+       "umaban": 9,
+       "ninki": 14,
+       "jockey": "小崎綾也",
+       "kinryo": 56.0,
+       "distance": 1400,
+       "surface": "ダート",
+       "time": "1:27.4",
+       "going": "良",
+       "weight": 478,
+       "passing": "11-10",
+       "last3f": 38.8,
+       "winner": "ペアスターロード",
+       "margin": "2.4"
+      },
+      {
+       "date": "2026/09/20",
+       "source": "jra",
+       "race_id": "202609040602",
+       "race_no": 2,
+       "meeting": "4阪神6",
+       "race": "2歳未勝利",
+       "rank": 7,
+       "field_size": 13,
+       "umaban": 6,
+       "ninki": 9,
+       "jockey": "今村聖奈",
+       "kinryo": 53.0,
+       "distance": 1200,
+       "surface": "ダート",
+       "time": "1:15.0",
+       "going": "良",
+       "weight": 482,
+       "passing": "9-9",
+       "last3f": 38.7,
+       "winner": "スクワミッシュ",
+       "margin": "1.9"
+      },
+      {
+       "date": "2026/06/27",
+       "source": "jra",
+       "race_id": "202610020101",
+       "race_no": 1,
+       "meeting": "2小倉1",
+       "race": "2歳未勝利",
+       "rank": 5,
+       "field_size": 6,
+       "umaban": 6,
+       "ninki": 5,
+       "jockey": "今村聖奈",
+       "kinryo": 53.0,
+       "distance": 1200,
+       "surface": "芝",
+       "time": "1:11.2",
+       "going": "重",
+       "weight": 482,
+       "passing": "5-6",
+       "last3f": 35.8,
+       "winner": "シスキンブルーム",
+       "margin": "2.2"
+      },
+      {
+       "date": "2026/06/13",
+       "source": "jra",
+       "race_id": "202609030305",
+       "race_no": 5,
+       "meeting": "3阪神3",
+       "race": "2歳新馬",
+       "surface": "芝",
+       "distance": 1200,
+       "going": "良",
+       "field_size": 11,
+       "ninki": 6,
+       "rank": 10,
+       "jockey": "岩田望来",
+       "kinryo": 55.0,
+       "weight": 486,
+       "time": "1:11.3",
+       "winner": "ロンドンガーズ"
+      }
+     ],
+     "pedigree": {
+      "sire": "イスラボニータ",
+      "dam": "ウェイヴランナー",
+      "broodmare_sire": "Raven's Pass",
+      "broodmare_dam": "Danuta"
+     },
+     "error": null,
+     "going_record_by_surface": {
+      "ダート": {
+       "稍重": [
+        0,
+        0,
+        0,
+        1
+       ],
+       "良": [
+        0,
+        0,
+        0,
+        2
+       ]
+      },
+      "芝": {
+       "重": [
+        0,
+        0,
+        0,
+        1
+       ],
+       "良": [
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     },
+     "source": "jra",
+     "blinker_prev": false,
+     "blinker_change": "same",
+     "blinker_last_jra": null,
+     "oikiri": {
+      "critic": "前走並み",
+      "rank": "C"
+     },
+     "prev_opponents": {
+      "race_id": "202609050602",
+      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
+     }
+    },
+    {
+     "horse_id": "2024106654",
+     "age": 2,
+     "sex": "牝",
+     "affiliation": "栗東",
+     "name": "サンタンジェロ",
+     "weight": null,
+     "weight_diff": null,
+     "kinryo": 55.0,
+     "jockey": "三浦皇成",
+     "blinker": false,
+     "umaban": 3,
+     "going_record": {
+      "良": [
+       1,
+       0,
+       0,
+       1
+      ],
+      "稍重": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "recent": [
+      {
+       "date": "2026/08/30",
+       "source": "jra",
+       "race_id": "202607030407",
+       "race_no": 7,
+       "meeting": "3中京4",
+       "race": "中京2歳S",
+       "rank": 5,
+       "field_size": 9,
+       "umaban": 3,
+       "ninki": 3,
+       "jockey": "西村淳也",
+       "kinryo": 55.0,
+       "distance": 1400,
+       "surface": "芝",
+       "time": "1:20.5",
+       "going": "良",
+       "weight": 460,
+       "passing": "4-5",
+       "last3f": 34.1,
+       "winner": "ジーティーマイカ",
+       "margin": "0.8"
+      },
+      {
+       "date": "2026/07/26",
+       "source": "jra",
+       "race_id": "202607020201",
+       "race_no": 1,
+       "meeting": "2中京2",
+       "race": "2歳未勝利",
+       "rank": 1,
+       "field_size": 9,
+       "umaban": 8,
+       "ninki": 4,
+       "jockey": "横山武史",
+       "kinryo": 55.0,
+       "distance": 1400,
+       "surface": "芝",
+       "time": "1:20.7",
+       "going": "良",
+       "weight": 460,
+       "passing": "8-8",
+       "last3f": 33.7,
+       "winner": "ルースソラール",
+       "margin": "-0.3"
+      },
+      {
+       "date": "2026/06/20",
+       "source": "jra",
+       "race_id": "202609030505",
+       "race_no": 5,
+       "meeting": "3阪神5",
+       "race": "2歳新馬",
+       "rank": 6,
+       "field_size": 9,
+       "umaban": 1,
+       "ninki": 2,
+       "jockey": "西村淳也",
+       "kinryo": 55.0,
+       "distance": 1400,
+       "surface": "芝",
+       "time": "1:22.9",
+       "going": "稍",
+       "weight": 450,
+       "passing": "5-3",
+       "last3f": 36.7,
+       "winner": "リュウトウコヤク",
+       "margin": "0.5"
+      }
+     ],
+     "pedigree": {
+      "sire": "エピファネイア",
+      "dam": "モアナアネラ",
+      "broodmare_sire": "キングカメハメハ",
+      "broodmare_dam": "ジェンティルドンナ"
+     },
+     "error": null,
+     "going_record_by_surface": {
+      "芝": {
+       "良": [
+        1,
+        0,
+        0,
+        1
+       ],
+       "稍重": [
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     },
+     "source": "jra",
+     "blinker_prev": false,
+     "blinker_change": "same",
+     "blinker_last_jra": null,
+     "oikiri": {
+      "critic": "好気配",
+      "rank": "B"
+     },
+     "prev_opponents": {
+      "race_id": "202608050509",
+      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
+     }
+    },
+    {
+     "horse_id": "2024102272",
+     "age": 2,
+     "sex": "牡",
+     "affiliation": "栗東",
+     "name": "メイショウセイクウ",
+     "weight": null,
+     "weight_diff": null,
+     "kinryo": 56.0,
+     "jockey": "吉田隼人",
+     "blinker": false,
+     "umaban": 4,
+     "going_record": {
+      "良": [
+       1,
+       0,
+       1,
+       1
+      ]
+     },
+     "recent": [
+      {
+       "date": "2026/12/05",
+       "source": "jra",
+       "race_id": "202607040109",
+       "race_no": 9,
+       "meeting": "4中京1",
+       "race": "こうやまき賞",
+       "rank": 3,
+       "field_size": 8,
+       "umaban": 3,
+       "ninki": 4,
+       "jockey": "吉田隼人",
+       "kinryo": 56.0,
+       "distance": 1600,
+       "surface": "芝",
+       "time": "1:34.0",
+       "going": "良",
+       "weight": 456,
+       "passing": "4-4-4",
+       "last3f": 34.5,
+       "winner": "インテルラゴス",
+       "margin": "0.3"
+      },
+      {
+       "date": "2026/09/19",
+       "source": "jra",
+       "race_id": "202609040508",
+       "race_no": 8,
+       "meeting": "4阪神5",
+       "race": "野路菊S",
+       "rank": 4,
+       "field_size": 6,
+       "umaban": 5,
+       "ninki": 3,
+       "jockey": "松若風馬",
+       "kinryo": 55.0,
+       "distance": 1600,
+       "surface": "芝",
+       "time": "1:35.7",
+       "going": "良",
+       "weight": 450,
+       "passing": "2-2",
+       "last3f": 33.3,
+       "winner": "ブラッドバローズ",
+       "margin": "0.5"
+      },
+      {
+       "date": "2026/08/30",
+       "source": "jra",
+       "race_id": "202607030402",
+       "race_no": 2,
+       "meeting": "3中京4",
+       "race": "2歳新馬",
+       "rank": 1,
+       "field_size": 10,
+       "umaban": 8,
+       "ninki": 5,
+       "jockey": "松若風馬",
+       "kinryo": 55.0,
+       "distance": 1600,
+       "surface": "芝",
+       "time": "1:34.6",
+       "going": "良",
+       "weight": 452,
+       "passing": "9-9-9",
+       "last3f": 33.4,
+       "winner": "ラガッタレアーレ",
+       "margin": "0.0"
+      }
+     ],
+     "pedigree": {
+      "sire": "デクラレーションオブウォー",
+      "dam": "フェルトベルク",
+      "broodmare_sire": "ブラックタイド",
+      "broodmare_dam": "プリンセスブルー"
+     },
+     "error": null,
+     "going_record_by_surface": {
+      "芝": {
+       "良": [
+        1,
+        0,
+        1,
+        1
+       ]
+      }
+     },
+     "source": "jra",
+     "blinker_prev": false,
+     "blinker_change": "same",
+     "blinker_last_jra": null,
+     "oikiri": {
+      "critic": "前走以上",
+      "rank": "B"
+     },
+     "prev_opponents": {
+      "race_id": "202607040109",
+      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
+     }
+    },
+    {
+     "horse_id": "2024106606",
+     "age": 2,
+     "sex": "牝",
+     "affiliation": "栗東",
+     "name": "ウィエダンド",
+     "weight": null,
+     "weight_diff": null,
+     "kinryo": 55.0,
+     "jockey": "古川吉洋",
+     "blinker": false,
+     "umaban": 5,
+     "going_record": {
+      "良": [
+       1,
+       0,
+       0,
+       1
+      ]
+     },
+     "recent": [
+      {
+       "date": "2026/08/22",
+       "source": "sportsnavi",
+       "race_id": "202601020109",
+       "race_no": 9,
+       "race": "クローバー賞",
+       "meeting": "札幌",
+       "surface": "芝",
+       "distance": 1500,
+       "field_size": 14,
+       "rank": 5,
+       "umaban": 13,
+       "jockey": "横山和生",
+       "kinryo": 55.0,
+       "ninki": 4,
+       "odds": 10.6,
+       "weight": 444,
+       "weight_diff": 0,
+       "time": "1:29.7",
+       "margin": "0.4",
+       "passing": "2-2-1",
+       "last3f": 36.0,
+       "going": "良",
+       "pace": "54.0-35.6"
+      },
+      {
+       "date": "2026/08/09",
+       "source": "sportsnavi",
+       "race_id": "202601010605",
+       "race_no": 5,
+       "race": "2歳新馬",
+       "meeting": "札幌",
+       "surface": "芝",
+       "distance": 1500,
+       "field_size": 13,
+       "rank": 1,
+       "umaban": 11,
+       "jockey": "横山和生",
+       "kinryo": 55.0,
+       "ninki": 1,
+       "odds": 2.4,
+       "weight": 444,
+       "time": "1:29.2",
+       "margin": "-0.3",
+       "passing": "1-1-1",
+       "last3f": 35.2,
+       "going": "良",
+       "pace": "29.9-35.2"
+      }
+     ],
+     "pedigree": {
+      "sire": "シルバーステート",
+      "dam": "ポロンナルワ",
+      "broodmare_sire": "Rahy"
+     },
+     "error": null,
+     "going_record_by_surface": {
+      "芝": {
+       "良": [
+        1,
+        0,
+        0,
+        1
+       ]
+      }
+     },
+     "source": "sportsnavi",
+     "going_record_partial": true,
+     "jra_error": "JRA公式 accessU.html pw01dud002024106606/60: HTTP Error 503: Service Unavailable",
+     "blinker_prev": false,
+     "blinker_change": "same",
+     "blinker_last_jra": null,
+     "oikiri": {
+      "critic": "キビキビ",
+      "rank": "B"
+     },
+     "prev_opponents": {
+      "race_id": "202601020109",
+      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
+     }
+    },
+    {
+     "horse_id": "2024100419",
+     "age": 2,
+     "sex": "牝",
+     "affiliation": "栗東",
+     "name": "マーゴットプレ",
+     "weight": null,
+     "weight_diff": null,
+     "kinryo": 55.0,
+     "jockey": "菱田裕二",
+     "blinker": false,
+     "umaban": 6,
+     "going_record": {
+      "良": [
+       1,
+       0,
+       1,
+       1
+      ]
+     },
+     "recent": [
+      {
+       "date": "2026/11/29",
+       "source": "jra",
+       "race_id": "202608050809",
+       "race_no": 9,
+       "meeting": "5京都8",
+       "race": "白菊賞",
+       "rank": 3,
+       "field_size": 8,
+       "umaban": 3,
+       "ninki": 1,
+       "jockey": "菱田裕二",
+       "kinryo": 55.0,
+       "distance": 1600,
+       "surface": "芝",
+       "time": "1:34.5",
+       "going": "良",
+       "weight": 460,
+       "passing": "8-7",
+       "last3f": 34.4,
+       "winner": "ティアラード",
+       "margin": "0.2"
+      },
+      {
+       "date": "2026/10/18",
+       "source": "jra",
+       "race_id": "202608040703",
+       "race_no": 3,
+       "meeting": "4京都7",
+       "race": "2歳未勝利",
+       "rank": 1,
+       "field_size": 12,
+       "umaban": 6,
+       "ninki": 6,
+       "jockey": "菱田裕二",
+       "kinryo": 55.0,
+       "distance": 1400,
+       "surface": "芝",
+       "time": "1:20.6",
+       "going": "良",
+       "weight": 464,
+       "passing": "11-11",
+       "last3f": 33.3,
+       "winner": "ハマナスノサクコロ",
+       "margin": "0.0"
+      },
+      {
+       "date": "2026/09/06",
+       "source": "jra",
+       "race_id": "202609040205",
+       "race_no": 5,
+       "meeting": "4阪神2",
+       "race": "2歳新馬",
+       "rank": 6,
+       "field_size": 10,
+       "umaban": 3,
+       "ninki": 4,
+       "jockey": "菱田裕二",
+       "kinryo": 55.0,
+       "distance": 1800,
+       "surface": "芝",
+       "time": "1:50.0",
+       "going": "良",
+       "weight": 456,
+       "passing": "2-3",
+       "last3f": 34.1,
+       "winner": "リスグロワール",
+       "margin": "1.3"
+      }
+     ],
+     "pedigree": {
+      "sire": "キズナ",
+      "dam": "オーヴィレール",
+      "broodmare_sire": "シンボリクリスエス",
+      "broodmare_dam": "シャンパンフルート"
+     },
+     "error": null,
+     "going_record_by_surface": {
+      "芝": {
+       "良": [
+        1,
+        0,
+        1,
+        1
+       ]
+      }
+     },
+     "source": "jra",
+     "blinker_prev": false,
+     "blinker_change": "same",
+     "blinker_last_jra": null,
+     "oikiri": {
+      "critic": "気配抜群",
+      "rank": "A"
+     },
+     "prev_opponents": {
+      "race_id": "202608050809",
+      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
+     }
+    },
+    {
+     "horse_id": "2024102244",
+     "age": 2,
+     "sex": "牡",
+     "affiliation": "美浦",
+     "name": "ドミナートル",
+     "weight": null,
+     "weight_diff": null,
+     "kinryo": 56.0,
+     "jockey": "荻野極",
+     "blinker": false,
+     "umaban": 7,
+     "going_record": {
+      "良": [
+       1,
+       0,
+       0,
+       3
+      ]
+     },
+     "recent": [
+      {
+       "date": "2026/11/15",
+       "source": "jra",
+       "race_id": "202605050403",
+       "race_no": 3,
+       "meeting": "5東京4",
+       "race": "2歳未勝利",
+       "rank": 1,
+       "field_size": 16,
+       "umaban": 11,
+       "ninki": 1,
+       "jockey": "横山武史",
+       "kinryo": 56.0,
+       "distance": 1400,
+       "surface": "芝",
+       "time": "1:23.3",
+       "going": "良",
+       "weight": 470,
+       "passing": "8-6",
+       "last3f": 33.8,
+       "winner": "ダブルスプリング",
+       "margin": "-0.2"
+      },
+      {
+       "date": "2026/10/24",
+       "source": "jra",
+       "race_id": "202604040302",
+       "race_no": 2,
+       "meeting": "4新潟3",
+       "race": "2歳未勝利",
+       "rank": 4,
+       "field_size": 18,
+       "umaban": 18,
+       "ninki": 3,
+       "jockey": "石田拓郎",
+       "kinryo": 54.0,
+       "distance": 1400,
+       "surface": "芝",
+       "time": "1:22.5",
+       "going": "良",
+       "weight": 474,
+       "passing": "8-7",
+       "last3f": 35.4,
+       "winner": "サノノキセキ",
+       "margin": "0.2"
+      },
+      {
+       "date": "2026/08/15",
+       "source": "jra",
+       "race_id": "202604020701",
+       "race_no": 1,
+       "meeting": "2新潟7",
+       "race": "2歳未勝利",
+       "rank": 4,
+       "field_size": 9,
+       "umaban": 9,
+       "ninki": 1,
+       "jockey": "原優介",
+       "kinryo": 55.0,
+       "distance": 1800,
+       "surface": "芝",
+       "time": "1:47.7",
+       "going": "良",
+       "weight": 474,
+       "passing": "5-5",
+       "last3f": 34.1,
+       "winner": "フルーツバスケット",
+       "margin": "1.1"
+      },
+      {
+       "date": "2026/07/26",
+       "source": "jra",
+       "race_id": "202604020202",
+       "race_no": 2,
+       "meeting": "2新潟2",
+       "race": "2歳新馬",
+       "rank": 4,
+       "field_size": 9,
+       "umaban": 9,
+       "ninki": 2,
+       "jockey": "岩田望来",
+       "kinryo": 55.0,
+       "distance": 1600,
+       "surface": "芝",
+       "time": "1:37.6",
+       "going": "良",
+       "weight": 476,
+       "passing": "6-6",
+       "last3f": 33.0,
+       "winner": "トウシンマジック",
+       "margin": "0.2"
+      }
+     ],
+     "pedigree": {
+      "sire": "グレーターロンドン",
+      "dam": "シンメイスバル",
+      "broodmare_sire": "アドマイヤムーン",
+      "broodmare_dam": "ハイウェイトゥグローリー"
+     },
+     "error": null,
+     "going_record_by_surface": {
+      "芝": {
+       "良": [
+        1,
+        0,
+        0,
+        3
+       ]
+      }
+     },
+     "source": "jra",
+     "blinker_prev": false,
+     "blinker_change": "same",
+     "blinker_last_jra": null,
+     "oikiri": {
+      "critic": "好気配",
+      "rank": "B"
+     },
+     "prev_opponents": {
+      "race_id": "202605050403",
+      "error": "db.netkeiba が続けて取れないため、この回は取りに行っていません"
+     }
+    }
+   ],
+   "all_female": false,
+   "close_rivals": [],
+   "pace_candidates": {
+    "method": "直近3走の初角位置（0＝先頭、1＝最後方）を新しい順に3:2:1で重み付けした平均の小さい順",
+    "top": [
+     {
+      "umaban": 5,
+      "name": "ウィエダンド",
+      "first_corners": [
+       "2/14",
+       "1/13"
+      ],
+      "score": 0.046,
+      "notes": []
+     },
+     {
+      "umaban": 1,
+      "name": "ルミナレーヌ",
+      "first_corners": [
+       "8/18"
+      ],
+      "score": 0.412,
+      "notes": []
+     },
+     {
+      "umaban": 4,
+      "name": "メイショウセイクウ",
+      "first_corners": [
+       "4/8",
+       "2/6",
+       "9/10"
+      ],
+      "score": 0.429,
+      "notes": []
+     },
+     {
+      "umaban": 7,
+      "name": "ドミナートル",
+      "first_corners": [
+       "8/16",
+       "8/18",
+       "5/9"
+      ],
+      "score": 0.454,
+      "notes": []
+     },
+     {
+      "umaban": 2,
+      "name": "ニドヅケキンシ",
+      "first_corners": [
+       "7/16",
+       "11/15",
+       "9/13"
+      ],
+      "score": 0.549,
+      "notes": [
+       "1200からの距離延長"
+      ]
+     }
+    ],
+    "watch": [],
+    "unknown": []
    }
   },
   {
@@ -10700,44 +9572,44 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:08",
-    "favourite": 4.7,
-    "spread": 5.8,
+    "official_datetime": "2026-12-26 6:17",
+    "favourite": 4.2,
+    "spread": 5.5,
     "win_odds": {
-     "1": 12.2,
-     "2": 22.7,
-     "3": 6.5,
-     "4": 27.3,
-     "5": 76.8,
-     "6": 12.4,
-     "7": 19.5,
-     "8": 21.9,
-     "9": 11.1,
-     "10": 9.0,
-     "11": 21.9,
-     "12": 21.2,
-     "13": 38.4,
-     "14": 4.7,
-     "15": 8.4,
-     "16": 10.5
+     "1": 9.7,
+     "2": 32.5,
+     "3": 5.9,
+     "4": 30.0,
+     "5": 39.3,
+     "6": 7.9,
+     "7": 15.1,
+     "8": 28.5,
+     "9": 14.2,
+     "10": 22.6,
+     "11": 27.1,
+     "12": 27.3,
+     "13": 40.6,
+     "14": 4.2,
+     "15": 6.2,
+     "16": 18.0
     },
     "ninki": {
-     "1": 7,
-     "2": 13,
+     "1": 5,
+     "2": 14,
      "3": 2,
-     "4": 14,
-     "5": 16,
-     "6": 8,
-     "7": 9,
-     "8": 11,
+     "4": 13,
+     "5": 15,
+     "6": 4,
+     "7": 7,
+     "8": 12,
      "9": 6,
-     "10": 4,
-     "11": 11,
-     "12": 10,
-     "13": 15,
+     "10": 9,
+     "11": 10,
+     "12": 11,
+     "13": 16,
      "14": 1,
      "15": 3,
-     "16": 5
+     "16": 8
     }
    },
    "screening": {
@@ -10775,44 +9647,45 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:08",
+    "official_datetime": "2026-12-26 6:14",
     "favourite": 3.9,
-    "spread": 3.5,
+    "spread": 2.2,
     "win_odds": {
-     "1": 48.8,
-     "2": 17.0,
-     "3": 27.7,
-     "4": 21.6,
-     "5": 7.4,
-     "6": 4.6,
-     "7": 20.8,
-     "8": 7.0,
-     "9": 4.2,
-     "10": 51.6,
-     "11": 3.9,
-     "12": 24.1
+     "1": 98.3,
+     "2": 16.9,
+     "3": 28.6,
+     "4": 9.7,
+     "5": 6.1,
+     "6": 3.9,
+     "7": 17.3,
+     "8": 5.5,
+     "9": 6.1,
+     "10": 45.2,
+     "11": 5.8,
+     "12": 27.6
     },
     "ninki": {
-     "1": 11,
-     "2": 6,
+     "1": 12,
+     "2": 7,
      "3": 10,
-     "4": 8,
-     "5": 5,
-     "6": 3,
-     "7": 7,
-     "8": 4,
-     "9": 2,
-     "10": 12,
-     "11": 1,
+     "4": 6,
+     "5": 4,
+     "6": 1,
+     "7": 8,
+     "8": 2,
+     "9": 4,
+     "10": 11,
+     "11": 3,
      "12": 9
     }
    },
    "screening": {
     "excluded": null,
-    "score": 3,
+    "score": 5,
     "reasons": [
      "3勝クラス（上位クラス）",
-     "ハンデ戦（第13章の高配当条件）"
+     "ハンデ戦（第13章の高配当条件）",
+     "上位人気が割れている（1〜5番人気の差 2.2倍）"
     ],
     "race_class": "3勝"
    },
@@ -13233,7 +12106,30 @@
     }
    ],
    "all_female": false,
-   "close_rivals": [],
+   "close_rivals": [
+    {
+     "umaban": 3,
+     "name": "メイショウコガシラ",
+     "odds": 28.6,
+     "vs_umaban": 8,
+     "vs_name": "サンライズケヴィン",
+     "vs_odds": 5.5,
+     "date": "2026/10/10",
+     "race": "御陵S",
+     "gap": -2.1
+    },
+    {
+     "umaban": 7,
+     "name": "オリーブグリーン",
+     "odds": 17.3,
+     "vs_umaban": 8,
+     "vs_name": "サンライズケヴィン",
+     "vs_odds": 5.5,
+     "date": "2026/10/10",
+     "race": "御陵S",
+     "gap": -1.7
+    }
+   ],
    "pace_candidates": {
     "method": "直近3走の初角位置（0＝先頭、1＝最後方）を新しい順に3:2:1で重み付けした平均の小さい順",
     "top": [
@@ -13325,40 +12221,40 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:05",
-    "favourite": 3.0,
-    "spread": 12.9,
+    "official_datetime": "2026-12-26 6:14",
+    "favourite": 2.7,
+    "spread": 10.6,
     "win_odds": {
-     "1": 5.3,
-     "2": 143.0,
-     "3": 26.9,
-     "4": 43.5,
-     "5": 3.0,
-     "6": 20.3,
-     "7": 3.6,
-     "8": 8.7,
-     "9": 15.9,
-     "10": 62.0,
-     "11": 53.3,
-     "12": 29.6,
-     "13": 16.9,
-     "14": 24.2
+     "1": 5.5,
+     "2": 118.6,
+     "3": 34.3,
+     "4": 20.8,
+     "5": 2.7,
+     "6": 18.0,
+     "7": 4.8,
+     "8": 10.0,
+     "9": 19.9,
+     "10": 60.3,
+     "11": 43.4,
+     "12": 24.3,
+     "13": 13.3,
+     "14": 17.5
     },
     "ninki": {
      "1": 3,
      "2": 14,
-     "3": 9,
-     "4": 11,
+     "3": 11,
+     "4": 9,
      "5": 1,
      "6": 7,
      "7": 2,
      "8": 4,
-     "9": 5,
+     "9": 8,
      "10": 13,
      "11": 12,
      "12": 10,
-     "13": 6,
-     "14": 8
+     "13": 5,
+     "14": 6
     }
    },
    "screening": {
@@ -15904,10 +14800,10 @@
     {
      "umaban": 4,
      "name": "エーティーマクフィ",
-     "odds": 43.5,
+     "odds": 20.8,
      "vs_umaban": 7,
      "vs_name": "ルガル",
-     "vs_odds": 3.6,
+     "vs_odds": 4.8,
      "date": "2026/09/27",
      "race": "スプリンター",
      "gap": -1.1
@@ -15915,10 +14811,10 @@
     {
      "umaban": 14,
      "name": "ヤブサメ",
-     "odds": 24.2,
+     "odds": 17.5,
      "vs_umaban": 5,
      "vs_name": "ダイヤモンドノット",
-     "vs_odds": 3.0,
+     "vs_odds": 2.7,
      "date": "2026/09/06",
      "race": "セントウルS",
      "gap": 0.1
@@ -16081,46 +14977,46 @@
    },
    "odds": {
     "status": "jra_official",
-    "official_datetime": "2026-12-25 21:06",
-    "favourite": 4.1,
-    "spread": 6.0,
+    "official_datetime": "2026-12-26 6:14",
+    "favourite": 2.4,
+    "spread": 11.2,
     "win_odds": {
-     "1": 30.9,
-     "2": 8.4,
-     "3": 43.6,
-     "4": 4.1,
-     "5": 23.5,
-     "6": 34.5,
-     "7": 8.6,
-     "8": 40.1,
-     "9": 82.5,
-     "10": 11.5,
-     "11": 5.1,
-     "12": 14.2,
-     "13": 25.1,
-     "14": 10.1,
-     "15": 47.9,
-     "16": 25.6,
-     "17": 16.3
+     "1": 79.3,
+     "2": 16.5,
+     "3": 37.1,
+     "4": 12.2,
+     "5": 21.1,
+     "6": 67.7,
+     "7": 13.6,
+     "8": 54.1,
+     "9": 75.7,
+     "10": 2.4,
+     "11": 5.6,
+     "12": 24.1,
+     "13": 20.9,
+     "14": 6.0,
+     "15": 83.3,
+     "16": 81.5,
+     "17": 29.1
     },
     "ninki": {
-     "1": 12,
-     "2": 3,
-     "3": 15,
-     "4": 1,
-     "5": 9,
+     "1": 15,
+     "2": 6,
+     "3": 11,
+     "4": 4,
+     "5": 8,
      "6": 13,
-     "7": 4,
-     "8": 14,
-     "9": 17,
-     "10": 6,
+     "7": 5,
+     "8": 12,
+     "9": 14,
+     "10": 1,
      "11": 2,
-     "12": 7,
-     "13": 10,
-     "14": 5,
-     "15": 16,
-     "16": 11,
-     "17": 8
+     "12": 9,
+     "13": 7,
+     "14": 3,
+     "15": 17,
+     "16": 16,
+     "17": 10
     }
    },
    "screening": {
