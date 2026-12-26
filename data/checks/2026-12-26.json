@@ -16805,5 +16805,304 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-26T17:04:14.431721+09:00",
+    "races": [
+      {
+        "race_id": "202609050707",
+        "name": "3歳以上2勝クラス",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "3歳以上2勝クラス: 既に発走しています（発走 13:05 / 現在 17:04）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202609050708",
+        "name": "万両賞",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "万両賞: 既に発走しています（発走 13:35 / 現在 17:04）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202609050710",
+        "name": "摩耶ステークス",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "摩耶ステークス: 既に発走しています（発走 14:45 / 現在 17:04）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202609050711",
+        "name": "阪神カップ",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "阪神カップ: 既に発走しています（発走 15:20 / 現在 17:04）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202606050711",
+        "name": "ホープフルステークス",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "ホープフルステークス: 既に発走しています（発走 15:45 / 現在 17:04）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202606050712",
+        "name": "グレイトフルS",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "グレイトフルS: 既に発走しています（発走 16:25 / 現在 17:04）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612265405",
+        "name": "第48回 金の鞍賞",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 12.9,
+          "2": 5.2,
+          "3": 3.1,
+          "4": 34.4,
+          "5": 22.7,
+          "6": 133.1,
+          "7": 103.7,
+          "8": 76.0,
+          "9": 2.4,
+          "10": 7.5,
+          "11": 114.2,
+          "12": 67.7
+        },
+        "win_ninki": {
+          "1": 5,
+          "2": 3,
+          "3": 2,
+          "4": 7,
+          "5": 6,
+          "6": 12,
+          "7": 10,
+          "8": 9,
+          "9": 1,
+          "10": 4,
+          "11": 11,
+          "12": 8
+        },
+        "priced_odds": {
+          "ワイド": {
+            "1-10": 9.4,
+            "4-10": 16.5,
+            "5-10": 6.8,
+            "10-12": 18.5
+          },
+          "馬連": {
+            "1-10": 31.1,
+            "4-10": 102.6,
+            "5-10": 31.5,
+            "10-12": 94.0
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（上位4頭の力が近く、10番・2番・9番の3頭が逃げて結果を出してきた馬。誰が先頭に立つかで着順が変わり、馬単の並びを決められない）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "第48回 金の鞍賞: 馬場が「不良」です（ダート1400m / 天候:晴 / 馬場:不良）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第48回 金の鞍賞: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1400,
+          "weather": "晴",
+          "going": "不良"
+        },
+        "weights": {
+          "1": {
+            "weight": 433,
+            "diff": 0,
+            "age": 2
+          },
+          "2": {
+            "weight": 485,
+            "diff": -1,
+            "age": 2
+          },
+          "3": {
+            "weight": 490,
+            "diff": 7,
+            "age": 2
+          },
+          "4": {
+            "weight": 460,
+            "diff": 12,
+            "age": 2
+          },
+          "5": {
+            "weight": 426,
+            "diff": -1,
+            "age": 2
+          },
+          "9": {
+            "weight": 444,
+            "diff": -4,
+            "age": 2
+          },
+          "10": {
+            "weight": 467,
+            "diff": -2,
+            "age": 2
+          },
+          "12": {
+            "weight": 426,
+            "diff": -5,
+            "age": 2
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 66
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 132
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 66
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 220
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-26 17:04:15"
+        }
+      }
+    ]
   }
 ]
