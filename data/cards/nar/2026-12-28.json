@@ -1,0 +1,2594 @@
+{
+  "date": "2026-12-28",
+  "org": "nar",
+  "generated_at": "2026-12-28T04:08:25+09:00",
+  "source": "keiba.go.jp 公式データダウンロード",
+  "levels": [
+    "重賞",
+    "準重賞"
+  ],
+  "race_count": 22,
+  "history_months": 6,
+  "history_note": null,
+  "races": [
+    {
+      "race_id": "202612284409",
+      "org": "nar",
+      "date": "20261228",
+      "venue": "大井",
+      "race_no": 9,
+      "name": "’２６セラフィナイト賞２歳オープン準重賞",
+      "grade": "準重賞",
+      "start_time": "20:10",
+      "surface": "ダート",
+      "turn": "右",
+      "distance": 1800,
+      "field_size": 10,
+      "condition": "サラブレッド系　２歳 別定",
+      "weather": "",
+      "going": "",
+      "prize_1st": 6500000,
+      "has_furlong_times": true,
+      "candidate": true,
+      "entries": [
+        {
+          "umaban": 1,
+          "wakuban": 1,
+          "name": "ラモンパンサー",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "木間龍",
+          "jockey_belong": "船橋",
+          "weight_carried": "55",
+          "trainer": "大津剛",
+          "trainer_belong": "船橋",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "フロリダパンサー",
+          "dam": "ラモントルドール",
+          "broodmare_sire": "ゴールドアリュール",
+          "record_all": {
+            "1着": 0,
+            "2着": 1,
+            "3着": 4,
+            "着外": 8,
+            "starts": 13
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 1,
+            "3着": 4,
+            "着外": 8,
+            "starts": 13
+          },
+          "record_dirt_right": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_venue": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261217",
+              "venue": "川崎",
+              "race_no": 9,
+              "race_name": "シャイニングドリーム賞２歳１オープン",
+              "grade": "特別",
+              "distance": 1600,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 7,
+              "umaban": 3,
+              "finish": 5,
+              "popularity": 4,
+              "time": "1491",
+              "margin": "クビ",
+              "last_3f": "39.5",
+              "jockey": "木間龍",
+              "sire": "フロリダパンサー",
+              "horse_weight": 411,
+              "corners": [
+                7,
+                7,
+                5,
+                6
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20261208",
+              "venue": "船橋",
+              "race_no": 11,
+              "race_name": "チバテレ盃（準重賞）（ブルーバードカップＴＲ）２歳一オープン",
+              "grade": "準重賞",
+              "distance": 1700,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 14,
+              "umaban": 9,
+              "finish": 3,
+              "popularity": 5,
+              "time": "1502",
+              "margin": "4",
+              "last_3f": "39.5",
+              "jockey": "岡村健",
+              "sire": "フロリダパンサー",
+              "horse_weight": 416,
+              "corners": [
+                4,
+                4,
+                3,
+                3
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20261113",
+              "venue": "川崎",
+              "race_no": 8,
+              "race_name": "シャイニングジュニア賞２歳１",
+              "grade": "特別",
+              "distance": 1600,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 11,
+              "umaban": 9,
+              "finish": 5,
+              "popularity": 8,
+              "time": "1492",
+              "margin": "3/4",
+              "last_3f": "40.1",
+              "jockey": "木間龍",
+              "sire": "フロリダパンサー",
+              "horse_weight": 420,
+              "corners": [
+                6,
+                7,
+                4,
+                5
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261102",
+              "venue": "船橋",
+              "race_no": 3,
+              "race_name": "船橋デビュー馬限定未勝利選抜馬２歳",
+              "grade": "普通",
+              "distance": 1500,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 7,
+              "umaban": 5,
+              "finish": 3,
+              "popularity": 1,
+              "time": "1394",
+              "margin": "2.1/2",
+              "last_3f": "39.6",
+              "jockey": "木間龍",
+              "sire": "フロリダパンサー",
+              "horse_weight": 414,
+              "corners": [
+                4,
+                4,
+                3,
+                2
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20260930",
+              "venue": "船橋",
+              "race_no": 7,
+              "race_name": "ナイキアディライト・メモリアル（平和賞ＴＲ）２歳選抜馬",
+              "grade": "特別",
+              "distance": 1500,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 9,
+              "umaban": 4,
+              "finish": 3,
+              "popularity": 6,
+              "time": "1373",
+              "margin": "2.1/2",
+              "last_3f": "39.8",
+              "jockey": "木間龍",
+              "sire": "フロリダパンサー",
+              "horse_weight": 412,
+              "corners": [
+                5,
+                3,
+                3,
+                3
+              ],
+              "style": "差し"
+            }
+          ],
+          "last_run": {
+            "finish": 5,
+            "style": "追い込み",
+            "distance": 1600,
+            "venue": "川崎",
+            "jockey": "木間龍",
+            "days_since": 11,
+            "distance_change": 200,
+            "jockey_change": false
+          },
+          "prev_opponents": {
+            "date": "20261217",
+            "venue": "川崎",
+            "race_no": 9,
+            "race_name": "シャイニングドリーム賞２歳１オープン",
+            "self_finish": 5,
+            "self_time": "1491",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "ソラニネガイヲ",
+                "gap_to_self": -1.0,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260709",
+                    "venue": "川崎",
+                    "race_name": "スパーキングデビュー新馬２歳４ロ",
+                    "grade": "普通",
+                    "field_size": 6,
+                    "popularity": 3,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261014",
+                    "venue": "川崎",
+                    "race_name": "第２５回 鎌倉記念【地方交流】（全日本２歳優駿ＴＲ）オープン",
+                    "grade": "重賞",
+                    "field_size": 11,
+                    "popularity": 8,
+                    "finish": 6
+                  },
+                  {
+                    "date": "20261109",
+                    "venue": "川崎",
+                    "race_name": "オオカマキリ賞２歳２",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 1,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "セブンソード",
+                "gap_to_self": -0.9,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261222",
+                    "venue": "浦和",
+                    "race_name": "浦和ジュニアチャンピオン２歳デビュー選抜馬",
+                    "grade": "特別",
+                    "field_size": 11,
+                    "popularity": 5,
+                    "finish": 3
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260713",
+                    "venue": "浦和",
+                    "race_name": "ドリームチャレンジ２歳新馬イ",
+                    "grade": "普通",
+                    "field_size": 7,
+                    "popularity": 4,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20260811",
+                    "venue": "浦和",
+                    "race_name": "第４回 ルーキーズサマーカップ２歳オープン",
+                    "grade": "重賞",
+                    "field_size": 11,
+                    "popularity": 6,
+                    "finish": 9
+                  },
+                  {
+                    "date": "20260925",
+                    "venue": "浦和",
+                    "race_name": "新生（しんせい）特別２歳一",
+                    "grade": "特別",
+                    "field_size": 7,
+                    "popularity": 5,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20261020",
+                    "venue": "浦和",
+                    "race_name": "新鋭（しんえい）特別２歳一",
+                    "grade": "特別",
+                    "field_size": 11,
+                    "popularity": 5,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20261113",
+                    "venue": "川崎",
+                    "race_name": "シャイニングジュニア賞２歳１",
+                    "grade": "特別",
+                    "field_size": 11,
+                    "popularity": 7,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261126",
+                    "venue": "浦和",
+                    "race_name": "新風（しんぷう）特別２歳一",
+                    "grade": "特別",
+                    "field_size": 10,
+                    "popularity": 3,
+                    "finish": 2
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "ツブアン",
+                "gap_to_self": -0.5,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260827",
+                    "venue": "門別",
+                    "race_name": "ＪＲＡ認定フレッシュチャレンジ２歳新馬",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 2,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20260910",
+                    "venue": "門別",
+                    "race_name": "２歳　未勝利",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 1,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261012",
+                    "venue": "川崎",
+                    "race_name": "切通（きりとおし）賞２歳４",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 1,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261113",
+                    "venue": "川崎",
+                    "race_name": "シャイニングジュニア賞２歳１",
+                    "grade": "特別",
+                    "field_size": 11,
+                    "popularity": 1,
+                    "finish": 2
+                  }
+                ]
+              }
+            ],
+            "later_starts": 1,
+            "later_wins": 0,
+            "later_top3": 1,
+            "earlier_starts": 13,
+            "earlier_wins": 5
+          },
+          "transfer_lookup": "not_found"
+        },
+        {
+          "umaban": 2,
+          "wakuban": 2,
+          "name": "ディアウェンディ",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "吉井章",
+          "jockey_belong": "大井",
+          "weight_carried": "55",
+          "trainer": "渡邉和",
+          "trainer_belong": "大井",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "ウィルテイクチャージ",
+          "dam": "ディリジェンス",
+          "broodmare_sire": "ヴィクトワールピサ",
+          "record_all": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 0,
+            "着外": 4,
+            "starts": 6
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 0,
+            "着外": 4,
+            "starts": 6
+          },
+          "record_venue": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 0,
+            "着外": 4,
+            "starts": 6
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261203",
+              "venue": "大井",
+              "race_no": 5,
+              "race_name": "２歳二 三",
+              "grade": "普通",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 13,
+              "umaban": 13,
+              "finish": 5,
+              "popularity": 10,
+              "time": "1307",
+              "margin": "3/4",
+              "last_3f": "39.1",
+              "jockey": "吉井章",
+              "sire": "ウィルテイクチャージ",
+              "horse_weight": 443,
+              "corners": [
+                8,
+                8,
+                8
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261120",
+              "venue": "大井",
+              "race_no": 1,
+              "race_name": "２歳一 二",
+              "grade": "普通",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 11,
+              "umaban": 6,
+              "finish": 6,
+              "popularity": 8,
+              "time": "1298",
+              "margin": "2.1/2",
+              "last_3f": "40.1",
+              "jockey": "笹川翼",
+              "sire": "ウィルテイクチャージ",
+              "horse_weight": 447,
+              "corners": [
+                4,
+                6,
+                6
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261029",
+              "venue": "大井",
+              "race_no": 4,
+              "race_name": "夢と誇りあるふるさと葛飾賞２歳四 五",
+              "grade": "普通",
+              "distance": 1200,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 11,
+              "umaban": 3,
+              "finish": 1,
+              "popularity": 4,
+              "time": "1154",
+              "margin": null,
+              "last_3f": "38.9",
+              "jockey": "ゴンサ",
+              "sire": "ウィルテイクチャージ",
+              "horse_weight": 442,
+              "corners": [
+                4,
+                4
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261008",
+              "venue": "大井",
+              "race_no": 4,
+              "race_name": "２歳三 四",
+              "grade": "普通",
+              "distance": 1200,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 10,
+              "umaban": 2,
+              "finish": 5,
+              "popularity": 2,
+              "time": "1153",
+              "margin": "クビ",
+              "last_3f": "39.0",
+              "jockey": "ゴンサ",
+              "sire": "ウィルテイクチャージ",
+              "horse_weight": 445,
+              "corners": [
+                5,
+                5
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20260723",
+              "venue": "大井",
+              "race_no": 3,
+              "race_name": "２歳三",
+              "grade": "普通",
+              "distance": 1200,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 11,
+              "umaban": 11,
+              "finish": 2,
+              "popularity": 2,
+              "time": "1154",
+              "margin": "1",
+              "last_3f": "38.5",
+              "jockey": "笹川翼",
+              "sire": "ウィルテイクチャージ",
+              "horse_weight": 438,
+              "corners": [
+                2,
+                2
+              ],
+              "style": "先行"
+            }
+          ],
+          "last_run": {
+            "finish": 5,
+            "style": "差し",
+            "distance": 1400,
+            "venue": "大井",
+            "jockey": "吉井章",
+            "days_since": 25,
+            "distance_change": 400,
+            "jockey_change": false
+          },
+          "prev_opponents": {
+            "date": "20261203",
+            "venue": "大井",
+            "race_no": 5,
+            "race_name": "２歳二 三",
+            "self_finish": 5,
+            "self_time": "1307",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "ルヴァンペルデュ",
+                "gap_to_self": -2.1,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261116",
+                    "venue": "大井",
+                    "race_name": "２歳新馬",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 2,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "ナンデデルマ",
+                "gap_to_self": -1.7,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260923",
+                    "venue": "門別",
+                    "race_name": "２歳　新馬",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 1,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261014",
+                    "venue": "門別",
+                    "race_name": "２歳　３組",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261119",
+                    "venue": "大井",
+                    "race_name": "２歳三 四",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 1,
+                    "finish": 2
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "チミモウリョウ",
+                "gap_to_self": -1.4,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261119",
+                    "venue": "大井",
+                    "race_name": "２歳三 四",
+                    "grade": "普通",
+                    "field_size": 14,
+                    "popularity": 2,
+                    "finish": 1
+                  }
+                ]
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 5,
+            "earlier_wins": 3
+          },
+          "transfer_lookup": "not_found"
+        },
+        {
+          "umaban": 3,
+          "wakuban": 3,
+          "name": "ワイドヴァリエンテ",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "矢野貴",
+          "jockey_belong": "大井",
+          "weight_carried": "55",
+          "trainer": "福永敏",
+          "trainer_belong": "大井",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "クリソベリル",
+          "dam": "ケイキビーチ",
+          "broodmare_sire": "キングカメハメハ",
+          "record_all": {
+            "1着": 2,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 2
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 2,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 2
+          },
+          "record_venue": {
+            "1着": 2,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 2
+          },
+          "record_distance": {
+            "1着": 2,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 2
+          },
+          "best_time": "1:58.2",
+          "best_time_firm": "良1:58.2",
+          "recent_runs": [
+            {
+              "date": "20261204",
+              "venue": "大井",
+              "race_no": 7,
+              "race_name": "はくたか特別２歳一選抜",
+              "grade": "特別",
+              "distance": 1800,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 6,
+              "umaban": 2,
+              "finish": 1,
+              "popularity": 1,
+              "time": "1582",
+              "margin": null,
+              "last_3f": "38.5",
+              "jockey": "矢野貴",
+              "sire": "クリソベリル",
+              "horse_weight": 492,
+              "corners": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20261005",
+              "venue": "大井",
+              "race_no": 3,
+              "race_name": "２歳新馬",
+              "grade": "普通",
+              "distance": 1800,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 8,
+              "umaban": 2,
+              "finish": 1,
+              "popularity": 3,
+              "time": "1589",
+              "margin": null,
+              "last_3f": "39.2",
+              "jockey": "ゴンサ",
+              "sire": "クリソベリル",
+              "horse_weight": 500,
+              "corners": [
+                5,
+                4,
+                4,
+                4
+              ],
+              "style": "差し"
+            }
+          ],
+          "last_run": {
+            "finish": 1,
+            "style": "追い込み",
+            "distance": 1800,
+            "venue": "大井",
+            "jockey": "矢野貴",
+            "days_since": 24,
+            "distance_change": 0,
+            "jockey_change": false
+          },
+          "prev_opponents": {
+            "date": "20261204",
+            "venue": "大井",
+            "race_no": 7,
+            "race_name": "はくたか特別２歳一選抜",
+            "self_finish": 1,
+            "self_time": "1582",
+            "opponents": [
+              {
+                "finish": 2,
+                "name": "モンタナマジック",
+                "gap_to_self": 0.4,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260918",
+                    "venue": "大井",
+                    "race_name": "２歳新馬",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 7,
+                    "finish": 5
+                  },
+                  {
+                    "date": "20261006",
+                    "venue": "大井",
+                    "race_name": "２歳七 八",
+                    "grade": "普通",
+                    "field_size": 7,
+                    "popularity": 1,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261030",
+                    "venue": "大井",
+                    "race_name": "駆け抜けろ粋な街中央区賞２歳二 三",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 7,
+                    "finish": 6
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "アイビーフレイア",
+                "gap_to_self": 1.3,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260709",
+                    "venue": "川崎",
+                    "race_name": "スパーキングデビュー新馬２歳５ハ",
+                    "grade": "普通",
+                    "field_size": 6,
+                    "popularity": 2,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20260727",
+                    "venue": "川崎",
+                    "race_name": "未勝利２歳川崎所属選定馬",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 6,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261110",
+                    "venue": "川崎",
+                    "race_name": "トノサマバッタ賞２歳３",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 2,
+                    "finish": 2
+                  }
+                ]
+              },
+              {
+                "finish": 4,
+                "name": "イノセントワールド",
+                "gap_to_self": 1.6,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260918",
+                    "venue": "大井",
+                    "race_name": "２歳新馬",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 4,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261028",
+                    "venue": "大井",
+                    "race_name": "２歳六 七",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 5,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261120",
+                    "venue": "大井",
+                    "race_name": "２歳一 二",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 6,
+                    "finish": 5
+                  }
+                ]
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 9,
+            "earlier_wins": 1
+          }
+        },
+        {
+          "umaban": 4,
+          "wakuban": 4,
+          "name": "モンタナマジック",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "中山遥",
+          "jockey_belong": "浦和",
+          "weight_carried": "55",
+          "trainer": "荒井朋",
+          "trainer_belong": "大井",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "ホークビル",
+          "dam": "モンタナウインド",
+          "broodmare_sire": "King's Best",
+          "record_all": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 0,
+            "着外": 2,
+            "starts": 4
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 0,
+            "着外": 2,
+            "starts": 4
+          },
+          "record_venue": {
+            "1着": 1,
+            "2着": 1,
+            "3着": 0,
+            "着外": 2,
+            "starts": 4
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 1,
+            "3着": 0,
+            "着外": 0,
+            "starts": 1
+          },
+          "best_time": "1:58.6",
+          "best_time_firm": "良1:58.6",
+          "recent_runs": [
+            {
+              "date": "20261204",
+              "venue": "大井",
+              "race_no": 7,
+              "race_name": "はくたか特別２歳一選抜",
+              "grade": "特別",
+              "distance": 1800,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 6,
+              "umaban": 6,
+              "finish": 2,
+              "popularity": 5,
+              "time": "1586",
+              "margin": "2",
+              "last_3f": "39.1",
+              "jockey": "中山遥",
+              "sire": "ホークビル",
+              "horse_weight": 456,
+              "corners": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261030",
+              "venue": "大井",
+              "race_no": 3,
+              "race_name": "駆け抜けろ粋な街中央区賞２歳二 三",
+              "grade": "普通",
+              "distance": 1600,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 11,
+              "umaban": 5,
+              "finish": 6,
+              "popularity": 7,
+              "time": "1446",
+              "margin": "ハナ",
+              "last_3f": "39.7",
+              "jockey": "中山遥",
+              "sire": "ホークビル",
+              "horse_weight": 459,
+              "corners": [
+                10,
+                9,
+                8,
+                8
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20261006",
+              "venue": "大井",
+              "race_no": 2,
+              "race_name": "２歳七 八",
+              "grade": "普通",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 7,
+              "umaban": 2,
+              "finish": 1,
+              "popularity": 1,
+              "time": "1304",
+              "margin": "同着",
+              "last_3f": "38.9",
+              "jockey": "笹川翼",
+              "sire": "ホークビル",
+              "horse_weight": 460,
+              "corners": [
+                6,
+                6,
+                3
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20260918",
+              "venue": "大井",
+              "race_no": 4,
+              "race_name": "２歳新馬",
+              "grade": "普通",
+              "distance": 1600,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 10,
+              "umaban": 3,
+              "finish": 5,
+              "popularity": 7,
+              "time": "1485",
+              "margin": "7",
+              "last_3f": "42.4",
+              "jockey": "中山遥",
+              "sire": "ホークビル",
+              "horse_weight": 466,
+              "corners": [
+                6,
+                7,
+                9,
+                9
+              ],
+              "style": "差し"
+            }
+          ],
+          "last_run": {
+            "finish": 2,
+            "style": "差し",
+            "distance": 1800,
+            "venue": "大井",
+            "jockey": "中山遥",
+            "days_since": 24,
+            "distance_change": 0,
+            "jockey_change": false
+          },
+          "prev_opponents": {
+            "date": "20261204",
+            "venue": "大井",
+            "race_no": 7,
+            "race_name": "はくたか特別２歳一選抜",
+            "self_finish": 2,
+            "self_time": "1586",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "ワイドヴァリエンテ",
+                "gap_to_self": -0.4,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261005",
+                    "venue": "大井",
+                    "race_name": "２歳新馬",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 3,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "アイビーフレイア",
+                "gap_to_self": 0.9,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260709",
+                    "venue": "川崎",
+                    "race_name": "スパーキングデビュー新馬２歳５ハ",
+                    "grade": "普通",
+                    "field_size": 6,
+                    "popularity": 2,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20260727",
+                    "venue": "川崎",
+                    "race_name": "未勝利２歳川崎所属選定馬",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 6,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261110",
+                    "venue": "川崎",
+                    "race_name": "トノサマバッタ賞２歳３",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 2,
+                    "finish": 2
+                  }
+                ]
+              },
+              {
+                "finish": 4,
+                "name": "イノセントワールド",
+                "gap_to_self": 1.2,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260918",
+                    "venue": "大井",
+                    "race_name": "２歳新馬",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 4,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261028",
+                    "venue": "大井",
+                    "race_name": "２歳六 七",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 5,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261120",
+                    "venue": "大井",
+                    "race_name": "２歳一 二",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 6,
+                    "finish": 5
+                  }
+                ]
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 7,
+            "earlier_wins": 1
+          }
+        },
+        {
+          "umaban": 5,
+          "wakuban": 5,
+          "name": "オジャルゴン",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "野畑凌",
+          "jockey_belong": "川崎",
+          "weight_carried": "55",
+          "trainer": "藤田輝",
+          "trainer_belong": "大井",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "ダノンレジェンド",
+          "dam": "ディアベリンダ",
+          "broodmare_sire": "アッミラーレ",
+          "record_all": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 0,
+            "着外": 1,
+            "starts": 2
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 0,
+            "着外": 1,
+            "starts": 2
+          },
+          "record_venue": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 0,
+            "着外": 1,
+            "starts": 2
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261118",
+              "venue": "大井",
+              "race_no": 11,
+              "race_name": "第５９回 ハイセイコー記念２歳オープン重賞",
+              "grade": "重賞",
+              "distance": 1600,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 12,
+              "umaban": 4,
+              "finish": 4,
+              "popularity": 8,
+              "time": "1422",
+              "margin": "1.3/4",
+              "last_3f": "40.9",
+              "jockey": "阿部龍",
+              "sire": "ダノンレジェンド",
+              "horse_weight": 482,
+              "corners": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20261026",
+              "venue": "大井",
+              "race_no": 3,
+              "race_name": "２歳新馬",
+              "grade": "普通",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 10,
+              "umaban": 7,
+              "finish": 1,
+              "popularity": 1,
+              "time": "1291",
+              "margin": null,
+              "last_3f": "38.6",
+              "jockey": "野畑凌",
+              "sire": "ダノンレジェンド",
+              "horse_weight": 485,
+              "corners": [
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            }
+          ],
+          "last_run": {
+            "finish": 4,
+            "style": "先行",
+            "distance": 1600,
+            "venue": "大井",
+            "jockey": "阿部龍",
+            "days_since": 40,
+            "distance_change": 200,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261118",
+            "venue": "大井",
+            "race_no": 11,
+            "race_name": "第５９回 ハイセイコー記念２歳オープン重賞",
+            "self_finish": 4,
+            "self_time": "1422",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "ケテンパッション",
+                "gap_to_self": -0.9,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260721",
+                    "venue": "大井",
+                    "race_name": "２歳新馬",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 3,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20260817",
+                    "venue": "大井",
+                    "race_name": "２歳一 二",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 1,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260904",
+                    "venue": "大井",
+                    "race_name": "はやぶさ特別２歳一 二選抜",
+                    "grade": "特別",
+                    "field_size": 5,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20260917",
+                    "venue": "大井",
+                    "race_name": "第７回 ゴールドジュニア２歳オープン重賞",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261030",
+                    "venue": "大井",
+                    "race_name": "駆け抜けろ粋な街中央区賞２歳二 三",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 1,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "ブラフキャッチ",
+                "gap_to_self": -0.9,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260730",
+                    "venue": "川崎",
+                    "race_name": "初陣賞（若武者賞ＴＲ）２歳１オープン",
+                    "grade": "準重賞",
+                    "field_size": 9,
+                    "popularity": 1,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260910",
+                    "venue": "川崎",
+                    "race_name": "第４回 若武者（わかむしゃ）賞（鎌倉記念ＴＲ）２歳オープン",
+                    "grade": "重賞",
+                    "field_size": 11,
+                    "popularity": 4,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261014",
+                    "venue": "川崎",
+                    "race_name": "第２５回 鎌倉記念【地方交流】（全日本２歳優駿ＴＲ）オープン",
+                    "grade": "重賞",
+                    "field_size": 11,
+                    "popularity": 6,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "ケンシリウス",
+                "gap_to_self": -0.3,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260925",
+                    "venue": "浦和",
+                    "race_name": "新生（しんせい）特別２歳一",
+                    "grade": "特別",
+                    "field_size": 7,
+                    "popularity": 1,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261020",
+                    "venue": "浦和",
+                    "race_name": "新鋭（しんえい）特別２歳一",
+                    "grade": "特別",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 1
+                  }
+                ]
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 10,
+            "earlier_wins": 5
+          }
+        },
+        {
+          "umaban": 6,
+          "wakuban": 6,
+          "name": "ホーリーナイト",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "笹川翼",
+          "jockey_belong": "大井",
+          "weight_carried": "55",
+          "trainer": "米田英",
+          "trainer_belong": "大井",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "カラヴァッジオ",
+          "dam": "ダノニー",
+          "broodmare_sire": "マンハッタンカフェ",
+          "record_all": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 1
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 1
+          },
+          "record_venue": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 1
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261027",
+              "venue": "大井",
+              "race_no": 3,
+              "race_name": "２歳新馬",
+              "grade": "普通",
+              "distance": 1600,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 10,
+              "umaban": 9,
+              "finish": 1,
+              "popularity": 2,
+              "time": "1433",
+              "margin": null,
+              "last_3f": "38.8",
+              "jockey": "笹川翼",
+              "sire": "カラヴァッジオ",
+              "horse_weight": 523,
+              "corners": [
+                3,
+                4,
+                3,
+                3
+              ],
+              "style": "先行"
+            }
+          ],
+          "last_run": {
+            "finish": 1,
+            "style": "先行",
+            "distance": 1600,
+            "venue": "大井",
+            "jockey": "笹川翼",
+            "days_since": 62,
+            "distance_change": 200,
+            "jockey_change": false
+          },
+          "prev_opponents": {
+            "date": "20261027",
+            "venue": "大井",
+            "race_no": 3,
+            "race_name": "２歳新馬",
+            "self_finish": 1,
+            "self_time": "1433",
+            "opponents": [
+              {
+                "finish": 2,
+                "name": "ラインバック",
+                "gap_to_self": 1.4,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": []
+              },
+              {
+                "finish": 3,
+                "name": "ドヤコンガ",
+                "gap_to_self": 3.0,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": []
+              },
+              {
+                "finish": 4,
+                "name": "マニーアテンション",
+                "gap_to_self": 3.3,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": []
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 0,
+            "earlier_wins": 0
+          }
+        },
+        {
+          "umaban": 7,
+          "wakuban": 7,
+          "name": "ディオライズ",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "藤田凌",
+          "jockey_belong": "大井",
+          "weight_carried": "55",
+          "trainer": "中道啓",
+          "trainer_belong": "大井",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "キズナ",
+          "dam": "ウェイトゥヴェルサイユ",
+          "broodmare_sire": "Tizway",
+          "record_all": {
+            "1着": 2,
+            "2着": 0,
+            "3着": 0,
+            "着外": 1,
+            "starts": 3
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 2,
+            "2着": 0,
+            "3着": 0,
+            "着外": 1,
+            "starts": 3
+          },
+          "record_venue": {
+            "1着": 2,
+            "2着": 0,
+            "3着": 0,
+            "着外": 1,
+            "starts": 3
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261120",
+              "venue": "大井",
+              "race_no": 1,
+              "race_name": "２歳一 二",
+              "grade": "普通",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 11,
+              "umaban": 11,
+              "finish": 1,
+              "popularity": 2,
+              "time": "1277",
+              "margin": null,
+              "last_3f": "38.4",
+              "jockey": "藤田凌",
+              "sire": "キズナ",
+              "horse_weight": 527,
+              "corners": [
+                3,
+                3,
+                3
+              ],
+              "style": "先行"
+            },
+            {
+              "date": "20261028",
+              "venue": "大井",
+              "race_no": 1,
+              "race_name": "２歳六 七",
+              "grade": "普通",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "重",
+              "field_size": 11,
+              "umaban": 6,
+              "finish": 1,
+              "popularity": 2,
+              "time": "1288",
+              "margin": null,
+              "last_3f": "38.2",
+              "jockey": "藤田凌",
+              "sire": "キズナ",
+              "horse_weight": 530,
+              "corners": [
+                3,
+                3,
+                3
+              ],
+              "style": "先行"
+            }
+          ],
+          "last_run": {
+            "finish": 1,
+            "style": "先行",
+            "distance": 1400,
+            "venue": "大井",
+            "jockey": "藤田凌",
+            "days_since": 38,
+            "distance_change": 400,
+            "jockey_change": false
+          },
+          "prev_opponents": {
+            "date": "20261120",
+            "venue": "大井",
+            "race_no": 1,
+            "race_name": "２歳一 二",
+            "self_finish": 1,
+            "self_time": "1277",
+            "opponents": [
+              {
+                "finish": 2,
+                "name": "トーケンゴット",
+                "gap_to_self": 0.1,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260812",
+                    "venue": "大井",
+                    "race_name": "２歳新馬",
+                    "grade": "普通",
+                    "field_size": 7,
+                    "popularity": 1,
+                    "finish": 4
+                  },
+                  {
+                    "date": "20260915",
+                    "venue": "大井",
+                    "race_name": "２歳四 五",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261009",
+                    "venue": "大井",
+                    "race_name": "２歳一 二",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 4,
+                    "finish": 5
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "ラッキーカラー",
+                "gap_to_self": 0.4,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261203",
+                    "venue": "大井",
+                    "race_name": "第３回 ジェムストーン賞２歳オープン重賞",
+                    "grade": "重賞",
+                    "field_size": 13,
+                    "popularity": 10,
+                    "finish": 7
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260816",
+                    "venue": "大井",
+                    "race_name": "２歳三 四",
+                    "grade": "普通",
+                    "field_size": 7,
+                    "popularity": 1,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20260916",
+                    "venue": "大井",
+                    "race_name": "２歳二 三",
+                    "grade": "普通",
+                    "field_size": 9,
+                    "popularity": 2,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261009",
+                    "venue": "大井",
+                    "race_name": "２歳一 二",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 6,
+                    "finish": 4
+                  }
+                ]
+              },
+              {
+                "finish": 4,
+                "name": "ポッドマデラ",
+                "gap_to_self": 0.7,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261203",
+                    "venue": "大井",
+                    "race_name": "２歳二 三",
+                    "grade": "普通",
+                    "field_size": 13,
+                    "popularity": 5,
+                    "finish": 8
+                  }
+                ],
+                "earlier_runs": [
+                  {
+                    "date": "20260721",
+                    "venue": "大井",
+                    "race_name": "２歳新馬",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 4,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20260817",
+                    "venue": "大井",
+                    "race_name": "フレッシュスター特別２歳一 二選抜",
+                    "grade": "特別",
+                    "field_size": 8,
+                    "popularity": 6,
+                    "finish": 7
+                  },
+                  {
+                    "date": "20260903",
+                    "venue": "大井",
+                    "race_name": "２歳三 四",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 1,
+                    "finish": 1
+                  }
+                ]
+              }
+            ],
+            "later_starts": 2,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 9,
+            "earlier_wins": 3
+          },
+          "transfer_lookup": "not_found"
+        },
+        {
+          "umaban": 8,
+          "wakuban": 7,
+          "name": "アルレーヴ",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "小野楓",
+          "jockey_belong": "大井",
+          "weight_carried": "55",
+          "trainer": "橋本馬",
+          "trainer_belong": "大井",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "トーセンレーヴ",
+          "dam": "トーセンアルニカ",
+          "broodmare_sire": "メイショウサムソン",
+          "record_all": {
+            "1着": 2,
+            "2着": 0,
+            "3着": 0,
+            "着外": 2,
+            "starts": 4
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 2,
+            "2着": 0,
+            "3着": 0,
+            "着外": 1,
+            "starts": 3
+          },
+          "record_venue": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 1,
+            "starts": 1
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261203",
+              "venue": "大井",
+              "race_no": 5,
+              "race_name": "２歳二 三",
+              "grade": "普通",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 13,
+              "umaban": 6,
+              "finish": 10,
+              "popularity": 6,
+              "time": "1313",
+              "margin": "1.1/2",
+              "last_3f": "38.8",
+              "jockey": "笹川翼",
+              "sire": "トーセンレーヴ",
+              "horse_weight": 483,
+              "corners": [
+                11,
+                13,
+                11
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20261023",
+              "venue": "笠松",
+              "race_no": 10,
+              "race_name": "日刊スポーツ極ウマくん賞２歳１特別",
+              "grade": "特別",
+              "distance": 1580,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 6,
+              "umaban": 3,
+              "finish": 1,
+              "popularity": 1,
+              "time": "1463",
+              "margin": null,
+              "last_3f": "38.3",
+              "jockey": "藤原幹",
+              "sire": "トーセンレーヴ",
+              "horse_weight": 494,
+              "corners": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20261008",
+              "venue": "笠松",
+              "race_no": 9,
+              "race_name": "富有柿特別２歳１",
+              "grade": "特別",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 7,
+              "umaban": 7,
+              "finish": 1,
+              "popularity": 5,
+              "time": "1315",
+              "margin": null,
+              "last_3f": "39.3",
+              "jockey": "藤原幹",
+              "sire": "トーセンレーヴ",
+              "horse_weight": 493,
+              "corners": [
+                4,
+                5,
+                5,
+                5
+              ],
+              "style": "差し"
+            }
+          ],
+          "last_run": {
+            "finish": 10,
+            "style": "追い込み",
+            "distance": 1400,
+            "venue": "大井",
+            "jockey": "笹川翼",
+            "days_since": 25,
+            "distance_change": 400,
+            "jockey_change": true,
+            "note": "地方所属だが中央の出走歴あり。スポーツナビの競走成績を jra_recent_runs に入れた"
+          },
+          "prev_opponents": {
+            "date": "20261203",
+            "venue": "大井",
+            "race_no": 5,
+            "race_name": "２歳二 三",
+            "self_finish": 10,
+            "self_time": "1313",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "ルヴァンペルデュ",
+                "gap_to_self": -2.7,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261116",
+                    "venue": "大井",
+                    "race_name": "２歳新馬",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 2,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "ナンデデルマ",
+                "gap_to_self": -2.3,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260923",
+                    "venue": "門別",
+                    "race_name": "２歳　新馬",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 1,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20261014",
+                    "venue": "門別",
+                    "race_name": "２歳　３組",
+                    "grade": "普通",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20261119",
+                    "venue": "大井",
+                    "race_name": "２歳三 四",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 1,
+                    "finish": 2
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "チミモウリョウ",
+                "gap_to_self": -2.0,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20261119",
+                    "venue": "大井",
+                    "race_name": "２歳三 四",
+                    "grade": "普通",
+                    "field_size": 14,
+                    "popularity": 2,
+                    "finish": 1
+                  }
+                ]
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 5,
+            "earlier_wins": 3
+          },
+          "transfer_lookup": "ok",
+          "jra_recent_runs": [
+            {
+              "date": "2026/09/12",
+              "source": "sportsnavi",
+              "race_id": "202606040305",
+              "race_no": 5,
+              "race": "2歳新馬",
+              "meeting": "中山",
+              "surface": "芝",
+              "distance": 1600,
+              "field_size": 11,
+              "rank": 11,
+              "umaban": 11,
+              "jockey": "原田和真",
+              "kinryo": 55.0,
+              "ninki": 11,
+              "odds": 143.1,
+              "weight": 486,
+              "time": "1:51.9",
+              "margin": "13.3",
+              "passing": "9-11-11",
+              "last3f": 44.4,
+              "going": "重",
+              "pace": "38.9-34.9"
+            }
+          ],
+          "jra_source": "sportsnavi"
+        },
+        {
+          "umaban": 9,
+          "wakuban": 8,
+          "name": "バルムンクスノー",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "笠野雄",
+          "jockey_belong": "船橋",
+          "weight_carried": "55",
+          "trainer": "山中尊",
+          "trainer_belong": "船橋",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "サンダースノー",
+          "dam": "ターコイズ",
+          "broodmare_sire": "ハードスパン",
+          "record_all": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 1
+          },
+          "record_dirt_left": {
+            "1着": 1,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 1
+          },
+          "record_dirt_right": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_venue": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261105",
+              "venue": "船橋",
+              "race_no": 3,
+              "race_name": "ユーカリデビュー２歳新馬ア",
+              "grade": "普通",
+              "distance": 1500,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 6,
+              "umaban": 6,
+              "finish": 1,
+              "popularity": 3,
+              "time": "1396",
+              "margin": null,
+              "last_3f": "38.9",
+              "jockey": "笹川翼",
+              "sire": "サンダースノー",
+              "horse_weight": 509,
+              "corners": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "style": "逃げ"
+            }
+          ],
+          "last_run": {
+            "finish": 1,
+            "style": "逃げ",
+            "distance": 1500,
+            "venue": "船橋",
+            "jockey": "笹川翼",
+            "days_since": 53,
+            "distance_change": 300,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261105",
+            "venue": "船橋",
+            "race_no": 3,
+            "race_name": "ユーカリデビュー２歳新馬ア",
+            "self_finish": 1,
+            "self_time": "1396",
+            "opponents": [
+              {
+                "finish": 2,
+                "name": "ソルヴェイグサマー",
+                "gap_to_self": 0.1,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261210",
+                    "venue": "船橋",
+                    "race_name": "クラーベセクレタ・メモリアル２歳選抜牝馬",
+                    "grade": "特別",
+                    "field_size": 13,
+                    "popularity": 6,
+                    "finish": 7
+                  }
+                ],
+                "earlier_runs": []
+              },
+              {
+                "finish": 3,
+                "name": "マドンナヴェル",
+                "gap_to_self": 1.4,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261208",
+                    "venue": "船橋",
+                    "race_name": "２歳五",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 6
+                  }
+                ],
+                "earlier_runs": []
+              },
+              {
+                "finish": 4,
+                "name": "ナチュラルグロウ",
+                "gap_to_self": 2.8,
+                "source": "地方CSV",
+                "later_runs": [
+                  {
+                    "date": "20261208",
+                    "venue": "船橋",
+                    "race_name": "２歳六",
+                    "grade": "普通",
+                    "field_size": 10,
+                    "popularity": 3,
+                    "finish": 8
+                  }
+                ],
+                "earlier_runs": []
+              }
+            ],
+            "later_starts": 3,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 0,
+            "earlier_wins": 0
+          }
+        },
+        {
+          "umaban": 10,
+          "wakuban": 8,
+          "name": "ユウユウヴィオラ",
+          "sex": "牡",
+          "age": 2,
+          "jockey": "本田重",
+          "jockey_belong": "船橋",
+          "weight_carried": "56",
+          "trainer": "阪本一",
+          "trainer_belong": "大井",
+          "belongs_jra": false,
+          "horse_weight": null,
+          "horse_weight_diff": null,
+          "sire": "ダンカーク",
+          "dam": "ヴィオラ",
+          "broodmare_sire": "ストリートセンス",
+          "record_all": {
+            "1着": 1,
+            "2着": 2,
+            "3着": 1,
+            "着外": 1,
+            "starts": 5
+          },
+          "record_dirt_left": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "record_dirt_right": {
+            "1着": 1,
+            "2着": 2,
+            "3着": 1,
+            "着外": 1,
+            "starts": 5
+          },
+          "record_venue": {
+            "1着": 1,
+            "2着": 2,
+            "3着": 1,
+            "着外": 1,
+            "starts": 5
+          },
+          "record_distance": {
+            "1着": 0,
+            "2着": 0,
+            "3着": 0,
+            "着外": 0,
+            "starts": 0
+          },
+          "best_time": null,
+          "best_time_firm": null,
+          "recent_runs": [
+            {
+              "date": "20261118",
+              "venue": "大井",
+              "race_no": 11,
+              "race_name": "第５９回 ハイセイコー記念２歳オープン重賞",
+              "grade": "重賞",
+              "distance": 1600,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 12,
+              "umaban": 10,
+              "finish": 8,
+              "popularity": 5,
+              "time": "1432",
+              "margin": "1.1/2",
+              "last_3f": "39.9",
+              "jockey": "藤田凌",
+              "sire": "ダンカーク",
+              "horse_weight": 469,
+              "corners": [
+                11,
+                11,
+                10,
+                9
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20261030",
+              "venue": "大井",
+              "race_no": 5,
+              "race_name": "雷鳥特別２歳一選抜",
+              "grade": "特別",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "良",
+              "field_size": 8,
+              "umaban": 4,
+              "finish": 3,
+              "popularity": 1,
+              "time": "1283",
+              "margin": "1",
+              "last_3f": "37.0",
+              "jockey": "本田重",
+              "sire": "ダンカーク",
+              "horse_weight": 471,
+              "corners": [
+                6,
+                6,
+                7
+              ],
+              "style": "差し"
+            },
+            {
+              "date": "20260917",
+              "venue": "大井",
+              "race_no": 11,
+              "race_name": "第７回 ゴールドジュニア２歳オープン重賞",
+              "grade": "重賞",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "不良",
+              "field_size": 12,
+              "umaban": 8,
+              "finish": 2,
+              "popularity": 5,
+              "time": "1285",
+              "margin": "3.1/2",
+              "last_3f": "37.9",
+              "jockey": "本田重",
+              "sire": "ダンカーク",
+              "horse_weight": 470,
+              "corners": [
+                11,
+                9,
+                9
+              ],
+              "style": "追い込み"
+            },
+            {
+              "date": "20260817",
+              "venue": "大井",
+              "race_no": 4,
+              "race_name": "フレッシュスター特別２歳一 二選抜",
+              "grade": "特別",
+              "distance": 1400,
+              "surface": "ダート",
+              "going": "稍重",
+              "field_size": 8,
+              "umaban": 7,
+              "finish": 2,
+              "popularity": 3,
+              "time": "1280",
+              "margin": "5",
+              "last_3f": "37.7",
+              "jockey": "本田重",
+              "sire": "ダンカーク",
+              "horse_weight": 463,
+              "corners": [
+                6,
+                6,
+                7
+              ],
+              "style": "差し"
+            }
+          ],
+          "last_run": {
+            "finish": 8,
+            "style": "追い込み",
+            "distance": 1600,
+            "venue": "大井",
+            "jockey": "藤田凌",
+            "days_since": 40,
+            "distance_change": 200,
+            "jockey_change": true
+          },
+          "prev_opponents": {
+            "date": "20261118",
+            "venue": "大井",
+            "race_no": 11,
+            "race_name": "第５９回 ハイセイコー記念２歳オープン重賞",
+            "self_finish": 8,
+            "self_time": "1432",
+            "opponents": [
+              {
+                "finish": 1,
+                "name": "ケテンパッション",
+                "gap_to_self": -1.9,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260721",
+                    "venue": "大井",
+                    "race_name": "２歳新馬",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 3,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20260817",
+                    "venue": "大井",
+                    "race_name": "２歳一 二",
+                    "grade": "普通",
+                    "field_size": 8,
+                    "popularity": 1,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260904",
+                    "venue": "大井",
+                    "race_name": "はやぶさ特別２歳一 二選抜",
+                    "grade": "特別",
+                    "field_size": 5,
+                    "popularity": 2,
+                    "finish": 1
+                  },
+                  {
+                    "date": "20260917",
+                    "venue": "大井",
+                    "race_name": "第７回 ゴールドジュニア２歳オープン重賞",
+                    "grade": "重賞",
+                    "field_size": 12,
+                    "popularity": 3,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261030",
+                    "venue": "大井",
+                    "race_name": "駆け抜けろ粋な街中央区賞２歳二 三",
+                    "grade": "普通",
+                    "field_size": 11,
+                    "popularity": 1,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 2,
+                "name": "ブラフキャッチ",
+                "gap_to_self": -1.9,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260730",
+                    "venue": "川崎",
+                    "race_name": "初陣賞（若武者賞ＴＲ）２歳１オープン",
+                    "grade": "準重賞",
+                    "field_size": 9,
+                    "popularity": 1,
+                    "finish": 2
+                  },
+                  {
+                    "date": "20260910",
+                    "venue": "川崎",
+                    "race_name": "第４回 若武者（わかむしゃ）賞（鎌倉記念ＴＲ）２歳オープン",
+                    "grade": "重賞",
+                    "field_size": 11,
+                    "popularity": 4,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261014",
+                    "venue": "川崎",
+                    "race_name": "第２５回 鎌倉記念【地方交流】（全日本２歳優駿ＴＲ）オープン",
+                    "grade": "重賞",
+                    "field_size": 11,
+                    "popularity": 6,
+                    "finish": 1
+                  }
+                ]
+              },
+              {
+                "finish": 3,
+                "name": "ケンシリウス",
+                "gap_to_self": -1.3,
+                "source": "地方CSV",
+                "later_runs": [],
+                "earlier_runs": [
+                  {
+                    "date": "20260925",
+                    "venue": "浦和",
+                    "race_name": "新生（しんせい）特別２歳一",
+                    "grade": "特別",
+                    "field_size": 7,
+                    "popularity": 1,
+                    "finish": 3
+                  },
+                  {
+                    "date": "20261020",
+                    "venue": "浦和",
+                    "race_name": "新鋭（しんえい）特別２歳一",
+                    "grade": "特別",
+                    "field_size": 11,
+                    "popularity": 2,
+                    "finish": 1
+                  }
+                ]
+              }
+            ],
+            "later_starts": 0,
+            "later_wins": 0,
+            "later_top3": 0,
+            "earlier_starts": 10,
+            "earlier_wins": 5
+          },
+          "transfer_lookup": "not_found"
+        }
+      ],
+      "jra_horses": []
+    }
+  ]
+}
