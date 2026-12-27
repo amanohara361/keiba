@@ -162,6 +162,12 @@
       "what": "修理キックの記録（data/repair_kick.md）に 2027-01-01・02 の 22:37 の行があるか。MISSING が出ていれば、取消と読み落としを正しく分けられたか",
       "source": "決定ログ 2026-12-27「修理キック：頭数の照合と、毎回の記録」",
       "done": null
+    },
+    {
+      "due": "2027-01-05",
+      "what": "中央から地方へ移った馬の近走（transfer_lookup）の初週：nar_card.yml で作ったカードの ok / not_found / unresolved / error の件数、jra_recent_runs が付いた頭数、朝の note がそれを読んだか",
+      "source": "決定ログ 2026-12-27「地方カード：中央から移ってきた馬にも中央の近走を付ける」",
+      "done": null
     }
   ]
 }
