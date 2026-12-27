@@ -20,6 +20,7 @@ import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CARDS_DIR = os.path.join(ROOT, 'data', 'cards')
+REPAIR_LOG = os.path.join(ROOT, 'data', 'repair_kick.md')
 
 # この割合より埋まっていなければ知らせる。
 MIN_FILLED = 0.5
@@ -147,6 +148,26 @@ PRIMARY = 'jra'
 MIN_PRIMARY = 0.5
 
 
+def missing_entries(races):
+    """一覧の頭数（field_size）より出走馬が少ないレースと、欠けている馬番。
+
+    2026-12-25 のカードは、マル外・マル地の馬を5頭読み落としたまま OK になっていた。
+    1頭の欠けでも印と勝率が狂うので、割合ではなく1頭から数える。
+    出走取消でも欠けるので（2026-12-27 中山9R の2番）、読み落としかどうかはここでは決めない。
+    """
+    missing = []
+    for race in races:
+        size, entries = race.get('field_size'), race.get('entries') or []
+        if not size or not entries or len(entries) >= size:
+            continue
+        have = {e.get('umaban') for e in entries}
+        missing.append({'race_id': race.get('race_id'),
+                        'race': f"{race.get('venue') or ''}{race.get('race_no') or ''}R",
+                        'field_size': size, 'entries': len(entries),
+                        'umaban': [n for n in range(1, size + 1) if n not in have]})
+    return missing
+
+
 def sources(card):
     """候補レースの取り先の内訳。修理キックが最初に読む。"""
     from collections import Counter
@@ -164,6 +185,7 @@ def sources(card):
         'error_samples': sorted({str(e.get('error'))[:120] for e in entries if e.get('error')})[:5],
         'jra_error_samples': sorted({str(e.get('jra_error'))[:120] for e in entries if e.get('jra_error')})[:5],
     }
+    report['missing_entries'] = missing = missing_entries(races)
     problems = []
     if card is None:
         problems.append('カードがありません')
@@ -176,9 +198,28 @@ def sources(card):
                 problems.append(f'{key} の {PRIMARY} が {primary}/{total}（予備に回っている）')
         if len(empty) / len(entries) >= MIN_FILLED:
             problems.append(f'近走が空の馬が {len(empty)}/{len(entries)}')
+    if card is None or not entries:
+        verdict = 'BROKEN'
+    elif problems:
+        verdict = 'FALLBACK'
+    else:
+        verdict = 'MISSING' if missing else 'OK'
+    for m in missing:
+        problems.append(f"{m['race']} が {m['entries']}/{m['field_size']}頭"
+                        f"（{'・'.join(map(str, m['umaban']))}番が無い。取消か読み落としかを確かめる）")
     report['problems'] = problems
-    report['verdict'] = 'OK' if not problems else ('BROKEN' if card is None or not entries else 'FALLBACK')
+    report['verdict'] = verdict
     return report
+
+
+def append_log(day, report, now, note=''):
+    """修理キックが動いた記録を1行足す。OK の回も残す（後から動いたかを確かめるため）。"""
+    if not os.path.exists(REPAIR_LOG):
+        with open(REPAIR_LOG, 'w', encoding='utf-8') as f:
+            f.write('# 修理キックの記録\n\n| 実行（JST） | 対象日 | 判定 | メモ |\n|---|---|---|---|\n')
+    text = ' '.join((note or '、'.join(report['problems'])).split()).replace('|', '／')
+    with open(REPAIR_LOG, 'a', encoding='utf-8') as f:
+        f.write(f"| {now:%Y-%m-%d %H:%M} | {day.isoformat()} | {report['verdict']} | {text} |\n")
 
 
 def main(argv=None):
@@ -187,8 +228,14 @@ def main(argv=None):
     from datetime import date
     ap = argparse.ArgumentParser(description='カードの取り先の内訳（修理キック用）')
     ap.add_argument('date', help='YYYY-MM-DD')
+    ap.add_argument('--log', nargs='?', const='', metavar='メモ',
+                    help='data/repair_kick.md に1行残す（修理キックの最後に1回だけ）')
     args = ap.parse_args(argv)
-    report = sources(load(date.fromisoformat(args.date)))
+    day = date.fromisoformat(args.date)
+    report = sources(load(day))
+    if args.log is not None:
+        import bets
+        append_log(day, report, bets.now_jst(), args.log)
     json.dump(report, sys.stdout, ensure_ascii=False, indent=2)
     print()
     return 0 if report['verdict'] == 'OK' else 1

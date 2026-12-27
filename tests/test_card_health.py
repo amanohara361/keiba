@@ -142,3 +142,43 @@ def test_カードが無ければBROKEN():
 def test_近走が空ばかりなら知らせる():
     r = card_health.sources(_src_card('jra', ['jra'] * 4, recent=False))
     assert r['verdict'] == 'FALLBACK' and '近走が空' in r['problems'][0]
+
+
+def _sized(size, numbers, source='jra'):
+    card = _src_card('jra', [source] * len(numbers))
+    card['races'][0].update(venue='阪神', race_no=7, field_size=size)
+    for e, n in zip(card['races'][0]['entries'], numbers):
+        e['umaban'] = n
+    return card
+
+
+def test_頭数より出走馬が少なければMISSING():
+    """2026-12-25 の阪神7R。14頭のうち4・6・11番（マル外・マル地）が落ちていたのに OK だった。"""
+    r = card_health.sources(_sized(14, [1, 2, 3, 5, 7, 8, 9, 10, 12, 13, 14]))
+    assert r['verdict'] == 'MISSING'
+    assert r['missing_entries'][0]['umaban'] == [4, 6, 11]
+    assert '阪神7R が 11/14頭（4・6・11番が無い' in r['problems'][0]
+
+
+def test_1頭の欠けでもMISSING_そろっていればOK():
+    assert card_health.sources(_sized(3, [1, 3]))['verdict'] == 'MISSING'
+    assert card_health.sources(_sized(3, [1, 2, 3]))['verdict'] == 'OK'
+
+
+def test_予備に回っていて頭数も足りなければFALLBACKで両方書く():
+    r = card_health.sources(_sized(3, [1, 3], source='sportsnavi'))
+    assert r['verdict'] == 'FALLBACK' and len(r['problems']) == 2
+
+
+def test_logはOKの回も1行ずつ残し_付けなければ書かない(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(card_health, 'CARDS_DIR', str(tmp_path))
+    monkeypatch.setattr(card_health, 'REPAIR_LOG', str(tmp_path / 'log.md'))
+    (tmp_path / '2026-12-27.json').write_text(json.dumps(_sized(2, [1, 2])), encoding='utf-8')
+    assert card_health.main(['2026-12-27']) == 0
+    assert not (tmp_path / 'log.md').exists()
+    assert card_health.main(['2026-12-27', '--log']) == 0
+    assert card_health.main(['2026-12-28', '--log', '開催なし']) == 1
+    lines = (tmp_path / 'log.md').read_text(encoding='utf-8').splitlines()
+    assert len(lines) == 6 and lines[0] == '# 修理キックの記録'
+    assert '| 2026-12-27 | OK |  |' in lines[4]
+    assert '| 2026-12-28 | BROKEN | 開催なし |' in lines[5]
