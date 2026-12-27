@@ -18508,5 +18508,478 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-27T17:54:13.970555+09:00",
+    "races": [
+      {
+        "race_id": "202606050809",
+        "name": "グッドラックハンデ",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "グッドラックハンデ: 既に発走しています（発走 14:15 / 現在 17:54）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202609050810",
+        "name": "サンクフルステークス",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "サンクフルステークス: 既に発走しています（発走 14:35 / 現在 17:54）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202606050810",
+        "name": "フェアウェルS",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "フェアウェルS: 既に発走しています（発走 14:50 / 現在 17:54）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202609050811",
+        "name": "ギャラクシーS",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "ギャラクシーS: 既に発走しています（発走 15:15 / 現在 17:54）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202606050811",
+        "name": "有馬記念",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "有馬記念: 既に発走しています（発走 15:40 / 現在 17:54）。買い目は直近の検算結果のとおりです（勝負度B）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202606050812",
+        "name": "2026ファイナルS",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "2026ファイナルS: 既に発走しています（発走 16:25 / 現在 17:54）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612273612",
+        "name": "第51回 金杯２歳",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第51回 金杯２歳: 既に発走しています（発走 17:05 / 現在 17:54）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612274609",
+        "name": "金沢ファンセレクトカップ2026",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 82.2,
+          "2": 24.8,
+          "3": 2.4,
+          "4": 7.0,
+          "5": 85.0,
+          "6": 7.7,
+          "7": 55.1,
+          "8": 4.6,
+          "9": 9.6,
+          "10": 10.5,
+          "11": 38.7,
+          "12": 19.0
+        },
+        "win_ninki": {
+          "1": 11,
+          "2": 8,
+          "3": 1,
+          "4": 3,
+          "5": 12,
+          "6": 4,
+          "7": 10,
+          "8": 2,
+          "9": 5,
+          "10": 6,
+          "11": 9,
+          "12": 7
+        },
+        "priced_odds": {
+          "ワイド": {
+            "8-10": 13.8,
+            "4-8": 3.2,
+            "8-9": 5.1,
+            "8-11": 26.6,
+            "7-8": 32.7
+          },
+          "馬連": {
+            "8-10": 42.8,
+            "4-8": 16.4,
+            "8-9": 12.6,
+            "8-11": 101.1,
+            "7-8": 147.1
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（上位4頭（8番・6番・12番・3番）の力が近く、6番と3番は古馬の重賞組との対戦が近走にない。比べる物差しが足りず、馬単の並びを決められない）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "金沢ファンセレクトカップ2026: 馬場が「不良」です（ダート1500m / 天候:雪 / 馬場:不良）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "金沢ファンセレクトカップ2026: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1500,
+          "weather": "雪",
+          "going": "不良"
+        },
+        "weights": {
+          "3": {
+            "weight": 486,
+            "diff": 0,
+            "age": 3
+          },
+          "4": {
+            "weight": 482,
+            "diff": 5,
+            "age": 3
+          },
+          "6": {
+            "weight": 535,
+            "diff": 2,
+            "age": 5
+          },
+          "7": {
+            "weight": 499,
+            "diff": 0,
+            "age": 3
+          },
+          "8": {
+            "weight": 518,
+            "diff": 3,
+            "age": 7
+          },
+          "9": {
+            "weight": 556,
+            "diff": -1,
+            "age": 5
+          },
+          "10": {
+            "weight": 515,
+            "diff": 9,
+            "age": 6
+          },
+          "11": {
+            "weight": 498,
+            "diff": 3,
+            "age": 9
+          },
+          "12": {
+            "weight": 489,
+            "diff": -2,
+            "age": 6
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 66
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 132
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 66
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 220
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-27 17:54:16"
+        }
+      },
+      {
+        "race_id": "202612275506",
+        "name": "第42回 中島記念",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 37.9,
+          "2": 29.3,
+          "3": 17.3,
+          "4": 3.7,
+          "5": 57.1,
+          "6": 1.5,
+          "7": 93.7,
+          "8": 36.7,
+          "9": 78.6,
+          "10": 20.5,
+          "11": 20.6,
+          "12": 15.0
+        },
+        "win_ninki": {
+          "1": 9,
+          "2": 7,
+          "3": 4,
+          "4": 2,
+          "5": 10,
+          "6": 1,
+          "7": 12,
+          "8": 8,
+          "9": 11,
+          "10": 5,
+          "11": 6,
+          "12": 3
+        },
+        "priced_odds": {
+          "ワイド": {
+            "6-11": 7.2,
+            "2-6": 8.0,
+            "6-7": 37.9
+          },
+          "馬連": {
+            "6-11": 30.3,
+            "2-6": 59.3,
+            "6-7": 130.9
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（6番と12番がほぼ互角で、4番・3番も近い。4番と6番は佐賀で1戦ずつしかしていないうえ12番との対戦もないので、馬単の1着・2着の並びを決められない）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "第42回 中島記念: 馬場が「稍重」です（ダート1800m / 天候:曇 / 馬場:稍重）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第42回 中島記念: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1800,
+          "weather": "曇",
+          "going": "稍重"
+        },
+        "weights": {
+          "2": {
+            "weight": 502,
+            "diff": -3,
+            "age": 9
+          },
+          "3": {
+            "weight": 485,
+            "diff": -1,
+            "age": 6
+          },
+          "4": {
+            "weight": 532,
+            "diff": -8,
+            "age": 5
+          },
+          "6": {
+            "weight": 520,
+            "diff": -4,
+            "age": 3
+          },
+          "7": {
+            "weight": 473,
+            "diff": -3,
+            "age": 5
+          },
+          "8": {
+            "weight": 484,
+            "diff": -2,
+            "age": 5
+          },
+          "11": {
+            "weight": 500,
+            "diff": 1,
+            "age": 6
+          },
+          "12": {
+            "weight": 458,
+            "diff": 2,
+            "age": 5
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 66
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 132
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 66
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 220
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-27 17:54:16"
+        }
+      }
+    ]
   }
 ]
