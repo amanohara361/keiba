@@ -1,0 +1,62 @@
+name: 平日開催の記録
+
+# 祝日・正月・振替など、土日以外の中央開催でも、発走前の単勝・複勝を data/place_odds/ に残す
+# （weekday_record.py・docs/決定ログ.md 2026-12-27）。開催の無い日は JRA 公式を1ページ読んで終わる。
+# **印・買い目・メールには触らない。** 結果（data_jra/）は bias.yml の平日の便が拾う。
+#
+# 起こし方：GitHub の schedule は数時間遅れるので、毎朝 04:07・06:07 に外部の時計（kick_clock/）が
+# ほぼ定刻に起こす「地方カード作成」が終わったら続けて起きる。時計の予定表は変えなくてよい。
+# schedule は、時計が止まった日の保険。
+
+on:
+  workflow_run:
+    workflows: ['地方カード作成']
+    types: [completed]
+  schedule:
+    # 遅れて着く前提で、朝 07:25 の記録より十分に前へ置く。JST で日〜木の 22:37 と、月〜金の 02:37。
+    - cron: '37 13 * * 0-4'
+    - cron: '37 17 * * 0-4'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '対象日 (YYYY-MM-DD)。空なら今日（21時以降は翌日）。'
+        required: false
+
+# 眠るジョブなので keiba-data には入れない（入れると、ほかの収集・検算が全部待たされる）。
+# 同時に1本だけ。後から来た便は前の便が終わるのを待ち、残りの時刻だけを受け持つ。
+concurrency:
+  group: weekday-record
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write   # カード作成（card.yml）と、続きの自分を起こすため
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 依存のインストールは不要（標準ライブラリだけで動く）。
+
+      - name: 開催日なら記録する
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          args=(run)
+          if [ -n "$INPUT_DATE" ]; then
+            args+=(--date "$INPUT_DATE")
+          fi
+          python weekday_record.py "${args[@]}"

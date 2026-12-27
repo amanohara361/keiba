@@ -32,6 +32,8 @@ on:
     # その日のカード（spot-predict が card.yml で作る）が無ければ何もしない。
     # 2026-11-23（祝）は spot-predict の手順6「後で手動で起こす」が実行されず、
     # 24鞍が data_jra/ から抜けた（docs/決定ログ.md 2026-11-24）。
+    # 遅れて日付をまたぐと「今日」のカードが無く空振りしていた（2026-11-30 の分が抜けた）ので、
+    # schedule の便は、直近7日で結果がまだ無い開催日も一緒に拾う（weekday_record.py。2026-12-27）。
     - cron: '37 12 * * 1-5'
   workflow_dispatch:
     inputs:
@@ -61,48 +63,58 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: その日の中央開催があるか（カードの有無）
+      - name: 対象日を決める（カードの有無で中央の開催日を見分ける）
         id: card
         env:
           INPUT_DATE: ${{ inputs.date }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          date_arg="${INPUT_DATE:-$(TZ=Asia/Tokyo date +%Y%m%d)}"
-          day="${date_arg:0:4}-${date_arg:4:2}-${date_arg:6:2}"
-          echo "day=$day" >> "$GITHUB_OUTPUT"
-          if [ -f "data/cards/$day.json" ]; then
+          if [ "$EVENT_NAME" = 'schedule' ]; then
+            days="$(python weekday_record.py bias-days)"
+          else
+            date_arg="${INPUT_DATE:-$(TZ=Asia/Tokyo date +%Y%m%d)}"
+            day="${date_arg:0:4}-${date_arg:4:2}-${date_arg:6:2}"
+            days=''
+            if [ -f "data/cards/$day.json" ]; then days="$date_arg"; fi
+          fi
+          echo "days=$days" >> "$GITHUB_OUTPUT"
+          if [ -n "$days" ]; then
             echo "has_card=true" >> "$GITHUB_OUTPUT"
+            echo "対象日: $days"
           else
             echo "has_card=false" >> "$GITHUB_OUTPUT"
-            echo "data/cards/$day.json が無いので、この日は中央の開催なし（または未取得）として何もしない"
+            echo "data/cards/ にカードが無いので、中央の開催なし（または未取得）として何もしない"
           fi
 
       - name: レース結果を取得して蓄積
         if: steps.card.outputs.has_card == 'true'
         env:
-          INPUT_DATE: ${{ inputs.date }}
+          DAYS: ${{ steps.card.outputs.days }}
           INPUT_VENUE: ${{ inputs.venue }}
         run: |
-          date_arg="${INPUT_DATE:-$(TZ=Asia/Tokyo date +%Y%m%d)}"
           venue_arg="${INPUT_VENUE:-all}"
-          echo "対象: $date_arg $venue_arg"
-          # レース間に1.5秒のウェイトが入る（jra_bias.py 側の配慮）
-          python jra_bias.py live "$date_arg" "$venue_arg"
+          for date_arg in $DAYS; do
+            echo "対象: $date_arg $venue_arg"
+            # レース間に1.5秒のウェイトが入る（jra_bias.py 側の配慮）
+            python jra_bias.py live "$date_arg" "$venue_arg"
+          done
 
       - name: バイアスを判定して実行ログに残す
         if: steps.card.outputs.has_card == 'true'
         env:
-          INPUT_DATE: ${{ inputs.date }}
+          DAYS: ${{ steps.card.outputs.days }}
           INPUT_VENUE: ${{ inputs.venue }}
         run: |
-          date_arg="${INPUT_DATE:-$(TZ=Asia/Tokyo date +%Y%m%d)}"
           venue_arg="${INPUT_VENUE:-all}"
-          day="${date_arg:0:4}-${date_arg:4:2}-${date_arg:6:2}"
           mkdir -p data/bias
-          {
-            echo "# 測定時刻 $(TZ=Asia/Tokyo date +%Y-%m-%dT%H:%M:%S+09:00)"
-            python jra_bias.py bias "$date_arg" "$venue_arg" || true
-          } > "data/bias/$day.txt"
-          { echo '```'; cat "data/bias/$day.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          for date_arg in $DAYS; do
+            day="${date_arg:0:4}-${date_arg:4:2}-${date_arg:6:2}"
+            {
+              echo "# 測定時刻 $(TZ=Asia/Tokyo date +%Y-%m-%dT%H:%M:%S+09:00)"
+              python jra_bias.py bias "$date_arg" "$venue_arg" || true
+            } > "data/bias/$day.txt"
+            { echo '```'; cat "data/bias/$day.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          done
 
       - name: 蓄積をコミット
         if: always() && steps.card.outputs.has_card == 'true'
@@ -113,7 +125,7 @@ jobs:
           if git diff --staged --quiet; then
             echo '新しい蓄積はありません（開催なし、または取得できず）'
           else
-            git commit -m "バイアスデータを蓄積: ${{ steps.card.outputs.day }}"
+            git commit -m "バイアスデータを蓄積: ${{ steps.card.outputs.days }}"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
