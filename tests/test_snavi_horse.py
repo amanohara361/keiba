@@ -474,3 +474,70 @@ def test_予備で0走なら_取れたことにしない(monkeypatch):
                                                         'pedigree': {'sire': 'X'}})
     assert out[0]['error'] and '要確認' in out[0]['error']
     assert out[0]['pedigree'] == {'sire': 'X'}     # 血統は残す
+
+
+# ---- 中央から地方へ移った馬（2026-12-27 中島記念のテイエムサンレーヴ） ----
+
+JRA_RUN = {'race_id': '202608040509', 'distance': 1800, 'rank': 3}
+DAY_1227 = date(2026, 12, 27)
+
+
+def _transfer(**kw):
+    return dict({'name': 'テイエムサンレーヴ', 'sire': 'X', 'age': 3, 'belongs_jra': False,
+                 'record_all': {'starts': 5}, 'recent_runs': [{'date': '20261108'}],
+                 'last_run': {'finish': 1, 'distance': 1400}}, **kw)
+
+
+def _not_here(name, **kw):
+    raise snavi_horse.NotFoundLocally('いません')
+
+
+def _must_not_run(name, **kw):
+    raise AssertionError('呼んではいけない取り先')
+
+
+def test_中央から移った馬に中央の近走が付き_地方の前走は残る():
+    entry = _transfer()
+    nar_card._annotate_transfer(
+        entry, [('sportsnavi', lambda name, **kw: [JRA_RUN]), ('netkeiba', _must_not_run)],
+        lambda s: None, DAY_1227)
+    assert entry['jra_recent_runs'] == [JRA_RUN] and entry['transfer_lookup'] == 'ok'
+    assert entry['last_run']['finish'] == 1 and '中央の出走歴あり' in entry['last_run']['note']
+    assert 'jra_lookup' not in entry       # 「error なら◎を打たない」の対象にしない
+
+
+def test_移籍馬に_netkeiba_の馬名検索は使わず_手がかりが無ければ待たない():
+    entry, waits = _transfer(), []
+    nar_card._annotate_transfer(
+        entry, [('sportsnavi', _not_here), ('netkeiba', _must_not_run), ('local', _not_here)],
+        waits.append, DAY_1227)
+    assert entry['transfer_lookup'] == 'not_found' and waits == []
+    assert 'jra_recent_runs' not in entry
+
+
+def test_移籍馬で父や生年が合わない同名馬なら_手元のデータにも進まない():
+    entry = _transfer()
+    nar_card._annotate_transfer(
+        entry, [('sportsnavi', lambda name, **kw: None), ('local', _must_not_run)],
+        lambda s: None, DAY_1227)
+    assert entry['transfer_lookup'] == 'unresolved' and 'jra_recent_runs' not in entry
+
+
+def test_全走が見えている馬と_中央の走りが無い馬には足さない():
+    full = _transfer(record_all={'starts': 1})
+    nar_card._annotate_transfer(full, [('sportsnavi', _must_not_run)], lambda s: None, DAY_1227)
+    assert 'transfer_lookup' not in full
+    nar_only = _transfer()
+    nar_card._annotate_transfer(
+        nar_only, [('sportsnavi', lambda name, **kw: [{'race_id': '202655110811'}])],
+        lambda s: None, DAY_1227)
+    assert nar_only['transfer_lookup'] == 'ok' and 'jra_recent_runs' not in nar_only
+
+
+def test_移籍馬でスポーツナビに届かなければ手元のデータを使い印を付ける():
+    entry = _transfer(recent_runs=[], last_run={'note': '出走記録なし'})
+    nar_card._annotate_transfer(
+        entry, [('sportsnavi', _fail), ('local', lambda name, **kw: [JRA_RUN])],
+        lambda s: None, DAY_1227)
+    assert entry['jra_source'] == 'local' and entry['jra_partial'] is True
+    assert '中央の出走歴あり' in entry['last_run']['note']
