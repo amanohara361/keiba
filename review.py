@@ -38,6 +38,8 @@ import bet_rebuild
 import bet_type_map
 import card as card_module
 import bets
+import blind_edge
+import blind_marks
 import deadlines
 import discipline
 import edge_check
@@ -2086,6 +2088,25 @@ def render_leader(leader_lines):
             + leader_lines)
 
 
+def blind_report():
+    """オッズを伏せた勝率の影の記録（blind_edge.py）を週次レビューに載せるための行。
+
+    集計に失敗しても週次レビュー全体を落とさないよう、例外はここで止めて None を返す。
+    """
+    try:
+        return blind_edge.render_lines(blind_edge.collect(
+            all_bet_days(), blind_marks.load_day, bets.load_sheet, cached_result))
+    except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
+        logger.exception('オッズを伏せた勝率の集計に失敗しました')
+        return None
+
+
+def render_blind(blind_lines):
+    if not blind_lines:
+        return []
+    return ['## オッズを伏せた印と勝率（影の記録・事前登録）', ''] + blind_lines
+
+
 def render_reasons(reason_lines):
     if not reason_lines:
         return []
@@ -2105,7 +2126,8 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
            wg_lines=None, edge_lines=None, pending=None, nar_bias_lines=None,
            since_counts=None, jk_lines=None, gate_lines=None, map_lines=None,
            fixed_form=None, filters=None, reason_lines=None,
-           stake_form_report=None, rebuild_report=None, leader_lines=None):
+           stake_form_report=None, rebuild_report=None, leader_lines=None,
+           blind_lines=None):
     lines = []
     start, end = period
     lines.append(f'# 週次レビュー {start.isoformat()} 〜 {end.isoformat()}')
@@ -2207,6 +2229,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
     lines += render_edge(edge_lines)
     lines += render_reasons(reason_lines)
     lines += render_leader(leader_lines)
+    lines += render_blind(blind_lines)
     lines += render_pending(pending)
 
     # --- しきい値カウンタ ---
@@ -2514,7 +2537,7 @@ def main(argv=None):
                   nar_bias_lines=nar_bias_lines, since_counts=since_counts,
                   jk_lines=jk_lines, gate_lines=gate_lines, map_lines=map_lines,
                   fixed_form=fixed_form, filters=filters, reason_lines=reason_lines,
-                  leader_lines=leader_lines,
+                  leader_lines=leader_lines, blind_lines=blind_report(),
                   stake_form_report=stake_form_report, rebuild_report=rebuild_report)
     # 期限つきの宿題（2026-12-15）。期限が文章の中にしか無く、2回拾い損ねたので冒頭に出す。
     deadline_lines = deadlines.report_lines(end, deadlines.load())
