@@ -78,6 +78,7 @@ h1 { font-size: 28px; font-weight: 600; margin: 2px 0 0; text-wrap: balance; }
 .mark-symbol { font-size: 12.5px; color: var(--accent); font-weight: 700; }
 .mark-symbol .um { color: var(--text-muted); font-weight: 500; margin-left: 4px; font-variant-numeric: tabular-nums; }
 .mark-name { font-size: 13px; font-weight: 600; }
+.mark-rate { font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .section-label { font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 8px; margin-bottom: 18px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -86,7 +87,11 @@ thead th { text-align: left; background: var(--surface-2); color: var(--text-mut
 tbody td { padding: 8px 11px; border-bottom: 1px solid var(--border-soft); font-variant-numeric: tabular-nums; }
 tbody tr:last-child td { border-bottom: none; }
 td.odds { color: var(--clay); font-weight: 600; text-align: right; }
+td.rate, th.rate { text-align: right; }
+details.rates { margin-bottom: 18px; }
+details.rates summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
 td.stake { text-align: right; color: var(--text-muted); }
+td.type, td.stake, thead th { white-space: nowrap; }
 .no-bets { font-size: 13px; color: var(--text-muted); background: var(--surface-2); border-radius: 8px;
   padding: 10px 12px; margin-bottom: 18px; }
 .gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
@@ -114,17 +119,54 @@ td.stake { text-align: right; color: var(--text-muted); }
 .finding-remedy { color: var(--text-muted); }
 .note { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted); }
 .note-label { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; opacity: .85; }
+.daynav { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; }
+.daynav select, .daynav a { font: inherit; font-size: 15px; min-height: 44px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface); color: var(--text); }
+.daynav select { flex: 1; min-width: 0; max-width: 260px; padding: 0 10px; }
+.daynav a { display: inline-flex; align-items: center; padding: 0 14px; text-decoration: none; white-space: nowrap; }
+.daynav a:not([href]) { opacity: .35; }
+.daynav[hidden] { display: none; }
+.buy { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+  padding: 16px 18px; margin: 20px 0; }
+.buy h2 { font-size: 18px; margin: 0; }
+.buy-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.buy-total { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.buy-race { border-top: 1px solid var(--border-soft); margin-top: 12px; padding-top: 12px; }
+.buy-race-head { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
+.buy-time { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.buy-race-head a { color: var(--text); font-weight: 600; }
+.buy-left { font-size: 12.5px; font-weight: 700; color: var(--clay); font-variant-numeric: tabular-nums; }
+.buy-line { display: grid; grid-template-columns: 3.4em 1fr auto auto; gap: 12px; align-items: baseline;
+  font-size: 15px; padding: 7px 0 0; font-variant-numeric: tabular-nums; }
+.buy-line .odds { color: var(--clay); font-weight: 700; }
+.buy-line .bet { font-weight: 700; overflow-wrap: anywhere; }
+.buy-note { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+.buy-note.stop { color: var(--critical); font-weight: 700; }
+.buy-race.stopped .buy-line { text-decoration: line-through; color: var(--text-muted); }
+.buy-race.started { opacity: .6; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.jump a { font-size: 13px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none;
+  color: var(--text); background: var(--surface); font-variant-numeric: tabular-nums; }
+.jump a.has-bet { border-color: var(--good); font-weight: 700; }
+.jump a.started { opacity: .55; }
+.race { scroll-margin-top: 12px; }
+.trail td, .trail th { white-space: nowrap; }
+.trail td + td, .trail th + th { text-align: right; }
+details.memo { margin-top: 14px; font-size: 12.5px; color: var(--text-muted); }
+details.memo summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); padding: 4px 0; }
 footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted);
   display: flex; flex-direction: column; gap: 4px; }
 footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: 11px; }
 </style>
+<script src="check_page.js" data-root="." defer></script>
 </head>
-<body>
+<body data-version="2026-12-28T14:08:14.469187+09:00">
 <div class="page">
   <div class="eyebrow">直前検算（予想メソッド 第13章）</div>
   <h1 class="serif">2026-12-28 検算結果</h1>
-  <div class="masthead-sub">対象 1レース &amp;mdash; 実オッズ反映後の判定</div>
-  
+  <div class="masthead-sub">対象 1レース・14:08 の検算</div>
+  <nav class="daynav" aria-label="日付を選ぶ" hidden><a class="prev">前の日</a><select aria-label="日付"></select><a class="next">次の日</a></nav>
+  <section class="buy"><div class="buy-head"><h2>買うもの</h2><span class="buy-total">14:08 の検算</span></div><div class="buy-note">買うレースはありません（印のみ）</div></section><nav class="jump" aria-label="レースを選ぶ"><a href="#r202612284409" data-start="2026-12-28T20:10:00+09:00">20:10 大井9R</a></nav>
   <div class="summary">
     <div class="stat"><div class="stat-label">対象レース</div>
       <div class="stat-value">1</div>
@@ -133,10 +175,10 @@ footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px
       <div class="stat-value ">0件</div>
       <div class="stat-note">0件 BLOCK</div></div>
     <div class="stat"><div class="stat-label">検算時刻</div>
-      <div class="stat-value" style="font-size:17px;">08:08 JST</div>
+      <div class="stat-value" style="font-size:17px;">14:08 JST</div>
       <div class="stat-note">買い目作成 2026-12-28T08:07:47+09:00</div></div>
   </div>
-  <div class="race">
+  <div class="race" id="r202612284409">
     <div class="race-head">
       <div>
         <div class="race-title serif">’２６セラフィナイト賞２歳オープン準重賞</div>
@@ -144,15 +186,17 @@ footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px
       </div>
       <span class="pill pill-neutral">印のみ（買い目なし）</span>
     </div>
-    <div class="chips"><span class="chip">勝負度 C</span></div>
+    <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 晴</span><span class="chip warn">馬場 不良（要注意）</span></div>
     <div class="section-label">印</div>
     <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">5番</span></div><div class="mark-name">オジャルゴン</div></div><div class="mark"><div class="mark-symbol">○<span class="um">3番</span></div><div class="mark-name">ワイドヴァリエンテ</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">6番</span></div><div class="mark-name">ホーリーナイト</div></div><div class="mark"><div class="mark-symbol">△<span class="um">7番</span></div><div class="mark-name">ディオライズ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">10番</span></div><div class="mark-name">ユウユウヴィオラ</div></div></div>
+    
     <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
     
     
-    <div class="findings"><div class="finding neutral"><div class="finding-title">見送り（買い目なし）</div></div></div>
+    <details class="rates"><summary>オッズの推移（検算 1回）</summary><div class="table-wrap"><table class="trail"><thead><tr><th>検算</th><th>◎5 単勝</th><th>○3 単勝</th><th>▲6 単勝</th><th>△7 単勝</th><th>△10 単勝</th></tr></thead><tbody><tr><td>14:08</td><td>3.7</td><td>5.8</td><td>4.3</td><td>3.4</td><td>6.9</td></tr></tbody></table></div></details>
+    <div class="findings"><div class="finding warn"><div class="finding-title">WARN &mdash; ’２６セラフィナイト賞２歳オープン準重賞: 馬場が「不良」です（ダート1800m / 天候:晴 / 馬場:不良）</div><div class="finding-remedy">ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。</div></div></div>
     <div class="note"><div class="note-label">買い目メモ</div>地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（5番・3番・6番・7番の勝率がほぼ並ぶ混戦で、軸も馬単の1着・2着の並びも決められない）。実オッズが規律を満たしても買い目を出しません（勝負度C）。</div>
-    <div class="note"><div class="note-label">メモ</div>【オッズ】08:04 JST時点で未発売。市場を見ずに、1頭あたり0.10から上下させて見積もった。12:07に実オッズで確かめる。【◎5番】1番人気が読めないので、戦績と格で最上位とみた馬を◎にした。前走の重賞4着は出走馬の直近の成績でいちばん格が高く、同じレースで10番に1.0秒先着した。前走は前の3頭が横に並ぶ先行争いに加わり、残り200mが14秒0かかる流れで4着に残った。3番との差は0.01で、抜けた◎ではない。【○以下】3番は大井1800mで2戦2勝だが、勝ち時計の1分58秒2（良）は、9月以降の良の大井1800mで行われたC2の2レース（1分55秒0と1分56秒1）より遅い。中盤が緩んだので、時計だけでは下げなかった。6番は時計の内容がよいが、新馬の1戦だけ。7番は連勝中だが、2勝とも1400m。10番は重賞2着があるが、近4走で勝っていない。【相手の比較】3番に1.6秒負けたイノセントワールドは、7番にも0.7秒（10/28）と1.6秒（11/20）負けている。3番に1.7秒負けたオレンジルシファーは、ハイセイコー記念で5番に2.3秒、10番に1.3秒負けた。距離が違うので目安にとどめる。【減点】3番・6番・7番・9番 −4（昇級初戦。オープンは初めて）。3番 −3（ダートの内枠。枠順の採用表に大井は無く、コース特性表でも目立つ差なし）。9番 −5（前走逃げて好走）。1番・9番 −1（右回りの経験なし）。5番と10番に当たる項目はない。【初距離】近5走で1800mを走っているのは3番と4番だけ。1番・2番・5番・6番・7番・8番・9番・10番は初距離（勝率は動かしていない）。【先頭の候補】近3走の初角位置から9番・5番・7番の3頭。6番も新馬で初角3番手だが、頭数で割ると7番がわずかに前。【馬場】大井の前開催の12/24と12/25は終日不良で、3着内の脚質は平常より前寄り（平常比125%と118%）。12/24はスローの前残りで、バイアスとは言えない判定。気象庁の05:00の予報は晴れで、降水確率は0%。今日の馬場発表は未確認で、不良から乾いて稍重前後になる想定で印を打った。【馬場依存：良】3番（2勝とも良）。【馬場依存：重】5番（2戦とも不良）、6番（1戦が不良）、7番（重と稍重で勝ち）。良まで乾いたら3番を上げて5番と6番を下げる方向、重〜不良が残れば5番・6番・7番を上げる方向で見直す。【騎手】乗り替わりは5番・8番・9番・10番。笹川翼は8番と9番の前走に乗っていたが、今回は6番。【出どころ】同じ日の別レースの時計、1800mのC2の時計、オレンジルシファーの着順はカードに無く、NAR公式CSVで確かめた。【要確認】当日の馬場・馬体重（とくに62日ぶりの6番）・取消・騎手変更・仕上がり。厩舎コメントと映像は取れない。1番・2番・7番・10番の転入前の履歴は見つからず（not_found）だが、通算の出走数はNAR公式CSVの5月以降の地方の走りと一致した。地方は購入停止中</div>
+    <details class="memo"><summary>朝の予想のメモ</summary>【オッズ】08:04 JST時点で未発売。市場を見ずに、1頭あたり0.10から上下させて見積もった。12:07に実オッズで確かめる。【◎5番】1番人気が読めないので、戦績と格で最上位とみた馬を◎にした。前走の重賞4着は出走馬の直近の成績でいちばん格が高く、同じレースで10番に1.0秒先着した。前走は前の3頭が横に並ぶ先行争いに加わり、残り200mが14秒0かかる流れで4着に残った。3番との差は0.01で、抜けた◎ではない。【○以下】3番は大井1800mで2戦2勝だが、勝ち時計の1分58秒2（良）は、9月以降の良の大井1800mで行われたC2の2レース（1分55秒0と1分56秒1）より遅い。中盤が緩んだので、時計だけでは下げなかった。6番は時計の内容がよいが、新馬の1戦だけ。7番は連勝中だが、2勝とも1400m。10番は重賞2着があるが、近4走で勝っていない。【相手の比較】3番に1.6秒負けたイノセントワールドは、7番にも0.7秒（10/28）と1.6秒（11/20）負けている。3番に1.7秒負けたオレンジルシファーは、ハイセイコー記念で5番に2.3秒、10番に1.3秒負けた。距離が違うので目安にとどめる。【減点】3番・6番・7番・9番 −4（昇級初戦。オープンは初めて）。3番 −3（ダートの内枠。枠順の採用表に大井は無く、コース特性表でも目立つ差なし）。9番 −5（前走逃げて好走）。1番・9番 −1（右回りの経験なし）。5番と10番に当たる項目はない。【初距離】近5走で1800mを走っているのは3番と4番だけ。1番・2番・5番・6番・7番・8番・9番・10番は初距離（勝率は動かしていない）。【先頭の候補】近3走の初角位置から9番・5番・7番の3頭。6番も新馬で初角3番手だが、頭数で割ると7番がわずかに前。【馬場】大井の前開催の12/24と12/25は終日不良で、3着内の脚質は平常より前寄り（平常比125%と118%）。12/24はスローの前残りで、バイアスとは言えない判定。気象庁の05:00の予報は晴れで、降水確率は0%。今日の馬場発表は未確認で、不良から乾いて稍重前後になる想定で印を打った。【馬場依存：良】3番（2勝とも良）。【馬場依存：重】5番（2戦とも不良）、6番（1戦が不良）、7番（重と稍重で勝ち）。良まで乾いたら3番を上げて5番と6番を下げる方向、重〜不良が残れば5番・6番・7番を上げる方向で見直す。【騎手】乗り替わりは5番・8番・9番・10番。笹川翼は8番と9番の前走に乗っていたが、今回は6番。【出どころ】同じ日の別レースの時計、1800mのC2の時計、オレンジルシファーの着順はカードに無く、NAR公式CSVで確かめた。【要確認】当日の馬場・馬体重（とくに62日ぶりの6番）・取消・騎手変更・仕上がり。厩舎コメントと映像は取れない。1番・2番・7番・10番の転入前の履歴は見つからず（not_found）だが、通算の出走数はNAR公式CSVの5月以降の地方の走りと一致した。地方は購入停止中</details>
   </div>
   <footer>データ元: <code>data/bets/2026-12-28.json</code> / <code>data/checks/2026-12-28.json</code><div>本検算は買い目設計の規律のみを見ています。印の判断には関与しません。</div></footer>
 </div>
