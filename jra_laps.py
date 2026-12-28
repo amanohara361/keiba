@@ -14,6 +14,9 @@ PDFは文字を持たない画像（2ページ）。1ページ目の表だけを
   3. 区間ラップが1つだけ読めない・読み違えたときは、合計と部分和から場所と値を特定して直す。
      直せない行は usable: false にして保存し、予想では使わない。
 
+有馬記念など2500mは最初の区間だけ100m（ハロン棒が 100・300・500m…にある）。600m・1000m は区間の途中に
+来るので、公表の前半3F・1000m通過は前後のハロン棒の通過の中間になっている（端数の丸めで0.1秒ずれることがある）。
+
 公式記録は走破・上がり3F・ハロンタイムだけ。各馬の区間・最高速度はトラッキングによる参考値
 （JRAの注記どおり誤差がある。0.1〜0.2秒の差は差と見ない）。
 
@@ -48,6 +51,7 @@ VENUE_KANJI = {'札幌': '01', '函館': '02', '福島': '03', '新潟': '04', '
                '中山': '06', '中京': '07', '京都': '08', '阪神': '09', '小倉': '10'}
 
 LAP_MIN, LAP_MAX = 90, 170          # 1区間（200m）の値の範囲（0.1秒単位）
+FIRST100_MIN, FIRST100_MAX = 55, 89  # 最初の区間が100mのとき（2026年の有馬記念は7.1〜7.9秒）
 SPEED_MIN, SPEED_MAX = 500, 760     # 最高速度の範囲（0.1km/h単位）
 FIELDS = ('time', 'first3', 't1000', 'last4', 'last3', 'last2')
 
@@ -90,6 +94,7 @@ def list_pdfs(html):
 def to_tenths(text, kind='t'):
     """'12.8'→128、'1:33.3'→933（kind='mmss'）、'0:59.9'→599。数字以外は捨てる。読めなければ None。
 
+    kind='lap1'（最初の区間）は、100m のときの2桁（'7.1'→71）も読む。
     kind='t' は 3桁（10.0〜99.9）を想定する。4桁以上は「.」を数字と読み違えたものとして
     None にし、検算側で区間ラップから出し直す（例: 「38.0」を「3380」と読んだ）。
     """
@@ -103,7 +108,7 @@ def to_tenths(text, kind='t'):
         return minutes * 600 + int(digits[-3:])
     if kind == 'int':
         return int(digits) if len(digits) <= 2 else None
-    if len(digits) != 3:
+    if len(digits) != 3 and not (kind == 'lap1' and len(digits) == 2):
         return None
     return int(digits)
 
@@ -111,27 +116,50 @@ def to_tenths(text, kind='t'):
 # ----------------------------------------------------------------------
 # 検算と修正（標準ライブラリだけ）
 # ----------------------------------------------------------------------
-def _sums(laps):
-    return {'time': sum(laps), 'first3': sum(laps[:3]), 't1000': sum(laps[:5]),
+def first_is_100m(rows, distance=None):
+    """最初の区間が100mか。距離が分かればそれで、無ければ読めた最初の区間の過半が100mの範囲かで決める。"""
+    if isinstance(distance, int):
+        return distance % 200 == 100
+    firsts = [row['laps'][0] for row in rows if row.get('laps') and row['laps'][0] is not None]
+    return sum(FIRST100_MIN <= v <= FIRST100_MAX for v in firsts) * 2 > len(firsts)
+
+
+def _sums(laps, first100=False):
+    if first100:      # 600m・1000m は区間の真ん中。前後のハロン棒の通過の中間
+        first3, t1000 = (sum(laps[:3]) + sum(laps[:4])) // 2, (sum(laps[:5]) + sum(laps[:6])) // 2
+    else:
+        first3, t1000 = sum(laps[:3]), sum(laps[:5])
+    return {'time': sum(laps), 'first3': first3, 't1000': t1000,
             'last4': sum(laps[-4:]), 'last3': sum(laps[-3:]), 'last2': sum(laps[-2:])}
 
 
-def _agree(laps, row):
+def _same(key, read, calc, first100=False):
+    """公表の値と計算が合うか。最初が100mのとき、中間で出す2項目だけは丸めの0.1秒を許す。"""
+    return abs(read - calc) <= (1 if first100 and key in ('first3', 't1000') else 0)
+
+
+def _agree(laps, row, first100=False):
     """OCR で読めた部分和のうち、区間ラップの合計と一致した数と、読めた数。"""
-    sums = _sums(laps)
+    sums = _sums(laps, first100)
     read = [k for k in FIELDS if row.get(k) is not None]
-    return sum(1 for k in read if row[k] == sums[k]), len(read)
+    return sum(1 for k in read if _same(k, row[k], sums[k], first100)), len(read)
 
 
-def repair_laps(row, total=None):
+def repair_laps(row, total=None, first100=False):
     """区間ラップを検算し、1つだけ欠け・読み違いなら直す。
 
     row: {'laps': [int|None], 'time', 'first3', 't1000', 'last4', 'last3', 'last2'}（0.1秒単位。読めなければ None）
     total: 公式の走破（0.1秒単位）。無ければ OCR の走破を使う。
+    first100: 最初の区間が100m（2500m など）
     返り値: (laps or None, notes)。laps が None なら直せなかった。
     """
     notes = []
-    laps = [v if v is not None and LAP_MIN <= v <= LAP_MAX else None for v in row['laps']]
+
+    def in_range(i, v):
+        low, high = (FIRST100_MIN, FIRST100_MAX) if first100 and i == 0 else (LAP_MIN, LAP_MAX)
+        return low <= v <= high
+
+    laps = [v if v is not None and in_range(i, v) else None for i, v in enumerate(row['laps'])]
     total = total if total is not None else row.get('time')
     if total is None:
         return None, ['走破が読めない']
@@ -141,7 +169,7 @@ def repair_laps(row, total=None):
     if len(missing) == 1:
         i = missing[0]
         laps[i] = total - sum(v for v in laps if v is not None)
-        if not LAP_MIN <= laps[i] <= LAP_MAX:
+        if not in_range(i, laps[i]):
             return None, ['欠けた区間を合計から出すと範囲外']
         notes.append(f'区間{i + 1}を合計から補った')
     if sum(laps) != total:
@@ -150,9 +178,9 @@ def repair_laps(row, total=None):
         fits = []
         for i in range(len(laps)):
             cand = laps[:i] + [laps[i] + diff] + laps[i + 1:]
-            if not LAP_MIN <= cand[i] <= LAP_MAX:
+            if not in_range(i, cand[i]):
                 continue
-            ok, read = _agree(cand, {k: row.get(k) for k in FIELDS if k != 'time'})
+            ok, read = _agree(cand, {k: row.get(k) for k in FIELDS if k != 'time'}, first100)
             if read and ok == read:
                 fits.append((i, cand))
         if len(fits) != 1:
@@ -161,12 +189,12 @@ def repair_laps(row, total=None):
         notes.append(f'区間{i + 1}を部分和から直した')
     if not missing and not notes:
         # 欠けも直しも無いときでも、部分和の過半が合わなければ区間の読みを信用しない。
-        ok, read = _agree(laps, row)
+        ok, read = _agree(laps, row, first100)
         if read and ok * 2 < read:
             return None, ['部分和の過半が区間ラップと合わない']
-    sums = _sums(laps)
+    sums = _sums(laps, first100)
     for k in FIELDS:
-        if row.get(k) is not None and row[k] != sums[k]:
+        if row.get(k) is not None and not _same(k, row[k], sums[k], first100):
             notes.append(f'{k}の読み{row[k]}を区間の合計{sums[k]}に置き換えた')
         elif row.get(k) is None:
             notes.append(f'{k}は読めず区間の合計から出した')
@@ -204,6 +232,7 @@ def build_race(race_id, rows, official=None, source=None, official_laps_ocr=None
     by_umaban = {h.get('馬番'): h for h in off_horses}
     used = set()
     horses = []
+    first100 = first_is_100m(rows, (official or {}).get('距離'))
     for index, row in enumerate(rows):
         checks = []
         rank = row.get('rank') or index + 1        # 行は着順順。着順が読めなければ行の順
@@ -221,14 +250,17 @@ def build_race(race_id, rows, official=None, source=None, official_laps_ocr=None
         if off is not None:
             used.add(off.get('馬番'))
         total = _tsec(off.get('タイム')) if off else None
-        laps, notes = repair_laps(row, total)
+        laps, notes = repair_laps(row, total, first100)
         checks.extend(notes)
         horse = {'umaban': off.get('馬番') if off else row.get('umaban'),
                  'rank': (off.get('着順') if off else None) or row.get('rank'),
                  'name': off.get('馬名') if off else None}
         usable = laps is not None and horse['umaban'] is not None
         if laps is not None:
-            sums = _sums(laps)
+            sums = _sums(laps, first100)
+            for k in ('first3', 't1000'):          # 丸めの差だけなら公表の値を残す
+                if row.get(k) is not None and _same(k, row[k], sums[k], first100):
+                    sums[k] = row[k]
             horse['laps'] = [v / 10 for v in laps]
             horse.update({k: round(sums[k] / 10, 1) for k in FIELDS})
             if off and off.get('上り'):
@@ -262,6 +294,7 @@ def build_race(race_id, rows, official=None, source=None, official_laps_ocr=None
         'distance': (official or {}).get('距離'),
         'going': (official or {}).get('馬場状態'),
         'source': source,
+        'first_section': 100 if first100 else 200,
         'official_check': 'ok' if official else 'missing',
         'official_laps': (official or {}).get('ラップ') or official_laps_ocr,
         'horses': horses,
@@ -313,7 +346,8 @@ def _rank(value, values, reverse=False):
 def summarize(race, umaban=None, rank=None):
     """そのレースの中での相対値にして返す。該当する馬が無い・使えない行なら None。
 
-    start200: 最初の200m（秒）／start_loss: 出走馬（使える行）の中央値との差。0.5秒以上は出遅れの目安
+    start200: 最初の200m（秒）。最初の区間が100mのレース（有馬記念など2500m）は start100 という名前で入れる
+    start_loss: 最初の区間の、出走馬（使える行）の中央値との差。0.5秒以上は出遅れの目安
     gap1000: 1000m通過で最も前にいた馬との差（秒）。通過順では見えない実際の離れ方
     last4・last2・vmax_last: 上がり4F・2F・後半最高速度と、出走馬の中の順位（_rank）
     """
@@ -330,7 +364,7 @@ def summarize(race, umaban=None, rank=None):
     firsts = [h['laps'][0] for h in ok]
     t1000s = [h['t1000'] for h in ok]
     out = {
-        'start200': me['laps'][0],
+        'start100' if race.get('first_section') == 100 else 'start200': me['laps'][0],
         'start_loss': round(me['laps'][0] - statistics.median(firsts), 1),
         'gap1000': round(me['t1000'] - min(t1000s), 1),
         'last4': me['last4'], 'last4_rank': _rank(me['last4'], [h['last4'] for h in ok]),
@@ -494,7 +528,7 @@ def read_table(image_path):
             ('time', 'first3', 't1000', 'last4', 'last3', 'last2', 'vmax_first', 'vmax_last'), tail)}
         out.append({
             'rank': to_tenths(cells.get(0), 'int'), 'umaban': to_tenths(cells.get(1), 'int'),
-            'laps': [to_tenths(cells.get(c)) for c in lap_cols],
+            'laps': [to_tenths(cells.get(c), 'lap1' if i == 0 else 't') for i, c in enumerate(lap_cols)],
             'time': to_tenths(k['time'], 'mmss'), 'first3': to_tenths(k['first3']),
             't1000': to_tenths(k['t1000'], 'mmss'), 'last4': to_tenths(k['last4']),
             'last3': to_tenths(k['last3']), 'last2': to_tenths(k['last2']),
