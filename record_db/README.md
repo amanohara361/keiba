@@ -27,7 +27,7 @@ npx wrangler@4 deploy
 ```
 データベースも同時に作られる。出てきた URL（`https://keiba-record-db.<サブドメイン>.workers.dev`）を
 `record_db.py` の `DB_URL` に書いて main に入れ、Actions の「記録をDBに写す」を `since: 2026-08-01` で1回起こすと過去分が入る。
-`DB_URL` が空のあいだ、`record_db.py` は何もせず正常に終わる。
+（2026-12-28 に設置済み。）`DB_URL` が空のあいだ、`record_db.py` は何もせず正常に終わる。
 
 ## 止め方
 

@@ -44,7 +44,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 JST = timezone(timedelta(hours=9))
 
 # 受け口（record_db/）の URL。空のあいだは何もしない。合言葉ではないので公開されてよい。
-DB_URL = ''
+DB_URL = 'https://keiba-record-db.amanohara.workers.dev'
 AUDIENCE = 'keiba-record-db'
 UA = 'keiba-record-db'
 
