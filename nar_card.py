@@ -211,6 +211,34 @@ def _history_of(entry, history):
     return runs
 
 
+# 馬場状態の表記を正式名にそろえる（地方CSVは正式名、中央の近走は略記）。
+GOING_FULL = {**snavi_horse.GOING_FULL, **{v: v for v in snavi_horse.GOING_FULL.values()}}
+
+
+def _going_window(basis, runs, rank_key):
+    """芝ダ別・馬場別の着別度数に、数えた範囲と走数を添える。1走も数えられなければ None。"""
+    table = form_module.tally_by_surface(
+        (r.get('surface'), GOING_FULL.get((r.get('going') or '').strip()), r.get(rank_key)) for r in runs)
+    if not table:
+        return None
+    return {'basis': basis, 'runs': sum(sum(c) for g in table.values() for c in g.values()), 'by_surface': table}
+
+
+def add_going_window(entry):
+    """中央所属馬の馬場別成績を jra_recent_runs から作る（地方所属馬の分は annotate が作る）。
+
+    スポーツナビの表には馬場が無く、data_jra で補えたレースにしか入らない。馬場の分からない走りが
+    1つでもあれば「たまたま馬場が分かった走りだけ」の成績になるので、作らない。
+    """
+    runs = [r for r in entry.get('jra_recent_runs') or [] if isinstance(r.get('rank'), int)]
+    if entry.get('jra_partial') or any(
+            not r.get('surface') or not GOING_FULL.get((r.get('going') or '').strip()) for r in runs):
+        return
+    window = _going_window(f'中央の近走（最大{JRA_RECENT_RUNS}走）', runs, 'rank')
+    if window:
+        entry['going_window'] = window
+
+
 def annotate(entries, history, day, distance=None):
     """出走各馬に近走と、そこから機械的に出る事実を足す。
 
@@ -220,7 +248,14 @@ def annotate(entries, history, day, distance=None):
     """
     for entry in entries:
         runs = _history_of(entry, history)
-        runs = [r for r in runs if r['date'] < day.strftime('%Y%m%d')][:RECENT_RUNS]
+        runs = [r for r in runs if r['date'] < day.strftime('%Y%m%d')]
+        # 馬場別の成績は、カードに載せる5走で切る前の全走で数える（going_slope.py が使う。2026-12-28〜）。
+        # 中央所属馬は地方の走りだけ数えても偏るので、ここでは作らない（add_going_window）。
+        window = (None if entry.get('belongs_jra')
+                  else _going_window(f'地方の直近{LOOKBACK_MONTHS}か月', runs, 'finish'))
+        if window:
+            entry['going_window'] = window
+        runs = runs[:RECENT_RUNS]
         entry['recent_runs'] = runs
 
         if not runs:
@@ -686,6 +721,7 @@ def build_card(day, levels=('重賞', '準重賞'), with_entries=True, fetcher=N
                 # 手元のデータで近走を補う（見つからなければ定型文のまま）。
                 if entry.get('belongs_jra'):
                     _annotate_jra_horse(entry, jra_sources or jra_fetcher, jra_sleep, day)
+                    add_going_window(entry)
                 elif jra_sources:
                     _annotate_transfer(entry, jra_sources, jra_sleep, day)
             race['entries'] = entries
