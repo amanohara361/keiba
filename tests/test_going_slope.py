@@ -85,3 +85,13 @@ def test_地方のレースは地方のカードを読む(monkeypatch, capsys):
     out = capsys.readouterr().out
     assert seen == ['nar']
     assert '★' in out and '動かしていない馬: [2]' in out
+
+
+@pytest.mark.parametrize('same', [[1, 0, 0, 0], [0, 0, 0, 1], [5, 2, 1, 0], [0, 0, 0, 8]])
+def test_同じ馬場しか走っていない馬は動かさない(same):
+    assert gs.factor(_e(不良=same), '不良', 'ダート') == 1.0
+    # 別の芝ダの走りは比べる相手に数えない
+    horse = {'umaban': 1, 'going_record_by_surface': {'芝': {'良': [1, 0, 0, 3]}, 'ダート': {'不良': same}}}
+    assert gs.factor(horse, '不良', 'ダート') == 1.0
+    # 同じ芝ダのほかの馬場を1走でもしていれば、今までどおり動く
+    assert gs.factor(_e(不良=same, 良=[0, 0, 1, 1]), '不良', 'ダート') != 1.0
