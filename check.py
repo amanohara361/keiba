@@ -21,7 +21,7 @@ import json
 import logging
 import os
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 import bets
 import bet_builder
@@ -57,6 +57,15 @@ EXIT_OK = 0                # 検算完了・規律クリア
 EXIT_NEEDS_ATTENTION = 3   # 要確認の事象を検知し、正常に通知した（ジョブは成功）
 EXIT_ERROR = 1             # 知らせられなかった（送信失敗・設定不備）
 
+# 同じ「問題なし」を続けて送らない間隔（分）。定時の検算どうしは最短でも1時間あくので、
+# 定時の「問題なし」は消えない（2026-12-28）。
+REPEAT_MAIL_MINUTES = 30
+
+# 検算の記録に残す、その回に送ったメールの種類。
+MAIL_ALERT = 'alert'      # 【要確認】
+MAIL_CHANGED = 'changed'  # 買い目変更あり
+MAIL_CLEAN = 'clean'      # 問題なし
+
 # mailer など各モジュールのログを実行ログへ出す。
 # これが無いとメール送信の成否が一切表示されず、SMTPが落ちても気づけない。
 logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')
@@ -73,6 +82,25 @@ def deliver(mailer, subject, body):
         return False
     logger.info('メールを送信しました（件名: %s）', subject)
     return True
+
+
+def _clean_mail_is_repeat(history, verdicts, now):
+    """いま「問題なし」を送ると、直前に送ったメールの繰り返しになるか。
+
+    中央用（check.yml）と地方用（nar_check.yml）の検算は、どちらも全レースを見る。
+    14:07 には両方が起動し、16時台は遅れた schedule の便が重なるので、同じ
+    「問題なし」が数分差で2通届いていた（2026-12-26・27）。
+
+    直前のメールが【要確認】なら、「問題なし」は解消の知らせなので繰り返しではない。
+    対象レースが変わったときも、前のメールに載っていないレースがあるので送る。
+    """
+    last = next((e for e in reversed(history) if e.get('mail')), None)
+    if last is None or last['mail'] == MAIL_ALERT:
+        return False
+    if {r['race_id'] for r in last['races']} != {v.race.race_id for v in verdicts}:
+        return False
+    elapsed = now - datetime.fromisoformat(last['checked_at'])
+    return timedelta(0) <= elapsed <= timedelta(minutes=REPEAT_MAIL_MINUTES)
 
 
 def resolve_now(override=None):
@@ -780,9 +808,10 @@ def main(argv=None):
     # 発走済みのレースは、発走前の最後の検算のオッズで買い目を見せる（2026-11-22）。
     prestart = bets.load_prestart_snapshots(day)
     record = {'checked_at': now.isoformat(), 'races': [v.to_dict() for v in verdicts]}
+    history = bets.load_checks(day)
 
     if not args.no_html:
-        trail = bets.load_checks(day) + [record]
+        trail = history + [record]
         page = report_html.render(sheet, verdicts, now, prestart, trail)
         report_html.save_day(page, day)
         if report_html.save_latest(page, day) is None:
@@ -806,16 +835,19 @@ def main(argv=None):
     missing = sum(1 for v in verdicts
                   if bet_builder.MISSING_INPUT in (v.bet_note or ''))
 
+    mailed = None
     if not args.no_email:
         blocked = sum(1 for v in verdicts if v.blocked)
         if blocked:
             subject = '【要確認】直前検算で発注を止めた買い目があります'
             if not deliver(mailer, subject, body):
                 return EXIT_ERROR
+            mailed = MAIL_ALERT
         elif missing:
             subject = f'【要確認】朝タスクの入力が欠けています（{missing}件）'
             if not deliver(mailer, subject, body):
                 return EXIT_ERROR
+            mailed = MAIL_ALERT
         elif (args.quiet_if_clean or _all_races_already_started(verdicts)) and not changed:
             # 黙らせるのは2パターン。
             # (1) --quiet-if-clean（push起因、2026-09-05）: data/bets/への
@@ -834,6 +866,9 @@ def main(argv=None):
             # 繰り返しではなく新しい情報。(2)は発走済みレースを組み直さない
             # ためchangedは常に空だが、(1)ではpush起因でも変化を伝える。
             print(format_clean_summary(verdicts, now))
+        elif not changed and not health and _clean_mail_is_repeat(history, verdicts, now):
+            print(format_clean_summary(verdicts, now))
+            print(f'{REPEAT_MAIL_MINUTES}分以内に同じ内容のメールを送っているので、送りませんでした。')
         else:
             # 「問題なし」を完全に無音にすると、メールが来ないことが
             # 「規律クリア」なのか「そもそもまだ実行されていない／遅延中」
@@ -849,12 +884,18 @@ def main(argv=None):
                 subject = (f'【要確認】カードの欄が読めていません'
                            f'（{card_health.subject_labels(health)}）')
                 summary = '\n'.join(card_health.format_problems(health)) + '\n\n' + summary
+                mailed = MAIL_ALERT
             elif changed:
                 subject = f'直前検算 買い目変更あり（{now:%H:%M}）'
+                mailed = MAIL_CHANGED
             else:
                 subject = f'直前検算 問題なし（{now:%H:%M}）'
+                mailed = MAIL_CLEAN
             if not deliver(mailer, subject, summary):
                 return EXIT_ERROR
+
+    if mailed and not args.no_save:
+        bets.mark_last_check_mailed(day, mailed)
 
     if any(v.blocked for v in verdicts) or missing:
         return EXIT_NEEDS_ATTENTION

@@ -575,6 +575,21 @@ def save_check_result(day, payload):
     return path
 
 
+def mark_last_check_mailed(day, kind):
+    """直近の検算の記録に、その回に送ったメールの種類を書き足す。
+
+    記録は送信より先に保存する（送信に失敗しても検算の記録を失わないため）ので、
+    送れたことを確かめてから後で足す。次の回が「同じメールの繰り返しか」の判断に使う。
+    """
+    path = os.path.join(CHECKS_DIR, f'{day.isoformat()}.json')
+    with open(path, encoding='utf-8') as f:
+        history = json.load(f)
+    history[-1]['mail'] = kind
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(history, f, ensure_ascii=False, indent=2)
+        f.write('\n')
+
+
 def load_checks(day):
     """その日の検算の記録を、古い順にすべて返す（無ければ空）。"""
     path = os.path.join(CHECKS_DIR, f'{day.isoformat()}.json')
