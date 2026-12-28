@@ -35,6 +35,7 @@
 | 土日と、買い目に中央のレースがある日（祝日開催など）の 10:07 / 12:07 / 13:07 / 14:07 / 15:07、`data/bets/` へのpush時 | `check.yml`（時計が起動） | 実オッズで買い目・勝負度を確定し、規律を適用。馬体重±15kgの馬は勝率の上乗せを取り消す → メール |
 | 土日 11:37 | `bias.yml`（`live`。時計が起動） | 当日のバイアスを `data/bias/YYYY-MM-DD.txt` へ |
 | 土日 12:17 | 昼の見直し（Routine） | バイアスと食い違ったレースだけ印を直す。`docs/昼の見直し手順.md` |
+| 土日 13:37 | 昼過ぎの見直し（Routine） | `bias.yml` を起こしてもう一度測り、馬場状態が変わったレースだけ印を直す。バイアスは記録だけ。`docs/昼の見直し手順.md`「2回目」 |
 | 土日 21:37（schedule は 21:00） | `bias.yml`（`live`。時計が起動） | 結果を `data_jra/` に蓄積 |
 | 毎日 04:07（予備 06:07） | `nar_card.yml`（時計が起動） | 地方の重賞・準重賞のカードを `data/cards/nar/` に置く |
 | 毎日 08:00 | 地方の予想（Routine） | 対象がある日だけ。`docs/地方競馬手順.md` |
@@ -80,7 +81,7 @@
 
 # JRAトラックバイアス実測（jra_bias.py）の実行方法
 **基本は GitHub Actions の `bias.yml`。** Actions のランナーは netkeiba に到達できる。
-- **当日の昼**：`jra_bias.py live`（race.netkeiba.com の結果ページを読み、確定直後から測れる）。定時は土日11:37 JST、結果は `data/bias/YYYY-MM-DD.txt`。急ぐときは workflow_dispatch（inputs.date: YYYYMMDD）で起こす。
+- **当日の昼**：`jra_bias.py live`（race.netkeiba.com の結果ページを読み、確定直後から測れる）。定時は土日11:37 と13:37 JST（13:37 は昼過ぎの見直しの Routine が起こす）、結果は `data/bias/YYYY-MM-DD.txt`。急ぐときは workflow_dispatch（inputs.date: YYYYMMDD）で起こす。
 - **蓄積**：土日の夜に同じ `jra_bias.py live` を回して `data_jra/` に貯める。
 
 Claude のセッション（Routine・対話）の外部通信は、環境の許可リストで決まる。
