@@ -295,5 +295,311 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-29T08:27:54.406112+09:00",
+    "races": [
+      {
+        "race_id": "202612294409",
+        "name": "第７２回 東京大賞典ＧＩ３上選定馬重賞",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 177.4,
+          "2": 240.0,
+          "3": 26.7,
+          "4": 225.0,
+          "5": 1.6,
+          "6": 22.1,
+          "7": 27.7,
+          "8": 4.5,
+          "9": 217.8,
+          "10": 225.8,
+          "11": 5.9,
+          "12": 26.6,
+          "13": 229.2,
+          "14": 16.8,
+          "15": 248.8
+        },
+        "win_ninki": {
+          "1": 9,
+          "2": 14,
+          "3": 7,
+          "4": 11,
+          "5": 1,
+          "6": 5,
+          "7": 8,
+          "8": 2,
+          "9": 10,
+          "10": 12,
+          "11": 3,
+          "12": 6,
+          "13": 13,
+          "14": 4,
+          "15": 15
+        },
+        "priced_odds": {
+          "ワイド": {
+            "3-5": 6.1,
+            "5-12": 11.1
+          },
+          "馬連": {
+            "3-5": 20.0,
+            "5-12": 23.4
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（○8番と▲11番が拮抗し（大井2000mの直接対決は0.3秒差と同タイム）、上位2頭が抜けた形ではない。馬単の2着を決められず、◎は単勝1.6倍で妙味も薄い）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_unknown",
+            "message": "第７２回 東京大賞典ＧＩ３上選定馬重賞: 馬場状態がまだ発表されていません",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第７２回 東京大賞典ＧＩ３上選定馬重賞: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 2000,
+          "weather": null,
+          "going": null
+        },
+        "weights": {
+          "3": {
+            "weight": null,
+            "diff": null,
+            "age": 7
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "6": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "7": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "11": {
+            "weight": null,
+            "diff": null,
+            "age": 8
+          },
+          "12": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "14": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 15
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 15
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 105
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 210
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 105
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 455
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-29 08:27:56"
+        }
+      },
+      {
+        "race_id": "202612294711",
+        "name": "第３回 岐阜新聞・岐阜放送杯３歳オープン",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（8番・1番・10番・4番・9番の勝率が0.14〜0.19に並ぶ混戦で、軸も馬単の1着・2着の並びも決められない）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_unknown",
+            "message": "第３回 岐阜新聞・岐阜放送杯３歳オープン: 馬場状態がまだ発表されていません",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第３回 岐阜新聞・岐阜放送杯３歳オープン: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1400,
+          "weather": null,
+          "going": null
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "2": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "4": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "6": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "10": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          },
+          "11": {
+            "weight": null,
+            "diff": null,
+            "age": 3
+          }
+        },
+        "odds_meta": {
+          "per_type": {},
+          "errors": [],
+          "status": "yoso",
+          "official_datetime": "2026-12-29 08:27:56"
+        }
+      },
+      {
+        "race_id": "202612295407",
+        "name": "満天星特別２歳２歳",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（11番と4番の勝率がほぼ並び、相手関係を比べられない2番も近い。軸も馬単の1着・2着の並びも決められない）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_unknown",
+            "message": "満天星特別２歳２歳: 馬場状態がまだ発表されていません",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "満天星特別２歳２歳: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1800,
+          "weather": null,
+          "going": null
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "2": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "4": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "11": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          }
+        },
+        "odds_meta": {
+          "per_type": {},
+          "errors": [],
+          "status": "yoso",
+          "official_datetime": "2026-12-29 08:27:56"
+        }
+      }
+    ]
   }
 ]
