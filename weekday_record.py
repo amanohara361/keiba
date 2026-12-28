@@ -16,7 +16,7 @@
 3. 決まった時刻まで眠り、`place_odds.snapshot` で全レースの単勝・複勝を記録して push する。
    待ちが長くなる分は、次の自分に引き継ぐ（1つのジョブは6時間まで）。
 
-**印・買い目・メールには触らない。** 書くのは `data/place_odds/` だけ（カードは `card.yml` が書く）。
+**印・買い目・メールには触らない。** 書くのは `data/place_odds/` と、同じオッズ表から計算する `data/rank_probs/` だけ（カードは `card.yml` が書く）。
 買い目があって `check.yml` も記録している日は、直近の記録が新しければ読み直さない。
 
 `bias-days` は、`bias.yml` の定時の便が「今日」に加えて、結果がまだ無い直近の開催日を拾うためのもの。
@@ -135,10 +135,10 @@ def sync():
 
 
 def push_record(day):
-    """data/place_odds/ だけをコミットして push する。ほかの便とぶつかったら、その場でやり直す。"""
+    """data/place_odds/ と data/rank_probs/ だけをコミットして push する。ほかの便とぶつかったら、その場でやり直す。"""
     if os.environ.get('GITHUB_ACTIONS') != 'true':
         return True
-    _git('add', 'data/place_odds/')
+    _git('add', 'data/place_odds/', 'data/rank_probs/')
     if _git('diff', '--staged', '--quiet').returncode == 0:
         return True
     _git('commit', '-q', '-m', f'平日開催のオッズを記録: {day.isoformat()}')

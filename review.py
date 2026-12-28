@@ -47,6 +47,7 @@ import jockey_edge
 import leader_check
 import nar as nar_module
 import nar_csv
+import rank_check
 import reason_check
 import results as results_module
 import re
@@ -2068,6 +2069,15 @@ def reason_report():
         return None
 
 
+def rank_report(end):
+    """着順別の率（rank_probs）の採点。失敗しても週次レビュー全体は落とさない。"""
+    try:
+        return rank_check.report_lines(rank_check.collect('last', end), rank_check.collect('first', end))
+    except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
+        logger.exception('着順別の率の採点に失敗しました')
+        return None
+
+
 def leader_report(period, jra_races):
     """朝に書いた先頭の馬が当たったか（leader_check.py）を週次レビューに載せるための行。
 
@@ -2127,7 +2137,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
            since_counts=None, jk_lines=None, gate_lines=None, map_lines=None,
            fixed_form=None, filters=None, reason_lines=None,
            stake_form_report=None, rebuild_report=None, leader_lines=None,
-           blind_lines=None):
+           blind_lines=None, rank_lines=None):
     lines = []
     start, end = period
     lines.append(f'# 週次レビュー {start.isoformat()} 〜 {end.isoformat()}')
@@ -2230,6 +2240,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
     lines += render_reasons(reason_lines)
     lines += render_leader(leader_lines)
     lines += render_blind(blind_lines)
+    lines += rank_lines or []
     lines += render_pending(pending)
 
     # --- しきい値カウンタ ---
@@ -2538,6 +2549,7 @@ def main(argv=None):
                   jk_lines=jk_lines, gate_lines=gate_lines, map_lines=map_lines,
                   fixed_form=fixed_form, filters=filters, reason_lines=reason_lines,
                   leader_lines=leader_lines, blind_lines=blind_report(),
+                  rank_lines=rank_report(end),
                   stake_form_report=stake_form_report, rebuild_report=rebuild_report)
     # 期限つきの宿題（2026-12-15）。期限が文章の中にしか無く、2回拾い損ねたので冒頭に出す。
     deadline_lines = deadlines.report_lines(end, deadlines.load())

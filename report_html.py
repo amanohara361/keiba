@@ -28,6 +28,7 @@ import conditions as conditions_module
 import discipline
 import nar_card
 import odds as odds_module
+import rank_probs
 
 HTML_PATH = os.path.join('docs', 'index.html')
 
@@ -107,6 +108,7 @@ h1 { font-size: 28px; font-weight: 600; margin: 2px 0 0; text-wrap: balance; }
 .mark-symbol { font-size: 12.5px; color: var(--accent); font-weight: 700; }
 .mark-symbol .um { color: var(--text-muted); font-weight: 500; margin-left: 4px; font-variant-numeric: tabular-nums; }
 .mark-name { font-size: 13px; font-weight: 600; }
+.mark-rate { font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .section-label { font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 8px; margin-bottom: 18px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -115,6 +117,9 @@ thead th { text-align: left; background: var(--surface-2); color: var(--text-mut
 tbody td { padding: 8px 11px; border-bottom: 1px solid var(--border-soft); font-variant-numeric: tabular-nums; }
 tbody tr:last-child td { border-bottom: none; }
 td.odds { color: var(--clay); font-weight: 600; text-align: right; }
+td.rate, th.rate { text-align: right; }
+details.rates { margin-bottom: 18px; }
+details.rates summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
 td.stake { text-align: right; color: var(--text-muted); }
 .no-bets { font-size: 13px; color: var(--text-muted); background: var(--surface-2); border-radius: 8px;
   padding: 10px 12px; margin-bottom: 18px; }
@@ -264,6 +269,24 @@ def _status_pill(verdict):
     return '<span class="pill pill-good">クリア</span>'
 
 
+def _rank_html(verdict, name_of):
+    """全頭の勝率・連対率・複勝率の表（機械の計算。rank_probs）。出せないレースは空。"""
+    rows = rank_probs.shown_rows(verdict)
+    if not rows:
+        return ''
+    body = ''.join(
+        f'<tr><td>{_esc(verdict.race.mark_of(u) or "")}</td><td>{u}</td><td>{_esc(name_of(u) or "")}</td>'
+        + ''.join(f'<td class="rate">{p:.1%}</td>' for p in rates) + '</tr>'
+        for u, *rates in rows)
+    return (
+        '<details class="rates"><summary>全頭の勝率・連対率・複勝率</summary>'
+        '<div class="table-wrap"><table><thead><tr><th>印</th><th>馬番</th><th>馬名</th>'
+        '<th class="rate">勝率</th><th class="rate">連対率</th><th class="rate">複勝率</th></tr></thead>'
+        f'<tbody>{body}</tbody></table></div>'
+        f'<div class="odds-note">{_esc(rank_probs.NOTE)}</div></details>'
+    )
+
+
 def _race_block(verdict, card_names, prestart=None):
     race = verdict.race
     name_of = _horse_name(verdict, card_names)
@@ -290,12 +313,16 @@ def _race_block(verdict, card_names, prestart=None):
         chips.append(f'<span class="{cls}">{label}</span>')
 
     marks_html = []
+    rates = {row[0]: row[1:] for row in rank_probs.shown_rows(verdict)}
     for m in race.marks:
         nm = name_of(m['umaban'])
+        rate = rates.get(m['umaban'])
         marks_html.append(
             f'<div class="mark"><div class="mark-symbol">{_esc(m["mark"])}'
             f'<span class="um">{m["umaban"]}番</span></div>'
-            + (f'<div class="mark-name">{_esc(nm)}</div>' if nm else '') + '</div>'
+            + (f'<div class="mark-name">{_esc(nm)}</div>' if nm else '')
+            + (f'<div class="mark-rate">勝率{rate[0]:.0%}・連対率{rate[1]:.0%}・複勝率{rate[2]:.0%}</div>'
+               if rate else '') + '</div>'
         )
 
     bets_html = ''
@@ -381,6 +408,7 @@ def _race_block(verdict, card_names, prestart=None):
     <div class="chips">{''.join(chips)}</div>
     <div class="section-label">印</div>
     <div class="marks">{''.join(marks_html)}</div>
+    {_rank_html(verdict, name_of)}
     {bets_html}
     {gauges_html}
     {odds_note}
@@ -498,6 +526,8 @@ class _SavedVerdict:
         self.conditions = saved.get('conditions') or {}
         self.meta = saved.get('odds_meta') or {}
         self.forms = {}
+        self.entries = {}
+        self.win_table = {}
         self.findings = [_SavedFinding(f) for f in (saved.get('findings') or [])]
 
     @property
@@ -540,6 +570,7 @@ def render_history(day):
             saved_by_id = {r['race_id']: r for r in latest.get('races') or []}
 
     verdicts = [_SavedVerdict(race, saved_by_id.get(race.race_id, {})) for race in sheet.races]
+    rank_probs.attach(day, verdicts)
     now = datetime.fromisoformat(checked_at) if checked_at else datetime.now(bets.JST)
     return render(sheet, verdicts, now, bets.load_prestart_snapshots(day))
 
