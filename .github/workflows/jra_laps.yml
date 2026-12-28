@@ -82,7 +82,14 @@ jobs:
           python -c "
           import os, mailer
           body = open(os.environ['JRA_LAPS_PROBLEMS'], encoding='utf-8').read()
-          body = ('各馬ラップ（JRA公式PDF）の読み取りで、使えない行がありました。'
-                  'その行は予想に使いません（ほかの行は保存済み）。\n\n' + body)
-          mailer.Mailer().send('[keiba] 各馬ラップの読み取りに問題', body)
+          body = ('各馬ラップ（JRA公式PDF）に読めない行がありました。その行は予想に使いません。\n'
+                  '翌朝 06:43 の修理キックが原因を調べて直し、結果をメールします。\n\n' + body)
+          mailer.Mailer().send('[keiba] 各馬ラップに読めない行（翌朝に修理します）', body)
           "
+
+      # 中身が読めていないのに「成功」と残すと、誰も気づかない。修理キック（repair_scan.py）が拾えるように失敗にする。
+      - name: 読めない行があれば、この実行を失敗にする
+        run: |
+          if [ -s "$JRA_LAPS_PROBLEMS" ]; then exit 1; fi
+        env:
+          JRA_LAPS_PROBLEMS: ${{ runner.temp }}/jra_laps_problems.txt
