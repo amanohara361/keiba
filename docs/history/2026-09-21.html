@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地方競馬・中央 直前検算</title>
+<style>
+:root {
+  --bg: #E4E7DE; --surface: #F8F9F3; --surface-2: #ECEEE4;
+  --border: #C9CDBD; --border-soft: #D7DACC;
+  --text: #1C2320; --text-muted: #566057;
+  --accent: #2C5560; --clay: #A15A34;
+  --good: #3E7D45; --good-soft: #E1EBE0;
+  --warn: #B8862E; --warn-soft: #F3EAD7;
+  --critical: #B23B2E; --critical-soft: #F3E1DC;
+  --shadow: 0 1px 2px rgba(28,35,32,0.06), 0 4px 14px rgba(28,35,32,0.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12181A; --surface: #1A2225; --surface-2: #212B2E;
+    --border: #33413F; --border-soft: #2A3634;
+    --text: #E7ECE8; --text-muted: #93A29C;
+    --accent: #7FB8C4; --clay: #DB9163;
+    --good: #6FCB7A; --good-soft: #1E3021;
+    --warn: #E0B15B; --warn-soft: #362B16;
+    --critical: #F0776A; --critical-soft: #3A211D;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 18px rgba(0,0,0,0.25);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12181A; --surface: #1A2225; --surface-2: #212B2E;
+  --border: #33413F; --border-soft: #2A3634;
+  --text: #E7ECE8; --text-muted: #93A29C;
+  --accent: #7FB8C4; --clay: #DB9163;
+  --good: #6FCB7A; --good-soft: #1E3021;
+  --warn: #E0B15B; --warn-soft: #362B16;
+  --critical: #F0776A; --critical-soft: #3A211D;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 18px rgba(0,0,0,0.25);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+    -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+.serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
+.page { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+.eyebrow { font-size: 12.5px; letter-spacing: .09em; color: var(--text-muted); text-transform: uppercase; }
+h1 { font-size: 28px; font-weight: 600; margin: 2px 0 0; text-wrap: balance; }
+.masthead-sub { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+.summary { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+  background: var(--border-soft); border: 1px solid var(--border-soft);
+  border-radius: 10px; overflow: hidden; margin: 32px 0 40px; }
+.stat { background: var(--surface); padding: 16px 15px; display: flex; flex-direction: column; gap: 4px; }
+.stat-label { font-size: 11.5px; color: var(--text-muted); }
+.stat-value { font-size: 24px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.stat-value.critical { color: var(--critical); }
+.stat-value.good { color: var(--good); }
+.stat-note { font-size: 11.5px; color: var(--text-muted); }
+.race { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 22px 22px 20px; margin-bottom: 22px; }
+.race-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.race-title { font-size: 19px; font-weight: 600; text-wrap: balance; margin: 0 0 4px; }
+.race-meta { color: var(--text-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; white-space: nowrap; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill-critical { background: var(--critical-soft); color: var(--critical); }
+.pill-good { background: var(--good-soft); color: var(--good); }
+.pill-warn { background: var(--warn-soft); color: var(--warn); }
+.pill-neutral { background: var(--surface-2); color: var(--text-muted); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 13px 0 17px; }
+.chip { font-size: 12px; padding: 4px 10px; border-radius: 7px; background: var(--surface-2); color: var(--text-muted); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+.marks { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 8px; margin-bottom: 18px; }
+.mark { background: var(--surface-2); border-radius: 8px; padding: 9px 10px; display: flex; flex-direction: column; gap: 2px; }
+.mark-symbol { font-size: 12.5px; color: var(--accent); font-weight: 700; }
+.mark-symbol .um { color: var(--text-muted); font-weight: 500; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.mark-name { font-size: 13px; font-weight: 600; }
+.mark-rate { font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.section-label { font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 8px; margin-bottom: 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th { text-align: left; background: var(--surface-2); color: var(--text-muted); font-weight: 600;
+  font-size: 11.5px; padding: 8px 11px; border-bottom: 1px solid var(--border-soft); }
+tbody td { padding: 8px 11px; border-bottom: 1px solid var(--border-soft); font-variant-numeric: tabular-nums; }
+tbody tr:last-child td { border-bottom: none; }
+td.odds { color: var(--clay); font-weight: 600; text-align: right; }
+td.rate, th.rate { text-align: right; }
+details.rates { margin-bottom: 18px; }
+details.rates summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+td.stake { text-align: right; color: var(--text-muted); }
+td.type, td.stake, thead th { white-space: nowrap; }
+.no-bets { font-size: 13px; color: var(--text-muted); background: var(--surface-2); border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 18px; }
+.gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+@media (max-width: 480px) { .gauges { grid-template-columns: 1fr; } }
+.gauge-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.gauge-value { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+.gauge-track { position: relative; height: 9px; border-radius: 5px; background: var(--surface-2); }
+.gauge-fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--critical); }
+.gauge-fill.pass { background: var(--good); }
+.gauge-threshold { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text-muted); opacity: .55; }
+.gauge-threshold-label { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+.odds-note { font-size: 12.5px; color: var(--text-muted); background: var(--surface-2); border-radius: 8px;
+  padding: 9px 12px; margin-bottom: 18px; }
+.findings { display: flex; flex-direction: column; gap: 8px; margin-bottom: 2px; }
+.finding { border-radius: 8px; padding: 10px 12px; font-size: 12.5px; display: flex; flex-direction: column; gap: 3px; }
+.finding.critical { background: var(--critical-soft); }
+.finding.warn { background: var(--warn-soft); }
+.finding.good { background: var(--good-soft); }
+.finding.neutral { background: var(--surface-2); }
+.finding-title { font-weight: 700; }
+.finding.critical .finding-title { color: var(--critical); }
+.finding.warn .finding-title { color: var(--warn); }
+.finding.good .finding-title { color: var(--good); }
+.finding.neutral .finding-title { color: var(--text-muted); }
+.finding-remedy { color: var(--text-muted); }
+.note { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted); }
+.note-label { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; opacity: .85; }
+.daynav { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; }
+.daynav select, .daynav a { font: inherit; font-size: 15px; min-height: 44px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface); color: var(--text); }
+.daynav select { flex: 1; min-width: 0; max-width: 260px; padding: 0 10px; }
+.daynav a { display: inline-flex; align-items: center; padding: 0 14px; text-decoration: none; white-space: nowrap; }
+.daynav a:not([href]) { opacity: .35; }
+.daynav[hidden] { display: none; }
+.buy { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+  padding: 16px 18px; margin: 20px 0; }
+.buy h2 { font-size: 18px; margin: 0; }
+.buy-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.buy-total { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.buy-race { border-top: 1px solid var(--border-soft); margin-top: 12px; padding-top: 12px; }
+.buy-race-head { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
+.buy-time { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.buy-race-head a { color: var(--text); font-weight: 600; }
+.buy-left { font-size: 12.5px; font-weight: 700; color: var(--clay); font-variant-numeric: tabular-nums; }
+.buy-line { display: grid; grid-template-columns: 3.4em 1fr auto auto; gap: 12px; align-items: baseline;
+  font-size: 15px; padding: 7px 0 0; font-variant-numeric: tabular-nums; }
+.buy-line .odds { color: var(--clay); font-weight: 700; }
+.buy-line .bet { font-weight: 700; overflow-wrap: anywhere; }
+.buy-note { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+.buy-note.stop { color: var(--critical); font-weight: 700; }
+.buy-race.stopped .buy-line { text-decoration: line-through; color: var(--text-muted); }
+.buy-race.started { opacity: .6; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.jump a { font-size: 13px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none;
+  color: var(--text); background: var(--surface); font-variant-numeric: tabular-nums; }
+.jump a.has-bet { border-color: var(--good); font-weight: 700; }
+.jump a.started { opacity: .55; }
+.race { scroll-margin-top: 12px; }
+.trail td, .trail th { white-space: nowrap; }
+.trail td + td, .trail th + th { text-align: right; }
+details.memo { margin-top: 14px; font-size: 12.5px; color: var(--text-muted); }
+details.memo summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); padding: 4px 0; }
+footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted);
+  display: flex; flex-direction: column; gap: 4px; }
+footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: 11px; }
+</style>
+<script src="../check_page.js" data-root=".." defer></script>
+</head>
+<body data-version="2026-09-21T22:57:44.499581+09:00">
+<div class="page">
+  <div class="eyebrow">直前検算（予想メソッド 第13章）</div>
+  <h1 class="serif">2026-09-21 検算結果</h1>
+  <div class="masthead-sub">対象 2レース・22:57 の検算</div>
+  <nav class="daynav" aria-label="日付を選ぶ" hidden><a class="prev">前の日</a><select aria-label="日付"></select><a class="next">次の日</a></nav>
+  <section class="buy"><div class="buy-head"><h2>買うもの</h2><span class="buy-total">22:57 の検算</span></div><div class="buy-note">買うレースはありません（印のみ）</div></section><nav class="jump" aria-label="レースを選ぶ"><a href="#r202609213612" data-start="2026-09-21T18:05:00+09:00">18:05 水沢12R</a><a href="#r202609214609" data-start="2026-09-21T18:15:00+09:00">18:15 金沢9R</a></nav>
+  <div class="summary">
+    <div class="stat"><div class="stat-label">対象レース</div>
+      <div class="stat-value">2</div>
+      <div class="stat-note">cloud-nar 作成</div></div>
+    <div class="stat"><div class="stat-label">購入</div>
+      <div class="stat-value ">0件</div>
+      <div class="stat-note">0件 BLOCK</div></div>
+    <div class="stat"><div class="stat-label">検算時刻</div>
+      <div class="stat-value" style="font-size:17px;">22:57 JST</div>
+      <div class="stat-note">買い目作成 2026-09-21T08:20:00+09:00</div></div>
+  </div>
+  <div class="race" id="r202609213612">
+    <div class="race-head">
+      <div>
+        <div class="race-title serif">第7回 オータムティアラ（フィエールマン賞）3歳牝馬</div>
+        <div class="race-meta">水沢12R &middot; ダート1900m &middot; 発走 18:05</div>
+      </div>
+      <span class="pill pill-neutral">印のみ（買い目なし）</span>
+    </div>
+    <div class="chips"><span class="chip">勝負度 C</span></div>
+    <div class="section-label">印</div>
+    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">11番</span></div><div class="mark-name">セイクリスティーナ</div></div><div class="mark"><div class="mark-symbol">○<span class="um">12番</span></div><div class="mark-name">ムルーデ</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">4番</span></div><div class="mark-name">スカルラッティ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">3番</span></div><div class="mark-name">リケアマカロニ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">9番</span></div><div class="mark-name">サスケベラ</div></div></div>
+    
+    <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
+    
+    
+    
+    <div class="findings"><div class="finding neutral"><div class="finding-title">見送り（買い目なし）</div></div></div>
+    
+    <details class="memo"><summary>朝の予想のメモ</summary>出走12頭中9頭が8/9盛岡ひまわり賞（ダ1800稍重）に出走しており、これが序列の決定的な物差し（1:54.3セイクリスティーナ→1:54.7ムルーデ→1:55.2スカルラッティ/リケアマカロニ→1:55.3ヒナタ→1:55.9サスケベラ）。明確な逃げ馬は12・8の2頭のみ、追込一手が5・7・10の3頭で小回り1900mは前残り想定。当日の下級条件レースの傾向データなし・馬体重は当日未発表（直近走で代用）・厩舎コメント/パトロールビデオは取得不可のため直前タスクで要確認。◎11セイクリスティーナは13戦9勝・複勝率92%で地力断然。ひまわり賞で今回の9頭を相手に2番手先行から2着に0.4秒差をつけて完勝。水沢6戦5勝・東北優駿では牡馬相手に2着で1900m前後の距離も担保済み。距離延長は形式上減点だが2000m2着実績で実質無効、前走は逃げでなく先行のため危険な人気馬にも非該当。○12ムルーデはひまわり賞2着（逃げ）、今回も逃げ馬は12・8のみで単騎逃げ濃厚、◎と隣枠。▲4スカルラッティはひまわり賞4着・水沢2戦とも2着で◎と同型の先行。△3リケアマカロニは大井の笹川翼への乗り替わりが条件好転だが右回り0-0-0-3が不安で△止まり。△9サスケベラは水沢複勝率75%、不来方賞（牡馬混合JpnII）から牝馬限定への戻りで相手弱化。
+
+[無印の理由]
+1番: 原則・減点方式で下げた（ダートの内枠／396kgでダートのパワー不足）。水沢8戦0-1-3-4で勝ち味に遅く、前走水沢1600は9人気7着
+5番: 原則・減点方式で下げた（逃げ馬が少なくスロー〜平均想定の小回り1900mで追込一手は構造的に不利）。ひまわり賞11着、19戦で着外14回
+7番: 原則・減点方式で下げた（近走で勝ち馬から離され続け、25戦2勝・直近5走が7〜10着）。ひまわり賞10着
+8番: 原則・減点方式で下げた（前走逃げて好走／昇級初戦／距離延長1400→1900の重複減点）。水沢複勝率67%は魅力だがB2級からの重賞初挑戦
+10番: 枠が無かっただけ（内容は悪くない）。ひまわり賞で上がり最速を記録しておりpartnersに残した</details>
+  </div>
+  <div class="race" id="r202609214609">
+    <div class="race-head">
+      <div>
+        <div class="race-title serif">第2回 金沢鼓門賞【金沢スプリントカップTR】3歳上</div>
+        <div class="race-meta">金沢9R &middot; ダート1400m &middot; 発走 18:15</div>
+      </div>
+      <span class="pill pill-neutral">印のみ（買い目なし）</span>
+    </div>
+    <div class="chips"><span class="chip">勝負度 C</span></div>
+    <div class="section-label">印</div>
+    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">1番</span></div><div class="mark-name">ハクサンパイオニア</div></div><div class="mark"><div class="mark-symbol">○<span class="um">5番</span></div><div class="mark-name">キュムロンニンバス</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">3番</span></div><div class="mark-name">トゥルーバローズ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">2番</span></div><div class="mark-name">パンテレリア</div></div><div class="mark"><div class="mark-symbol">△<span class="um">4番</span></div><div class="mark-name">ハクサンバード</div></div></div>
+    
+    <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
+    
+    
+    
+    <div class="findings"><div class="finding neutral"><div class="finding-title">見送り（買い目なし）</div></div></div>
+    
+    <details class="memo"><summary>朝の予想のメモ</summary>直接対決が3本取れ、上位5頭の力関係がほぼ確定。6/14日本海スプリント（1400良1:30.3）でキュムロンニンバス1着・ハクサンバード4着。7/26百万石かがやきナイター賞（1400重1:30.7）でハクサンパイオニア逃げ切り1着・トゥルーバローズ4着。4/21スプリングカップでキュムロンニンバス2着・ハクサンパイオニア3着。金沢は1周1200mの右回り小回りで地方ダートは構造的に前有利（第10章平常運転）という一般則を前提にしたが、当日の下級条件レースの実測ではないため直前タスクで要検証。馬体重は当日未発表（直近走で代用）・厩舎コメント/パトロールビデオは取得不可。◎1ハクサンパイオニアは金沢1400で20戦11勝・複勝率75%、持ち時計1:26.3はメンバー最速。7/26の同条件重賞を1-1-1-1で逃げ切り、その時の鞍上・吉原寛への主戦戻り。前走逃げて好走／前走920mの特殊条件／ダート内枠／距離延長の減点が形式上重いが、(a)920m2着は楽逃げで過剰人気パターンでない、(b)920→1400は距離適性回帰そのもの、(c)内枠減点の根拠（砂かぶり）は最内から先手を取る馬には成立しない、の3点で打ち消されると判断。逃げ主張は1と6のみ（6は格下）で単騎逃げ濃厚。○5キュムロンニンバスは金沢4戦3勝、6/14重賞を差し切り勝ち、516kgもダート向き。4/21直接対決で◎に0.3秒先着しており互角以上だが99日ぶりの実戦不足を織り込み対抗評価。▲3トゥルーバローズは金沢1400で0-1-2-1、◎の勝った7/26重賞でも0.4秒差4着でコース巧者。△2パンテレリアは5連勝中で人気を集めそうだがA2〜B1級からの昇級初戦、持ち時計1:31.4はメンバー最遅の典型的な危険な人気馬で△止まり。△4ハクサンバードは◎と同じ920→1400の減点構造だが当距離6戦1-3-1-1と堅実な反面、6/14重賞は◎に1.1秒差の4着で頭までは足りない。
+
+[無印の理由]
+6番: 原則・減点方式で下げた（429kgでダートのパワー不足／近走の重賞で勝ち馬から離され続けている＝日本海スプリント5着・サマーカップ10着・ベイスプリント9着）。◎のハナを叩きに行く役どころ
+7番: 原則・減点方式で下げた（距離・コースの適性が極端に合わない）。当距離1400m出走歴ゼロで前走は2000m、600mの大幅短縮
+8番: 原則・減点方式で下げた（前走B2二で10人気10着、近5走が10・7・6・1・5着）。59戦10勝だが金沢1400は8戦2勝で着外6
+9番: 原則・減点方式で下げた（当距離1400m 3戦0-0-0-3でコース適性なし、前走A1bで7着）
+10番: 枠が無かっただけ（内容は悪くない）。持ち時計は上位でpartnersに残した</details>
+  </div>
+  <footer>データ元: <code>data/bets/2026-09-21.json</code> / <code>data/checks/2026-09-21.json</code><div>本検算は買い目設計の規律のみを見ています。印の判断には関与しません。</div></footer>
+</div>
+</body>
+</html>

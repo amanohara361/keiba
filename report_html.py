@@ -3,8 +3,11 @@
 """check.py の検算結果を、1枚のHTMLレポートとして書き出す。
 
 メール（check.py の format_report）はテキストのままにする。**このモジュールは
-メールを置き換えない。** GitHub Pages（docs/index.html）で「最新の検算結果」を
-見やすく確認できるようにするための、もう1つの出力先を追加するだけ。
+メールを置き換えない。** GitHub Pages で検算結果を見るための、もう1つの出力先。
+
+- docs/index.html … 最新の開催日。馬券を買いながら見る画面なので、買うものを先頭に置く
+- docs/history/YYYY-MM-DD.html … 日ごとのページ。days.json がその一覧（日付の選択に使う）
+- docs/check_page.js … 日付の選択・発走までの残り時間・新しい検算が出たときの読み直し
 
 数字はすべて check.py が computed した RaceVerdict からそのまま取る。
 このモジュール自身はオッズも馬場も取りに行かない（第13章の判断には関与しない、
@@ -31,6 +34,11 @@ import odds as odds_module
 import rank_probs
 
 HTML_PATH = os.path.join('docs', 'index.html')
+HISTORY = 'history'   # HTML_PATH と同じ場所に作る
+
+# 日ごとのページは1段下に置くので、保存するときにここだけ差し替える。
+_SCRIPT = '<script src="check_page.js" data-root="." defer></script>'
+_SCRIPT_HISTORY = '<script src="../check_page.js" data-root=".." defer></script>'
 
 _TITLE = "地方競馬・中央 直前検算"
 
@@ -121,6 +129,7 @@ td.rate, th.rate { text-align: right; }
 details.rates { margin-bottom: 18px; }
 details.rates summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
 td.stake { text-align: right; color: var(--text-muted); }
+td.type, td.stake, thead th { white-space: nowrap; }
 .no-bets { font-size: 13px; color: var(--text-muted); background: var(--surface-2); border-radius: 8px;
   padding: 10px 12px; margin-bottom: 18px; }
 .gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
@@ -148,6 +157,41 @@ td.stake { text-align: right; color: var(--text-muted); }
 .finding-remedy { color: var(--text-muted); }
 .note { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted); }
 .note-label { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; opacity: .85; }
+.daynav { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; }
+.daynav select, .daynav a { font: inherit; font-size: 15px; min-height: 44px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface); color: var(--text); }
+.daynav select { flex: 1; min-width: 0; max-width: 260px; padding: 0 10px; }
+.daynav a { display: inline-flex; align-items: center; padding: 0 14px; text-decoration: none; white-space: nowrap; }
+.daynav a:not([href]) { opacity: .35; }
+.daynav[hidden] { display: none; }
+.buy { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+  padding: 16px 18px; margin: 20px 0; }
+.buy h2 { font-size: 18px; margin: 0; }
+.buy-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.buy-total { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.buy-race { border-top: 1px solid var(--border-soft); margin-top: 12px; padding-top: 12px; }
+.buy-race-head { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
+.buy-time { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.buy-race-head a { color: var(--text); font-weight: 600; }
+.buy-left { font-size: 12.5px; font-weight: 700; color: var(--clay); font-variant-numeric: tabular-nums; }
+.buy-line { display: grid; grid-template-columns: 3.4em 1fr auto auto; gap: 12px; align-items: baseline;
+  font-size: 15px; padding: 7px 0 0; font-variant-numeric: tabular-nums; }
+.buy-line .odds { color: var(--clay); font-weight: 700; }
+.buy-line .bet { font-weight: 700; overflow-wrap: anywhere; }
+.buy-note { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+.buy-note.stop { color: var(--critical); font-weight: 700; }
+.buy-race.stopped .buy-line { text-decoration: line-through; color: var(--text-muted); }
+.buy-race.started { opacity: .6; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.jump a { font-size: 13px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none;
+  color: var(--text); background: var(--surface); font-variant-numeric: tabular-nums; }
+.jump a.has-bet { border-color: var(--good); font-weight: 700; }
+.jump a.started { opacity: .55; }
+.race { scroll-margin-top: 12px; }
+.trail td, .trail th { white-space: nowrap; }
+.trail td + td, .trail th + th { text-align: right; }
+details.memo { margin-top: 14px; font-size: 12.5px; color: var(--text-muted); }
+details.memo summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); padding: 4px 0; }
 footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted);
   display: flex; flex-direction: column; gap: 4px; }
 footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: 11px; }
@@ -259,12 +303,139 @@ def bets_view(verdict, prestart=None):
     return odds, note, cond
 
 
-def _status_pill(verdict):
-    if verdict.blocked:
+def _settled(verdict, prestart=None):
+    """見せる判定を決める。戻り値は (見送りの理由, 注意)。
+
+    発走後の検算は判定をやり直さず「発走済み」とだけ記録する。そのまま出すと、
+    発走前に止めたレースが「クリア」に化けるので、発走前の最後の判定を使う。
+    """
+    snap = (prestart or {}).get(verdict.race.race_id)
+    if (verdict.meta or {}).get('skipped') and snap:
+        verdict = _SavedVerdict(verdict.race, snap)
+    return verdict.blocks, verdict.warnings
+
+
+def _start_attr(day, race):
+    """発走時刻を画面側の時計が読める形で持たせる（発走済み・あと何分の表示用）。"""
+    if not day or not re.fullmatch(r'\d{1,2}:\d{2}', race.start_time or ''):
+        return ''
+    return f' data-start="{day.isoformat()}T{race.start_time:0>5}:00+09:00"'
+
+
+def _checked(day, now):
+    """検算の時刻。遅れて翌日に走った回は日付も付ける。"""
+    return f'{now:%H:%M}' if now.date() == day else f'{now.month}/{now.day} {now:%H:%M}'
+
+
+def _place(race):
+    return f'{race.venue}{race.race_no}R' if race.venue and race.race_no else race.name
+
+
+def _by_start(verdicts):
+    return sorted(verdicts, key=lambda v: f'{v.race.start_time or "99:99":0>5}')
+
+
+def _bet_label(bet, name_of):
+    """1頭だけの券種は馬名も添える（馬番の押し間違いに気づけるように）。"""
+    horses = getattr(bet, 'horses', None) or []
+    name = name_of(horses[0]) if len(horses) == 1 else None
+    return f'{bet.combination} {name}' if name else str(bet.combination)
+
+
+def _odds_rows(trail, race_id):
+    """その日の検算から、1レース分のオッズを読めた回だけを [(時刻, 記録)] で返す。"""
+    rows = []
+    for entry in trail or []:
+        for saved in entry.get('races') or []:
+            if (str(saved.get('race_id')) == str(race_id)
+                    and not (saved.get('odds_meta') or {}).get('skipped')
+                    and (saved.get('bet_odds') or saved.get('win_odds'))):
+                rows.append((datetime.fromisoformat(entry['checked_at']).strftime('%H:%M'), saved))
+    return rows
+
+
+def _last_change(rows):
+    """買い目が最後に変わった回を (時刻, 前の買い目) で返す。変わっていなければ None。"""
+    found = None
+    for (_, old), (at, new) in zip(rows, rows[1:]):
+        before = [b.get('bet') for b in old.get('bet_odds') or []]
+        if set(before) != {b.get('bet') for b in new.get('bet_odds') or []}:
+            found = (at, '／'.join(before) or '見送り')
+    return found
+
+
+def _trail_html(race, trail):
+    """検算のたびのオッズの表。いまの買い目と、印の馬の単勝を並べる。"""
+    rows = _odds_rows(trail, race.race_id)
+    if not rows:
+        return ''
+    bet_keys = [str(b) for b in race.bets]
+    win_keys = [m['umaban'] for m in race.marks if f'単勝 {m["umaban"]}' not in bet_keys]
+    head = ''.join(f'<th>{_esc(k)}</th>' for k in bet_keys)
+    head += ''.join(f'<th>{_esc(race.mark_of(u) or "")}{u} 単勝</th>' for u in win_keys)
+    body = ''
+    for at, saved in reversed(rows):
+        by_bet = {b.get('bet'): b.get('odds') for b in saved.get('bet_odds') or []}
+        win = saved.get('win_odds') or {}
+        values = [by_bet.get(k) for k in bet_keys] + [win.get(str(u), win.get(u)) for u in win_keys]
+        body += f'<tr><td>{at}</td>' + ''.join(
+            f'<td>{v:.1f}</td>' if v else '<td>&ndash;</td>' for v in values) + '</tr>'
+    return (f'<details class="rates"><summary>オッズの推移（検算 {len(rows)}回）</summary>'
+            f'<div class="table-wrap"><table class="trail"><thead><tr><th>検算</th>{head}</tr></thead>'
+            f'<tbody>{body}</tbody></table></div></details>')
+
+
+def _buy_html(verdicts, card_names, day, now, prestart, trail):
+    """ページの先頭に置く「買うもの」。馬券を買うときに、ここだけ見れば足りるようにする。"""
+    items, total = [], 0
+    for v in _by_start(verdicts):
+        race = v.race
+        change = _last_change(_odds_rows(trail, race.race_id))
+        if not race.bets and not change:
+            continue
+        blocks, warns = _settled(v, prestart)
+        shown, _, _ = bets_view(v, prestart)
+        name_of = _horse_name(v, card_names)
+        lines = ''.join(
+            f'<div class="buy-line"><span>{_esc(b.type)}</span><span class="bet">{_esc(_bet_label(b, name_of))}</span>'
+            f'<span class="odds">{f"{o:.1f}倍" if o else "未取得"}</span><span>{b.stake}円</span></div>'
+            for b, o in zip(race.bets, shown))
+        notes = ''
+        if blocks:
+            notes += f'<div class="buy-note stop">見送り：{_esc(blocks[0].message)}</div>'
+        else:
+            total += sum(b.stake for b in race.bets)
+            if not race.bets:
+                notes += '<div class="buy-note stop">買い目がなくなりました</div>'
+            elif warns:
+                notes += f'<div class="buy-note">注意 {len(warns)}件（レース名から詳細へ）</div>'
+        if change:
+            notes += f'<div class="buy-note">{change[0]} の検算で買い目が変わりました（前：{_esc(change[1])}）</div>'
+        items.append(
+            f'<div class="buy-race{" stopped" if blocks else ""}"{_start_attr(day, race)}><div class="buy-race-head">'
+            f'<span class="buy-time">{_esc(race.start_time or "時刻不明")}</span>'
+            f'<a href="#r{_esc(race.race_id)}">{_esc(_place(race))} {_esc(race.name)}</a>'
+            f'<span class="buy-left"></span></div>{lines}{notes}</div>')
+    head = f'{_checked(day, now)} の検算' + (f'・合計 {total:,}円' if items else '')
+    head = f'<span class="buy-total">{head}</span>'
+    body = ''.join(items) or '<div class="buy-note">買うレースはありません（印のみ）</div>'
+    return f'<section class="buy"><div class="buy-head"><h2>買うもの</h2>{head}</div>{body}</section>'
+
+
+def _jump_html(verdicts, day, prestart):
+    links = ''.join(
+        f'<a href="#r{_esc(v.race.race_id)}"'
+        f'{" class=has-bet" if v.race.bets and not _settled(v, prestart)[0] else ""}{_start_attr(day, v.race)}>'
+        f'{_esc(v.race.start_time or "")} {_esc(_place(v.race))}</a>' for v in _by_start(verdicts))
+    return f'<nav class="jump" aria-label="レースを選ぶ">{links}</nav>'
+
+
+def _status_pill(verdict, blocks, warns):
+    if blocks:
         return '<span class="pill pill-critical">見送り（BLOCK）</span>'
     if not verdict.race.bets:
         return '<span class="pill pill-neutral">印のみ（買い目なし）</span>'
-    if verdict.warnings:
+    if warns:
         return '<span class="pill pill-warn">要検討</span>'
     return '<span class="pill pill-good">クリア</span>'
 
@@ -287,8 +458,9 @@ def _rank_html(verdict, name_of):
     )
 
 
-def _race_block(verdict, card_names, prestart=None):
+def _race_block(verdict, card_names, prestart=None, trail=None):
     race = verdict.race
+    blocks, warns = _settled(verdict, prestart)
     name_of = _horse_name(verdict, card_names)
     shown_odds, odds_label, cond = bets_view(verdict, prestart)
 
@@ -333,7 +505,7 @@ def _race_block(verdict, card_names, prestart=None):
         for bet, odds_value in zip(race.bets, shown_odds):
             shown = f'{odds_value:.1f}倍' if odds_value else 'オッズ取得できず'
             rows.append(
-                f'<tr><td>{_esc(bet.type)}</td><td>{_esc(bet.combination)}</td>'
+                f'<tr><td class="type">{_esc(bet.type)}</td><td>{_esc(_bet_label(bet, name_of))}</td>'
                 f'<td class="odds">{shown}</td><td class="stake">{bet.stake}円</td></tr>'
             )
         bets_html = (
@@ -357,17 +529,17 @@ def _race_block(verdict, card_names, prestart=None):
         bets_html = '<div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>'
 
     findings_html = []
-    for f in verdict.blocks:
+    for f in blocks:
         findings_html.append(
             f'<div class="finding critical"><div class="finding-title">BLOCK &mdash; {_esc(f.message)}</div>'
             + (f'<div class="finding-remedy">{_esc(f.remedy)}</div>' if f.remedy else '') + '</div>'
         )
-    for f in verdict.warnings:
+    for f in warns:
         findings_html.append(
             f'<div class="finding warn"><div class="finding-title">WARN &mdash; {_esc(f.message)}</div>'
             + (f'<div class="finding-remedy">{_esc(f.remedy)}</div>' if f.remedy else '') + '</div>'
         )
-    if not verdict.blocked and not verdict.warnings:
+    if not blocks and not warns:
         if race.bets:
             findings_html.append(
                 '<div class="finding good"><div class="finding-title">'
@@ -384,7 +556,7 @@ def _race_block(verdict, card_names, prestart=None):
 
     note_html = ''
     if race.note:
-        note_html = (f'<div class="note"><div class="note-label">メモ</div>{_esc(race.note)}</div>')
+        note_html = f'<details class="memo"><summary>朝の予想のメモ</summary>{_esc(race.note)}</details>'
 
     # bet_builder の説明文（その回だけの一時的な情報）。race.note とは別枠で
     # 出す。data/bets/ には保存されないので、次の検算では消えて新しく出る
@@ -397,13 +569,13 @@ def _race_block(verdict, card_names, prestart=None):
         )
 
     return f'''
-  <div class="race">
+  <div class="race" id="r{_esc(race.race_id)}">
     <div class="race-head">
       <div>
         <div class="race-title serif">{_esc(race.name)}</div>
         <div class="race-meta">{meta_line}</div>
       </div>
-      {_status_pill(verdict)}
+      {_status_pill(verdict, blocks, warns)}
     </div>
     <div class="chips">{''.join(chips)}</div>
     <div class="section-label">印</div>
@@ -412,18 +584,20 @@ def _race_block(verdict, card_names, prestart=None):
     {bets_html}
     {gauges_html}
     {odds_note}
+    {_trail_html(race, trail)}
     <div class="findings">{''.join(findings_html)}</div>
     {bet_note_html}
     {note_html}
   </div>'''
 
 
-def render(sheet, verdicts, now, prestart=None):
+def render(sheet, verdicts, now, prestart=None, trail=None):
+    """trail はその日の検算の記録（bets.load_checks）。オッズの推移と買い目の変化に使う。"""
     day = sheet.date
     card_names = _horse_names(sheet)
 
-    blocked = [v for v in verdicts if v.blocked]
-    orderable = [v for v in verdicts if v.race.bets and not v.blocked]
+    blocked = [v for v in verdicts if _settled(v, prestart)[0]]
+    orderable = [v for v in verdicts if v.race.bets and v not in blocked]
 
     stat_purchase_cls = 'good' if orderable and not blocked else ('critical' if blocked else '')
     summary = f'''
@@ -439,13 +613,15 @@ def render(sheet, verdicts, now, prestart=None):
       <div class="stat-note">買い目作成 {_esc(sheet.generated_at or "-")}</div></div>
   </div>'''
 
-    races_html = ''.join(_race_block(v, card_names, prestart) for v in verdicts)
+    races_html = ''.join(_race_block(v, card_names, prestart, trail) for v in _by_start(verdicts))
 
     return _page(
         eyebrow='直前検算（予想メソッド 第13章）',
         title=f'{day.isoformat()} 検算結果',
-        subtitle=f'対象 {len(verdicts)}レース &mdash; 実オッズ反映後の判定',
-        body=summary + races_html,
+        subtitle=f'対象 {len(verdicts)}レース・{_checked(day, now)} の検算',
+        body=(_buy_html(verdicts, card_names, day, now, prestart, trail) + _jump_html(verdicts, day, prestart)
+              + summary + races_html),
+        version=now.isoformat(),
         footer=f'データ元: <code>data/bets/{day.isoformat()}.json</code> / '
                f'<code>data/checks/{day.isoformat()}.json</code>'
                '<div>本検算は買い目設計の規律のみを見ています。印の判断には関与しません。</div>',
@@ -525,6 +701,7 @@ class _SavedVerdict:
         self.bet_odds = [b.get('odds') for b in (saved.get('bet_odds') or [])]
         self.conditions = saved.get('conditions') or {}
         self.meta = saved.get('odds_meta') or {}
+        self.bet_note = saved.get('bet_note')
         self.forms = {}
         self.entries = {}
         self.win_table = {}
@@ -550,32 +727,26 @@ class _SavedVerdict:
 def render_history(day):
     """過去のある日の買い目・検算結果を、docs/index.html と同じ見た目で描く。
 
-    毎日は残さない設計（decision log:「過去分は data/ の Git履歴で十分」）なので、
-    これは見たいときだけ呼ぶ関数。data/checks/ は1日に複数回分たまるため、
+    日ごとのページは検算のたびに save_day が書く。これは保存済みの記録から
+    作り直すとき（見た目を変えたとき・昔の日）に view_bets.py から呼ぶ。data/checks/ は1日に複数回分たまるため、
     その日の**最後の検算**（＝実オッズが最も締まった時点の判定）を使う。
     """
     sheet = bets.load_sheet(day)
     if sheet is None:
         return render_no_history(day)
 
-    checks_path = os.path.join(bets.CHECKS_DIR, f'{day.isoformat()}.json')
-    saved_by_id = {}
-    checked_at = None
-    if os.path.exists(checks_path):
-        with open(checks_path, encoding='utf-8') as f:
-            history = json.load(f)
-        if history:
-            latest = history[-1]
-            checked_at = latest.get('checked_at')
-            saved_by_id = {r['race_id']: r for r in latest.get('races') or []}
+    trail = bets.load_checks(day)
+    latest = trail[-1] if trail else {}
+    checked_at = latest.get('checked_at')
+    saved_by_id = {r['race_id']: r for r in latest.get('races') or []}
 
     verdicts = [_SavedVerdict(race, saved_by_id.get(race.race_id, {})) for race in sheet.races]
     rank_probs.attach(day, verdicts)
     now = datetime.fromisoformat(checked_at) if checked_at else datetime.now(bets.JST)
-    return render(sheet, verdicts, now, bets.load_prestart_snapshots(day))
+    return render(sheet, verdicts, now, bets.load_prestart_snapshots(day), trail)
 
 
-def _page(eyebrow, title, subtitle, body, footer):
+def _page(eyebrow, title, subtitle, body, footer, version=''):
     return f'''<!doctype html>
 <html lang="ja">
 <head>
@@ -583,12 +754,14 @@ def _page(eyebrow, title, subtitle, body, footer):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(_TITLE)}</title>
 <style>{_CSS}</style>
+{_SCRIPT}
 </head>
-<body>
+<body data-version="{_esc(version)}">
 <div class="page">
   <div class="eyebrow">{_esc(eyebrow)}</div>
   <h1 class="serif">{_esc(title)}</h1>
   <div class="masthead-sub">{_esc(subtitle)}</div>
+  <nav class="daynav" aria-label="日付を選ぶ" hidden><a class="prev">前の日</a><select aria-label="日付"></select><a class="next">次の日</a></nav>
   {body}
   <footer>{footer}</footer>
 </div>
@@ -638,3 +811,12 @@ def save_latest(html_text, day, path=None):
     if current is not None and current > day:
         return None
     return save(html_text, path)
+
+
+def save_day(html_text, day):
+    """日ごとのページと、日付の一覧（days.json）を書く。どの日のものでも書いてよい。"""
+    folder = os.path.join(os.path.dirname(HTML_PATH), HISTORY)
+    path = save(html_text.replace(_SCRIPT, _SCRIPT_HISTORY), os.path.join(folder, f'{day.isoformat()}.html'))
+    days = sorted(f[:-5] for f in os.listdir(folder) if re.fullmatch(r'\d{4}-\d{2}-\d{2}\.html', f))
+    save(json.dumps(days, indent=0) + '\n', os.path.join(folder, 'days.json'))
+    return path
