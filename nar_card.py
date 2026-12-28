@@ -249,7 +249,7 @@ def annotate(entries, history, day, distance=None):
     for entry in entries:
         runs = _history_of(entry, history)
         runs = [r for r in runs if r['date'] < day.strftime('%Y%m%d')]
-        # 馬場別の成績は、カードに載せる5走で切る前の全走で数える（going_slope.py が使う。2026-12-28〜）。
+        # 馬場別の成績は、カードに載せる5走で切る前の全走で数える（朝の予想が読む事実。2026-12-28〜）。
         # 中央所属馬は地方の走りだけ数えても偏るので、ここでは作らない（add_going_window）。
         window = (None if entry.get('belongs_jra')
                   else _going_window(f'地方の直近{LOOKBACK_MONTHS}か月', runs, 'finish'))
