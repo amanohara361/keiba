@@ -575,6 +575,15 @@ def save_check_result(day, payload):
     return path
 
 
+def load_checks(day):
+    """その日の検算の記録を、古い順にすべて返す（無ければ空）。"""
+    path = os.path.join(CHECKS_DIR, f'{day.isoformat()}.json')
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
 def load_last_check(day):
     """当日の直前検算のうち直近1回分を返す（記録が無ければNone）。
 

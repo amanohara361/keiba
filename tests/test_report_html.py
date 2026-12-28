@@ -399,3 +399,83 @@ def test_save_latest_writes_when_no_page_yet(tmp_path):
 
     assert report_html.save_latest(page, date(2026, 12, 9), str(target)) == str(target)
     assert target.read_text(encoding='utf-8') == page
+
+
+# ----------------------------------------------------------------------
+# 買うもの・オッズの推移・日ごとのページ（2026-12-28）
+# ----------------------------------------------------------------------
+
+DAY = date(2026, 8, 12)
+
+
+def _saved(race, at, odds, bet='単勝 1', findings=(), skipped=False):
+    return {'checked_at': f'2026-08-12T{at}:00+09:00', 'races': [{
+        'race_id': race.race_id, 'blocked': any(f['severity'] == 'BLOCK' for f in findings),
+        'composite_odds': None, 'expected_value': None,
+        'bet_odds': [] if skipped or not bet else [{'bet': bet, 'odds': odds}],
+        'win_odds': {} if skipped else {'1': odds, '2': 8.8}, 'findings': list(findings), 'conditions': {},
+        'odds_meta': {'skipped': '発走済み'} if skipped else {'status': 'jra_official'}}]}
+
+
+def _history_page(tmp_path, monkeypatch, race, entries):
+    monkeypatch.setattr(bets, 'BETS_DIR', str(tmp_path / 'bets'))
+    monkeypatch.setattr(bets, 'CHECKS_DIR', str(tmp_path / 'checks'))
+    bets.save_sheet(BetSheet(date=DAY, races=[race]))
+    for entry in entries:
+        bets.save_check_result(DAY, entry)
+    return report_html.render_history(DAY)
+
+
+def _buy(page):
+    return page.split('<section class="buy">')[1].split('</section>')[0]
+
+
+def _race(**kw):
+    return make_race(marks=[{'mark': '◎', 'umaban': 1}, {'mark': '○', 'umaban': 2}], **kw)
+
+
+def test_買うものに合計と検算時刻と最新のオッズが出る(tmp_path, monkeypatch):
+    race = _race(bets=[Bet('単勝', [1])])
+    page = _history_page(tmp_path, monkeypatch, race, [_saved(race, '13:08', 4.4), _saved(race, '15:29', 4.0)])
+    buy = _buy(page)
+    assert '4.0倍' in buy and '合計 100円' in buy and '15:29 の検算' in buy
+    assert '4.4' not in buy
+    assert '変わりました' not in buy
+    trail = page.split('オッズの推移（検算 2回）')[1]
+    assert trail.index('15:29') < trail.index('13:08') and '8.8' in trail
+
+
+def test_発走前に止めたレースは発走後も見送りのまま合計に入れない(tmp_path, monkeypatch):
+    race = _race(bets=[Bet('単勝', [1])])
+    block = {'severity': 'BLOCK', 'code': 'x', 'message': '期待値未達', 'remedy': ''}
+    page = _history_page(tmp_path, monkeypatch, race,
+                         [_saved(race, '15:00', 1.5, findings=[block]), _saved(race, '16:00', None, skipped=True)])
+    assert '見送り：期待値未達' in _buy(page) and '合計 0円' in _buy(page)
+    assert '見送り（BLOCK）' in page
+
+
+@pytest.mark.parametrize('now_bets', [[Bet('単勝', [2])], []])
+def test_買い目が変わったら前の買い目も出す(tmp_path, monkeypatch, now_bets):
+    race = _race(bets=now_bets)
+    page = _history_page(tmp_path, monkeypatch, race, [
+        _saved(race, '12:08', 4.4), _saved(race, '13:08', 8.8, bet='単勝 2' if now_bets else None),
+        _saved(race, '16:00', None, skipped=True)])
+    assert '13:08 の検算で買い目が変わりました（前：単勝 1）' in _buy(page)
+    assert ('買い目がなくなりました' in _buy(page)) == (not now_bets)
+
+
+def test_印だけの日は買うレースなし(tmp_path, monkeypatch):
+    race = _race(bets=[])
+    page = _history_page(tmp_path, monkeypatch, race, [_saved(race, '13:08', 4.4, bet=None)])
+    assert '買うレースはありません' in _buy(page)
+
+
+def test_save_dayは日ごとのページと日付の一覧を書く(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(report_html, 'HTML_PATH', str(tmp_path / 'index.html'))
+    for day in (date(2026, 12, 10), date(2026, 12, 9)):
+        path = report_html.save_day(_page_for(day), day)
+    page = open(path, encoding='utf-8').read()
+    assert 'src="../check_page.js" data-root=".."' in page
+    assert report_html.shown_day(path) == date(2026, 12, 9)
+    assert json.loads((tmp_path / 'history' / 'days.json').read_text()) == ['2026-12-09', '2026-12-10']

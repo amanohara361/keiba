@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地方競馬・中央 直前検算</title>
+<style>
+:root {
+  --bg: #E4E7DE; --surface: #F8F9F3; --surface-2: #ECEEE4;
+  --border: #C9CDBD; --border-soft: #D7DACC;
+  --text: #1C2320; --text-muted: #566057;
+  --accent: #2C5560; --clay: #A15A34;
+  --good: #3E7D45; --good-soft: #E1EBE0;
+  --warn: #B8862E; --warn-soft: #F3EAD7;
+  --critical: #B23B2E; --critical-soft: #F3E1DC;
+  --shadow: 0 1px 2px rgba(28,35,32,0.06), 0 4px 14px rgba(28,35,32,0.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12181A; --surface: #1A2225; --surface-2: #212B2E;
+    --border: #33413F; --border-soft: #2A3634;
+    --text: #E7ECE8; --text-muted: #93A29C;
+    --accent: #7FB8C4; --clay: #DB9163;
+    --good: #6FCB7A; --good-soft: #1E3021;
+    --warn: #E0B15B; --warn-soft: #362B16;
+    --critical: #F0776A; --critical-soft: #3A211D;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 18px rgba(0,0,0,0.25);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12181A; --surface: #1A2225; --surface-2: #212B2E;
+  --border: #33413F; --border-soft: #2A3634;
+  --text: #E7ECE8; --text-muted: #93A29C;
+  --accent: #7FB8C4; --clay: #DB9163;
+  --good: #6FCB7A; --good-soft: #1E3021;
+  --warn: #E0B15B; --warn-soft: #362B16;
+  --critical: #F0776A; --critical-soft: #3A211D;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 18px rgba(0,0,0,0.25);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+    -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+.serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
+.page { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+.eyebrow { font-size: 12.5px; letter-spacing: .09em; color: var(--text-muted); text-transform: uppercase; }
+h1 { font-size: 28px; font-weight: 600; margin: 2px 0 0; text-wrap: balance; }
+.masthead-sub { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+.summary { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+  background: var(--border-soft); border: 1px solid var(--border-soft);
+  border-radius: 10px; overflow: hidden; margin: 32px 0 40px; }
+.stat { background: var(--surface); padding: 16px 15px; display: flex; flex-direction: column; gap: 4px; }
+.stat-label { font-size: 11.5px; color: var(--text-muted); }
+.stat-value { font-size: 24px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.stat-value.critical { color: var(--critical); }
+.stat-value.good { color: var(--good); }
+.stat-note { font-size: 11.5px; color: var(--text-muted); }
+.race { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 22px 22px 20px; margin-bottom: 22px; }
+.race-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.race-title { font-size: 19px; font-weight: 600; text-wrap: balance; margin: 0 0 4px; }
+.race-meta { color: var(--text-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; white-space: nowrap; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill-critical { background: var(--critical-soft); color: var(--critical); }
+.pill-good { background: var(--good-soft); color: var(--good); }
+.pill-warn { background: var(--warn-soft); color: var(--warn); }
+.pill-neutral { background: var(--surface-2); color: var(--text-muted); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 13px 0 17px; }
+.chip { font-size: 12px; padding: 4px 10px; border-radius: 7px; background: var(--surface-2); color: var(--text-muted); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+.marks { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 8px; margin-bottom: 18px; }
+.mark { background: var(--surface-2); border-radius: 8px; padding: 9px 10px; display: flex; flex-direction: column; gap: 2px; }
+.mark-symbol { font-size: 12.5px; color: var(--accent); font-weight: 700; }
+.mark-symbol .um { color: var(--text-muted); font-weight: 500; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.mark-name { font-size: 13px; font-weight: 600; }
+.mark-rate { font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.section-label { font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 8px; margin-bottom: 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th { text-align: left; background: var(--surface-2); color: var(--text-muted); font-weight: 600;
+  font-size: 11.5px; padding: 8px 11px; border-bottom: 1px solid var(--border-soft); }
+tbody td { padding: 8px 11px; border-bottom: 1px solid var(--border-soft); font-variant-numeric: tabular-nums; }
+tbody tr:last-child td { border-bottom: none; }
+td.odds { color: var(--clay); font-weight: 600; text-align: right; }
+td.rate, th.rate { text-align: right; }
+details.rates { margin-bottom: 18px; }
+details.rates summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+td.stake { text-align: right; color: var(--text-muted); }
+td.type, td.stake, thead th { white-space: nowrap; }
+.no-bets { font-size: 13px; color: var(--text-muted); background: var(--surface-2); border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 18px; }
+.gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+@media (max-width: 480px) { .gauges { grid-template-columns: 1fr; } }
+.gauge-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.gauge-value { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+.gauge-track { position: relative; height: 9px; border-radius: 5px; background: var(--surface-2); }
+.gauge-fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--critical); }
+.gauge-fill.pass { background: var(--good); }
+.gauge-threshold { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text-muted); opacity: .55; }
+.gauge-threshold-label { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+.odds-note { font-size: 12.5px; color: var(--text-muted); background: var(--surface-2); border-radius: 8px;
+  padding: 9px 12px; margin-bottom: 18px; }
+.findings { display: flex; flex-direction: column; gap: 8px; margin-bottom: 2px; }
+.finding { border-radius: 8px; padding: 10px 12px; font-size: 12.5px; display: flex; flex-direction: column; gap: 3px; }
+.finding.critical { background: var(--critical-soft); }
+.finding.warn { background: var(--warn-soft); }
+.finding.good { background: var(--good-soft); }
+.finding.neutral { background: var(--surface-2); }
+.finding-title { font-weight: 700; }
+.finding.critical .finding-title { color: var(--critical); }
+.finding.warn .finding-title { color: var(--warn); }
+.finding.good .finding-title { color: var(--good); }
+.finding.neutral .finding-title { color: var(--text-muted); }
+.finding-remedy { color: var(--text-muted); }
+.note { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted); }
+.note-label { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; opacity: .85; }
+.daynav { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; }
+.daynav select, .daynav a { font: inherit; font-size: 15px; min-height: 44px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface); color: var(--text); }
+.daynav select { flex: 1; min-width: 0; max-width: 260px; padding: 0 10px; }
+.daynav a { display: inline-flex; align-items: center; padding: 0 14px; text-decoration: none; white-space: nowrap; }
+.daynav a:not([href]) { opacity: .35; }
+.daynav[hidden] { display: none; }
+.buy { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+  padding: 16px 18px; margin: 20px 0; }
+.buy h2 { font-size: 18px; margin: 0; }
+.buy-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.buy-total { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.buy-race { border-top: 1px solid var(--border-soft); margin-top: 12px; padding-top: 12px; }
+.buy-race-head { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
+.buy-time { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.buy-race-head a { color: var(--text); font-weight: 600; }
+.buy-left { font-size: 12.5px; font-weight: 700; color: var(--clay); font-variant-numeric: tabular-nums; }
+.buy-line { display: grid; grid-template-columns: 3.4em 1fr auto auto; gap: 12px; align-items: baseline;
+  font-size: 15px; padding: 7px 0 0; font-variant-numeric: tabular-nums; }
+.buy-line .odds { color: var(--clay); font-weight: 700; }
+.buy-line .bet { font-weight: 700; overflow-wrap: anywhere; }
+.buy-note { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+.buy-note.stop { color: var(--critical); font-weight: 700; }
+.buy-race.stopped .buy-line { text-decoration: line-through; color: var(--text-muted); }
+.buy-race.started { opacity: .6; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.jump a { font-size: 13px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none;
+  color: var(--text); background: var(--surface); font-variant-numeric: tabular-nums; }
+.jump a.has-bet { border-color: var(--good); font-weight: 700; }
+.jump a.started { opacity: .55; }
+.race { scroll-margin-top: 12px; }
+.trail td, .trail th { white-space: nowrap; }
+.trail td + td, .trail th + th { text-align: right; }
+details.memo { margin-top: 14px; font-size: 12.5px; color: var(--text-muted); }
+details.memo summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); padding: 4px 0; }
+footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted);
+  display: flex; flex-direction: column; gap: 4px; }
+footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: 11px; }
+</style>
+<script src="../check_page.js" data-root=".." defer></script>
+</head>
+<body data-version="2026-11-04T03:00:12.876946+09:00">
+<div class="page">
+  <div class="eyebrow">直前検算（予想メソッド 第13章）</div>
+  <h1 class="serif">2026-11-03 検算結果</h1>
+  <div class="masthead-sub">対象 8レース・11/4 03:00 の検算</div>
+  <nav class="daynav" aria-label="日付を選ぶ" hidden><a class="prev">前の日</a><select aria-label="日付"></select><a class="next">次の日</a></nav>
+  <section class="buy"><div class="buy-head"><h2>買うもの</h2><span class="buy-total">11/4 03:00 の検算・合計 400円</span></div><div class="buy-race" data-start="2026-11-03T13:45:00+09:00"><div class="buy-race-head"><span class="buy-time">13:45</span><a href="#r202611034606">金沢6R 第１回 かがやきスプリント【ＭＲＯ金賞ＴＲ】３歳</a><span class="buy-left"></span></div><div class="buy-line"><span>3連複</span><span class="bet">4-11-12</span><span class="odds">33.7倍</span><span>100円</span></div><div class="buy-line"><span>3連複</span><span class="bet">3-4-11</span><span class="odds">85.0倍</span><span>100円</span></div><div class="buy-line"><span>ワイド</span><span class="bet">11-12</span><span class="odds">13.4倍</span><span>100円</span></div><div class="buy-note">注意 3件（レース名から詳細へ）</div></div><div class="buy-race" data-start="2026-11-03T15:40:00+09:00"><div class="buy-race-head"><span class="buy-time">15:40</span><a href="#r202611033009">門別9R 第７回 ＪＢＣ２歳優駿（ピクシーナイト賞）JpnIIIオープン</a><span class="buy-left"></span></div><div class="buy-line"><span>ワイド</span><span class="bet">1-11</span><span class="odds">4.9倍</span><span>100円</span></div><div class="buy-note">注意 2件（レース名から詳細へ）</div></div></section><nav class="jump" aria-label="レースを選ぶ"><a href="#r202611034606" class=has-bet data-start="2026-11-03T13:45:00+09:00">13:45 金沢6R</a><a href="#r202611034607" data-start="2026-11-03T14:25:00+09:00">14:25 金沢7R</a><a href="#r202611034608" data-start="2026-11-03T15:10:00+09:00">15:10 金沢8R</a><a href="#r202611033009" class=has-bet data-start="2026-11-03T15:40:00+09:00">15:40 門別9R</a><a href="#r202611034609" data-start="2026-11-03T16:25:00+09:00">16:25 金沢9R</a><a href="#r202611033010" data-start="2026-11-03T16:40:00+09:00">16:40 門別10R</a><a href="#r202611034610" data-start="2026-11-03T17:20:00+09:00">17:20 金沢10R</a><a href="#r202611034311" data-start="2026-11-03T20:15:00+09:00">20:15 船橋11R</a></nav>
+  <div class="summary">
+    <div class="stat"><div class="stat-label">対象レース</div>
+      <div class="stat-value">8</div>
+      <div class="stat-note">cloud-nar 作成</div></div>
+    <div class="stat"><div class="stat-label">購入</div>
+      <div class="stat-value good">2件</div>
+      <div class="stat-note">0件 BLOCK</div></div>
+    <div class="stat"><div class="stat-label">検算時刻</div>
+      <div class="stat-value" style="font-size:17px;">03:00 JST</div>
+      <div class="stat-note">買い目作成 2026-11-03T08:40:00+09:00</div></div>
+  </div>
+  <div class="race" id="r202611034606">
+    <div class="race-head">
+      <div>
+        <div class="race-title serif">第１回 かがやきスプリント【ＭＲＯ金賞ＴＲ】３歳</div>
+        <div class="race-meta">金沢6R &middot; ダート1400m &middot; 発走 13:45</div>
+      </div>
+      <span class="pill pill-warn">要検討</span>
+    </div>
+    <div class="chips"><span class="chip">勝負度 B</span><span class="chip">主観的中率 17%</span><span class="chip">天候 晴</span><span class="chip warn">馬場 重（要注意）</span></div>
+    <div class="section-label">印</div>
+    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">4番</span></div><div class="mark-name">スターキャンディ</div></div><div class="mark"><div class="mark-symbol">○<span class="um">11番</span></div><div class="mark-name">シャンパンスター</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">12番</span></div><div class="mark-name">ディープエフェクト</div></div><div class="mark"><div class="mark-symbol">△<span class="um">3番</span></div><div class="mark-name">ケーズコマクサ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">6番</span></div><div class="mark-name">サルタラリンダ</div></div></div>
+    
+    <div class="section-label">買い目</div><div class="table-wrap"><table><thead><tr><th>券種</th><th>組み合わせ</th><th style="text-align:right">実オッズ</th><th style="text-align:right">金額</th></tr></thead><tbody><tr><td class="type">3連複</td><td>4-11-12</td><td class="odds">33.7倍</td><td class="stake">100円</td></tr><tr><td class="type">3連複</td><td>3-4-11</td><td class="odds">85.0倍</td><td class="stake">100円</td></tr><tr><td class="type">ワイド</td><td>11-12</td><td class="odds">13.4倍</td><td class="stake">100円</td></tr></tbody></table></div>
+    
+    <div class="odds-note">発走済み（発走前の最後の検算 12:24 のオッズ）</div>
+    <details class="rates"><summary>オッズの推移（検算 1回）</summary><div class="table-wrap"><table class="trail"><thead><tr><th>検算</th><th>3連複 4-11-12</th><th>3連複 3-4-11</th><th>ワイド 11-12</th><th>◎4 単勝</th><th>○11 単勝</th><th>▲12 単勝</th><th>△3 単勝</th><th>△6 単勝</th></tr></thead><tbody><tr><td>12:24</td><td>33.7</td><td>85.0</td><td>13.4</td><td>2.7</td><td>4.3</td><td>16.0</td><td>75.1</td><td>9.7</td></tr></tbody></table></div></details>
+    <div class="findings"><div class="finding warn"><div class="finding-title">WARN &mdash; 第１回 かがやきスプリント【ＭＲＯ金賞ＴＲ】３歳: 馬場が「重」です（ダート1400m / 天候:晴 / 馬場:重）</div><div class="finding-remedy">ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。</div></div><div class="finding warn"><div class="finding-title">WARN &mdash; 第１回 かがやきスプリント【ＭＲＯ金賞ＴＲ】３歳: 3連複 4-11-12 が印馬だけで組まれています</div><div class="finding-remedy">印馬が3着以内を独占する前提に依存します。◎（＋1頭）を軸に、相手へ印を打たなかった中穴を最低1頭含めてください。</div></div><div class="finding warn"><div class="finding-title">WARN &mdash; 第１回 かがやきスプリント【ＭＲＯ金賞ＴＲ】３歳: 3連複 3-4-11 が印馬だけで組まれています</div><div class="finding-remedy">印馬が3着以内を独占する前提に依存します。◎（＋1頭）を軸に、相手へ印を打たなかった中穴を最低1頭含めてください。</div></div></div>
+    
+    <details class="memo"><summary>朝の予想のメモ</summary>【オッズ】カードに単勝オッズ無し・nar.odds_data()も空（08:03JST時点・発売前）。市場を見ず直接見積もり。【馬場】天候・馬場は未確認。【逃げ候補】毎回ハナを主張: 12(近5走逃げ3回)・6(逃げ1回)。行ければ行く馬: 9・11・4・3・7(先行)。12と6が競り合い前半は流れる見立て、4は番手〜好位で運べる。◎4:金沢クイーン賞(重賞)・サラブレッド大賞典(重賞)を連勝、57kgの最重量だが先行力と実績が最上位。○11:サラ大賞典2着、1400で逃げ切り勝ちも。▲12:逃げて連勝中、ただし格上がり。△3:兼六園スプリント・石川門カップなど1400〜1500重賞経験豊富で、1400は勝ち鞍あり。△6:C級2連勝は未知数でカード上の評価は低いが、ダート1400で2戦2勝。【勝率根拠】12頭で基準.083、◎4を.30(重賞連勝・斤量差は織り込み)。【無印】1:重賞で6着・5着、追い込み脚質で展開待ち、第2章の昇級・実績不足で下げた。5:重賞で8着・10着、同。8:馬体重・近走1戦のみ、重賞実績なし。10:石川優駿10着と重賞で大敗、第2章(近走大敗)で下げた。2:近走C1止まりで格下。直前タスクで要確認:馬体重、馬場状態、単勝オッズ、パトロール。</details>
+  </div>
+  <div class="race" id="r202611034607">
+    <div class="race-head">
+      <div>
+        <div class="race-title serif">第１６回 ＪＢＣレディスクラシックJpnＩ（中央・地方全国交流）</div>
+        <div class="race-meta">金沢7R &middot; ダート1500m &middot; 発走 14:25</div>
+      </div>
+      <span class="pill pill-neutral">印のみ（買い目なし）</span>
+    </div>
+    <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 晴</span><span class="chip warn">馬場 稍重（要注意）</span></div>
+    <div class="section-label">印</div>
+    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">5番</span></div><div class="mark-name">メモリアカフェ</div></div><div class="mark"><div class="mark-symbol">○<span class="um">12番</span></div><div class="mark-name">タガノミスト</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">9番</span></div><div class="mark-name">アンズアメ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">11番</span></div><div class="mark-name">テンカジョウ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">1番</span></div><div class="mark-name">タマモフリージア</div></div></div>
+    
+    <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
+    
+    
+    <details class="rates"><summary>オッズの推移（検算 2回）</summary><div class="table-wrap"><table class="trail"><thead><tr><th>検算</th><th>◎5 単勝</th><th>○12 単勝</th><th>▲9 単勝</th><th>△11 単勝</th><th>△1 単勝</th></tr></thead><tbody><tr><td>14:09</td><td>3.1</td><td>2.1</td><td>7.7</td><td>7.9</td><td>14.8</td></tr><tr><td>12:24</td><td>3.2</td><td>2.2</td><td>7.4</td><td>8.6</td><td>13.3</td></tr></tbody></table></div></details>
+    <div class="findings"><div class="finding warn"><div class="finding-title">WARN &mdash; 第１６回 ＪＢＣレディスクラシックJpnＩ（中央・地方全国交流）: 馬場が「稍重」です（ダート1500m / 天候:晴 / 馬場:稍重）</div><div class="finding-remedy">ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。</div></div></div>
+    
+    <details class="memo"><summary>朝の予想のメモ</summary>【オッズ】カードに単勝オッズ無し・nar.odds_data()も空（08:03JST時点・発売前）。市場を見ず直接見積もり。【馬場】天候・馬場は未確認。ダート1500は金沢の最短距離に近く前有利が基本(同日の下級戦は未確認)。【交流】JRA所属5頭(1・5・9・11・12)は全頭jra_recent_runsを確認済み。【逃げ候補】毎回ハナを主張: 12(直近2戦で逃げ・先行)・3(近走逃げ2回)・7(逃げ1回)。行ければ行く馬: 9(1200で5番手)・11・5(4番手)。12・3・7が競り、前半はやや速く、番手〜好位の5が最も運びやすい。◎5:レディスプレリュード(Jpn2)・エンプレス杯(Jpn2)・兵庫女王盃(Jpn3)を勝ち、全6戦で3着以内。1500は初めてだが1800前後でも好位から押し切れる。○12:オーバルスプリント・スパーキングレディーを連勝。1400〜1600の速い流れに強く1500は適距離、8枠の外は逃げなら痛手が小さい。▲9:クラスターC(Jpn3)をハナ差勝ち。1200で上がり33.6、1500は距離延長だが勝負根性はある。△11:レディスプレリュード3着(3番人気)・エンプレス杯2着。△1:マリーンC2着、距離が短縮。【勝率根拠】12頭で基準.083、◎5を.27(Jpn重賞3勝・安定感は市場も織り込み済みの見立て)。【無印】2:レディスプレ13着・盛岡10着の大敗、第2章(近走大敗)で下げた。6:同大会12着、同。10:同大会10着、同。4:同大会6着だが勝ち馬に3.5秒差、減点方式で下げた。8:名古屋の重賞勝ちは1700不良で相手関係が違う、枠が無かっただけの面もある。直前タスクで要確認:馬体重、馬場状態、単勝オッズ。</details>
+  </div>
+  <div class="race" id="r202611034608">
+    <div class="race-head">
+      <div>
+        <div class="race-title serif">第２６回 ＪＢＣスプリントJpnＩ（中央・地方全国交流）</div>
+        <div class="race-meta">金沢8R &middot; ダート1400m &middot; 発走 15:10</div>
+      </div>
+      <span class="pill pill-neutral">印のみ（買い目なし）</span>
+    </div>
+    <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 晴</span><span class="chip warn">馬場 稍重（要注意）</span></div>
+    <div class="section-label">印</div>
+    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">12番</span></div><div class="mark-name">マテンロウコマンド</div></div><div class="mark"><div class="mark-symbol">○<span class="um">11番</span></div><div class="mark-name">メイショウハチロー</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">10番</span></div><div class="mark-name">ウィルソンテソーロ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">8番</span></div><div class="mark-name">ゼーロス</div></div><div class="mark"><div class="mark-symbol">△<span class="um">4番</span></div><div class="mark-name">インユアパレス</div></div></div>
+    
+    <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
+    
+    
+    <details class="rates"><summary>オッズの推移（検算 2回）</summary><div class="table-wrap"><table class="trail"><thead><tr><th>検算</th><th>◎12 単勝</th><th>○11 単勝</th><th>▲10 単勝</th><th>△8 単勝</th><th>△4 単勝</th></tr></thead><tbody><tr><td>14:09</td><td>2.5</td><td>4.0</td><td>4.0</td><td>13.1</td><td>6.9</td></tr><tr><td>12:24</td><td>3.0</td><td>4.5</td><td>3.4</td><td>11.7</td><td>6.8</td></tr></tbody></table></div></details>
+    <div class="findings"><div class="finding warn"><div class="finding-title">WARN &mdash; 第２６回 ＪＢＣスプリントJpnＩ（中央・地方全国交流）: 馬場が「稍重」です（ダート1400m / 天候:晴 / 馬場:稍重）</div><div class="finding-remedy">ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。</div></div></div>
+    
+    <details class="memo"><summary>朝の予想のメモ</summary>【オッズ】カードに単勝オッズ無し・nar.odds_data()も空（08:03JST時点・発売前）。市場を見ず直接見積もり。【馬場】天候・馬場は未確認(良想定、雨なら先行有利さらに強まる)。【交流】JRA所属5頭(4・5・10・11・12)は全頭jra_recent_runsを確認済み。【逃げ候補】毎回ハナを主張: 2(逃げ勝ち)・12(逃げ・番手で連勝)。行ければ行く馬: 11(番手)・5(2番手)・8・9(先行)。逃げ候補は2と12の2頭、ペースは平均〜やや速く、追い込み勢(1・3・6・7)には金沢1400の前有利は向かない。◎12:黒船賞・サマーチャンピオン(いずれもJpn1)を逃げて連勝、1400は得意で先行できる。8枠は外だが砂を被りにくいのが利点。○11:盛岡マイルCSをJRAの古馬相手に勝ち、東海S2着(14倍)。▲10:かしわ記念(Jpn1)勝ち。ただし7歳で最近はマイルCS3着(1.7倍)と詰め切れず、追い込み脚質。△8:東京盃(Jpn2)勝ちの3歳、斤量56kg。△4:オーバルスプリント2着、サマーチャンピオン2着と安定。【勝率根拠】12頭で基準.083、◎12を.22。【無印】1:オーバルスプリントは3着だが4秒差、追い込みで金沢の前有利に不向き、第11章の脚質で下げた。3:同大会8着、同。5:同大会5着・東海S8着・サマーC3着だが勝ち馬から離される、第2章で下げた。6:園田の追い込み勝ち、金沢1400は展開が向かず脚質不一致で下げた。7:追い込み、同。直前タスクで要確認:馬体重、馬場状態、単勝オッズ。</details>
+  </div>
+  <div class="race" id="r202611033009">
+    <div class="race-head">
+      <div>
+        <div class="race-title serif">第７回 ＪＢＣ２歳優駿（ピクシーナイト賞）JpnIIIオープン</div>
+        <div class="race-meta">門別9R &middot; ダート1800m &middot; 発走 15:40</div>
+      </div>
+      <span class="pill pill-warn">要検討</span>
+    </div>
+    <div class="chips"><span class="chip">勝負度 B</span><span class="chip">主観的中率 25%</span><span class="chip">天候 曇</span><span class="chip warn">馬場 稍重（要注意）</span></div>
+    <div class="section-label">印</div>
+    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">1番</span></div><div class="mark-name">オーリエイト</div></div><div class="mark"><div class="mark-symbol">○<span class="um">11番</span></div><div class="mark-name">タルマエドン</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">10番</span></div><div class="mark-name">イケメンモンスター</div></div><div class="mark"><div class="mark-symbol">△<span class="um">6番</span></div><div class="mark-name">マルカルーカス</div></div><div class="mark"><div class="mark-symbol">△<span class="um">9番</span></div><div class="mark-name">ワンダーマーベル</div></div></div>
+    
+    <div class="section-label">買い目</div><div class="table-wrap"><table><thead><tr><th>券種</th><th>組み合わせ</th><th style="text-align:right">実オッズ</th><th style="text-align:right">金額</th></tr></thead><tbody><tr><td class="type">ワイド</td><td>1-11</td><td class="odds">4.9倍</td><td class="stake">100円</td></tr></tbody></table></div>
+    
+    <div class="odds-note">発走済み（発走前の最後の検算 14:09 のオッズ）</div>
+    <details class="rates"><summary>オッズの推移（検算 2回）</summary><div class="table-wrap"><table class="trail"><thead><tr><th>検算</th><th>ワイド 1-11</th><th>◎1 単勝</th><th>○11 単勝</th><th>▲10 単勝</th><th>△6 単勝</th><th>△9 単勝</th></tr></thead><tbody><tr><td>14:09</td><td>4.9</td><td>3.3</td><td>7.8</td><td>6.1</td><td>5.6</td><td>5.0</td></tr><tr><td>12:24</td><td>5.0</td><td>3.4</td><td>8.1</td><td>6.3</td><td>5.5</td><td>4.5</td></tr></tbody></table></div></details>
+    <div class="findings"><div class="finding warn"><div class="finding-title">WARN &mdash; 第７回 ＪＢＣ２歳優駿（ピクシーナイト賞）JpnIIIオープン: 馬場が「稍重」です（ダート1800m / 天候:曇 / 馬場:稍重）</div><div class="finding-remedy">ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。</div></div><div class="finding warn"><div class="finding-title">WARN &mdash; 第７回 ＪＢＣ２歳優駿（ピクシーナイト賞）JpnIIIオープン: 買い目が全て◎絡みで、◎が着外だと全滅する構成です</div><div class="finding-remedy">◎以外の印馬同士（○▲△）の組み合わせを保険に1点残せないか検討してください。</div></div></div>
+    
+    <details class="memo"><summary>朝の予想のメモ</summary>【オッズ】カードに単勝オッズ無し・nar.odds_data()も空（08:03JST時点・発売前）。市場を見ず直接見積もり。【馬場】天候・馬場は未確認。【交流】JRA所属5頭(1・3・4・6・9)は全頭jra_recent_runsを確認(いずれも2歳で戦績1〜2戦)。【逃げ候補】毎回ハナを主張: 8(逃げ2回)・2(逃げ2回)。行ければ行く馬: 11(先行)・1(3番手)。逃げ候補は2頭でペースは平均。◎1:未勝利戦を1.7秒差で圧勝(1800ダート)、2戦目で一変、JRA勢の1800ダートはこのレースで強い。○11:サンライズC(重賞)2着(1番人気)・ブリーダーズゴールドC2着(クビ差)と門別1700〜1800で安定。▲10:サンライズカップを勝利、ただし追い込み。△6:新馬を1800で勝利(0.5秒差)。△9:未勝利を東京1600ダートで勝利(0.3秒差)。【勝率根拠】11頭で基準.091、◎1を.24。経験の浅い2歳戦で、全体に低めに置いた。【無印】2:サンライズC11着・ブリーダーズゴールドC10着の大敗、第2章で下げた。3:新馬9着(71倍)・未勝利1800勝ちは重馬場、枠が無かっただけで内容は悪くない。5:1200専門、第2章(距離延長)で下げた。7:門別重賞で8着・オパール3着(1/2秒)、減点方式で下げた。直前タスクで要確認:馬体重、馬場、単勝オッズ。</details>
+  </div>
+  <div class="race" id="r202611034609">
+    <div class="race-head">
+      <div>
+        <div class="race-title serif">第２６回 ＪＢＣクラシックJpnＩ（中央・地方全国交流）</div>
+        <div class="race-meta">金沢9R &middot; ダート2100m &middot; 発走 16:25</div>
+      </div>
+      <span class="pill pill-neutral">印のみ（買い目なし）</span>
+    </div>
+    <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 晴</span><span class="chip warn">馬場 稍重（要注意）</span></div>
+    <div class="section-label">印</div>
+    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">11番</span></div><div class="mark-name">ワンダーディーン</div></div><div class="mark"><div class="mark-symbol">○<span class="um">2番</span></div><div class="mark-name">アウトレンジ</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">12番</span></div><div class="mark-name">カゼノランナー</div></div><div class="mark"><div class="mark-symbol">△<span class="um">10番</span></div><div class="mark-name">ホウオウルーレット</div></div><div class="mark"><div class="mark-symbol">△<span class="um">4番</span></div><div class="mark-name">ダンテバローズ</div></div></div>
+    
+    <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
+    
+    
+    <details class="rates"><summary>オッズの推移（検算 3回）</summary><div class="table-wrap"><table class="trail"><thead><tr><th>検算</th><th>◎11 単勝</th><th>○2 単勝</th><th>▲12 単勝</th><th>△10 単勝</th><th>△4 単勝</th></tr></thead><tbody><tr><td>16:09</td><td>3.6</td><td>2.9</td><td>6.5</td><td>5.2</td><td>141.6</td></tr><tr><td>14:09</td><td>3.4</td><td>3.3</td><td>7.1</td><td>5.1</td><td>109.9</td></tr><tr><td>12:24</td><td>3.6</td><td>3.1</td><td>7.6</td><td>5.4</td><td>107.1</td></tr></tbody></table></div></details>
+    <div class="findings"><div class="finding warn"><div class="finding-title">WARN &mdash; 第２６回 ＪＢＣクラシックJpnＩ（中央・地方全国交流）: 馬場が「稍重」です（ダート2100m / 天候:晴 / 馬場:稍重）</div><div class="finding-remedy">ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。</div></div></div>
+    
+    <details class="memo"><summary>朝の予想のメモ</summary>【オッズ】カードに単勝オッズ無し・nar.odds_data()も空（08:03JST時点・発売前）。市場を見ず直接見積もり。【馬場】天候・馬場は未確認。金沢2100は直近の白山大賞典(稍重)と同じ条件。【交流】JRA所属5頭(1・2・10・11・12)は全頭jra_recent_runsを確認済み。11ワンダーディーンは海外の近走(ケンタッキーダービー8着・UAEダービー1着)は時計・通過順なし。【逃げ候補】毎回ハナを主張: 3(帝王賞逃げ)・7(白山大賞典で逃げ)・1(逃げ脚質)。行ければ行く馬: 12(2番手)・6・4。逃げ候補3頭でペースは平均〜やや速く、2100の消耗戦で差しも届く。◎11:3歳で55kg(古馬57kg)の斤量差が利く。ジャパンダートクラシック2着(0.2秒差)、UAEダービー勝ち。2100は初めてだが2000は経験がある。○2:帝王賞2着・川崎記念3着・白山大賞典3着(1番人気)、2100の実績が最上位で崩れにくい。▲12:川崎記念・佐賀記念の勝ち馬、ただし帝王賞9着・日テレ盃4着と近走不振。△10:白山大賞典を後方から差し切り勝ち(5番人気)、同条件の勝ち馬。△4:イヌワシ賞(金沢2000)勝ち、白山大賞典は4着(3秒差)。【勝率根拠】12頭で基準.083、◎11を.22(斤量差と実績を評価、ただし市場が重く見る可能性)。【無印】3:帝王賞13着(逃げて大敗)、第2章で下げた。5:11歳・名古屋で10着、減点方式で下げた。7:白山大賞典7着(逃げ)、同。8:白山大賞典8着(3人気)、同。9:金沢で7着・8着、同。直前タスクで要確認:馬体重、馬場、単勝オッズ。</details>
+  </div>
+  <div class="race" id="r202611033010">
+    <div class="race-head">
+      <div>
+        <div class="race-title serif">第１回 北海道２歳スプリント（サンダースノー賞）オープン</div>
+        <div class="race-meta">門別10R &middot; ダート1200m &middot; 発走 16:40</div>
+      </div>
+      <span class="pill pill-neutral">印のみ（買い目なし）</span>
+    </div>
+    <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 晴</span><span class="chip warn">馬場 稍重（要注意）</span></div>
+    <div class="section-label">印</div>
+    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">8番</span></div><div class="mark-name">マッドシークレット</div></div><div class="mark"><div class="mark-symbol">○<span class="um">12番</span></div><div class="mark-name">デルピエロ</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">9番</span></div><div class="mark-name">ロングテールテット</div></div><div class="mark"><div class="mark-symbol">△<span class="um">13番</span></div><div class="mark-name">ダバイクリスタル</div></div><div class="mark"><div class="mark-symbol">△<span class="um">1番</span></div><div class="mark-name">エレシュトゥ</div></div></div>
+    
+    <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
+    
+    
+    <details class="rates"><summary>オッズの推移（検算 3回）</summary><div class="table-wrap"><table class="trail"><thead><tr><th>検算</th><th>◎8 単勝</th><th>○12 単勝</th><th>▲9 単勝</th><th>△13 単勝</th><th>△1 単勝</th></tr></thead><tbody><tr><td>16:09</td><td>3.7</td><td>5.6</td><td>6.5</td><td>24.0</td><td>18.3</td></tr><tr><td>14:09</td><td>4.1</td><td>6.9</td><td>6.9</td><td>20.3</td><td>16.7</td></tr><tr><td>12:24</td><td>4.3</td><td>6.4</td><td>6.1</td><td>18.1</td><td>13.7</td></tr></tbody></table></div></details>
+    <div class="findings"><div class="finding warn"><div class="finding-title">WARN &mdash; 第１回 北海道２歳スプリント（サンダースノー賞）オープン: 馬場が「稍重」です（ダート1200m / 天候:晴 / 馬場:稍重）</div><div class="finding-remedy">ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。</div></div></div>
+    
+    <details class="memo"><summary>朝の予想のメモ</summary>【オッズ】カードに単勝オッズ無し・nar.odds_data()も空（08:03JST時点・発売前）。市場を見ず直接見積もり。【馬場】天候・馬場は未確認。【逃げ候補】毎回ハナを主張: 1(逃げ3回)・13(逃げ2回)・5(逃げ3回)。行ければ行く馬: 4・2・10・11(先行)。逃げ候補が3頭でペースは速め、差し・追い込み有利。◎8:1200で2勝・2着3回、ネクストスター門別(重賞)で追い込み2着(11番人気)。○12:1200のウィナーズチャレンジなどで好走、勝ち切れないが安定。▲9:ウィナーズチャレンジ勝ち(差し)。△13:1000で逃げて連勝、1200ではやや脆い。△1:逃げの1000連勝。ペースが速くなれば厳しい。【勝率根拠】13頭で基準.077、◎8を.15。【無印】2:前走5着、減点方式で下げた。3:前走7着、追い込み止まり。4:前走6着、減点方式。5:前走8着(8秒差)、第2章で下げた。6:前走12着、減点方式。7:前走9着、減点方式。10:前走5着、枠が無かっただけ。11:前走10着(2人気)、第2章で下げた。見送り:全頭の力量差が小さい混戦。直前タスクで要確認:馬体重、馬場、単勝オッズ。</details>
+  </div>
+  <div class="race" id="r202611034610">
+    <div class="race-head">
+      <div>
+        <div class="race-title serif">能登のために復興応援ありがとう賞３歳上</div>
+        <div class="race-meta">金沢10R &middot; ダート1500m &middot; 発走 17:20</div>
+      </div>
+      <span class="pill pill-neutral">印のみ（買い目なし）</span>
+    </div>
+    <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 晴</span><span class="chip warn">馬場 稍重（要注意）</span></div>
+    <div class="section-label">印</div>
+    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">4番</span></div><div class="mark-name">ワンカードフェロー</div></div><div class="mark"><div class="mark-symbol">○<span class="um">7番</span></div><div class="mark-name">カノアレディー</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">5番</span></div><div class="mark-name">サイアンドコー</div></div><div class="mark"><div class="mark-symbol">△<span class="um">1番</span></div><div class="mark-name">ハクサンバード</div></div><div class="mark"><div class="mark-symbol">△<span class="um">6番</span></div><div class="mark-name">イルミネーター</div></div></div>
+    
+    <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
+    
+    
+    <details class="rates"><summary>オッズの推移（検算 3回）</summary><div class="table-wrap"><table class="trail"><thead><tr><th>検算</th><th>◎4 単勝</th><th>○7 単勝</th><th>▲5 単勝</th><th>△1 単勝</th><th>△6 単勝</th></tr></thead><tbody><tr><td>16:09</td><td>3.5</td><td>29.6</td><td>3.2</td><td>5.5</td><td>14.3</td></tr><tr><td>14:09</td><td>5.0</td><td>33.8</td><td>3.1</td><td>4.8</td><td>14.7</td></tr><tr><td>12:24</td><td>6.0</td><td>35.9</td><td>4.7</td><td>4.7</td><td>11.9</td></tr></tbody></table></div></details>
+    <div class="findings"><div class="finding warn"><div class="finding-title">WARN &mdash; 能登のために復興応援ありがとう賞３歳上: 馬場が「稍重」です（ダート1500m / 天候:晴 / 馬場:稍重）</div><div class="finding-remedy">ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。</div></div></div>
+    
+    <details class="memo"><summary>朝の予想のメモ</summary>【オッズ】カードに単勝オッズ無し・nar.odds_data()も空（08:03JST時点・発売前）。市場を見ず直接見積もり。【馬場】天候・馬場は未確認。【逃げ候補】毎回ハナを主張: 3(逃げ4回)・4(逃げ2回)・1(逃げ1回)。行ければ行く馬: 5(2番手)・7(中団)。逃げ候補3頭でペースは平均〜やや速い。◎4:金沢で4勝・1500で3勝、波の花賞(準重賞)2着・早川ライセンス記念勝ち。8頭立てで先行して粘れる。○7:1500で2着2回。差し脚質で一息。▲5:前走1700を勝利(5番人気)。△1:金沢1500で逃げ3着。△6:金沢で追い込み2着、9歳で展開待ち。【勝率根拠】8頭で基準.125、◎4を.28(場・距離実績)。【無印】2:前走3着(4秒差)、減点方式で下げた。3:前走7着・9着(逃げ)、同。8:戦績の近走が取れず、要確認。直前タスクで要確認:馬体重、馬場、オッズ。</details>
+  </div>
+  <div class="race" id="r202611034311">
+    <div class="race-head">
+      <div>
+        <div class="race-title serif">ハートビートカップ（準重賞）３歳オープン</div>
+        <div class="race-meta">船橋11R &middot; ダート1800m &middot; 発走 20:15</div>
+      </div>
+      <span class="pill pill-neutral">印のみ（買い目なし）</span>
+    </div>
+    <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 曇</span><span class="chip warn">馬場 稍重（要注意）</span></div>
+    <div class="section-label">印</div>
+    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">12番</span></div><div class="mark-name">クラムスコイ</div></div><div class="mark"><div class="mark-symbol">○<span class="um">13番</span></div><div class="mark-name">マロンソレイユ</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">1番</span></div><div class="mark-name">リッキーズラック</div></div><div class="mark"><div class="mark-symbol">△<span class="um">3番</span></div><div class="mark-name">アイリーズ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">8番</span></div><div class="mark-name">トップランカー</div></div></div>
+    
+    <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
+    
+    
+    <details class="rates"><summary>オッズの推移（検算 5回）</summary><div class="table-wrap"><table class="trail"><thead><tr><th>検算</th><th>◎12 単勝</th><th>○13 単勝</th><th>▲1 単勝</th><th>△3 単勝</th><th>△8 単勝</th></tr></thead><tbody><tr><td>19:38</td><td>14.3</td><td>3.7</td><td>6.9</td><td>13.5</td><td>15.0</td></tr><tr><td>18:38</td><td>12.0</td><td>3.6</td><td>6.6</td><td>15.1</td><td>11.8</td></tr><tr><td>16:09</td><td>15.8</td><td>6.3</td><td>6.7</td><td>14.8</td><td>7.2</td></tr><tr><td>14:09</td><td>25.8</td><td>7.5</td><td>8.0</td><td>35.4</td><td>5.4</td></tr><tr><td>12:24</td><td>18.8</td><td>6.9</td><td>15.3</td><td>23.7</td><td>2.4</td></tr></tbody></table></div></details>
+    <div class="findings"><div class="finding warn"><div class="finding-title">WARN &mdash; ハートビートカップ（準重賞）３歳オープン: 馬場が「稍重」です（ダート1800m / 天候:曇 / 馬場:稍重）</div><div class="finding-remedy">ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。</div></div></div>
+    
+    <details class="memo"><summary>朝の予想のメモ</summary>【オッズ】カードに単勝オッズ無し・nar.odds_data()も空（08:03JST時点・発売前）。市場を見ず直接見積もり。【馬場】天候・馬場は未確認。【逃げ候補】毎回ハナを主張: 3(逃げ1回)・4(逃げ1回)。行ければ行く馬: 1・5(先行)。2(タツノスカイ)はカードに近走データ無し(戦績2-1-1-1・場2-1-1-1)で要確認。逃げ候補が決め手に欠け、前半は平均、1800で差しも届く。◎12:芙蓉賞(準重賞2000)を差し切り勝ち、船橋で2勝3着内、2200も2着。13・1より距離実績が上。○13:王冠賞(重賞)勝ち、北海優駿2着、戸塚記念2着。ただし56kgで斤量が最重量、JDC15着。▲1:Bクラス4連勝。1600止まりで1800は初めてだが、ここは相手が弱い。△3:JDC8着(15番人気)、浦和1400で逃げ切り勝ち。△8:船橋で3勝2着(7秒差)、芙蓉賞7着。【勝率根拠】14頭で基準.071、◎12を.17。【無印】4:B3級で7着・9着、第2章で下げた。6:JDC11着・追い込み、減点方式。7:東京ダービー11着・戸塚記念13着(大差)、同。9:東京ダービー8着以降未出走で半年休み明け、第2章(6か月以上の休み明け-3点)で下げた。11:戸塚記念6着(13番人気)、枠が無かっただけ。14:Bクラス勝ちがない、減点方式で下げた。2:近走データなし、要確認。直前タスクで要確認:馬体重、馬場、オッズ、2の近走。</details>
+  </div>
+  <footer>データ元: <code>data/bets/2026-11-03.json</code> / <code>data/checks/2026-11-03.json</code><div>本検算は買い目設計の規律のみを見ています。印の判断には関与しません。</div></footer>
+</div>
+</body>
+</html>

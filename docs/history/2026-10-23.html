@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地方競馬・中央 直前検算</title>
+<style>
+:root {
+  --bg: #E4E7DE; --surface: #F8F9F3; --surface-2: #ECEEE4;
+  --border: #C9CDBD; --border-soft: #D7DACC;
+  --text: #1C2320; --text-muted: #566057;
+  --accent: #2C5560; --clay: #A15A34;
+  --good: #3E7D45; --good-soft: #E1EBE0;
+  --warn: #B8862E; --warn-soft: #F3EAD7;
+  --critical: #B23B2E; --critical-soft: #F3E1DC;
+  --shadow: 0 1px 2px rgba(28,35,32,0.06), 0 4px 14px rgba(28,35,32,0.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12181A; --surface: #1A2225; --surface-2: #212B2E;
+    --border: #33413F; --border-soft: #2A3634;
+    --text: #E7ECE8; --text-muted: #93A29C;
+    --accent: #7FB8C4; --clay: #DB9163;
+    --good: #6FCB7A; --good-soft: #1E3021;
+    --warn: #E0B15B; --warn-soft: #362B16;
+    --critical: #F0776A; --critical-soft: #3A211D;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 18px rgba(0,0,0,0.25);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12181A; --surface: #1A2225; --surface-2: #212B2E;
+  --border: #33413F; --border-soft: #2A3634;
+  --text: #E7ECE8; --text-muted: #93A29C;
+  --accent: #7FB8C4; --clay: #DB9163;
+  --good: #6FCB7A; --good-soft: #1E3021;
+  --warn: #E0B15B; --warn-soft: #362B16;
+  --critical: #F0776A; --critical-soft: #3A211D;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 18px rgba(0,0,0,0.25);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+    -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+.serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
+.page { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+.eyebrow { font-size: 12.5px; letter-spacing: .09em; color: var(--text-muted); text-transform: uppercase; }
+h1 { font-size: 28px; font-weight: 600; margin: 2px 0 0; text-wrap: balance; }
+.masthead-sub { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+.summary { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+  background: var(--border-soft); border: 1px solid var(--border-soft);
+  border-radius: 10px; overflow: hidden; margin: 32px 0 40px; }
+.stat { background: var(--surface); padding: 16px 15px; display: flex; flex-direction: column; gap: 4px; }
+.stat-label { font-size: 11.5px; color: var(--text-muted); }
+.stat-value { font-size: 24px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.stat-value.critical { color: var(--critical); }
+.stat-value.good { color: var(--good); }
+.stat-note { font-size: 11.5px; color: var(--text-muted); }
+.race { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 22px 22px 20px; margin-bottom: 22px; }
+.race-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.race-title { font-size: 19px; font-weight: 600; text-wrap: balance; margin: 0 0 4px; }
+.race-meta { color: var(--text-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; white-space: nowrap; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill-critical { background: var(--critical-soft); color: var(--critical); }
+.pill-good { background: var(--good-soft); color: var(--good); }
+.pill-warn { background: var(--warn-soft); color: var(--warn); }
+.pill-neutral { background: var(--surface-2); color: var(--text-muted); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 13px 0 17px; }
+.chip { font-size: 12px; padding: 4px 10px; border-radius: 7px; background: var(--surface-2); color: var(--text-muted); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+.marks { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 8px; margin-bottom: 18px; }
+.mark { background: var(--surface-2); border-radius: 8px; padding: 9px 10px; display: flex; flex-direction: column; gap: 2px; }
+.mark-symbol { font-size: 12.5px; color: var(--accent); font-weight: 700; }
+.mark-symbol .um { color: var(--text-muted); font-weight: 500; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.mark-name { font-size: 13px; font-weight: 600; }
+.mark-rate { font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.section-label { font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 8px; margin-bottom: 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th { text-align: left; background: var(--surface-2); color: var(--text-muted); font-weight: 600;
+  font-size: 11.5px; padding: 8px 11px; border-bottom: 1px solid var(--border-soft); }
+tbody td { padding: 8px 11px; border-bottom: 1px solid var(--border-soft); font-variant-numeric: tabular-nums; }
+tbody tr:last-child td { border-bottom: none; }
+td.odds { color: var(--clay); font-weight: 600; text-align: right; }
+td.rate, th.rate { text-align: right; }
+details.rates { margin-bottom: 18px; }
+details.rates summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+td.stake { text-align: right; color: var(--text-muted); }
+td.type, td.stake, thead th { white-space: nowrap; }
+.no-bets { font-size: 13px; color: var(--text-muted); background: var(--surface-2); border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 18px; }
+.gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+@media (max-width: 480px) { .gauges { grid-template-columns: 1fr; } }
+.gauge-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.gauge-value { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+.gauge-track { position: relative; height: 9px; border-radius: 5px; background: var(--surface-2); }
+.gauge-fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--critical); }
+.gauge-fill.pass { background: var(--good); }
+.gauge-threshold { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text-muted); opacity: .55; }
+.gauge-threshold-label { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+.odds-note { font-size: 12.5px; color: var(--text-muted); background: var(--surface-2); border-radius: 8px;
+  padding: 9px 12px; margin-bottom: 18px; }
+.findings { display: flex; flex-direction: column; gap: 8px; margin-bottom: 2px; }
+.finding { border-radius: 8px; padding: 10px 12px; font-size: 12.5px; display: flex; flex-direction: column; gap: 3px; }
+.finding.critical { background: var(--critical-soft); }
+.finding.warn { background: var(--warn-soft); }
+.finding.good { background: var(--good-soft); }
+.finding.neutral { background: var(--surface-2); }
+.finding-title { font-weight: 700; }
+.finding.critical .finding-title { color: var(--critical); }
+.finding.warn .finding-title { color: var(--warn); }
+.finding.good .finding-title { color: var(--good); }
+.finding.neutral .finding-title { color: var(--text-muted); }
+.finding-remedy { color: var(--text-muted); }
+.note { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted); }
+.note-label { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; opacity: .85; }
+.daynav { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; }
+.daynav select, .daynav a { font: inherit; font-size: 15px; min-height: 44px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface); color: var(--text); }
+.daynav select { flex: 1; min-width: 0; max-width: 260px; padding: 0 10px; }
+.daynav a { display: inline-flex; align-items: center; padding: 0 14px; text-decoration: none; white-space: nowrap; }
+.daynav a:not([href]) { opacity: .35; }
+.daynav[hidden] { display: none; }
+.buy { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+  padding: 16px 18px; margin: 20px 0; }
+.buy h2 { font-size: 18px; margin: 0; }
+.buy-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.buy-total { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.buy-race { border-top: 1px solid var(--border-soft); margin-top: 12px; padding-top: 12px; }
+.buy-race-head { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
+.buy-time { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.buy-race-head a { color: var(--text); font-weight: 600; }
+.buy-left { font-size: 12.5px; font-weight: 700; color: var(--clay); font-variant-numeric: tabular-nums; }
+.buy-line { display: grid; grid-template-columns: 3.4em 1fr auto auto; gap: 12px; align-items: baseline;
+  font-size: 15px; padding: 7px 0 0; font-variant-numeric: tabular-nums; }
+.buy-line .odds { color: var(--clay); font-weight: 700; }
+.buy-line .bet { font-weight: 700; overflow-wrap: anywhere; }
+.buy-note { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+.buy-note.stop { color: var(--critical); font-weight: 700; }
+.buy-race.stopped .buy-line { text-decoration: line-through; color: var(--text-muted); }
+.buy-race.started { opacity: .6; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.jump a { font-size: 13px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none;
+  color: var(--text); background: var(--surface); font-variant-numeric: tabular-nums; }
+.jump a.has-bet { border-color: var(--good); font-weight: 700; }
+.jump a.started { opacity: .55; }
+.race { scroll-margin-top: 12px; }
+.trail td, .trail th { white-space: nowrap; }
+.trail td + td, .trail th + th { text-align: right; }
+details.memo { margin-top: 14px; font-size: 12.5px; color: var(--text-muted); }
+details.memo summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); padding: 4px 0; }
+footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted);
+  display: flex; flex-direction: column; gap: 4px; }
+footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: 11px; }
+</style>
+<script src="../check_page.js" data-root=".." defer></script>
+</head>
+<body data-version="2026-10-24T00:26:14.819591+09:00">
+<div class="page">
+  <div class="eyebrow">直前検算（予想メソッド 第13章）</div>
+  <h1 class="serif">2026-10-23 検算結果</h1>
+  <div class="masthead-sub">対象 2レース・10/24 00:26 の検算</div>
+  <nav class="daynav" aria-label="日付を選ぶ" hidden><a class="prev">前の日</a><select aria-label="日付"></select><a class="next">次の日</a></nav>
+  <section class="buy"><div class="buy-head"><h2>買うもの</h2><span class="buy-total">10/24 00:26 の検算</span></div><div class="buy-note">買うレースはありません（印のみ）</div></section><nav class="jump" aria-label="レースを選ぶ"><a href="#r202610234711" data-start="2026-10-23T15:45:00+09:00">15:45 笠松11R</a><a href="#r202610235011" data-start="2026-10-23T20:05:00+09:00">20:05 園田11R</a></nav>
+  <div class="summary">
+    <div class="stat"><div class="stat-label">対象レース</div>
+      <div class="stat-value">2</div>
+      <div class="stat-note">cloud-nar 作成</div></div>
+    <div class="stat"><div class="stat-label">購入</div>
+      <div class="stat-value ">0件</div>
+      <div class="stat-note">0件 BLOCK</div></div>
+    <div class="stat"><div class="stat-label">検算時刻</div>
+      <div class="stat-value" style="font-size:17px;">00:26 JST</div>
+      <div class="stat-note">買い目作成 2026-10-23T08:20:00+09:00</div></div>
+  </div>
+  <div class="race" id="r202610234711">
+    <div class="race-head">
+      <div>
+        <div class="race-title serif">第４回 東海クラウン３歳以上・オープン</div>
+        <div class="race-meta">笠松11R &middot; ダート1400m &middot; 発走 15:45</div>
+      </div>
+      <span class="pill pill-neutral">印のみ（買い目なし）</span>
+    </div>
+    <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 曇</span><span class="chip">馬場 良</span></div>
+    <div class="section-label">印</div>
+    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">9番</span></div><div class="mark-name">マンノライトニング</div></div><div class="mark"><div class="mark-symbol">○<span class="um">1番</span></div><div class="mark-name">グスタール</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">2番</span></div><div class="mark-name">ゴールドボンド</div></div><div class="mark"><div class="mark-symbol">△<span class="um">3番</span></div><div class="mark-name">マルヨハルキ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">5番</span></div><div class="mark-name">ボル</div></div><div class="mark"><div class="mark-symbol">△<span class="um">7番</span></div><div class="mark-name">チュウワスプリング</div></div></div>
+    
+    <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
+    
+    
+    <details class="rates"><summary>オッズの推移（検算 1回）</summary><div class="table-wrap"><table class="trail"><thead><tr><th>検算</th><th>◎9 単勝</th><th>○1 単勝</th><th>▲2 単勝</th><th>△3 単勝</th><th>△5 単勝</th><th>△7 単勝</th></tr></thead><tbody><tr><td>14:08</td><td>2.3</td><td>10.4</td><td>2.3</td><td>28.1</td><td>11.7</td><td>25.3</td></tr></tbody></table></div></details>
+    <div class="findings"><div class="finding neutral"><div class="finding-title">見送り（買い目なし）</div></div></div>
+    
+    <details class="memo"><summary>朝の予想のメモ</summary>【オッズ】地方カードにodds無し。nar.odds_data()は空（発売前）。朝08時台（JST）時点で未発売。勝率は市場を見ず直接見積もり（9頭の基準0.111から上下）。直前検算で実オッズと突き合わせ（1.8倍超で警告）。【1番人気の扱い】実オッズ未確認のため戦績・格の最上位=9マンノライトニング（サマーカップ1着・くろゆり賞1着レコード）から◎を外さない。【◎9】笠松1400でサマーカップ1着。くろゆり賞（1580）でも先着しており、1（サマーカップ4着・くろゆり賞2着）に重賞で2回先着。前走園田7着は遠征・1.1/4差で着差は小さい。斤量58kgは1と同じで、両者の差にはならない（トップハンデ-3は両方に付くため比較では相殺）。【○1】グスタール：笠松24戦13勝・1400は13戦8勝、前走A2特別1着。重賞では9に2回先着されているため○。【▲2】ゴールドボンド：前走名古屋A1bをレコード勝ち（逃げ・上がり37.7）。笠松は1戦1勝（しろゆり賞A2・逃げ）。best 1:26.5は出走馬最速級。笠松の重賞は初で相手強化のため▲。【逃げ候補一覧（出走全頭）】毎回ハナ：7（近5走すべて逃げ）。行ければ行く：2（近5走で逃げ3・先行1）、3（近5走で先頭が2回）、1（逃げ1・番手2回）。番手を取れる馬：4（2,2,1,1）、5（先行・2番手）、8（2,2,2,2が3走）、9（くろゆり賞2,2,2,2）。逃げ・先行は9頭中8頭に及び、ハナ主張は7と2の競り合いで前半は平均〜やや速い見込み。単騎逃げではない。→前有利の笠松ダートでも先行勢が多く、番手で運べる9・1は有利、ハナを切る7・2は後続に脚を使わされる。【無印】4エイシンコソンテ：近走8着（大差・上がり45.2）、撫子争覇12着（大差）と勝ち馬から1.5秒以上離され、手順3の実力不足の証拠。4は番手を取れる馬でもあるが、大差負けが続くため展開上の影響は小さいと評価。【馬場依存】9・1・2は良馬場（前走・勝ち鞍とも良）を前提。不良・重になれば逃げ・先行の2・7が上向き、差しの1が下がる。【要確認・直前タスクで】馬体重、レール・バイアス（nar_bias保存値）、仕上がり、天候・馬場悪化の見込み、パトロールビデオ。厩舎コメントは取れず（手順2：陣営の談話は未取得）。</details>
+  </div>
+  <div class="race" id="r202610235011">
+    <div class="race-head">
+      <div>
+        <div class="race-title serif">第１０回 兵庫ゴールドカップ３歳以上登録馬</div>
+        <div class="race-meta">園田11R &middot; ダート1230m &middot; 発走 20:05</div>
+      </div>
+      <span class="pill pill-neutral">印のみ（買い目なし）</span>
+    </div>
+    <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 曇</span><span class="chip">馬場 良</span></div>
+    <div class="section-label">印</div>
+    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">8番</span></div><div class="mark-name">キングスピカ</div></div><div class="mark"><div class="mark-symbol">○<span class="um">12番</span></div><div class="mark-name">サイレンスタイム</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">5番</span></div><div class="mark-name">エンテレケイア</div></div><div class="mark"><div class="mark-symbol">△<span class="um">3番</span></div><div class="mark-name">ミスズグランドオー</div></div><div class="mark"><div class="mark-symbol">△<span class="um">6番</span></div><div class="mark-name">ブルーヒサシン</div></div><div class="mark"><div class="mark-symbol">△<span class="um">9番</span></div><div class="mark-name">ニクソンテソーロ</div></div></div>
+    
+    <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
+    
+    
+    <details class="rates"><summary>オッズの推移（検算 5回）</summary><div class="table-wrap"><table class="trail"><thead><tr><th>検算</th><th>◎8 単勝</th><th>○12 単勝</th><th>▲5 単勝</th><th>△3 単勝</th><th>△6 単勝</th><th>△9 単勝</th></tr></thead><tbody><tr><td>19:38</td><td>9.2</td><td>42.6</td><td>8.5</td><td>16.7</td><td>1.6</td><td>16.3</td></tr><tr><td>18:57</td><td>6.7</td><td>30.2</td><td>6.1</td><td>13.0</td><td>2.3</td><td>14.4</td></tr><tr><td>18:38</td><td>7.5</td><td>35.8</td><td>6.9</td><td>12.0</td><td>2.2</td><td>15.5</td></tr><tr><td>16:12</td><td>8.5</td><td>46.3</td><td>8.3</td><td>10.5</td><td>2.3</td><td>21.6</td></tr><tr><td>14:08</td><td>12.9</td><td>47.4</td><td>9.4</td><td>10.2</td><td>1.8</td><td>27.9</td></tr></tbody></table></div></details>
+    <div class="findings"><div class="finding neutral"><div class="finding-title">見送り（買い目なし）</div></div></div>
+    
+    <details class="memo"><summary>朝の予想のメモ</summary>【オッズ】地方カードにodds無し。nar.odds_data()は空（発売前）。朝08時台（JST）時点で未発売。勝率は市場を見ず直接見積もり（12頭の基準0.083から上下）。直前検算で実オッズと突き合わせ。【1番人気の扱い】実オッズ未確認のため、戦績・格から8キングスピカ（園田21戦9勝、1230は6戦4勝、直近4走3着内）を最上位に置き◎。【◎8】園田A1で3,1,1,1着。1230は4勝、10/2競馬ブック杯は1番人気でハナ差3着、9/11と6/19で12に先着。差し・追い込みで上がり37.5前後と安定。逃げ馬が複数いるハイペースなら差し位置が合う。重賞は初で、相手強化が不安。【○12】サイレンスタイム：園田16戦8勝、1230は10戦6勝。近走2,1,2,3着。8には2回先着されているので○。【▲5】エンテレケイア：A1を連勝中で園田は2戦2勝。ただし8歳・重賞昇級初戦（第2章昇級-4）で、重賞は川崎・船橋・浦和で6,6,10着。10/2は8に先着。【△3】ミスズグランドオーシャン：高知所属の8歳。重賞3戦で3,6,3着。園田チャレンジC（1400）は1番人気3着。1230への距離短縮は追走面で不安。【△6・9】6ブルーヒサシン：大井1200で3戦2勝・2着、上がり36.4〜36.9。園田初・距離延長+30。9ニクソンテソーロ：高知で重賞勝ち（トレノ賞）・重賞3着、園田初・短縮。【逃げ候補一覧（出走全頭）】毎回ハナ：11（近3走すべて逃げ）。行ければ行く：2（川崎・船橋で逃げ2・番手1）、4（浦和で2,1番手）。番手：3（2,2,2,2）、5（3,3,3,3）、6（2,3）、12（3,3,4,1）。11と2が競ればハイペース寄りで、差し・追い込み型の8・1・10が有利。【無印の理由】11クラウドノイズ：逃げた近3走が7,6,9着（失速傾向）。展開上はハナを主張して前半を速くする要因として評価済みで、自身は残れないと見る（第2章・直近走の内容）。4アウストロ：浦和勢で園田初。近走6,7着で差が4馬身、順位は上がらず減点。7ホクザンバーリイ：園田チャレンジC10着・TEL杯8着と近2走で凡走。10ハナブサ：9歳、98日の休み明けで3走分しか近走が無い（内容は悪くなく枠が無かっただけ、2,5,2着）。2は園田初・距離延長・休み明けの重なりでpartnersに留めた。【馬場依存】全頭、良馬場の成績前提。重・不良なら先行勢（5・3・6）が上向き、差し型（8・1）が下がる。【要確認・直前タスクで】馬体重、バイアス（nar_bias保存値）、仕上がり、天候・馬場悪化の見込み、パトロールビデオ、斤量（全頭55〜57kg定量でカード上は確認済み）。厩舎コメントは取れず。</details>
+  </div>
+  <footer>データ元: <code>data/bets/2026-10-23.json</code> / <code>data/checks/2026-10-23.json</code><div>本検算は買い目設計の規律のみを見ています。印の判断には関与しません。</div></footer>
+</div>
+</body>
+</html>

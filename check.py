@@ -750,7 +750,9 @@ def main(argv=None):
         print(body)
         write_job_summary(body)
         if not args.no_html:
-            if report_html.save_latest(report_html.render_missing(day, now), day) is None:
+            page = report_html.render_missing(day, now)
+            report_html.save_day(page, day)
+            if report_html.save_latest(page, day) is None:
                 print('検算ページはより新しい日のものなので、上書きしませんでした。')
         if not args.no_md:
             report_md.save(report_md.render_missing(day, now), report_md.path_for(day))
@@ -777,9 +779,13 @@ def main(argv=None):
 
     # 発走済みのレースは、発走前の最後の検算のオッズで買い目を見せる（2026-11-22）。
     prestart = bets.load_prestart_snapshots(day)
+    record = {'checked_at': now.isoformat(), 'races': [v.to_dict() for v in verdicts]}
 
     if not args.no_html:
-        if report_html.save_latest(report_html.render(sheet, verdicts, now, prestart), day) is None:
+        trail = bets.load_checks(day) + [record]
+        page = report_html.render(sheet, verdicts, now, prestart, trail)
+        report_html.save_day(page, day)
+        if report_html.save_latest(page, day) is None:
             print('検算ページはより新しい日のものなので、上書きしませんでした。')
 
     if not args.no_md:
@@ -790,10 +796,7 @@ def main(argv=None):
         # を書き戻す。data/bets/YYYY-MM-DD.json がここで最終形になる
         # （印は朝タスクのまま・買い目は直前検算が確定、2026-08-14ユーザー承認）。
         bets.save_sheet(sheet)
-        path = bets.save_check_result(day, {
-            'checked_at': now.isoformat(),
-            'races': [v.to_dict() for v in verdicts],
-        })
+        path = bets.save_check_result(day, record)
         print(f'\n検算結果を保存しました: {path}')
 
     # **入力欠落は「問題なし」ではない。** 朝タスクが win_probabilities を
