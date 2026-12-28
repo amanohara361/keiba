@@ -10,7 +10,7 @@
       "venue": "大井",
       "race_no": 9,
       "start_time": "15:40",
-      "confidence": null,
+      "confidence": "C",
       "subjective_hit_rate": null,
       "win_probabilities": {
         "5": 0.494,
@@ -353,7 +353,7 @@
       "venue": "笠松",
       "race_no": 11,
       "start_time": "16:10",
-      "confidence": null,
+      "confidence": "C",
       "subjective_hit_rate": null,
       "win_probabilities": {
         "8": 0.19,
@@ -741,7 +741,7 @@
       "venue": "高知",
       "race_no": 7,
       "start_time": "18:10",
-      "confidence": null,
+      "confidence": "C",
       "subjective_hit_rate": null,
       "win_probabilities": {
         "11": 0.25,
