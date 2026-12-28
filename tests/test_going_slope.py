@@ -59,3 +59,29 @@ def test_芝とダートをまとめない():
 
 def test_芝ダ別の成績が無い古いカードは動かさない():
     assert gs.factor({'umaban': 1, 'going_record': GOOD}, '重', 'ダート') == 1.0
+
+
+def test_地方のカードはgoing_windowで動かす():
+    good = {'umaban': 1, 'going_window': {'by_surface': {'ダート': GOOD}}}
+    assert gs.factor(good, '重', 'ダート') == gs.factor(_e(**GOOD), '重', 'ダート') > 1.0
+    assert gs.factor(good, '不良', 'ダート') == pytest.approx(1.0)
+    assert gs.factor(good, '重', '芝') == 1.0
+
+
+def test_地方のレースは地方のカードを読む(monkeypatch, capsys):
+    from types import SimpleNamespace
+    race = SimpleNamespace(race_id='R', org='nar', name='地方重賞', win_probabilities={1: 0.20, 2: 0.21},
+                           mark_of=lambda k: None)
+    seen = []
+
+    def load(day, race_id, org='jra'):
+        seen.append(org)
+        return {'surface': 'ダート', 'entries': [
+            {'umaban': 1, 'going_window': {'by_surface': {'ダート': GOOD}}}, {'umaban': 2}]}
+    monkeypatch.setattr(gs.bets, 'load_sheet', lambda day: SimpleNamespace(races=[race]))
+    monkeypatch.setattr(gs.uc, 'load_card_race', load)
+    monkeypatch.setattr(gs.bet_rebuild, 'load_reference_odds', lambda day: {})
+    assert gs.main(['2026-12-29', 'R', '重']) == 0
+    out = capsys.readouterr().out
+    assert seen == ['nar']
+    assert '★' in out and '動かしていない馬: [2]' in out

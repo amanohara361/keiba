@@ -10,6 +10,8 @@
   5走分寄せて、通算との差を取る。稍重・重・不良や、芝とダートをまとめない（2026-12-23。それまでは全部まとめていた）。
   1〜2走の好走・凡走ではほとんど動かず、道悪の経験が無い馬は0（上げも下げもしない）。
 - 倍率＝exp(SLOPE×適性)。上下 CAP まで。
+- 地方のカードには通算の馬場別成績が無いので、going_window（地方所属馬は直近6か月の地方の全走）で同じ計算をする。
+  馬場の率も比べる通算の率も同じ範囲の走りから取るので、範囲が短い馬は0へ寄るだけで向きは偏らない（2026-12-28〜）。
 - 馬場別成績が一部の走りだけの馬（going_record_partial）と、芝ダ別の成績が無い古いカードの馬は動かさない。
 
 SLOPE は測った値よりかなり小さい。カードのあるダートの重・不良14Rでは係数 9.7（95% 2.6〜15以上）だったが、
@@ -40,6 +42,9 @@ HEAVY = ('重', '不良')
 
 def aptitude(entry, going, surface):
     """今回と同じ芝ダ・同じ馬場の3着内率 − 同じ芝ダの通算の3着内率（少ない走りは0へ寄せる）。分からなければ0。"""
+    window = entry.get('going_window')
+    if window:   # 地方のカード（nar_card.py）
+        entry = {'going_record_by_surface': window.get('by_surface')}
     rec, split = uc.going_record_for(entry, surface)
     if not rec or not split or entry.get('going_record_partial'):
         return 0.0
@@ -87,7 +92,7 @@ def main(argv=None):
     day, race_id, going = date.fromisoformat(args[0]), args[1], args[2]
     sheet = bets.load_sheet(day)
     race = next((r for r in sheet.races if r.race_id == race_id), None) if sheet else None
-    card_race = uc.load_card_race(day, race_id)
+    card_race = uc.load_card_race(day, race_id, org=race.org) if race else None
     if race is None or card_race is None:
         print('買い目ファイルかカードに、そのレースがありません')
         return 1
@@ -96,6 +101,11 @@ def main(argv=None):
     print(f'{race.name} 馬場 {going}（{"動かす" if uc._full_going(going) in HEAVY else "良・稍重なので動かさない"}）')
     for k, mark, b, f, a, rb, ra in rows:
         print(f'  {mark}{k}: {b:.3f} ×{f:.2f} → {a:.3f}  順位 {rb}→{ra}{" ★" if rb != ra else ""}')
+    if race.org == 'nar':
+        entries = {e.get('umaban'): e for e in card_race.get('entries') or []}
+        missing = [k for k, *_ in rows if not (entries.get(k) or {}).get('going_window')]
+        if missing:
+            print(f'  馬場別成績がカードに無く、動かしていない馬: {sorted(missing)}')
     return 0
 
 
