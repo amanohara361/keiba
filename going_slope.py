@@ -12,8 +12,8 @@
 - 倍率＝exp(SLOPE×適性)。上下 CAP まで。
 - 同じ芝ダで今回と同じ馬場しか走っていない馬は動かさない（2026-12-28〜）。ほかの馬場と比べられず、
   通算を25%へ寄せる計算だけで、不良の新馬を1勝しただけの馬が×1.10になっていた。
-- 地方のカードには通算の馬場別成績が無いので、going_window（地方所属馬は直近6か月の地方の全走）で同じ計算をする。
-  馬場の率も比べる通算の率も同じ範囲の走りから取るので、範囲が短い馬は0へ寄るだけで向きは偏らない（2026-12-28〜）。
+- **地方では使わない**（2026-12-28）。地方ダートの重1,747R・不良1,555Rで測ると、確定オッズに足しても係数は
+  0.17（95% −0.92〜1.26）・−0.26（−1.39〜0.88）で、効く様子が無かった。決定ログ 2026-12-28。
 - 馬場別成績が一部の走りだけの馬（going_record_partial）と、芝ダ別の成績が無い古いカードの馬は動かさない。
 
 SLOPE は測った値よりかなり小さい。カードのあるダートの重・不良14Rでは係数 9.7（95% 2.6〜15以上）だったが、
@@ -44,9 +44,6 @@ HEAVY = ('重', '不良')
 
 def aptitude(entry, going, surface):
     """今回と同じ芝ダ・同じ馬場の3着内率 − 同じ芝ダの通算の3着内率（少ない走りは0へ寄せる）。分からなければ0。"""
-    window = entry.get('going_window')
-    if window:   # 地方のカード（nar_card.py）
-        entry = {'going_record_by_surface': window.get('by_surface')}
     rec, split = uc.going_record_for(entry, surface)
     if not rec or not split or entry.get('going_record_partial'):
         return 0.0
@@ -96,7 +93,10 @@ def main(argv=None):
     day, race_id, going = date.fromisoformat(args[0]), args[1], args[2]
     sheet = bets.load_sheet(day)
     race = next((r for r in sheet.races if r.race_id == race_id), None) if sheet else None
-    card_race = uc.load_card_race(day, race_id, org=race.org) if race else None
+    if race is not None and race.org == 'nar':
+        print(f'{race.name}：地方では馬場の傾斜を使いません（全頭×1.00。決定ログ 2026-12-28）')
+        return 0
+    card_race = uc.load_card_race(day, race_id)
     if race is None or card_race is None:
         print('買い目ファイルかカードに、そのレースがありません')
         return 1
@@ -105,11 +105,6 @@ def main(argv=None):
     print(f'{race.name} 馬場 {going}（{"動かす" if uc._full_going(going) in HEAVY else "良・稍重なので動かさない"}）')
     for k, mark, b, f, a, rb, ra in rows:
         print(f'  {mark}{k}: {b:.3f} ×{f:.2f} → {a:.3f}  順位 {rb}→{ra}{" ★" if rb != ra else ""}')
-    if race.org == 'nar':
-        entries = {e.get('umaban'): e for e in card_race.get('entries') or []}
-        missing = [k for k, *_ in rows if not (entries.get(k) or {}).get('going_window')]
-        if missing:
-            print(f'  馬場別成績がカードに無く、動かしていない馬: {sorted(missing)}')
     return 0
 
 
