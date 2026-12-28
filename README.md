@@ -161,6 +161,8 @@ nar_card.py      地方の当日カード作成（重賞・準重賞）と検算
 snavi_horse.py   交流重賞の中央馬の近走をスポーツナビから取る（馬の特定は中央のカード・data_jra で行う）
 jra_card.py      中央のカードの1番目の取り先：JRA公式の出馬表・馬のページ（レース一覧・競走条件・出馬表・近走・血統）
 snavi_card.py    中央のレース一覧・出馬表の2番目の取り先（スポーツナビ。JRA公式で読めなかったときに card.py が使う）
+blind_marks.py  オッズを伏せた印・全頭の勝率・材料を影の記録に残す（data/blind/。本番には使わない）
+blind_edge.py  その勝率が確定オッズに何を足せたかを測る（週次レビューに載せる。合否は300Rで1回だけ）
 leader_check.py  朝に書いた先頭の馬（pace_scenarios の leader）が当たったかを数える（週次レビューに載せる。数えるだけ）
 bets.py          買い目データの契約（スキーマ）と読み書き。org で主催者を持つ
 odds.py          中央の実オッズ取得（netkeiba API・action=update）
