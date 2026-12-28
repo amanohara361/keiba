@@ -50,6 +50,7 @@ import sys
 from datetime import date
 
 import bets
+import blind_marks
 import nar
 import reason_check
 import facts_check
@@ -492,6 +493,12 @@ def show(day):
         if race.subjective_hit_rate:
             print(f'    （非推奨）subjective_hit_rate {race.subjective_hit_rate:.0%}'
                   ' … 2026-08-26に廃止。直前検算は読みません')
+
+    # オッズを伏せた印の影の記録（2026-12-28）。知らせるだけで problems には数えない（本番を止めない）。
+    central = [r.race_id for r in sheet.races if (r.org or 'jra') == 'jra']
+    if central:
+        for text in blind_marks.status_lines(day, central):
+            print(f'  {text}')
 
     missing_wp = problems - pace_problems - order_problems - fact_problems - trait_problems
     if missing_wp > 0:

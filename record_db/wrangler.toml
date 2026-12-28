@@ -1,0 +1,18 @@
+name = "keiba-record-db"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# database_id は書かない。初回の deploy で wrangler（4.45以上）が D1 を作って結び付ける。
+[[d1_databases]]
+binding = "DB"
+database_name = "keiba-records"
+
+# 受け付けるのは、このリポジトリの main で動く GitHub Actions だけ（src/oidc.js）。
+[vars]
+REPOSITORY_ID = "1178420209"
+REPOSITORY_OWNER_ID = "267207127"
+REF = "refs/heads/main"
+AUDIENCE = "keiba-record-db"
+
+[observability]
+enabled = true
