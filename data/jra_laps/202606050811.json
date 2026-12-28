@@ -1,0 +1,203 @@
+{
+ "race_id": "202606050811",
+ "race": "有馬記念",
+ "surface": "芝",
+ "distance": 2500,
+ "going": "稍重",
+ "source": "https://www.jra.go.jp/datafile/seiseki/laptime/2026/lap_2026-05nakayama08_11.pdf",
+ "official_check": "ok",
+ "official_laps": [
+  7.0,
+  11.3,
+  11.6,
+  11.2,
+  11.5,
+  12.5,
+  13.3,
+  12.8,
+  12.6,
+  12.2,
+  12.3,
+  12.3,
+  12.4
+ ],
+ "horses": [
+  {
+   "umaban": 1,
+   "rank": 1,
+   "name": "クロワデュノール",
+   "vmax_first": 65.7,
+   "vmax_last": 62.1,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 15,
+   "rank": 2,
+   "name": "バステール",
+   "vmax_first": 62.5,
+   "vmax_last": 63.7,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 2,
+   "rank": 3,
+   "name": "ダノンデサイル",
+   "vmax_first": 64.8,
+   "vmax_last": 62.5,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 16,
+   "rank": 4,
+   "name": "ゴリアット",
+   "vmax_first": 63.5,
+   "vmax_last": 62.6,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 6,
+   "rank": 5,
+   "name": "ヴェルテンベルク",
+   "vmax_first": 62.7,
+   "vmax_last": 62.3,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 13,
+   "rank": 6,
+   "name": "ロブチェン",
+   "vmax_first": 63.6,
+   "vmax_last": 62.0,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 9,
+   "rank": 7,
+   "name": "スティンガーグラス",
+   "vmax_first": 63.2,
+   "vmax_last": 63.3,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 12,
+   "rank": 8,
+   "name": "ヘデントール",
+   "vmax_first": 62.9,
+   "vmax_last": 63.7,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 4,
+   "rank": 9,
+   "name": "アドマイヤテラ",
+   "vmax_first": 63.4,
+   "vmax_last": 61.9,
+   "usable": false,
+   "checks": [
+    "馬番は公式の着順から補った",
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 10,
+   "rank": 10,
+   "name": "マスカレードボール",
+   "vmax_first": 63.6,
+   "vmax_last": 62.9,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 11,
+   "rank": 11,
+   "name": "レガレイラ",
+   "vmax_first": 63.3,
+   "vmax_last": 63.6,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 8,
+   "rank": 12,
+   "name": "メイショウタバル",
+   "vmax_first": 66.3,
+   "vmax_last": 60.3,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 5,
+   "rank": 13,
+   "name": "ファミリータイム",
+   "vmax_first": 64.3,
+   "vmax_last": 61.9,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 3,
+   "rank": 14,
+   "name": "エコロディノス",
+   "vmax_first": 65.3,
+   "vmax_last": 61.7,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 14,
+   "rank": 15,
+   "name": "ジュウリョクピエロ",
+   "vmax_first": 62.9,
+   "vmax_last": 64.2,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  },
+  {
+   "umaban": 7,
+   "rank": 16,
+   "name": "コスモキュランダ",
+   "vmax_first": 66.4,
+   "vmax_last": 60.8,
+   "usable": false,
+   "checks": [
+    "欠けた区間を合計から出すと範囲外"
+   ]
+  }
+ ]
+}
