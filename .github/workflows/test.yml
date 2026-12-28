@@ -27,3 +27,6 @@ jobs:
 
       - name: キックの時計（kick_clock）のテスト
         run: node --test kick_clock/test/plan.test.js
+
+      - name: 記録のDBの受け口（record_db）のテスト
+        run: node --test record_db/test/oidc.test.js

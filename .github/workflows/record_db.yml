@@ -1,0 +1,57 @@
+name: 記録をDBに写す
+
+# 検算とオッズの記録を Cloudflare D1 にも写し、git と一致するか比べる（record_db.py）。
+# 新システム移行の段階2。**検算・買い目・メール・git の記録には触らない。**
+# 検算のワークフローの中に入れず、終わった後に別に起きる。ここが赤くなっても検算は済んでいる。
+
+on:
+  workflow_run:
+    workflows: ['直前検算', '地方の直前検算', '平日開催の記録']
+    types: [completed]
+  schedule:
+    - cron: '47 14 * * *'   # 23:47 JST。取りこぼしの穴埋めと、直近2週の照合
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'この日以降をすべて写して比べる (YYYY-MM-DD)。空なら直近2週。'
+        required: false
+
+# 待っている便が後の便に置き換わっても、後の便が同じ範囲を写すので抜けない。
+concurrency:
+  group: record-db
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write   # DB の受け口に見せる身分証（合言葉を置かないため）
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      INPUT_SINCE: ${{ inputs.since }}
+      EVENT_NAME: ${{ github.event_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 依存のインストールは不要（標準ライブラリだけで動く）。
+
+      - name: 写して比べる
+        shell: bash   # pipefail を効かせる（無いと tee が verify の失敗を隠す）
+        run: |
+          if [ -n "$INPUT_SINCE" ]; then
+            args=(--since "$INPUT_SINCE")
+          elif [ "$EVENT_NAME" = 'workflow_run' ]; then
+            args=(--days 2)
+          else
+            args=(--days 14)
+          fi
+          python record_db.py sync "${args[@]}"
+          python record_db.py verify "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
