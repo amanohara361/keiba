@@ -10,6 +10,8 @@
   5走分寄せて、通算との差を取る。稍重・重・不良や、芝とダートをまとめない（2026-12-23。それまでは全部まとめていた）。
   1〜2走の好走・凡走ではほとんど動かず、道悪の経験が無い馬は0（上げも下げもしない）。
 - 倍率＝exp(SLOPE×適性)。上下 CAP まで。
+- 同じ芝ダで今回と同じ馬場しか走っていない馬は動かさない（2026-12-28〜）。ほかの馬場と比べられず、
+  通算を25%へ寄せる計算だけで、不良の新馬を1勝しただけの馬が×1.10になっていた。
 - 地方のカードには通算の馬場別成績が無いので、going_window（地方所属馬は直近6か月の地方の全走）で同じ計算をする。
   馬場の率も比べる通算の率も同じ範囲の走りから取るので、範囲が短い馬は0へ寄るだけで向きは偏らない（2026-12-28〜）。
 - 馬場別成績が一部の走りだけの馬（going_record_partial）と、芝ダ別の成績が無い古いカードの馬は動かさない。
@@ -49,8 +51,10 @@ def aptitude(entry, going, surface):
     if not rec or not split or entry.get('going_record_partial'):
         return 0.0
     runs = sum(sum(v) for v in rec.values())
-    base = (sum(sum(v[:3]) for v in rec.values()) + BASE_RATE * BASE_RUNS) / (runs + BASE_RUNS)
     same = rec.get(uc._full_going(going)) or [0, 0, 0, 0]
+    if runs == sum(same):   # ほかの馬場で走っていない（または走りが無い）馬は、比べる相手が無い
+        return 0.0
+    base = (sum(sum(v[:3]) for v in rec.values()) + BASE_RATE * BASE_RUNS) / (runs + BASE_RUNS)
     return (sum(same[:3]) + SHRINK * base) / (sum(same) + SHRINK) - base
 
 
