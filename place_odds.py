@@ -110,8 +110,12 @@ def load_record(path):
 
 
 def snapshot(day, now, fetcher=None, cards_dir=CARDS_DIR, out_dir=OUT_DIR,
-             budget=TIME_BUDGET_SECONDS, clock=time.monotonic):
-    """発走前の全レースを読み、記録を更新する。戻り値は (読めた数, 対象の数, 書いたパス or None)。"""
+             budget=TIME_BUDGET_SECONDS, clock=time.monotonic, keep=None):
+    """発走前の全レースを読み、記録を更新する。戻り値は (読めた数, 対象の数, 書いたパス or None)。
+
+    keep に辞書を渡すと、読めたページの中身を {race_id: (発走時刻, 読んだ中身)} で入れる
+    （着順別の率 `rank_probs` が、同じページを取り直さずに使うため）。
+    """
     fetch = fetcher or jra_official.fetch_win
     races = load_card_races(day, cards_dir)
     path = os.path.join(out_dir, f'{day.isoformat()}.json')
@@ -141,6 +145,8 @@ def snapshot(day, now, fetcher=None, cards_dir=CARDS_DIR, out_dir=OUT_DIR,
         entry['start'] = start
         entry.setdefault('first', snap)
         entry['last'] = snap
+        if keep is not None:
+            keep[rid] = (start, parsed)
         got += 1
     if got:
         os.makedirs(out_dir, exist_ok=True)
@@ -257,6 +263,15 @@ def render(records, results):
 
 # ----------------------------------------------------------------------
 
+def record_rank_probs(day, now, pages):
+    """読んだページから、全頭の1〜8着以内率も記録する（2026-12-28）。失敗してもオッズの記録は残す。"""
+    try:
+        import rank_probs
+        print(f'着順別の率を {rank_probs.record(day, now, pages)} レース記録')
+    except Exception:  # noqa: BLE001 - おまけの記録で、本体（オッズの記録）を止めない
+        logger.exception('着順別の率を記録できませんでした（オッズの記録には影響しません）')
+
+
 def main(argv=None):
     logging.basicConfig(level=logging.INFO, format='%(message)s')
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[1])
@@ -271,9 +286,11 @@ def main(argv=None):
         now = (datetime.strptime(args.now, '%Y-%m-%dT%H:%M').replace(tzinfo=JST)
                if args.now else datetime.now(JST))
         day = date.fromisoformat(args.date) if args.date else now.date()
-        got, total, path = snapshot(day, now)
+        pages = {}
+        got, total, path = snapshot(day, now, keep=pages)
         print(f'{day} 発走前 {total} レース中 {got} レースを記録'
               + (f' → {os.path.relpath(path, ROOT)}' if path else ''))
+        record_rank_probs(day, now, pages)
         return 0
     print(render(load_all_records(), load_results()))
     return 0

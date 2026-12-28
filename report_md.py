@@ -17,6 +17,7 @@ import os
 import bet_builder
 import conditions as conditions_module
 import discipline
+import rank_probs
 import report_html
 
 CHECKS_MD_DIR = os.path.join('data', 'checks_md')
@@ -30,6 +31,18 @@ def _status_label(verdict):
     if verdict.warnings:
         return '要検討'
     return 'クリア'
+
+
+def _rank_table(verdict, name_of):
+    """全頭の勝率・連対率・複勝率（機械の計算。rank_probs）。出せないレースは空。"""
+    rows = rank_probs.shown_rows(verdict)
+    if not rows:
+        return []
+    lines = [f'着順別の率：{rank_probs.NOTE}', '', '| 印 | 馬番 | 馬名 | 勝率 | 連対率 | 複勝率 |', '|---|---|---|---|---|---|']
+    for umaban, win, second, place in rows:
+        lines.append(f'| {verdict.race.mark_of(umaban) or ""} | {umaban} | {name_of(umaban) or ""} '
+                     f'| {win:.1%} | {second:.1%} | {place:.1%} |')
+    return lines + ['']
 
 
 def _race_section(verdict, card_names, prestart=None):
@@ -75,6 +88,7 @@ def _race_section(verdict, card_names, prestart=None):
         if blend:
             lines.append(blend)
             lines.append('')
+    lines.extend(_rank_table(verdict, name_of))
 
     if race.bets:
         lines.append('| 券種 | 組み合わせ | 実オッズ | 金額 |')

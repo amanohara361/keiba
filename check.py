@@ -33,6 +33,7 @@ import form as form_module
 import jra_official
 import nar as nar_module
 import odds as odds_module
+import rank_probs
 import report_html
 import report_md
 from mailer import Mailer
@@ -504,6 +505,9 @@ def format_verdict(verdict):
                                        discipline.weight_withdrawals(race, verdict.entries))
         if blend:
             lines.append('  ' + blend)
+    rates = rank_probs.mail_line(verdict)
+    if rates:
+        lines.append('  ' + rates)
 
     going = (verdict.conditions or {}).get('going')
     for entry in race.marks:
@@ -688,6 +692,10 @@ def format_clean_summary(verdicts, now, changed=()):
         parts.append(piece)
     races = '／'.join(parts) if parts else '対象レースなし'
     lines = [f'{now:%H:%M} 直前検算 問題なし：{races}']
+    rates = [f'{v.race.name} {text}' for v in verdicts
+             for text in [rank_probs.honmei_text(v)] if text]
+    if rates:
+        lines.append('機械の勝率/連対率/複勝率（◎・記録中で買い目には不使用）：' + '／'.join(rates))
     if changed:
         lines.append('')
         lines.extend(_format_bet_changes(changed))
@@ -755,6 +763,8 @@ def main(argv=None):
                 else EXIT_ERROR)
 
     verdicts = review_sheet(sheet, now)
+    # 全頭の1〜8着以内率（機械の計算・表示だけ。買い目には使わない。2026-12-28）
+    rank_probs.attach(day, verdicts)
     # 上書きされる前の「前回の検算結果」を読み、買い目が変わったレースを探す。
     previous = bets.load_last_check(day)
     changed = _detect_bet_changes(verdicts, previous)
