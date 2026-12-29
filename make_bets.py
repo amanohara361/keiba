@@ -55,6 +55,7 @@ import nar
 import reason_check
 import facts_check
 import mark_order
+import skip_check
 import pace_check
 import unmarked_check
 from bets import Bet, BetSheet, BetsError, RaceBets
@@ -407,6 +408,7 @@ def show(day):
     pace_problems = 0
     order_problems = 0
     fact_problems = 0
+    skip_problems = 0
     trait_problems = 0
     try:
         import bet_rebuild
@@ -469,6 +471,13 @@ def show(day):
             problems += 1
             order_problems += 1
 
+        # 中央の主観の見送り（2026-12-29 ユーザー決定でやめた）。problems に数える（push の前に直す）。
+        skip = skip_check.check_race(race, day)
+        if skip:
+            print(f'    ⚠ 見送り: {skip}')
+            problems += 1
+            skip_problems += 1
+
         # 事実の表の大事な行を◎の理由で扱ったか（2026-12-22）。problems に数える（push の前に直す）。
         facts = facts_check.check_race(race, card_race, day)
         for num, kind, text, level in facts:
@@ -500,7 +509,7 @@ def show(day):
         for text in blind_marks.status_lines(day, central):
             print(f'  {text}')
 
-    missing_wp = problems - pace_problems - order_problems - fact_problems - trait_problems
+    missing_wp = problems - pace_problems - order_problems - fact_problems - trait_problems - skip_problems
     if missing_wp > 0:
         print(f'\n  ⚠ win_probabilities の無いレースがあります（上の ⚠）。')
         print('  このまま push すると、その分の買い目は出ません。')
@@ -510,6 +519,9 @@ def show(day):
     if order_problems:
         print(f'\n  ⚠ {order_problems}件のレースで印の順と勝率の順が逆です。')
         print('  ◎は勝率がいちばん高い馬、印は◎≥○≥▲≥△の順にしてから push してください（docs/決定ログ.md 2026-12-15）。')
+    if skip_problems:
+        print(f'\n  ⚠ {skip_problems}件の中央のレースに主観の見送りがあります。')
+        print('  消してから push してください。◎を決められない事情だけ「客観：」で書けます（docs/朝タスク手順.md）。')
     if fact_problems:
         print(f'\n  ⚠ {fact_problems}件のレースで、◎の乗り替わり・馬場の経験なし・斤量・ブリンカーに触れていません。')
         print('  win_reasons か fact_checks に書いてから push してください（docs/朝タスク手順.md「◎の事実を確かめる」）。')
