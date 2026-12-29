@@ -374,6 +374,9 @@ def final(t, shuffle=None):
         show(' 決めておいた値', s)
         show(' 差（1レースあたり）', whole)
         show(' 期間だけのα', {'b': b, 'α': a, '誤差': sa, 'z': a / sa, '上限95%': a + 1.96 * sa, 'b0': b0})
+        m2 = T.logm - np.average(T.logm)
+        shape, err = clogit(T, np.column_stack([T.logm, m2 ** 2, m2 ** 3, f]), use, 0)
+        show(' 市場の形（人気薄の過剰人気など）を直した上でのα', {'α': float(shape[3]), '誤差': float(err[3])})
         show(' 年ごとの差', each)
         show(' 良さ', {'fだけ': float(T.ll(f)[use].mean()), '市場だけ': float(T.ll(T.logp(T.logm))[use].mean()),
                      '均等': float(-np.log(np.diff(T.g))[use].mean())})
