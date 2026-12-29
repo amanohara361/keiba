@@ -113,6 +113,13 @@ jobs:
         continue-on-error: true
         run: python rank_probs.py train
 
+      # 地方の確定単勝は公式に約8か月しか残らない。終わった月のうち無い分だけを保存する（2026-12-30。ふだんは月1回）。
+      # 失敗してもレビューは成功のまま。翌週また取りに行く。レビューを飛ばした便でも動かす。
+      - name: 地方の確定単勝を保存
+        if: always()
+        continue-on-error: true
+        run: python nar_win_odds.py
+
       - name: レビューと確定結果をコミット
         if: always()
         run: |
