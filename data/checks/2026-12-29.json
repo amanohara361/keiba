@@ -2535,5 +2535,197 @@
       }
     ],
     "mail": "clean"
+  },
+  {
+    "checked_at": "2026-12-29T17:59:14.242510+09:00",
+    "races": [
+      {
+        "race_id": "202612294409",
+        "name": "第７２回 東京大賞典ＧＩ３上選定馬重賞",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第７２回 東京大賞典ＧＩ３上選定馬重賞: 既に発走しています（発走 15:40 / 現在 17:59）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612294711",
+        "name": "第３回 岐阜新聞・岐阜放送杯３歳オープン",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第３回 岐阜新聞・岐阜放送杯３歳オープン: 既に発走しています（発走 16:10 / 現在 17:59）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612295407",
+        "name": "満天星特別２歳２歳",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 17.0,
+          "2": 3.9,
+          "3": 46.4,
+          "4": 3.2,
+          "5": 13.1,
+          "6": 24.7,
+          "7": 62.1,
+          "8": 26.4,
+          "9": 11.4,
+          "10": 32.6,
+          "11": 3.4,
+          "12": 35.1
+        },
+        "win_ninki": {
+          "1": 6,
+          "2": 3,
+          "3": 11,
+          "4": 1,
+          "5": 5,
+          "6": 7,
+          "7": 12,
+          "8": 8,
+          "9": 4,
+          "10": 9,
+          "11": 2,
+          "12": 10
+        },
+        "priced_odds": {
+          "ワイド": {
+            "1-4": 6.1,
+            "4-5": 5.2,
+            "4-8": 12.5
+          },
+          "馬連": {
+            "1-4": 20.8,
+            "4-5": 18.4,
+            "4-8": 51.7
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（4番と11番の勝率の差が0.05と小さく、2番も近い。軸も馬単の1着・2着の並びも決められない）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "満天星特別２歳２歳: 馬場が「重」です（ダート1800m / 天候:晴 / 馬場:重）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "満天星特別２歳２歳: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1800,
+          "weather": "晴",
+          "going": "重"
+        },
+        "weights": {
+          "1": {
+            "weight": 448,
+            "diff": -3,
+            "age": 2
+          },
+          "2": {
+            "weight": 473,
+            "diff": 3,
+            "age": 2
+          },
+          "4": {
+            "weight": 495,
+            "diff": -9,
+            "age": 2
+          },
+          "5": {
+            "weight": 435,
+            "diff": -6,
+            "age": 2
+          },
+          "8": {
+            "weight": 414,
+            "diff": -8,
+            "age": 2
+          },
+          "9": {
+            "weight": 421,
+            "diff": 0,
+            "age": 2
+          },
+          "11": {
+            "weight": 423,
+            "diff": 11,
+            "age": 2
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 66
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 132
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 66
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 220
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-29 17:59:16"
+        }
+      }
+    ]
   }
 ]
