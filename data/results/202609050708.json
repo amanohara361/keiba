@@ -1,0 +1,140 @@
+{
+  "race_id": "202609050708",
+  "finishing_order": [
+    {
+      "rank": 1,
+      "umaban": 5,
+      "name": "ウィエダンド",
+      "ninki": 3,
+      "odds": 4.0
+    },
+    {
+      "rank": 2,
+      "umaban": 4,
+      "name": "メイショウセイクウ",
+      "ninki": 2,
+      "odds": 3.9
+    },
+    {
+      "rank": 3,
+      "umaban": 7,
+      "name": "ドミナートル",
+      "ninki": 4,
+      "odds": 5.9
+    },
+    {
+      "rank": 4,
+      "umaban": 6,
+      "name": "マーゴットプレ",
+      "ninki": 1,
+      "odds": 3.0
+    },
+    {
+      "rank": 5,
+      "umaban": 3,
+      "name": "サンタンジェロ",
+      "ninki": 6,
+      "odds": 10.3
+    },
+    {
+      "rank": 6,
+      "umaban": 1,
+      "name": "ルミナレーヌ",
+      "ninki": 5,
+      "odds": 6.6
+    },
+    {
+      "rank": 7,
+      "umaban": 2,
+      "name": "ニドヅケキンシ",
+      "ninki": 7,
+      "odds": 119.5
+    }
+  ],
+  "non_finishers": [],
+  "payouts": {
+    "単勝": [
+      {
+        "combination": [
+          5
+        ],
+        "yen": 400
+      }
+    ],
+    "複勝": [
+      {
+        "combination": [
+          5
+        ],
+        "yen": 210
+      },
+      {
+        "combination": [
+          4
+        ],
+        "yen": 190
+      }
+    ],
+    "馬連": [
+      {
+        "combination": [
+          4,
+          5
+        ],
+        "yen": 870
+      }
+    ],
+    "ワイド": [
+      {
+        "combination": [
+          4,
+          5
+        ],
+        "yen": 300
+      },
+      {
+        "combination": [
+          5,
+          7
+        ],
+        "yen": 420
+      },
+      {
+        "combination": [
+          4,
+          7
+        ],
+        "yen": 300
+      }
+    ],
+    "馬単": [
+      {
+        "combination": [
+          5,
+          4
+        ],
+        "yen": 1570
+      }
+    ],
+    "3連複": [
+      {
+        "combination": [
+          4,
+          5,
+          7
+        ],
+        "yen": 970
+      }
+    ],
+    "3連単": [
+      {
+        "combination": [
+          5,
+          4,
+          7
+        ],
+        "yen": 6610
+      }
+    ]
+  }
+}

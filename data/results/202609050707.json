@@ -1,0 +1,204 @@
+{
+  "race_id": "202609050707",
+  "finishing_order": [
+    {
+      "rank": 1,
+      "umaban": 13,
+      "name": "ビズロード",
+      "ninki": 2,
+      "odds": 4.0
+    },
+    {
+      "rank": 2,
+      "umaban": 4,
+      "name": "クロノスバレット",
+      "ninki": 1,
+      "odds": 2.4
+    },
+    {
+      "rank": 3,
+      "umaban": 10,
+      "name": "フランキーバローズ",
+      "ninki": 4,
+      "odds": 9.0
+    },
+    {
+      "rank": 4,
+      "umaban": 3,
+      "name": "タガノヘラクレス",
+      "ninki": 6,
+      "odds": 13.0
+    },
+    {
+      "rank": 5,
+      "umaban": 11,
+      "name": "ゼンエスポワール",
+      "ninki": 3,
+      "odds": 6.3
+    },
+    {
+      "rank": 6,
+      "umaban": 12,
+      "name": "リヒトミューレ",
+      "ninki": 7,
+      "odds": 16.1
+    },
+    {
+      "rank": 7,
+      "umaban": 2,
+      "name": "レディゴディヴァ",
+      "ninki": 10,
+      "odds": 83.2
+    },
+    {
+      "rank": 8,
+      "umaban": 1,
+      "name": "ポッドフォルク",
+      "ninki": 8,
+      "odds": 16.4
+    },
+    {
+      "rank": 9,
+      "umaban": 7,
+      "name": "メイケイロゼッタ",
+      "ninki": 12,
+      "odds": 126.4
+    },
+    {
+      "rank": 10,
+      "umaban": 8,
+      "name": "テイエムパイロット",
+      "ninki": 9,
+      "odds": 56.0
+    },
+    {
+      "rank": 11,
+      "umaban": 6,
+      "name": "ファーマドール",
+      "ninki": 14,
+      "odds": 295.0
+    },
+    {
+      "rank": 12,
+      "umaban": 9,
+      "name": "サンライズシュガー",
+      "ninki": 5,
+      "odds": 12.0
+    },
+    {
+      "rank": 13,
+      "umaban": 5,
+      "name": "メモリーグラス",
+      "ninki": 13,
+      "odds": 249.8
+    },
+    {
+      "rank": 14,
+      "umaban": 14,
+      "name": "サパテアール",
+      "ninki": 11,
+      "odds": 124.6
+    }
+  ],
+  "non_finishers": [],
+  "payouts": {
+    "単勝": [
+      {
+        "combination": [
+          13
+        ],
+        "yen": 400
+      }
+    ],
+    "複勝": [
+      {
+        "combination": [
+          13
+        ],
+        "yen": 140
+      },
+      {
+        "combination": [
+          4
+        ],
+        "yen": 110
+      },
+      {
+        "combination": [
+          10
+        ],
+        "yen": 220
+      }
+    ],
+    "枠連": [
+      {
+        "combination": [
+          3,
+          8
+        ],
+        "yen": 520
+      }
+    ],
+    "馬連": [
+      {
+        "combination": [
+          4,
+          13
+        ],
+        "yen": 590
+      }
+    ],
+    "ワイド": [
+      {
+        "combination": [
+          4,
+          13
+        ],
+        "yen": 250
+      },
+      {
+        "combination": [
+          10,
+          13
+        ],
+        "yen": 520
+      },
+      {
+        "combination": [
+          4,
+          10
+        ],
+        "yen": 410
+      }
+    ],
+    "馬単": [
+      {
+        "combination": [
+          13,
+          4
+        ],
+        "yen": 1320
+      }
+    ],
+    "3連複": [
+      {
+        "combination": [
+          4,
+          10,
+          13
+        ],
+        "yen": 1380
+      }
+    ],
+    "3連単": [
+      {
+        "combination": [
+          13,
+          4,
+          10
+        ],
+        "yen": 6650
+      }
+    ]
+  }
+}

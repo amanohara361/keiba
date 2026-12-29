@@ -1,0 +1,204 @@
+{
+  "race_id": "202609050711",
+  "finishing_order": [
+    {
+      "rank": 1,
+      "umaban": 5,
+      "name": "ダイヤモンドノット",
+      "ninki": 1,
+      "odds": 2.2
+    },
+    {
+      "rank": 2,
+      "umaban": 6,
+      "name": "エコロヴァルツ",
+      "ninki": 5,
+      "odds": 17.2
+    },
+    {
+      "rank": 3,
+      "umaban": 1,
+      "name": "カヴァレリッツォ",
+      "ninki": 2,
+      "odds": 4.7
+    },
+    {
+      "rank": 4,
+      "umaban": 9,
+      "name": "マイネルチケット",
+      "ninki": 8,
+      "odds": 20.5
+    },
+    {
+      "rank": 5,
+      "umaban": 11,
+      "name": "トライアンフパス",
+      "ninki": 12,
+      "odds": 62.3
+    },
+    {
+      "rank": 6,
+      "umaban": 10,
+      "name": "ヤンキーバローズ",
+      "ninki": 13,
+      "odds": 71.5
+    },
+    {
+      "rank": 7,
+      "umaban": 3,
+      "name": "ヤマニンアルリフラ",
+      "ninki": 11,
+      "odds": 48.0
+    },
+    {
+      "rank": 8,
+      "umaban": 4,
+      "name": "エーティーマクフィ",
+      "ninki": 9,
+      "odds": 40.5
+    },
+    {
+      "rank": 9,
+      "umaban": 13,
+      "name": "ウインマーベル",
+      "ninki": 6,
+      "odds": 19.5
+    },
+    {
+      "rank": 10,
+      "umaban": 7,
+      "name": "ルガル",
+      "ninki": 3,
+      "odds": 5.5
+    },
+    {
+      "rank": 11,
+      "umaban": 14,
+      "name": "ヤブサメ",
+      "ninki": 7,
+      "odds": 19.9
+    },
+    {
+      "rank": 12,
+      "umaban": 8,
+      "name": "シックスペンス",
+      "ninki": 4,
+      "odds": 10.4
+    },
+    {
+      "rank": 13,
+      "umaban": 2,
+      "name": "アルテヴェローチェ",
+      "ninki": 14,
+      "odds": 201.8
+    },
+    {
+      "rank": 14,
+      "umaban": 12,
+      "name": "ダノンマッキンリー",
+      "ninki": 10,
+      "odds": 43.7
+    }
+  ],
+  "non_finishers": [],
+  "payouts": {
+    "単勝": [
+      {
+        "combination": [
+          5
+        ],
+        "yen": 220
+      }
+    ],
+    "複勝": [
+      {
+        "combination": [
+          5
+        ],
+        "yen": 110
+      },
+      {
+        "combination": [
+          6
+        ],
+        "yen": 360
+      },
+      {
+        "combination": [
+          1
+        ],
+        "yen": 150
+      }
+    ],
+    "枠連": [
+      {
+        "combination": [
+          4,
+          4
+        ],
+        "yen": 3160
+      }
+    ],
+    "馬連": [
+      {
+        "combination": [
+          5,
+          6
+        ],
+        "yen": 3050
+      }
+    ],
+    "ワイド": [
+      {
+        "combination": [
+          5,
+          6
+        ],
+        "yen": 900
+      },
+      {
+        "combination": [
+          1,
+          5
+        ],
+        "yen": 250
+      },
+      {
+        "combination": [
+          1,
+          6
+        ],
+        "yen": 1230
+      }
+    ],
+    "馬単": [
+      {
+        "combination": [
+          5,
+          6
+        ],
+        "yen": 4150
+      }
+    ],
+    "3連複": [
+      {
+        "combination": [
+          1,
+          5,
+          6
+        ],
+        "yen": 3910
+      }
+    ],
+    "3連単": [
+      {
+        "combination": [
+          5,
+          6,
+          1
+        ],
+        "yen": 19060
+      }
+    ]
+  }
+}
