@@ -52,6 +52,7 @@ import rank_check
 import reason_check
 import results as results_module
 import re
+import trio_axis
 import weight_going
 
 logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')
@@ -2131,6 +2132,25 @@ def render_ev(ev_lines):
     return ['## 仮想：期待値がいちばん高い印の馬の単勝＋複勝（事前登録）', ''] + ev_lines
 
 
+def trio_axis_report(period):
+    """3連複「◎○の2頭軸で印へ」の仮想成績（trio_axis.py）を週次レビューに載せるための行。
+
+    集計に失敗しても週次レビュー全体を落とさないよう、例外はここで止めて None を返す。
+    """
+    try:
+        return trio_axis.render_lines(
+            trio_axis.collect(all_bet_days(), bets.load_sheet, cached_result, until=period[1]), period)
+    except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
+        logger.exception('3連複の2頭軸の仮想成績の集計に失敗しました')
+        return None
+
+
+def render_trio_axis(trio_lines):
+    if not trio_lines:
+        return []
+    return ['## 仮想：3連複・◎○の2頭軸で印へ（事前登録）', ''] + trio_lines
+
+
 def render_blind(blind_lines):
     if not blind_lines:
         return []
@@ -2157,7 +2177,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
            since_counts=None, jk_lines=None, gate_lines=None, map_lines=None,
            fixed_form=None, filters=None, reason_lines=None,
            stake_form_report=None, rebuild_report=None, leader_lines=None,
-           blind_lines=None, rank_lines=None, ev_lines=None):
+           blind_lines=None, rank_lines=None, ev_lines=None, trio_lines=None):
     lines = []
     start, end = period
     lines.append(f'# 週次レビュー {start.isoformat()} 〜 {end.isoformat()}')
@@ -2261,6 +2281,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
     lines += render_leader(leader_lines)
     lines += render_blind(blind_lines)
     lines += render_ev(ev_lines)
+    lines += render_trio_axis(trio_lines)
     lines += rank_lines or []
     lines += render_pending(pending)
 
@@ -2570,7 +2591,7 @@ def main(argv=None):
                   jk_lines=jk_lines, gate_lines=gate_lines, map_lines=map_lines,
                   fixed_form=fixed_form, filters=filters, reason_lines=reason_lines,
                   leader_lines=leader_lines, blind_lines=blind_report(), ev_lines=ev_report(),
-                  rank_lines=rank_report(end),
+                  rank_lines=rank_report(end), trio_lines=trio_axis_report((start, end)),
                   stake_form_report=stake_form_report, rebuild_report=rebuild_report)
     # 期限つきの宿題（2026-12-15）。期限が文章の中にしか無く、2回拾い損ねたので冒頭に出す。
     deadline_lines = deadlines.report_lines(end, deadlines.load())
