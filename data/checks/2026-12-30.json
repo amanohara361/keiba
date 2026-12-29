@@ -1,0 +1,231 @@
+[
+  {
+    "checked_at": "2026-12-30T08:10:09.383732+09:00",
+    "races": [
+      {
+        "race_id": "202612304711",
+        "name": "第３０回 ライデンリーダー記念２歳・オープン",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（上位3頭（1番・8番・4番）の勝率の差が0.03しかなく、軸も馬単の1着・2着の並びも決められない）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_unknown",
+            "message": "第３０回 ライデンリーダー記念２歳・オープン: 馬場状態がまだ発表されていません",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第３０回 ライデンリーダー記念２歳・オープン: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1400,
+          "weather": null,
+          "going": null
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "4": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "6": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "10": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          },
+          "11": {
+            "weight": null,
+            "diff": null,
+            "age": 2
+          }
+        },
+        "odds_meta": {
+          "per_type": {},
+          "errors": [],
+          "status": "yoso",
+          "official_datetime": "2026-12-30 08:10:11"
+        }
+      },
+      {
+        "race_id": "202612304410",
+        "name": "第２０回 東京シンデレラマイル３上牝馬オープン重賞",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 10.8,
+          "2": 2.5,
+          "3": 86.5,
+          "4": 58.0,
+          "5": 29.2,
+          "6": 7.8,
+          "7": 7.5,
+          "8": 4.3,
+          "9": 41.0,
+          "10": 29.2,
+          "11": 10.5,
+          "12": 82.9,
+          "13": 22.9
+        },
+        "win_ninki": {
+          "1": 6,
+          "2": 1,
+          "3": 13,
+          "4": 11,
+          "5": 8,
+          "6": 4,
+          "7": 3,
+          "8": 2,
+          "9": 10,
+          "10": 8,
+          "11": 5,
+          "12": 12,
+          "13": 7
+        },
+        "priced_odds": {
+          "ワイド": {
+            "2-13": 14.0,
+            "2-5": 10.6,
+            "2-9": 15.9
+          },
+          "馬連": {
+            "2-13": 43.7,
+            "2-5": 48.9,
+            "2-9": 43.9
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（2番と8番のほかは、3〜6番人気の市場勝率が7〜11%に並ぶ混戦で、馬単の2着を説明できない。8時台のオッズは発売直後で票も薄い可能性がある）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_unknown",
+            "message": "第２０回 東京シンデレラマイル３上牝馬オープン重賞: 馬場状態がまだ発表されていません",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第２０回 東京シンデレラマイル３上牝馬オープン重賞: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 1600,
+          "weather": null,
+          "going": null
+        },
+        "weights": {
+          "1": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "2": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "6": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "7": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "11": {
+            "weight": null,
+            "diff": null,
+            "age": 5
+          },
+          "13": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 13
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 13
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 78
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 156
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 78
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 286
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-30 08:10:11"
+        }
+      }
+    ]
+  }
+]
