@@ -46,6 +46,7 @@ import discipline
 import edge_check
 import jockey_edge
 import leader_check
+import monthly
 import nar as nar_module
 import nar_csv
 import rank_check
@@ -2177,7 +2178,8 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
            since_counts=None, jk_lines=None, gate_lines=None, map_lines=None,
            fixed_form=None, filters=None, reason_lines=None,
            stake_form_report=None, rebuild_report=None, leader_lines=None,
-           blind_lines=None, rank_lines=None, ev_lines=None, trio_lines=None):
+           blind_lines=None, rank_lines=None, ev_lines=None, trio_lines=None,
+           monthly_lines=None):
     lines = []
     start, end = period
     lines.append(f'# 週次レビュー {start.isoformat()} 〜 {end.isoformat()}')
@@ -2261,6 +2263,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
         lines.append(f'| {label} | {fn(week_summary)} | {fn(total_summary)} |')
     lines.append('')
 
+    lines += monthly_lines or []
     lines += render_mark_popularity(week_summary, total_summary, since_summary)
     if week_by_org and total_by_org:
         lines += render_by_org(week_by_org, total_by_org)
@@ -2592,7 +2595,8 @@ def main(argv=None):
                   fixed_form=fixed_form, filters=filters, reason_lines=reason_lines,
                   leader_lines=leader_lines, blind_lines=blind_report(), ev_lines=ev_report(),
                   rank_lines=rank_report(end), trio_lines=trio_axis_report((start, end)),
-                  stake_form_report=stake_form_report, rebuild_report=rebuild_report)
+                  stake_form_report=stake_form_report, rebuild_report=rebuild_report,
+                  monthly_lines=monthly.report(history, NOT_SCORED, ORGS, os.path.join(ROOT, 'data_jra')))
     # 期限つきの宿題（2026-12-15）。期限が文章の中にしか無く、2回拾い損ねたので冒頭に出す。
     deadline_lines = deadlines.report_lines(end, deadlines.load())
     if deadline_lines:
