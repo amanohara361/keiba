@@ -181,14 +181,19 @@ def parse_race(page, race_id):
         return None
 
     # レース条件（例: 芝右1500m / 天候 : 曇 / 芝 : 良 / 発走 : 14:50）
-    head = strip_tags(re.search(r'<div class="data_intro">(.*?)</div>', page, re.S).group(1)) \
-        if re.search(r'<div class="data_intro">(.*?)</div>', page, re.S) else strip_tags(page[:4000])
+    intro = re.search(r'<div class="data_intro">(.*?)</div>', page, re.S)
+    head = strip_tags(intro.group(1)) if intro else strip_tags(page[:4000])
     mcond = re.search(r'(芝|ダ|ダート|障)\s*(左|右|直線)?\s*(?:外|内)?\s*(\d{3,4})m', head)
     surface = dist = None
     if mcond:
         s = mcond.group(1)
         surface = '芝' if s == '芝' else ('障' if s == '障' else 'ダ')
         dist = int(mcond.group(3))
+    if intro and '障' in head:
+        # 障害は「障芝…」のように芝・ダートの字が続き、上の式は「芝」と読むか、何も読めない。
+        # 2026-07〜08 の障害6レースが芝4・空2で data_jra に入り、平地の集計に混ざっていた（2026-12-30 に訂正）。
+        mdist = re.search(r'(\d{3,4})m', head)
+        surface, dist = '障', int(mdist.group(1)) if mdist else None
     mgoing = re.search(r'(?:芝|ダート)\s*:\s*(良|稍重|重|不良)', head)
     going = mgoing.group(1) if mgoing else None
     # h1はページ先頭のnetkeibaロゴにも使われているため、中身のある最初のものを採る

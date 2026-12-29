@@ -4962,7 +4962,7 @@
   "surface": "ダ"
  },
  "202604020209": {
-  "distance": null,
+  "distance": 2850,
   "horses": {
    "1": {
     "horse_id": "2021103506",
@@ -5315,7 +5315,7 @@
     ]
    }
   },
-  "surface": null
+  "surface": "障"
  },
  "202604020210": {
   "distance": 1800,

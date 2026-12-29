@@ -98,10 +98,28 @@ def test_馬のページ_障害も地方も数え_取消は数えない():
     assert parsed['pedigree']['broodmare_dam']
     runs = [r for r in parsed['runs'] if r['date'] < '2026/12/13']
     jump = [r for r in runs if r['surface'] == '障']
-    assert len(jump) == 3 and jump[0]['going'] == '良'       # 「芝ダ2970」「良/良」
-    # 12-13 の netkeiba のカードと同じ度数（障害の3走を入れて一致する）
+    # 「芝ダ2970」が3走と、芝だけを走る「芝3000」（中京）「芝2860」（小倉）。平地の芝3000（古都S・万葉S）は芝のまま
+    assert [r['distance'] for r in jump] == [2970, 3000, 2860, 2970, 2970] and jump[0]['going'] == '良'
+    assert [r['race'] for r in runs if r['surface'] == '芝' and r['distance'] == 3000] == ['古都S', '万葉S', '古都S']
+    # 12-13 の netkeiba のカードと同じ度数（障害の5走を入れて一致する）
     assert jra_card.going_record(runs) == {'良': [4, 3, 1, 20], '不良': [0, 1, 1, 0],
                                            '稍重': [0, 0, 0, 3], '重': [0, 0, 1, 0]}
+
+
+@pytest.mark.parametrize('course,distance,race,race_id,want', [
+    ('芝', 3250, '新潟ジャンプ', '202604020709', '障'),
+    ('芝', 3000, '障害3歳上未勝利', '202607020309', '障'),
+    ('芝', 3570, 'イルミネーション', '202606050108', '障'),     # 名前が途中で切れても、平地に無い距離で分かる
+    ('芝ダ', 2970, '障害3歳上未勝利', '202609050304', '障'),
+    ('芝', 3200, '天皇賞(春)', '202608030411', '芝'),
+    ('芝', 3600, 'ステイヤーズS', '202606050111', '芝'),
+    ('芝', 4000, 'カドラン賞', None, '芝'),                    # 海外の平地
+    ('芝', 1200, 'QE2世JS', None, '芝'),                       # 英のクイーンエリザベス2世ジュビリーS
+    ('ダ', 1400, 'YJSF名2', '202507050510', 'ダート'),
+])
+def test_芝だけを走る障害を平地の芝と分ける(course, distance, race, race_id, want):
+    run = {'race': race, **({'race_id': race_id} if race_id else {})}
+    assert jra_card._run_surface(course, distance, run) == want
 
 
 def test_card_horse_出馬表の近走で通過順を足し_対象日以降は落とす(monkeypatch):
