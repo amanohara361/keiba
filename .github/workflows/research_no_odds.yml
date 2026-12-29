@@ -17,7 +17,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,9 +47,12 @@ jobs:
           PY
       - name: 動かす
         run: |
-          stage=$(cat research/no_odds/stage.txt)
-          case "$stage" in
-            probe) python research/no_odds/probe.py "$RUNNER_TEMP/csv" ;;
-            check|leak|shuffle|dev|final-shuffle|final) python research/no_odds/model.py "$stage" "$RUNNER_TEMP/csv" ;;
-            *) echo "知らない段階: $stage"; exit 1 ;;
-          esac
+          # stage.txt に並べた段階を順に動かす。1つでも失敗したら止まる
+          for stage in $(cat research/no_odds/stage.txt); do
+            echo "===== $stage"
+            case "$stage" in
+              probe) python research/no_odds/probe.py "$RUNNER_TEMP/csv" ;;
+              check|leak|shuffle|dev|final-shuffle|final) python research/no_odds/model.py "$stage" "$RUNNER_TEMP/csv" ;;
+              *) echo "知らない段階: $stage"; exit 1 ;;
+            esac
+          done
