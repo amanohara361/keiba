@@ -5,6 +5,7 @@
     python3 model.py leak <csvの場所>           # 未来の情報が材料に混ざっていないか（〜2014年だけ使う）
     python3 model.py shuffle <csvの場所>        # 着順をレース内でかき混ぜて通す（〜2014年だけ）
     python3 model.py dev <csvの場所>            # 2010〜2014年で式の形・b・α を決める（〜2014年だけ読む）
+    python3 model.py look <csvの場所>           # 上積みの出どころを疑う（2013〜2014年だけ）
     python3 model.py final-shuffle <csvの場所>  # 採点の道具の動作確認（着順をかき混ぜる）
     python3 model.py final <csvの場所>          # 2018-01〜2021-07 を1回だけ採点する
 
@@ -222,6 +223,10 @@ def check(folder):
     pay = pd.read_csv(os.path.join(folder, '19860105-20210731_odds.csv'), encoding='utf-8-sig', dtype=str,
                       usecols=['レースID', '単勝1_馬番', '単勝1_オッズ'])
     pay = {r: (float(n), float(o)) for r, n, o in pay.itertuples(index=False) if n == n and o == o}
+    ratio = pd.Series({k: pay[k][1] for k in pay}).describe()
+    print('払戻の列の値（オッズか円か）：', ratio.round(1).to_dict())
+    unit = 100 if ratio['min'] >= 100 else 1
+    pay = {k: (n, o / unit) for k, (n, o) in pay.items()}
     df['year'] = df.date.str[:4]
     df['inv'] = 1 / df.odds
     r = df[~df.jump].groupby('rid').agg(year=('year', 'first'), n=('num', 'size'), over=('inv', 'sum'), odds=('odds', 'count'),
@@ -299,6 +304,45 @@ def dev(t):
             _, a, sa, _ = mix(T, f, w)
             show(f'参考 {v} {y}年', {'α': round(a, 4), '誤差': round(sa, 4), 'レース': int(w.sum())})
         del T
+
+
+def look(t):
+    """2013〜2014年だけで、上積みの出どころを疑う（式の選び直しには使わない）。材料の組を抜いて、どれか1つに頼っていないかを見る。"""
+    cut = {'全部': (), '馬体重': F.BODY, '斤量': ('kg', 'kg_chg'), '性別・年齢': ('sex_f', 'sex_g', 'age'),
+           '騎手・調教師': ('jw', 'jp', 'tw', 'tp', 'jt', 'j_same', 'j_up'),
+           '指数': ('idx_last', 'idx_max3', 'idx_mean3', 'idx_max', 'idx_near'), 'Elo': ('elo', 'elo_known'),
+           '賞金・クラス': ('prize', 'cls_chg', 'best_cls'), '馬番・頭数': ('num', 'num_rel', 'n', 'gate_bias')}
+    for name, gone in cut.items():
+        u = dict(t)
+        keep = [i for i, k in enumerate(t['names']) if k not in gone or k == 'turf']
+        u['names'], u['X'] = [t['names'][i] for i in keep], t['X'][:, keep]
+        T = Table(u)
+        use = T.day >= year(2013)
+        f = walk(T, [2013, 2014], ['大きい木800'])['大きい木800']
+        _, a, sa, _ = mix(T, f, use)
+        show('抜いた材料：' + name, {'fだけ': round(float(T.ll(f)[use].mean()), 4), 'α': round(a, 3), '誤差': round(sa, 3)})
+        if gone:
+            continue
+        s = {'b': 0.8155663, 'alpha': 0.2321144, 'b0': 1.0065318}
+        m2 = T.logm - np.average(T.logm)
+        X = np.column_stack([T.logm, m2 ** 2, m2 ** 3, f])                  # 市場の形（人気薄の過剰人気など）を先に直す
+        b, se = clogit(T, X, use, 0)
+        show(' 市場の形を直した上でのα', {'α': round(float(b[3]), 3), '誤差': round(float(se[3]), 3)})
+        first = lambda s: float(np.mean([T.y[a:b][np.argmax(s[a:b])] for a, b, w in zip(T.g, T.g[1:], use) if w]))   # noqa: E731
+        show(' 1番手の勝率', {'市場': round(first(T.logm), 4), 'f': round(first(f), 4)})
+        d, p = gain(T, f, s)
+        hot = np.exp(T.logm)
+        for lo in (1.0, 1.1, 1.2):
+            buy = use[T.idx] & (p * T.odds >= lo)
+            got = (T.y * T.odds)[buy]
+            show(f' 勝率×オッズ{lo}以上', {'点数': int(buy.sum()), '的中': int(T.y[buy].sum()), '市場の見込み': round(float(hot[buy].sum()), 1),
+                                 '混ぜた勝率の見込み': round(float(p[buy].sum()), 1), '回収率': round(float(got.mean()), 3),
+                                 '誤差': round(float(got.std() / len(got) ** 0.5), 3)})
+        r = np.exp(f - T.logm)                                              # f が市場より高い馬は、実際に市場より勝つか
+        for lo, hi in ((0, .25), (.25, .5), (.5, .8), (.8, 1.25), (1.25, 2), (2, 4), (4, 1e9)):
+            w = use[T.idx] & (r >= lo) & (r < hi)
+            show(f' f÷市場 {lo}〜{hi}', {'頭': int(w.sum()), '勝ち': int(T.y[w].sum()), '市場の見込み': round(float(hot[w].sum()), 1),
+                                    'fの見込み': round(float(np.exp(f)[w].sum()), 1)})
 
 
 def shuffled(t):
@@ -391,7 +435,7 @@ def main(stage, folder):
     t = F.build(df)
     del df
     say('材料', len(t['n']), 'レース', t['X'].shape)
-    {'shuffle': shuffled, 'dev': dev, 'final': final, 'final-shuffle': lambda t: final(t, 5)}[stage](t)
+    {'shuffle': shuffled, 'look': look, 'dev': dev, 'final': final, 'final-shuffle': lambda t: final(t, 5)}[stage](t)
     say('終わり')
 
 

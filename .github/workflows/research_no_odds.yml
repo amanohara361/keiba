@@ -52,7 +52,7 @@ jobs:
             echo "===== $stage"
             case "$stage" in
               probe) python research/no_odds/probe.py "$RUNNER_TEMP/csv" ;;
-              check|leak|shuffle|dev|final-shuffle|final) python research/no_odds/model.py "$stage" "$RUNNER_TEMP/csv" ;;
+              check|leak|shuffle|dev|look|final-shuffle|final) python research/no_odds/model.py "$stage" "$RUNNER_TEMP/csv" ;;
               *) echo "知らない段階: $stage"; exit 1 ;;
             esac
           done
