@@ -39,6 +39,7 @@ import bet_type_map
 import card as card_module
 import bets
 import blind_edge
+import ev_tracking
 import blind_marks
 import deadlines
 import discipline
@@ -2111,6 +2112,25 @@ def blind_report():
         return None
 
 
+def ev_report():
+    """期待値がいちばん高い印の馬の仮想成績（ev_tracking.py）を週次レビューに載せるための行。
+
+    集計に失敗しても週次レビュー全体を落とさないよう、例外はここで止めて None を返す。
+    """
+    try:
+        return ev_tracking.render_lines(ev_tracking.collect(
+            all_bet_days(), bets.load_sheet, load_prestart_checks, blind_marks.load_day, cached_result))
+    except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
+        logger.exception('期待値で選んだ馬の仮想成績の集計に失敗しました')
+        return None
+
+
+def render_ev(ev_lines):
+    if not ev_lines:
+        return []
+    return ['## 仮想：期待値がいちばん高い印の馬の単勝＋複勝（事前登録）', ''] + ev_lines
+
+
 def render_blind(blind_lines):
     if not blind_lines:
         return []
@@ -2137,7 +2157,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
            since_counts=None, jk_lines=None, gate_lines=None, map_lines=None,
            fixed_form=None, filters=None, reason_lines=None,
            stake_form_report=None, rebuild_report=None, leader_lines=None,
-           blind_lines=None, rank_lines=None):
+           blind_lines=None, rank_lines=None, ev_lines=None):
     lines = []
     start, end = period
     lines.append(f'# 週次レビュー {start.isoformat()} 〜 {end.isoformat()}')
@@ -2240,6 +2260,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
     lines += render_reasons(reason_lines)
     lines += render_leader(leader_lines)
     lines += render_blind(blind_lines)
+    lines += render_ev(ev_lines)
     lines += rank_lines or []
     lines += render_pending(pending)
 
@@ -2548,7 +2569,7 @@ def main(argv=None):
                   nar_bias_lines=nar_bias_lines, since_counts=since_counts,
                   jk_lines=jk_lines, gate_lines=gate_lines, map_lines=map_lines,
                   fixed_form=fixed_form, filters=filters, reason_lines=reason_lines,
-                  leader_lines=leader_lines, blind_lines=blind_report(),
+                  leader_lines=leader_lines, blind_lines=blind_report(), ev_lines=ev_report(),
                   rank_lines=rank_report(end),
                   stake_form_report=stake_form_report, rebuild_report=rebuild_report)
     # 期限つきの宿題（2026-12-15）。期限が文章の中にしか無く、2回拾い損ねたので冒頭に出す。
