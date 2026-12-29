@@ -235,6 +235,8 @@ def parse_conditions(html):
     note = detail.group(1) if detail else ''
     parts = re.split(r'[・\s]+', note)
     surface = {'ダート': 'ダート', '芝': '芝', '障害': '障'}.get(parts[0]) if parts and parts[0] else None
+    if '障害' in category:      # 障害のコースも「（芝）」「（芝→ダート）」と書かれる
+        surface = '障'
     distance = re.search(r'([\d,]{3,6})\s*メートル', course_text)
     turn = next((p for p in parts if p in ('右', '左')), None) or ('直線' if '直線' in note else None)
     loop = next((p for p in parts if p in ('内', '外', '外-内', '内2周')), None)
@@ -252,6 +254,23 @@ def parse_conditions(html):
         'course_note': note or None,
         'source': 'jra',
     }
+
+
+# 平地の芝で2,700m以上は、JRA ではこの4つの距離だけ。それ以外の長い芝は障害。
+FLAT_LONG_TURF = (3000, 3200, 3400, 3600)
+
+
+def _run_surface(course, distance, run):
+    """近走の芝ダ障。JRA 公式は、芝だけを走る障害（新潟・中京・福島・小倉と多くの重賞）を「芝2860」と平地と同じに書く。
+
+    「芝ダ2970」のように両方書かれた障害しか見分けておらず、残りが芝の成績に混ざっていた（2026-12-30）。
+    レース名と、平地に無い距離の両方で見分ける。race_id の無い地方・海外の走りには使わない（海外の芝4000mなどは平地）。
+    """
+    surface = {'ダ': 'ダート', '芝': '芝'}.get(course, '障')
+    if surface == '芝' and run.get('race_id'):
+        if re.search(r'障害|ジャンプ|JS$', run.get('race') or '') or (distance >= 2700 and distance not in FLAT_LONG_TURF):
+            return '障'
+    return surface
 
 
 def _past_run(cell):
@@ -292,7 +311,7 @@ def _past_run(cell):
     dist = re.search(r'class="dist">(\d{3,4})(芝ダ|ダ芝|芝|ダ|障)', cell)
     if dist:
         run['distance'] = int(dist.group(1))
-        run['surface'] = {'ダ': 'ダート', '芝': '芝'}.get(dist.group(2), '障')
+        run['surface'] = _run_surface(dist.group(2), run['distance'], run)
     time_cell = re.search(r'<p class="time">([\d:.]+)</p>', cell)
     if time_cell:
         run['time'] = time_cell.group(1)
@@ -424,11 +443,11 @@ def parse_horse(html):
         else:
             run['meeting'] = venue
         run['race'] = _text(re.sub(r'<span class="grade_icon">.*?</span>', '', cells[2], flags=re.S))
-        # 障害は「芝ダ2970」「良/良」と芝・ダートの両方が書かれる（netkeiba は「障2970」「良」）。
+        # 芝とダートの両方を走る障害は「芝ダ2970」「良/良」と書かれる（netkeiba は「障2970」「良」）。芝だけの障害は _run_surface。
         dist = re.match(r'(芝ダ|ダ芝|芝|ダ|障)\s*(\d{3,4})', _text(cells[3]))
         if dist:
-            run['surface'] = {'ダ': 'ダート', '芝': '芝'}.get(dist.group(1), '障')
             run['distance'] = int(dist.group(2))
+            run['surface'] = _run_surface(dist.group(1), run['distance'], run)
         going = GOING_SHORT.get(_text(cells[4]).split('/')[0].strip())
         if going:
             run['going'] = going
