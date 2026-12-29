@@ -1,0 +1,55 @@
+name: 検証・オッズなしの勝率（作業用の枝だけ）
+
+# 本番とは無関係の検証。この枝への push でだけ動く。定期の起動は付けない。
+on:
+  push:
+    branches: ['claude/project-thread-3jrl0y']
+    paths:
+      - 'research/no_odds/stage.txt'
+
+permissions:
+  contents: read          # 書き込まない。秘密の値も使わない
+
+concurrency:
+  group: research-no-odds  # 本番の keiba-data とは別の枠
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: ライブラリ
+        run: python -m pip install --quiet numpy==2.2.1 pandas==2.2.3 scipy==1.15.0 lightgbm==4.5.0
+      - name: 公開データを取る（ログインなし。求められたら止まる）
+        run: |
+          mkdir -p "$RUNNER_TEMP/zip" "$RUNNER_TEMP/csv"
+          code=$(curl -sSL -m 900 -o "$RUNNER_TEMP/zip/d.zip" -w '%{http_code}' \
+            https://www.kaggle.com/api/v1/datasets/download/takamotoki/jra-horse-racing-dataset)
+          echo "HTTP $code $(stat -c %s "$RUNNER_TEMP/zip/d.zip") バイト"
+          test "$code" = 200
+          python -I - "$RUNNER_TEMP/zip/d.zip" "$RUNNER_TEMP/csv" <<'PY'
+          import os, sys, zipfile
+          z = zipfile.ZipFile(sys.argv[1])
+          for i in z.infolist():                      # CSV だけを、名前を付け直して取り出す
+              name = os.path.basename(i.filename)
+              print(name, i.file_size)
+              if name.endswith('.csv') and i.file_size < 3_000_000_000:
+                  with z.open(i) as a, open(os.path.join(sys.argv[2], name), 'wb') as b:
+                      while chunk := a.read(1 << 20):
+                          b.write(chunk)
+          PY
+      - name: 動かす
+        run: |
+          stage=$(cat research/no_odds/stage.txt)
+          case "$stage" in
+            probe) python research/no_odds/probe.py "$RUNNER_TEMP/csv" ;;
+            check|leak|shuffle|dev|final-shuffle|final) python research/no_odds/model.py "$stage" "$RUNNER_TEMP/csv" ;;
+            *) echo "知らない段階: $stage"; exit 1 ;;
+          esac
