@@ -1,0 +1,65 @@
+name: 検算ページの結果
+
+# 終わったレースの着順・払戻を docs/history/results/ に書き、検算ページに出す（day_results.py）。
+# 検算・買い目・メール・成績の集計には触らない。ここが赤くなっても検算は済んでいる。
+
+on:
+  workflow_run:
+    workflows: ['直前検算', '地方の直前検算', 'バイアス蓄積']
+    types: [completed]
+  schedule:
+    # 毎時（12〜23時台 JST）。取るレースが無ければ、どこにも読みに行かずに終わる。遅れても次が拾う。
+    - cron: '23 3-14 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '対象日 (YYYY-MM-DD)。空なら直近3日。'
+        required: false
+
+# keiba-data には入れない。順番待ちは1本までで、ここが並ぶと待っている検算が取り消される。
+# 書くのは docs/history/results/ だけなので、検算の push とはぶつからない。
+concurrency:
+  group: day-results
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  results:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}   # 手動ならそのブランチで試せる
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 結果を集める
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          args=()
+          if [ -n "$INPUT_DATE" ]; then args+=(--date "$INPUT_DATE"); fi
+          python day_results.py "${args[@]}"
+
+      - name: 結果をコミット
+        if: always()
+        run: |
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          [ -d docs/history/results ] && git add docs/history/results
+          if git diff --staged --quiet; then
+            echo '新しい結果はありません'
+            exit 0
+          fi
+          git commit -m "検算ページの結果: $(TZ=Asia/Tokyo date +%Y-%m-%d)"
+          branch=$(git branch --show-current)
+          for i in 1 2 3; do
+            git pull --rebase origin "$branch" && git push origin "HEAD:$branch" && exit 0
+            sleep 5
+          done
+          exit 1

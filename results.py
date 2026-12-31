@@ -257,11 +257,15 @@ def fetch(race_id, fetcher=None):
         }
 
     try:
-        page = (fetcher or jra_bias.fetch_html_utf8)(
-            jra_bias.NK_RESULT_URL.format(race_id=race_id))
+        return fetch_nk(race_id, fetcher)
     except Exception as exc:
         raise ResultsError(f'{race_id} の結果を取得できませんでした: '
                            f'db={db_error} race={exc}')
+
+
+def fetch_nk(race_id, fetcher=None):
+    """race.netkeiba.com の結果ページだけを読む（確定直後から載る）。まだ出ていなければ None。"""
+    page = (fetcher or jra_bias.fetch_html_utf8)(jra_bias.NK_RESULT_URL.format(race_id=race_id))
     order = _nk_finishing_order(page, race_id)
     if not order:
         return None

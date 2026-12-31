@@ -7,6 +7,7 @@
 
 - docs/index.html … 最新の開催日。馬券を買いながら見る画面なので、買うものを先頭に置く
 - docs/history/YYYY-MM-DD.html … 日ごとのページ。days.json がその一覧（日付の選択に使う）
+- docs/history/results/YYYY-MM-DD.json … 着順・払戻（day_results.py が書き、check_page.js が重ねる）
 - docs/check_page.js … 日付の選択・発走までの残り時間・新しい検算が出たときの読み直し
 
 数字はすべて check.py が computed した RaceVerdict からそのまま取る。
@@ -181,13 +182,30 @@ td.type, td.stake, thead th { white-space: nowrap; }
 .buy-note { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
 .buy-note.stop { color: var(--critical); font-weight: 700; }
 .buy-race.stopped .buy-line { text-decoration: line-through; color: var(--text-muted); }
-.buy-race.started { opacity: .6; }
+.buy-race.started:not(.settled) { opacity: .6; }
 .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
 .jump a { font-size: 13px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none;
   color: var(--text); background: var(--surface); font-variant-numeric: tabular-nums; }
 .jump a.has-bet { border-color: var(--good); font-weight: 700; }
 .jump a.started { opacity: .55; }
 .race { scroll-margin-top: 12px; }
+.result { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 14px 0 0; font-size: 14px; }
+.result ol { list-style: none; margin: 4px 0 0; padding: 0; }
+.result li { display: grid; grid-template-columns: 2.6em 1.4em 2em 1fr auto; gap: 6px; padding: 3px 0; align-items: baseline;
+  font-variant-numeric: tabular-nums; }
+.result li .name { font-weight: 700; }
+.result li .ninki, .result .note-line { font-size: 12.5px; color: var(--text-muted); }
+.result details { margin-top: 8px; }
+.result summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); }
+.result .pay { display: grid; grid-template-columns: 4em 1fr auto; gap: 2px 10px; font-size: 13px; margin-top: 6px;
+  font-variant-numeric: tabular-nums; }
+.result .pay span:nth-child(3n) { text-align: right; }
+.mark-rank { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+.mark-rank.placed { color: var(--good); }
+.buy-result { font-size: 14px; font-weight: 700; margin-top: 8px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.buy-result.hit { color: var(--good); }
+.buy-sum { border-top: 1px solid var(--border-soft); margin-top: 12px; padding-top: 12px; font-size: 15px; font-weight: 700;
+  font-variant-numeric: tabular-nums; }
 .trail td, .trail th { white-space: nowrap; }
 .trail td + td, .trail th + th { text-align: right; }
 details.memo { margin-top: 14px; font-size: 12.5px; color: var(--text-muted); }
@@ -412,7 +430,7 @@ def _buy_html(verdicts, card_names, day, now, prestart, trail):
         if change:
             notes += f'<div class="buy-note">{change[0]} の検算で買い目が変わりました（前：{_esc(change[1])}）</div>'
         items.append(
-            f'<div class="buy-race{" stopped" if blocks else ""}"{_start_attr(day, race)}><div class="buy-race-head">'
+            f'<div class="buy-race{" stopped" if blocks else ""}" data-race="{_esc(race.race_id)}"{_start_attr(day, race)}><div class="buy-race-head">'
             f'<span class="buy-time">{_esc(race.start_time or "時刻不明")}</span>'
             f'<a href="#r{_esc(race.race_id)}">{_esc(_place(race))} {_esc(race.name)}</a>'
             f'<span class="buy-left"></span></div>{lines}{notes}</div>')
@@ -490,7 +508,7 @@ def _race_block(verdict, card_names, prestart=None, trail=None):
         nm = name_of(m['umaban'])
         rate = rates.get(m['umaban'])
         marks_html.append(
-            f'<div class="mark"><div class="mark-symbol">{_esc(m["mark"])}'
+            f'<div class="mark" data-umaban="{m["umaban"]}" data-mark="{_esc(m["mark"])}"><div class="mark-symbol">{_esc(m["mark"])}'
             f'<span class="um">{m["umaban"]}番</span></div>'
             + (f'<div class="mark-name">{_esc(nm)}</div>' if nm else '')
             + (f'<div class="mark-rate">勝率{rate[0]:.0%}・連対率{rate[1]:.0%}・複勝率{rate[2]:.0%}</div>'

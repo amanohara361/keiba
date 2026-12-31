@@ -143,13 +143,30 @@ td.type, td.stake, thead th { white-space: nowrap; }
 .buy-note { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
 .buy-note.stop { color: var(--critical); font-weight: 700; }
 .buy-race.stopped .buy-line { text-decoration: line-through; color: var(--text-muted); }
-.buy-race.started { opacity: .6; }
+.buy-race.started:not(.settled) { opacity: .6; }
 .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
 .jump a { font-size: 13px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none;
   color: var(--text); background: var(--surface); font-variant-numeric: tabular-nums; }
 .jump a.has-bet { border-color: var(--good); font-weight: 700; }
 .jump a.started { opacity: .55; }
 .race { scroll-margin-top: 12px; }
+.result { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 14px 0 0; font-size: 14px; }
+.result ol { list-style: none; margin: 4px 0 0; padding: 0; }
+.result li { display: grid; grid-template-columns: 2.6em 1.4em 2em 1fr auto; gap: 6px; padding: 3px 0; align-items: baseline;
+  font-variant-numeric: tabular-nums; }
+.result li .name { font-weight: 700; }
+.result li .ninki, .result .note-line { font-size: 12.5px; color: var(--text-muted); }
+.result details { margin-top: 8px; }
+.result summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); }
+.result .pay { display: grid; grid-template-columns: 4em 1fr auto; gap: 2px 10px; font-size: 13px; margin-top: 6px;
+  font-variant-numeric: tabular-nums; }
+.result .pay span:nth-child(3n) { text-align: right; }
+.mark-rank { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+.mark-rank.placed { color: var(--good); }
+.buy-result { font-size: 14px; font-weight: 700; margin-top: 8px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.buy-result.hit { color: var(--good); }
+.buy-sum { border-top: 1px solid var(--border-soft); margin-top: 12px; padding-top: 12px; font-size: 15px; font-weight: 700;
+  font-variant-numeric: tabular-nums; }
 .trail td, .trail th { white-space: nowrap; }
 .trail td + td, .trail th + th { text-align: right; }
 details.memo { margin-top: 14px; font-size: 12.5px; color: var(--text-muted); }
@@ -160,13 +177,13 @@ footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px
 </style>
 <script src="check_page.js" data-root="." defer></script>
 </head>
-<body data-version="2026-12-31T17:19:11.119666+09:00">
+<body data-version="2026-12-31T19:38:12.950039+09:00">
 <div class="page">
   <div class="eyebrow">直前検算（予想メソッド 第13章）</div>
   <h1 class="serif">2026-12-31 検算結果</h1>
-  <div class="masthead-sub">対象 5レース・17:19 の検算</div>
+  <div class="masthead-sub">対象 5レース・19:38 の検算</div>
   <nav class="daynav" aria-label="日付を選ぶ" hidden><a class="prev">前の日</a><select aria-label="日付"></select><a class="next">次の日</a></nav>
-  <section class="buy"><div class="buy-head"><h2>買うもの</h2><span class="buy-total">17:19 の検算</span></div><div class="buy-note">買うレースはありません（印のみ）</div></section><nav class="jump" aria-label="レースを選ぶ"><a href="#r202612314711" data-start="2026-12-31T15:55:00+09:00">15:55 笠松11R</a><a href="#r202612315011" data-start="2026-12-31T16:05:00+09:00">16:05 園田11R</a><a href="#r202612314410" data-start="2026-12-31T16:30:00+09:00">16:30 大井10R</a><a href="#r202612313612" data-start="2026-12-31T17:00:00+09:00">17:00 水沢12R</a><a href="#r202612315408" data-start="2026-12-31T17:30:00+09:00">17:30 高知8R</a></nav>
+  <section class="buy"><div class="buy-head"><h2>買うもの</h2><span class="buy-total">19:38 の検算</span></div><div class="buy-note">買うレースはありません（印のみ）</div></section><nav class="jump" aria-label="レースを選ぶ"><a href="#r202612314711" data-start="2026-12-31T15:55:00+09:00">15:55 笠松11R</a><a href="#r202612315011" data-start="2026-12-31T16:05:00+09:00">16:05 園田11R</a><a href="#r202612314410" data-start="2026-12-31T16:30:00+09:00">16:30 大井10R</a><a href="#r202612313612" data-start="2026-12-31T17:00:00+09:00">17:00 水沢12R</a><a href="#r202612315408" data-start="2026-12-31T17:30:00+09:00">17:30 高知8R</a></nav>
   <div class="summary">
     <div class="stat"><div class="stat-label">対象レース</div>
       <div class="stat-value">5</div>
@@ -175,7 +192,7 @@ footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px
       <div class="stat-value ">0件</div>
       <div class="stat-note">0件 BLOCK</div></div>
     <div class="stat"><div class="stat-label">検算時刻</div>
-      <div class="stat-value" style="font-size:17px;">17:19 JST</div>
+      <div class="stat-value" style="font-size:17px;">19:38 JST</div>
       <div class="stat-note">買い目作成 2026-12-31T08:11:10+09:00</div></div>
   </div>
   <div class="race" id="r202612314711">
@@ -188,7 +205,7 @@ footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px
     </div>
     <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 雨</span><span class="chip">馬場 良</span></div>
     <div class="section-label">印</div>
-    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">4番</span></div><div class="mark-name">タロ</div></div><div class="mark"><div class="mark-symbol">○<span class="um">6番</span></div><div class="mark-name">エイシンガウディ</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">3番</span></div><div class="mark-name">フレスコバルディ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">10番</span></div><div class="mark-name">ジグラート</div></div><div class="mark"><div class="mark-symbol">△<span class="um">2番</span></div><div class="mark-name">エイシンピストン</div></div></div>
+    <div class="marks"><div class="mark" data-umaban="4" data-mark="◎"><div class="mark-symbol">◎<span class="um">4番</span></div><div class="mark-name">タロ</div></div><div class="mark" data-umaban="6" data-mark="○"><div class="mark-symbol">○<span class="um">6番</span></div><div class="mark-name">エイシンガウディ</div></div><div class="mark" data-umaban="3" data-mark="▲"><div class="mark-symbol">▲<span class="um">3番</span></div><div class="mark-name">フレスコバルディ</div></div><div class="mark" data-umaban="10" data-mark="△"><div class="mark-symbol">△<span class="um">10番</span></div><div class="mark-name">ジグラート</div></div><div class="mark" data-umaban="2" data-mark="△"><div class="mark-symbol">△<span class="um">2番</span></div><div class="mark-name">エイシンピストン</div></div></div>
     
     <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
     
@@ -208,7 +225,7 @@ footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px
     </div>
     <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 曇</span><span class="chip">馬場 良</span></div>
     <div class="section-label">印</div>
-    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">5番</span></div><div class="mark-name">ジョイドール</div></div><div class="mark"><div class="mark-symbol">○<span class="um">8番</span></div><div class="mark-name">ジューンスピーク</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">7番</span></div><div class="mark-name">バフランティ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">1番</span></div><div class="mark-name">クールスカイ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">2番</span></div><div class="mark-name">コパノエドシリーズ</div></div></div>
+    <div class="marks"><div class="mark" data-umaban="5" data-mark="◎"><div class="mark-symbol">◎<span class="um">5番</span></div><div class="mark-name">ジョイドール</div></div><div class="mark" data-umaban="8" data-mark="○"><div class="mark-symbol">○<span class="um">8番</span></div><div class="mark-name">ジューンスピーク</div></div><div class="mark" data-umaban="7" data-mark="▲"><div class="mark-symbol">▲<span class="um">7番</span></div><div class="mark-name">バフランティ</div></div><div class="mark" data-umaban="1" data-mark="△"><div class="mark-symbol">△<span class="um">1番</span></div><div class="mark-name">クールスカイ</div></div><div class="mark" data-umaban="2" data-mark="△"><div class="mark-symbol">△<span class="um">2番</span></div><div class="mark-name">コパノエドシリーズ</div></div></div>
     
     <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
     
@@ -228,7 +245,7 @@ footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px
     </div>
     <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 曇</span><span class="chip warn">馬場 稍重（要注意）</span></div>
     <div class="section-label">印</div>
-    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">8番</span></div><div class="mark-name">ティンバリートス</div></div><div class="mark"><div class="mark-symbol">○<span class="um">16番</span></div><div class="mark-name">パープルフォッグ</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">12番</span></div><div class="mark-name">ゴールドモナコ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">10番</span></div><div class="mark-name">セルアウトクラウド</div></div><div class="mark"><div class="mark-symbol">△<span class="um">11番</span></div><div class="mark-name">メイクティアラ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">2番</span></div><div class="mark-name">ハイラブクイーン</div></div></div>
+    <div class="marks"><div class="mark" data-umaban="8" data-mark="◎"><div class="mark-symbol">◎<span class="um">8番</span></div><div class="mark-name">ティンバリートス</div></div><div class="mark" data-umaban="16" data-mark="○"><div class="mark-symbol">○<span class="um">16番</span></div><div class="mark-name">パープルフォッグ</div></div><div class="mark" data-umaban="12" data-mark="▲"><div class="mark-symbol">▲<span class="um">12番</span></div><div class="mark-name">ゴールドモナコ</div></div><div class="mark" data-umaban="10" data-mark="△"><div class="mark-symbol">△<span class="um">10番</span></div><div class="mark-name">セルアウトクラウド</div></div><div class="mark" data-umaban="11" data-mark="△"><div class="mark-symbol">△<span class="um">11番</span></div><div class="mark-name">メイクティアラ</div></div><div class="mark" data-umaban="2" data-mark="△"><div class="mark-symbol">△<span class="um">2番</span></div><div class="mark-name">ハイラブクイーン</div></div></div>
     
     <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
     
@@ -248,7 +265,7 @@ footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px
     </div>
     <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 曇</span><span class="chip warn">馬場 不良（要注意）</span></div>
     <div class="section-label">印</div>
-    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">11番</span></div><div class="mark-name">リケアカプチーノ</div></div><div class="mark"><div class="mark-symbol">○<span class="um">6番</span></div><div class="mark-name">タンゴバイラリン</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">2番</span></div><div class="mark-name">ヒロシクン</div></div><div class="mark"><div class="mark-symbol">△<span class="um">4番</span></div><div class="mark-name">フォースメン</div></div><div class="mark"><div class="mark-symbol">△<span class="um">10番</span></div><div class="mark-name">サクラトップキッド</div></div></div>
+    <div class="marks"><div class="mark" data-umaban="11" data-mark="◎"><div class="mark-symbol">◎<span class="um">11番</span></div><div class="mark-name">リケアカプチーノ</div></div><div class="mark" data-umaban="6" data-mark="○"><div class="mark-symbol">○<span class="um">6番</span></div><div class="mark-name">タンゴバイラリン</div></div><div class="mark" data-umaban="2" data-mark="▲"><div class="mark-symbol">▲<span class="um">2番</span></div><div class="mark-name">ヒロシクン</div></div><div class="mark" data-umaban="4" data-mark="△"><div class="mark-symbol">△<span class="um">4番</span></div><div class="mark-name">フォースメン</div></div><div class="mark" data-umaban="10" data-mark="△"><div class="mark-symbol">△<span class="um">10番</span></div><div class="mark-name">サクラトップキッド</div></div></div>
     
     <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
     
@@ -268,14 +285,14 @@ footer code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px
     </div>
     <div class="chips"><span class="chip">勝負度 C</span><span class="chip">天候 雨</span><span class="chip warn">馬場 不良（要注意）</span></div>
     <div class="section-label">印</div>
-    <div class="marks"><div class="mark"><div class="mark-symbol">◎<span class="um">6番</span></div><div class="mark-name">エイシンレオ</div></div><div class="mark"><div class="mark-symbol">○<span class="um">9番</span></div><div class="mark-name">シンメデージー</div></div><div class="mark"><div class="mark-symbol">▲<span class="um">12番</span></div><div class="mark-name">プリフロオールイン</div></div><div class="mark"><div class="mark-symbol">△<span class="um">11番</span></div><div class="mark-name">サノノエスポ</div></div><div class="mark"><div class="mark-symbol">△<span class="um">5番</span></div><div class="mark-name">サンライズホープ</div></div></div>
+    <div class="marks"><div class="mark" data-umaban="6" data-mark="◎"><div class="mark-symbol">◎<span class="um">6番</span></div><div class="mark-name">エイシンレオ</div></div><div class="mark" data-umaban="9" data-mark="○"><div class="mark-symbol">○<span class="um">9番</span></div><div class="mark-name">シンメデージー</div></div><div class="mark" data-umaban="12" data-mark="▲"><div class="mark-symbol">▲<span class="um">12番</span></div><div class="mark-name">プリフロオールイン</div></div><div class="mark" data-umaban="11" data-mark="△"><div class="mark-symbol">△<span class="um">11番</span></div><div class="mark-name">サノノエスポ</div></div><div class="mark" data-umaban="5" data-mark="△"><div class="mark-symbol">△<span class="um">5番</span></div><div class="mark-name">サンライズホープ</div></div></div>
     
     <div class="no-bets">買い目なし（勝負度Cまたは印のみ）</div>
     
     
     <details class="rates"><summary>オッズの推移（検算 8回）</summary><div class="table-wrap"><table class="trail"><thead><tr><th>検算</th><th>◎6 単勝</th><th>○9 単勝</th><th>▲12 単勝</th><th>△11 単勝</th><th>△5 単勝</th></tr></thead><tbody><tr><td>17:19</td><td>2.6</td><td>4.6</td><td>3.7</td><td>9.2</td><td>15.5</td></tr><tr><td>16:49</td><td>2.5</td><td>3.8</td><td>8.7</td><td>8.8</td><td>11.4</td></tr><tr><td>16:19</td><td>2.5</td><td>4.2</td><td>8.2</td><td>9.3</td><td>10.1</td></tr><tr><td>16:08</td><td>2.4</td><td>4.2</td><td>8.3</td><td>9.7</td><td>9.9</td></tr><tr><td>15:54</td><td>2.5</td><td>4.3</td><td>8.1</td><td>9.5</td><td>9.7</td></tr><tr><td>15:44</td><td>2.4</td><td>4.8</td><td>8.0</td><td>9.5</td><td>9.8</td></tr><tr><td>14:08</td><td>2.8</td><td>4.4</td><td>7.3</td><td>11.0</td><td>10.3</td></tr><tr><td>12:19</td><td>1.9</td><td>4.4</td><td>9.7</td><td>19.6</td><td>12.4</td></tr></tbody></table></div></details>
     <div class="findings"><div class="finding warn"><div class="finding-title">WARN &mdash; 第５７回 高知県知事賞［近畿・四国・九州交流］３歳以上: 馬場が「不良」です（ダート2400m / 天候:雨 / 馬場:不良）</div><div class="finding-remedy">ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。</div></div></div>
-    <div class="note"><div class="note-label">買い目メモ</div>地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（上位2頭（6番・9番）の後ろに12番・11番・5番・4番が続き、2頭が抜けていない。6番と9番の馬単の1着・2着の並びも、勝率の差が0.01しかなく決められない）。実オッズが規律を満たしても買い目を出しません（勝負度C）。</div>
+    
     <details class="memo"><summary>朝の予想のメモ</summary>【オッズ】08:03 JST時点で未発売。市場を見ずに、頭数割りの0.083から上下させて見積もった。【◎6番】1番人気が読めないので、戦績と格で最上位とみた馬を◎にした。通算21勝で、11/15の北國王冠（重賞・金沢2600m・不良）と12/9の園田金盃（重賞・1870m・重）を続けて勝っている。高知は初めて。9番との差は0.04で、抜けた◎ではない。【直接対決】6/4の六甲盃（園田1870m・稍重）は6番が0.9秒差の3着、9番が1.2秒差の4着、5番が3.7秒差の9着。11/29の鳥栖大賞（佐賀2000m・稍重）は9番1着、5番0.2秒差、7番1.6秒差。9/27の珊瑚冠賞（高知1900m・不良）は11番1着、5番が同じ時計の2着、1番0.3秒差、12番1.9秒差の8着。11/8の黒潮マイルCS（高知1600m・稍重）は11番1着、7番0.3秒差、8番1.1秒差。12/5の長浜特別（高知1800m・重）は12番1着、4番1.0秒差、10番1.1秒差、1番1.7秒差、3番2.2秒差。6番と、4番・10番・11番・12番との対戦は見つからない。【9番の間隔】直近6か月が2走なのは、6/4から11/12まで161日空いたため。通算22走はすべて右回りのダートで、前後の通算成績もつながるので、間に海外や他地区の走りは無い。いまは中31日で、休み明けではない。【減点】12番 −5（前走逃げて好走）。1〜4番 −3（ダートの内枠。枠順の採用表に高知が無いので減点表どおり）。11番 −1（冬の牝馬）。5番は中央の重賞を2勝しており、当てはまる減点は無い。【先頭の候補】近3走の初角位置から12番・11番・5番。9/27は11番が逃げ、2番手の12番は4コーナーで6番手まで下がった。【距離】平地で2400m以上を走ったことが分かるのは3番・6番・8番。3番は昨年のこのレースで2.0秒差の6着。ほかの9頭は見えている範囲では初距離だが、勝率は動かしていない。【コース】高知ダ2400はコース特性表に無い（要確認）。1周1200m以下の小回りという形だけを使い、ほかの距離の数字は借りていない。昨年は記録にある最初のコーナーで前にいた2頭が10着・11着、勝ち馬は5番手だった。1年分なので参考にとどめる。【馬場】一昨日12/29の高知は重で、3着内の前指数は2.38、平常比106%。気象庁の05:00発表は高知県中部で雨、所により昼過ぎから夕方に激しく降る。重から不良の想定で印を打った。【馬場依存：重】6番（見えている範囲で重と不良を5戦4勝。うち重賞2勝）、12番（重の重賞・準重賞を2勝。ただし不良は4着と8着）、11番（不良で3勝）。9番は不良が昨年12/24の5着だけ、1走なので下げていない。不良まで悪化して前が止まらなければ不良で勝ち負けしている11番と5番を上げ、12番を下げる側で見直す。雨が弱く稍重までに回復すれば9番を上げる。【騎手】9番は吉原寛から永森大、7番は井上瑛から赤岡修、1番は永森大から山崎雅、2番は大山真から竹村達に替わる。【出どころ】6走以上前の成績と通過順は、NAR公式CSVで確かめた（2025年7月・9月などは見ていない）。5番の中央の成績はカード。【要確認】当日の馬場・馬体重・取消・騎手変更・仕上がり。厩舎コメントと映像は取れない。5番以外は中央の履歴が見つからず、中央の経験の有無は分からない。地方は購入停止中。【12:07 人気馬チェック】実オッズ12:12。1番人気は◎6番1.8倍、2番人気9番5.4倍、3番人気4番9.0倍（印に無く相手。P1）。印は据え置き、勝率は9番0.22→0.24、12番0.15→0.16（ほかの4頭は合計を朝と同じ0.995に保つ按分）。R2：上の「9番は不良が昨年12/24の5着だけ」は誤りで、不良は4走2勝・2着1回（2025/5/6名古屋グランプリJpnIIで2着）。「12番の不良は4着と8着」も誤りで、2025/4/13の二十四万石賞（高知1900m・不良）を勝っている。このため上の【馬場依存】のうち「不良まで悪化したら12番を下げる」「稍重までに回復すれば9番を上げる」は取り消す。「9番との差は0.04」は0.01になった。◎を9番に替えない理由：6/4の直接対決は6番が0.3秒先着し、近2走は不良と重の重賞を連勝。P2：6番・9番・4番に朝の書き漏れの型なし。馬場は重の発表で朝の想定内。【入替】7番→11番：前走の1600m・稍重から、続けて勝った道悪の1800〜1900mに近い条件へ戻る。4番→5番：条件好転の根拠は書けない（4番を上げる理由R1〜R3も無いので朝のまま）。</details>
   </div>
   <footer>データ元: <code>data/bets/2026-12-31.json</code> / <code>data/checks/2026-12-31.json</code><div>本検算は買い目設計の規律のみを見ています。印の判断には関与しません。</div></footer>
