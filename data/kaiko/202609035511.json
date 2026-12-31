@@ -156,7 +156,8 @@
     "last3f": 38.7,
     "last3f_rank": 3,
     "jockey": "坂井瑠",
-    "weight": "477(+1)"
+    "weight": "477(+1)",
+    "early_shift": -0.24
    },
    "prev": {
     "date": "20260415",
@@ -209,7 +210,8 @@
     "last3f": 39.9,
     "last3f_rank": 7,
     "jockey": "岩田望",
-    "weight": "540(+16)"
+    "weight": "540(+16)",
+    "early_shift": -0.11
    },
    "prev": {
     "date": "20260624",
@@ -262,7 +264,8 @@
     "last3f": 40.9,
     "last3f_rank": 9,
     "jockey": "井上瑛",
-    "weight": "525(+1)"
+    "weight": "525(+1)",
+    "early_shift": 0.37
    },
    "prev": {
     "date": "20260719",
@@ -315,7 +318,8 @@
     "last3f": 40.0,
     "last3f_rank": 8,
     "jockey": "中山蓮",
-    "weight": "498(+13)"
+    "weight": "498(+13)",
+    "early_shift": 0.22
    },
    "prev": {
     "date": "20260711",

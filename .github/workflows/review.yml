@@ -80,6 +80,13 @@ jobs:
         continue-on-error: true
         run: python kaiko.py nar-facts
 
+      # 前週までの平地全レースから「不利の重なった負け」を拾って data/unlucky/ に残す（2026-12-31。手元の data_jra だけを読む）。
+      # 失敗してもレビューは作る。付けていない日は次の回がまとめて付け、レビューにも⚠で出る。
+      - name: 不利の重なった負けに印を付ける
+        if: steps.guard.outputs.skip != 'true'
+        continue-on-error: true
+        run: python unlucky.py record
+
       - name: レビューを作成
         if: steps.guard.outputs.skip != 'true'
         env:

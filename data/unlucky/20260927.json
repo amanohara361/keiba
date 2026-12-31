@@ -1,0 +1,49 @@
+{"date": "20260927", "races": [
+  {"race_id": "202606040901", "venue": "中山", "race_no": 1, "name": "2歳未勝利", "surface": "ダ", "distance": 1200, "going": "稍重", "field_size": 15, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 10, "name": "アオイスミレ", "rank": 4, "gap": 0.9, "ninki": 7, "odds": 30.1, "hits": {"位置": ["速い流れを前で受けた", "後ろ有利の日に前"]}}]},
+  {"race_id": "202606040902", "venue": "中山", "race_no": 2, "name": "2歳未勝利", "surface": "芝", "distance": 2000, "going": "稍重", "field_size": 12, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 12, "name": "レジームチェンジ", "rank": 4, "gap": 0.3, "ninki": 3, "odds": 4.2, "hits": {}},
+   {"umaban": 1, "name": "ゴーゼンチュー", "rank": 5, "gap": 0.7, "ninki": 12, "odds": 440.5, "hits": {"上がり": ["上がり1位"]}},
+   {"umaban": 7, "name": "コウサイリクリ", "rank": 6, "gap": 0.8, "ninki": 4, "odds": 7.6, "hits": {}}]},
+  {"race_id": "202606040903", "venue": "中山", "race_no": 3, "name": "2歳未勝利", "surface": "ダ", "distance": 1800, "going": "稍重", "field_size": 9, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": []},
+  {"race_id": "202606040904", "venue": "中山", "race_no": 4, "name": "2歳新馬", "surface": "芝", "distance": 1200, "going": "稍重", "field_size": 15, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": []},
+  {"race_id": "202606040905", "venue": "中山", "race_no": 5, "name": "2歳新馬", "surface": "芝", "distance": 2000, "going": "稍重", "field_size": 10, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": []},
+  {"race_id": "202606040906", "venue": "中山", "race_no": 6, "name": "3歳以上1勝クラス", "surface": "ダ", "distance": 1800, "going": "稍重", "field_size": 16, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": []},
+  {"race_id": "202606040907", "venue": "中山", "race_no": 7, "name": "3歳以上1勝クラス", "surface": "芝", "distance": 1600, "going": "稍重", "field_size": 16, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 11, "name": "シックスパック", "rank": 4, "gap": 0.2, "ninki": 10, "odds": 60.5, "hits": {"位置": ["速い流れを前で受けた"]}},
+   {"umaban": 6, "name": "デイジー", "rank": 5, "gap": 0.6, "ninki": 1, "odds": 2.6, "hits": {}},
+   {"umaban": 9, "name": "ポッドロルフ", "rank": 6, "gap": 0.6, "ninki": 8, "odds": 18.6, "hits": {"4角": ["4角で3頭の並びの大外"], "上がり": ["上がり1位"]}},
+   {"umaban": 16, "name": "サンヴィクトワール", "rank": 7, "gap": 0.6, "ninki": 2, "odds": 5.9, "hits": {"位置": ["速い流れを前で受けた"]}},
+   {"umaban": 7, "name": "スワローシチー", "rank": 8, "gap": 0.7, "ninki": 6, "odds": 12.2, "hits": {"上がり": ["上がり2位"]}},
+   {"umaban": 5, "name": "ショウナンマリーナ", "rank": 9, "gap": 0.7, "ninki": 13, "odds": 78.7, "hits": {}},
+   {"umaban": 14, "name": "カイトグート", "rank": 10, "gap": 1.0, "ninki": 15, "odds": 197.3, "hits": {}},
+   {"umaban": 2, "name": "サクラパステル", "rank": 11, "gap": 1.0, "ninki": 11, "odds": 64.7, "hits": {"位置": ["速い流れを前で受けた"]}}]},
+  {"race_id": "202606040908", "venue": "中山", "race_no": 8, "name": "3歳以上2勝クラス", "surface": "ダ", "distance": 1800, "going": "稍重", "field_size": 14, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": []},
+  {"race_id": "202606040909", "venue": "中山", "race_no": 9, "name": "サフラン賞", "surface": "芝", "distance": 1600, "going": "稍重", "field_size": 7, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 1, "name": "リリカルフレア", "rank": 4, "gap": 0.7, "ninki": 6, "odds": 17.2, "hits": {}}]},
+  {"race_id": "202606040910", "venue": "中山", "race_no": 10, "name": "茨城新聞杯", "surface": "芝", "distance": 2000, "going": "稍重", "field_size": 18, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 4, "name": "コスモイシュタル", "rank": 4, "gap": 0.6, "ninki": 5, "odds": 8.6, "hits": {}, "mark": "○"},
+   {"umaban": 1, "name": "スイートオレンジ", "rank": 5, "gap": 0.6, "ninki": 4, "odds": 6.8, "hits": {"後手": ["いつもは前なのに最初のコーナー12番手（出遅れの疑い）"]}, "mark": "▲"},
+   {"umaban": 16, "name": "トレミニョン", "rank": 6, "gap": 0.7, "ninki": 15, "odds": 79.9, "hits": {"位置": ["速い流れを前で受けた"]}},
+   {"umaban": 14, "name": "レイヤードレッド", "rank": 7, "gap": 0.8, "ninki": 11, "odds": 45.7, "hits": {"後手": ["いつもは前なのに最初のコーナー15番手（出遅れの疑い）"]}},
+   {"umaban": 3, "name": "フナデ", "rank": 8, "gap": 0.9, "ninki": 14, "odds": 70.5, "hits": {}}]},
+  {"race_id": "202606040911", "venue": "中山", "race_no": 11, "name": "スプリンターズS", "surface": "芝", "distance": 1200, "going": "稍重", "field_size": 16, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 9, "name": "スターアニス", "rank": 4, "gap": 0.2, "ninki": 1, "odds": 3.7, "hits": {"上がり": ["上がり2位"]}, "mark": "△"},
+   {"umaban": 1, "name": "レッドモンレーヴ", "rank": 5, "gap": 0.4, "ninki": 14, "odds": 52.3, "hits": {"上がり": ["上がり1位"]}},
+   {"umaban": 14, "name": "ウインカーネリアン", "rank": 6, "gap": 0.4, "ninki": 6, "odds": 13.9, "hits": {"位置": ["速い流れを前で受けた"], "4角": ["4角で4頭の並びの大外"]}},
+   {"umaban": 8, "name": "エーティーマクフィ", "rank": 7, "gap": 0.5, "ninki": 8, "odds": 21.9, "hits": {"後手": ["いつもは前なのに最初のコーナー14番手（出遅れの疑い）"]}, "mark": "▲"},
+   {"umaban": 4, "name": "ジューンブレア", "rank": 8, "gap": 0.5, "ninki": 12, "odds": 28.3, "hits": {}},
+   {"umaban": 7, "name": "ペアポルックス", "rank": 8, "gap": 0.5, "ninki": 13, "odds": 36.7, "hits": {"位置": ["速い流れを前で受けた"]}, "mark": "相手候補"},
+   {"umaban": 3, "name": "ママコチャ", "rank": 10, "gap": 0.5, "ninki": 7, "odds": 16.1, "hits": {}},
+   {"umaban": 2, "name": "アイサンサン", "rank": 11, "gap": 0.6, "ninki": 15, "odds": 56.1, "hits": {}, "mark": "相手候補"},
+   {"umaban": 15, "name": "フリッカージャブ", "rank": 12, "gap": 0.7, "ninki": 3, "odds": 7.7, "hits": {"位置": ["速い流れを前で受けた"]}, "mark": "◎"}]},
+  {"race_id": "202606040912", "venue": "中山", "race_no": 12, "name": "外房S", "surface": "ダ", "distance": 1200, "going": "稍重", "field_size": 16, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 10, "name": "カネショウレジェン", "rank": 4, "gap": 0.5, "ninki": 6, "odds": 10.2, "hits": {}, "mark": "相手候補"},
+   {"umaban": 16, "name": "ポッドソル", "rank": 5, "gap": 0.6, "ninki": 9, "odds": 20.0, "hits": {"4角": ["4角で3頭の並びの大外"]}, "mark": "▲"},
+   {"umaban": 15, "name": "ランウインディ", "rank": 6, "gap": 0.7, "ninki": 10, "odds": 25.8, "hits": {}},
+   {"umaban": 13, "name": "ライトニングゼウス", "rank": 7, "gap": 0.8, "ninki": 3, "odds": 6.1, "hits": {"4角": ["4角で3頭の並びの大外"]}, "mark": "○"},
+   {"umaban": 12, "name": "ボディブロー", "rank": 8, "gap": 0.8, "ninki": 13, "odds": 36.1, "hits": {"上がり": ["上がり2位"]}}]},
+  {"race_id": "202609040902", "venue": "阪神", "race_no": 2, "name": "2歳未勝利", "surface": "芝", "distance": 1600, "going": "良", "field_size": 8, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 1, "name": "プレシャスタイム", "rank": 4, "gap": 0.8, "ninki": 2, "odds": 3.7, "hits": {"位置": ["速い流れを前で受けた"]}},
+   {"umaban": 2, "name": "シュプレヒコール", "rank": 5, "gap": 0.9, "ninki": 3, "odds": 3.8, "hits": {}}]}
+]}

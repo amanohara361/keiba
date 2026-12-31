@@ -60,7 +60,8 @@
     "last3f_rank": 2,
     "jockey": "戸崎圭",
     "weight": "556(+4)",
-    "start_loss": -0.5
+    "start_loss": -0.5,
+    "early_shift": 0.03
    },
    "prev": {
     "date": "20260930",
@@ -99,6 +100,16 @@
       {
        "basis": "記録",
        "text": "3番手から4角で6番手へ下がった"
+      }
+     ],
+     "tags": [
+      {
+       "kind": "出遅れ",
+       "place": "発走"
+      },
+      {
+       "kind": "進路なし",
+       "place": "直線"
       }
      ]
     }
@@ -147,7 +158,8 @@
     "jockey": "川田",
     "weight": "486(-1)",
     "lane4": "4角は2頭の並びの内から1頭目",
-    "start_loss": -0.2
+    "start_loss": -0.2,
+    "early_shift": -0.2
    },
    "prev": {
     "date": "20261103",
@@ -231,7 +243,8 @@
     "jockey": "ルメー",
     "weight": "522(+1)",
     "lane4": "4角は2頭の並びの内から1頭目",
-    "start_loss": -0.8
+    "start_loss": -0.8,
+    "early_shift": -0.11
    },
    "prev": {
     "date": "20261007",
@@ -322,7 +335,8 @@
     "jockey": "横山和",
     "weight": "504(+2)",
     "lane4": "4角は2頭の並びの内から2頭目",
-    "start_loss": -0.8
+    "start_loss": -0.8,
+    "early_shift": -0.19
    },
    "prev": {
     "date": "20261108",
@@ -382,7 +396,8 @@
     "jockey": "Ｃデム",
     "weight": "508(-8)",
     "lane4": "4角は2頭の並びの内から1頭目",
-    "start_loss": 0.2
+    "start_loss": 0.2,
+    "early_shift": -0.16
    },
    "prev": {
     "date": "20261007",
@@ -442,7 +457,8 @@
     "jockey": "池添",
     "weight": "498(+5)",
     "lane4": "4角は2頭の並びの内から2頭目",
-    "start_loss": 0.6
+    "start_loss": 0.6,
+    "early_shift": 0.48
    },
    "prev": {
     "date": "20261103",
@@ -467,6 +483,12 @@
       {
        "basis": "記録",
        "text": "発馬で0.6秒遅れ、14-13番手"
+      }
+     ],
+     "tags": [
+      {
+       "kind": "出遅れ",
+       "place": "発走"
       }
      ]
     }
@@ -502,7 +524,8 @@
     "jockey": "斎藤",
     "weight": "512(+2)",
     "lane4": "4角は3頭の並びの内から2頭目",
-    "start_loss": 0.2
+    "start_loss": 0.2,
+    "early_shift": 0.15
    },
    "prev": {
     "date": "20261108",
@@ -523,6 +546,12 @@
        "basis": "談話",
        "text": "3〜4角で内の馬に外へ張られた",
        "src": "A"
+      }
+     ],
+     "tags": [
+      {
+       "kind": "接触・挟まれ",
+       "place": "道中"
       }
      ]
     }
@@ -558,7 +587,8 @@
     "jockey": "坂井",
     "weight": "476(-8)",
     "lane4": "4角は3頭の並びの内から2頭目",
-    "start_loss": -0.5
+    "start_loss": -0.5,
+    "early_shift": 0.1
    },
    "prev": {
     "date": "20261006",
@@ -614,7 +644,8 @@
     "last3f_rank": 14,
     "jockey": "原",
     "weight": "512(0)",
-    "start_loss": 0.4
+    "start_loss": 0.4,
+    "early_shift": -0.07
    },
    "prev": {
     "date": "20261114",
@@ -635,6 +666,11 @@
        "basis": "談話",
        "text": "不利もあり、ロスの多い競馬になった",
        "src": "A"
+      }
+     ],
+     "tags": [
+      {
+       "kind": "不明"
       }
      ]
     },

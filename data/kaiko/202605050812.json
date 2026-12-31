@@ -176,7 +176,8 @@
     "jockey": "バルザ",
     "weight": "466",
     "lane4": "4角は2頭の並びの内から2頭目",
-    "start_loss": 0.2
+    "start_loss": 0.2,
+    "early_shift": -0.35
    },
    "prev": {
     "date": "20261017",
@@ -263,7 +264,8 @@
     "jockey": "戸崎圭",
     "weight": "516(0)",
     "lane4": "4角は2頭の並びの内から2頭目",
-    "start_loss": 0.0
+    "start_loss": 0.0,
+    "early_shift": 0.0
    },
    "prev": {
     "date": "20261101",
@@ -350,7 +352,8 @@
     "jockey": "ルメー",
     "weight": "478(+4)",
     "lane4": "4角は2頭の並びの内から1頭目",
-    "start_loss": -0.2
+    "start_loss": -0.2,
+    "early_shift": -0.5
    },
    "prev": {
     "date": "20261101",
@@ -429,7 +432,8 @@
     "jockey": "Ｃデム",
     "weight": "510(-2)",
     "lane4": "4角は2頭の並びの内から1頭目",
-    "start_loss": -0.3
+    "start_loss": -0.3,
+    "early_shift": -0.17
    },
    "prev": {
     "date": "20261101",
@@ -507,7 +511,8 @@
     "last3f_rank": 14,
     "jockey": "武豊",
     "weight": "500",
-    "start_loss": -0.5
+    "start_loss": -0.5,
+    "early_shift": 0.02
    },
    "prev": {
     "date": "20261004",
@@ -594,7 +599,8 @@
     "jockey": "荻野極",
     "weight": "480(-2)",
     "lane4": "4角は2頭の並びの内から2頭目",
-    "start_loss": -0.4
+    "start_loss": -0.4,
+    "early_shift": -0.28
    },
    "prev": {
     "date": "20251228",
@@ -663,7 +669,8 @@
     "jockey": "プーシ",
     "weight": "516(-6)",
     "lane4": "4角は3頭の並びの内から1頭目",
-    "start_loss": 0.5
+    "start_loss": 0.5,
+    "early_shift": 0.16
    },
    "prev": {
     "date": "20260830",
@@ -697,6 +704,12 @@
       {
        "basis": "記録",
        "text": "発馬で0.5秒遅れ、15-16番手"
+      }
+     ],
+     "tags": [
+      {
+       "kind": "出遅れ",
+       "place": "発走"
       }
      ]
     }

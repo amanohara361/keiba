@@ -54,6 +54,16 @@ BASES = ('裁決', '談話', '記録', '推測')
 MORNING = ('朝に分かっていた', '一部は朝に分かっていた', '後から分かった')
 CLARITY = ('はっきり', 'たぶん', '不明')
 GOINGS = ('良', '稍重', '重', '不良')
+# 不利の種類・起きた所・度合い（2026-12-31 ユーザー依頼）。度合いは書き手が決めず、数字と「書かれている事実」から機械が決める（size_of）。
+KINDS = ('出遅れ', '接触・挟まれ', '進路なし', '外を回った', '馬場の悪い所', 'その他', '不明')
+PLACES = ('発走', '道中', '直線')
+SAID = ('減速', '軽い')        # 出典に書かれていること。減速＝ブレーキ・手綱を引いた・動けなくなった、軽い＝少し・影響は小さい
+SIZES = ('大', '小', '不明')
+TAGGED = ('不利', '位置取り')   # タグを書ける項目。不利には必ず1つ以上
+START_LOSS = 0.5            # 発馬の遅れ（秒。各馬ラップがあるレースだけ）
+BACK_SHIFT = 0.3            # 最初のコーナーの位置が、近3走の平均より頭数の何割うしろか
+DROP = 3                    # 道中の1つのコーナー間で下げた順位
+
 MAX_TEXT = 60               # 記事を写さず自分の言葉で短く書く
 MAX_SUMMARY = 80
 MAX_QUOTE = 15              # かぎ括弧の中の長さ。これを超えると引き写しとみなす
@@ -364,6 +374,41 @@ def clarity_of(cause, items):
     return 'たぶん' if bases & {'談話', '記録'} else '不明'
 
 
+def early_shift(passing, field, past):
+    """最初のコーナーの位置が、近3走の平均より頭数の何割うしろか（＋がうしろ）。past は entry_runs の形で新しい順。"""
+    def rel(text, n):
+        p, n = _int(str(text or '').split('-')[0]), _int(n)
+        return (p - .5) / n if p and n else None
+    now, usual = rel(passing, field), [x for x in (rel(r.get('passing'), r.get('field')) for r in past[:3]) if x is not None]
+    return round(now - sum(usual) / len(usual), 2) if now is not None and usual else None
+
+
+def size_of(tag, facts):
+    """不利の度合い。大・小・不明。数字で分かるものは数字で、無ければ出典に書かれた事実（said）で決める。"""
+    kind, place, said = tag.get('kind'), tag.get('place'), tag.get('said')
+    if kind == '外を回った':
+        m = re.search(r'内から(\d+)頭目', facts.get('lane4') or '')
+        lane = int(m.group(1)) if m else 0
+        return '大' if lane >= 4 else '小' if lane == 3 else '不明'
+    if kind == '出遅れ' or place == '発走':
+        loss, shift = facts.get('start_loss'), facts.get('early_shift')
+        if loss is not None:
+            return '大' if loss >= START_LOSS else '小'
+        if shift is not None:
+            return '大' if shift >= BACK_SHIFT else '小'
+    elif place == '道中':
+        pos = [int(x) for x in re.findall(r'\d+', facts.get('passing') or '')]
+        if any(b - a >= DROP for a, b in zip(pos, pos[1:])):
+            return '大'
+    return {'減速': '大', '軽い': '小'}.get(said, '不明')
+
+
+def troubles_of(horse):
+    """[(種類, 起きた所, 度合い)]。不利と位置取りに付いたタグを集める。"""
+    return [(t['kind'], t.get('place'), size_of(t, horse.get('facts') or {}))
+            for name in TAGGED for t in ((horse.get('items') or {}).get(name) or {}).get('tags') or []]
+
+
 def overall_clarity(horse):
     want = '+' if ((horse.get('facts') or {}).get('rank') or 9) <= 3 else '-'
     causes = horse.get('causes') or []
@@ -517,6 +562,8 @@ def note_view(rec, horse, today):
             'summary': horse.get('summary'), 'clarity': overall_clarity(horse), 'causes': causes}
     if f.get('flags'):
         view['flags'] = f['flags']
+    if troubles_of(horse):
+        view['troubles'] = [f"{k}{f'（{p}）' if p else ''}・度合い{s}" for k, p, s in troubles_of(horse)]
     return view
 
 
@@ -578,6 +625,8 @@ def view_lines(views):
         for c in v['causes']:
             what = '好走の助け' if c['dir'] == '+' else '負けた理由' if (v.get('rank') or 9) > 3 else '割引だった点'
             out.append(f"    {what}（{c['item']}・{c['clarity']}）{c['text']} → 今回は{c['now']}")
+        if v.get('troubles'):
+            out.append('    不利の種類：' + '、'.join(v['troubles']))
         out += [f'    ★{x}' for x in v.get('flags') or []]
     return out
 
@@ -692,6 +741,9 @@ def build_draft(race_id, now=None, extra=()):
         horse = {'umaban': u, 'name': h['馬名'], 'mark': marks.get(u) or ('partners' if u in partners else None),
                  'why': why, 'facts': facts}
         runs = [r for r in entry_runs(entries.get(u) or {}) if r['date'] < day]
+        shift = early_shift(h.get('通過'), race['頭数'], runs)
+        if shift is not None:
+            facts['early_shift'] = shift
         if runs:
             p = runs[0]
             horse['prev'] = {'date': p['date'], 'race': p['race'], 'where': p['where'], 'rank': p['rank'],
@@ -700,6 +752,17 @@ def build_draft(race_id, now=None, extra=()):
         horse.update({'items': machine_items(race, h, pace, bias), 'causes': [], 'summary': '', 'morning': ''})
         rec['horses'].append(horse)
     return rec, race, card, sheet
+
+
+def read_tag(tag):
+    """'出遅れ'・['接触・挟まれ', '直線', '減速'] → {kind, place, said}。2つ目以降は順番を問わない。"""
+    if isinstance(tag, dict):
+        return tag
+    words = [tag] if isinstance(tag, str) else list(tag)
+    out = {'kind': words[0]}
+    for w in words[1:]:
+        out['said' if w in SAID else 'place'] = w
+    return out
 
 
 def fill(race_id, body, now=None):
@@ -720,6 +783,8 @@ def fill(race_id, body, now=None):
             ev = [dict(zip(('basis', 'text', 'src'), e)) if isinstance(e, list) else e for e in item.get('ev') or []]
             machine = (h['items'].get(name) or {}).get('ev') or []
             h['items'][name] = {'v': item.get('v'), 'ev': machine + ev}
+            if item.get('tags'):          # ["出遅れ", "発走", "減速"] の並びでもよい（後ろは省ける）
+                h['items'][name]['tags'] = [read_tag(t) for t in item['tags']]
         for k in ('causes', 'summary', 'morning'):
             h[k] = got.get(k) or h[k]
     return rec
@@ -758,9 +823,13 @@ def brief(rec, race, card, sheet):
             out.append(f"    近走 {r['date']} {r['where']} {r['race']} {r['surface']}{r['distance']}{r['going']} "
                        f"{r['rank']}着/{r['field']} 差{r['margin'] if r.get('margin') else '?'} 通過{r['passing']} "
                        f"体重{r['weight']} {r['jockey']}{'（海外）' if r['oversea'] else ''}")
-    others = [f"{_int(h['馬番'])} {h['馬名']} {h['着順']}着" for h in race['horses']
+    # 機械が拾った負け（unlucky.py）に★を付ける。談話に不利があれば、対象外の馬でも足す目安になる。
+    import unlucky
+    hit = {row['umaban'] for d in unlucky.load_days() if d['date'] == rec['date'] for r in d['races']
+           if r['race_id'] == rec['race_id'] for row in r['horses'] if unlucky.flagged(row)}
+    others = [f"{'★' if _int(h['馬番']) in hit else ''}{_int(h['馬番'])} {h['馬名']} {h['着順']}着" for h in race['horses']
               if _int(h['馬番']) not in {x['umaban'] for x in rec['horses']}]
-    out += ['', '■ 対象外の馬（不利・体調など、負けた理由がはっきり書かれていたら足す）', '、'.join(others)]
+    out += ['', '■ 対象外の馬（不利・体調など、負けた理由がはっきり書かれていたら足す。★は数字で不利の重なりが見えた馬）', '、'.join(others)]
     return '\n'.join(out)
 
 
@@ -787,6 +856,14 @@ def check_record(rec):
                 bad.append(f'{who}：{name} に根拠が無い')
             if name == '砂' and rec.get('surface') != 'ダ':
                 bad.append(f'{who}：芝のレースに砂は書かない')
+            tags = item.get('tags') or []
+            if name == '不利' and not tags:
+                bad.append(f"{who}：不利に種類のタグが無い（{'／'.join(KINDS)}）")
+            if tags and name not in TAGGED:
+                bad.append(f"{who}：{name} にタグは書けない（{'・'.join(TAGGED)} だけ）")
+            for t in tags:
+                if t.get('kind') not in KINDS or t.get('place') not in (None,) + PLACES or t.get('said') not in (None,) + SAID:
+                    bad.append(f"{who}：{name} のタグが決まりに無い（{t}）")
             for e in item.get('ev') or []:
                 if e.get('basis') not in BASES:
                     bad.append(f"{who}：{name} の根拠は {'／'.join(BASES)}（{e.get('basis')}）")
@@ -866,6 +943,13 @@ def stats_lines(records):
     cl = collections.Counter(overall_clarity(h) for _, h in horses if h['facts']['rank'] > 3)
     lost = sum(cl.values())
     out += ['', f'4着以下 {lost}頭の「負けた理由」：' + '・'.join(f'{k} {cl[k]}頭' for k in CLARITY)]
+    kinds = collections.defaultdict(collections.Counter)
+    for _, h in horses:
+        for kind, _, size in troubles_of(h):
+            kinds[kind][size] += 1
+    out.append('不利の種類と度合い：' + ('・'.join(
+        f"{k} {sum(kinds[k].values())}（{'・'.join(f'{s}{kinds[k][s]}' for s in SIZES if kinds[k][s])}）"
+        for k in KINDS if k in kinds) or 'なし'))
     fl = collections.Counter(x.split('：')[0] for _, h in horses for x in h['facts'].get('flags') or [])
     out.append('逆らった好走：' + ('・'.join(f'{k} {v}頭' for k, v in fl.items()) or 'なし'))
     return out
@@ -902,6 +986,7 @@ def followup(records, races):
                 bad = [c for c in view['causes'] if c['dir'] == '-' and c['clarity'] != '不明']
                 groups.append('負けた理由が消えている' if bad and all(c['now'] == GONE for c in bad)
                               else '負けた理由が残る・当日しだい' if bad else '負けた理由が不明')
+                groups += sorted({f'不利の種類：{k}' for k, _, _ in troubles_of(h)} | {f'不利の度合い：{s}' for _, _, s in troubles_of(h)})
             groups += [x.split('：')[0] for x in h['facts'].get('flags') or []]
             for g in groups:
                 out[(back, g)].append((_int(run['着順']) == 1, p))
@@ -959,6 +1044,7 @@ def against_lines(races, since=AGAINST_SINCE):
 
 
 TAG = '【回顧】'
+LOSS_TAG = '【重なり】'      # 不利の重なった負け（unlucky.py）
 
 
 def usage(sheets):
@@ -966,7 +1052,7 @@ def usage(sheets):
     out = collections.Counter()
     for sheet in sheets:
         for race in sheet.get('races') or []:
-            for tag in (TAG, '【ラップ】'):
+            for tag in (TAG, '【ラップ】', LOSS_TAG):
                 texts = [(w.get('umaban'), w.get('reason')) for w in race.get('win_reasons') or []]
                 texts += [(x.get('umaban'), x.get('reason'))
                           for x in (race.get('partners') or []) + (race.get('unmarked') or [])]
@@ -1008,8 +1094,8 @@ def review_lines(end):
     out += against_lines(_jra_races())
     sheets = [_load(p, {}) for p in sorted(glob.glob(os.path.join(ROOT, 'data', 'bets', '20*.json')))]
     u = usage(sheets)
-    out += ['', f"朝の予想で根拠に使った頭数：{TAG} {u[TAG]}頭・【ラップ】 {u['【ラップ】']}頭"
-                f"（note だけに書いたレースは {u[TAG + 'note']}・{u['【ラップ】note']}）", '']
+    out += ['', f"朝の予想で根拠に使った頭数：{TAG} {u[TAG]}頭・【ラップ】 {u['【ラップ】']}頭・{LOSS_TAG} {u[LOSS_TAG]}頭"
+                f"（note だけに書いたレースは {u[TAG + 'note']}・{u['【ラップ】note']}・{u[LOSS_TAG + 'note']}）", '']
     return out
 
 

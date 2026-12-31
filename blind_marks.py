@@ -46,6 +46,7 @@ import bets
 import blind_edge
 import facts_sheet
 import kaiko
+import unlucky
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BLIND_DIR = os.path.join(ROOT, 'data', 'blind')
@@ -61,7 +62,7 @@ RACE_KEYS = ('race_id', 'venue', 'race_no', 'name', 'start_time', 'surface', 'di
 ENTRY_KEYS = ('umaban', 'horse_id', 'name', 'age', 'sex', 'affiliation', 'weight', 'weight_diff', 'kinryo', 'jockey',
               'blinker', 'blinker_prev', 'blinker_change', 'blinker_last_jra', 'going_record',
               'going_record_by_surface', 'going_record_partial', 'recent', 'pedigree', 'oikiri', 'prev_opponents',
-              'error', 'source', 'kaiko')      # kaiko＝過去の重賞の回顧（当時の人気だけで、当日のオッズは無い）
+              'error', 'source', 'kaiko', 'unlucky')   # 重賞の回顧と不利の重なった負け（当時の人気だけで、当日のオッズは無い）
 
 
 class BlindError(Exception):
@@ -346,6 +347,7 @@ def _open(day, venue, races):
     path = os.path.join(folder, f'{day.isoformat()}_{venue}.json')
     for r in races:
         kaiko.attach(r, day.isoformat())       # カードを作った後に書かれた回顧も拾う
+        unlucky.attach(r, day.isoformat())
     stripped = [strip_race(r) for r in races]
     with open(path, 'w', encoding='utf-8') as f:
         json.dump({'date': day.isoformat(), 'venue': venue, 'races': stripped}, f, ensure_ascii=False, indent=1)

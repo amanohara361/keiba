@@ -58,7 +58,8 @@
     "last3f": 35.4,
     "last3f_rank": 1,
     "jockey": "岩田望",
-    "weight": "488(0)"
+    "weight": "488(0)",
+    "early_shift": -0.09
    },
    "prev": {
     "date": "20260708",
@@ -144,7 +145,8 @@
     "last3f": 35.5,
     "last3f_rank": 2,
     "jockey": "戸崎圭",
-    "weight": "486(-16)"
+    "weight": "486(-16)",
+    "early_shift": -0.22
    },
    "prev": {
     "date": "20260903",
@@ -230,7 +232,8 @@
     "flags": [
      "展開に逆らった好走：遅い流れを後ろから",
      "バイアスに逆らった好走：内枠有利の日"
-    ]
+    ],
+    "early_shift": 0.08
    },
    "prev": {
     "date": "20260528",
@@ -363,7 +366,8 @@
     "last3f": 36.6,
     "last3f_rank": 6,
     "jockey": "矢野貴",
-    "weight": "517(+7)"
+    "weight": "517(+7)",
+    "early_shift": -0.15
    },
    "prev": {
     "date": "20260624",
@@ -416,7 +420,8 @@
     "last3f": 37.3,
     "last3f_rank": 8,
     "jockey": "秋元耕",
-    "weight": "554(+14)"
+    "weight": "554(+14)",
+    "early_shift": 0.11
    },
    "prev": {
     "date": "20260715",

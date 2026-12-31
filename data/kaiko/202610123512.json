@@ -58,7 +58,8 @@
     "last3f": 35.3,
     "last3f_rank": 1,
     "jockey": "吉原寛",
-    "weight": "500(-4)"
+    "weight": "500(-4)",
+    "early_shift": 0.1
    },
    "prev": {
     "date": "20260726",
@@ -152,7 +153,8 @@
     "last3f": 35.7,
     "last3f_rank": 2,
     "jockey": "小崎綾",
-    "weight": "475(-13)"
+    "weight": "475(-13)",
+    "early_shift": -0.07
    },
    "prev": {
     "date": "20260903",
@@ -225,7 +227,8 @@
     "lane4": "4角は3頭の並びの内から2頭目",
     "flags": [
      "展開に逆らった好走：遅い流れを後ろから"
-    ]
+    ],
+    "early_shift": -0.07
    },
    "prev": {
     "date": "20260624",
@@ -286,7 +289,8 @@
     "lane4": "4角は3頭の並びの内から1頭目",
     "flags": [
      "展開に逆らった好走：遅い流れを後ろから"
-    ]
+    ],
+    "early_shift": 0.08
    },
    "prev": {
     "date": "20260530",
@@ -348,7 +352,8 @@
     "last3f": 37.0,
     "last3f_rank": 6,
     "jockey": "佐々大",
-    "weight": "482(-6)"
+    "weight": "482(-6)",
+    "early_shift": -0.11
    },
    "prev": {
     "date": "20260808",
@@ -393,7 +398,8 @@
     "last3f_rank": 7,
     "jockey": "岩田望",
     "weight": "542(0)",
-    "lane4": "4角は3頭の並びの内から3頭目"
+    "lane4": "4角は3頭の並びの内から3頭目",
+    "early_shift": -0.48
    },
    "prev": {
     "date": "20260808",
@@ -456,7 +462,8 @@
     "last3f": 37.5,
     "last3f_rank": 8,
     "jockey": "戸崎圭",
-    "weight": "494(-2)"
+    "weight": "494(-2)",
+    "early_shift": 0.23
    },
    "prev": {
     "date": "20260607",
@@ -519,7 +526,8 @@
     "last3f": 39.9,
     "last3f_rank": 11,
     "jockey": "高松亮",
-    "weight": "552(0)"
+    "weight": "552(0)",
+    "early_shift": 0.26
    },
    "prev": {
     "date": "20260913",
