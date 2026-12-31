@@ -4714,5 +4714,252 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-31T17:19:11.119666+09:00",
+    "races": [
+      {
+        "race_id": "202612314711",
+        "name": "第５５回 東海ゴールドカップ３歳以上・オープン",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第５５回 東海ゴールドカップ３歳以上・オープン: 既に発走しています（発走 15:55 / 現在 17:19）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612315011",
+        "name": "第５５回 園田ジュニアカップ２歳登録馬",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第５５回 園田ジュニアカップ２歳登録馬: 既に発走しています（発走 16:05 / 現在 17:19）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612314410",
+        "name": "第５０回 東京２歳優駿牝馬選定馬重賞",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第５０回 東京２歳優駿牝馬選定馬重賞: 既に発走しています（発走 16:30 / 現在 17:19）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612313612",
+        "name": "第５０回 桐花賞（シュネルマイスター賞）オープン",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第５０回 桐花賞（シュネルマイスター賞）オープン: 既に発走しています（発走 17:00 / 現在 17:19）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202612315408",
+        "name": "第５７回 高知県知事賞［近畿・四国・九州交流］３歳以上",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 112.5,
+          "2": 179.0,
+          "3": 167.3,
+          "4": 9.4,
+          "5": 15.5,
+          "6": 2.6,
+          "7": 22.3,
+          "8": 59.2,
+          "9": 4.6,
+          "10": 46.0,
+          "11": 9.2,
+          "12": 3.7
+        },
+        "win_ninki": {
+          "1": 10,
+          "2": 12,
+          "3": 11,
+          "4": 5,
+          "5": 6,
+          "6": 1,
+          "7": 7,
+          "8": 9,
+          "9": 3,
+          "10": 8,
+          "11": 4,
+          "12": 2
+        },
+        "priced_odds": {
+          "ワイド": {
+            "4-6": 3.2,
+            "6-10": 10.5,
+            "6-7": 10.6
+          },
+          "馬連": {
+            "4-6": 8.6,
+            "6-10": 65.5,
+            "6-7": 45.4
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（上位2頭（6番・9番）の後ろに12番・11番・5番・4番が続き、2頭が抜けていない。6番と9番の馬単の1着・2着の並びも、勝率の差が0.01しかなく決められない）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "WARN",
+            "code": "heavy_going",
+            "message": "第５７回 高知県知事賞［近畿・四国・九州交流］３歳以上: 馬場が「不良」です（ダート2400m / 天候:雨 / 馬場:不良）",
+            "remedy": "ダートは道悪で高速化し前有利が強まり、芝は時計がかかりパワー型が浮きます（第5章）。◎と相手の脚質・血統がこの馬場に合っているか確認してください（第10章）。"
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "第５７回 高知県知事賞［近畿・四国・九州交流］３歳以上: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 2400,
+          "weather": "雨",
+          "going": "不良"
+        },
+        "weights": {
+          "4": {
+            "weight": 498,
+            "diff": -12,
+            "age": 3
+          },
+          "5": {
+            "weight": 557,
+            "diff": 10,
+            "age": 9
+          },
+          "6": {
+            "weight": 505,
+            "diff": -3,
+            "age": 6
+          },
+          "7": {
+            "weight": 488,
+            "diff": 5,
+            "age": 6
+          },
+          "9": {
+            "weight": 475,
+            "diff": 14,
+            "age": 5
+          },
+          "10": {
+            "weight": 481,
+            "diff": -1,
+            "age": 8
+          },
+          "11": {
+            "weight": 485,
+            "diff": 7,
+            "age": 6
+          },
+          "12": {
+            "weight": 467,
+            "diff": 3,
+            "age": 5
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 66
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 132
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 66
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 220
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2026-12-31 17:19:13"
+        }
+      }
+    ]
   }
 ]
