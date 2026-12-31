@@ -61,7 +61,8 @@
     "jockey": "ルメー",
     "weight": "508(0)",
     "lane4": "4角は3頭の並びの内から3頭目",
-    "start_loss": -0.3
+    "start_loss": -0.3,
+    "early_shift": -0.28
    },
    "prev": {
     "date": "20260926",
@@ -147,7 +148,8 @@
     "jockey": "横山和",
     "weight": "450(+10)",
     "lane4": "4角は3頭の並びの内から3頭目",
-    "start_loss": -0.1
+    "start_loss": -0.1,
+    "early_shift": 0.07
    },
    "prev": {
     "date": "20261010",
@@ -225,7 +227,8 @@
     "jockey": "武豊",
     "weight": "472(-2)",
     "lane4": "4角は3頭の並びの内から2頭目",
-    "start_loss": 0.7
+    "start_loss": 0.7,
+    "early_shift": 0.44
    },
    "prev": {
     "date": "20261123",
@@ -250,6 +253,17 @@
       {
        "basis": "記録",
        "text": "スタートで0.7秒の遅れ、17頭の最後方から"
+      }
+     ],
+     "tags": [
+      {
+       "kind": "出遅れ",
+       "place": "発走"
+      },
+      {
+       "kind": "不明",
+       "place": "道中",
+       "said": "減速"
       }
      ]
     },
@@ -303,7 +317,8 @@
     "jockey": "鮫島駿",
     "weight": "492(0)",
     "lane4": "4角は3頭の並びの内から3頭目",
-    "start_loss": -0.2
+    "start_loss": -0.2,
+    "early_shift": 0.04
    },
    "prev": {
     "date": "20261123",
@@ -350,7 +365,8 @@
     "jockey": "Ｃデム",
     "weight": "490(+4)",
     "lane4": "4角は3頭の並びの内から3頭目",
-    "start_loss": 0.2
+    "start_loss": 0.2,
+    "early_shift": 0.14
    },
    "prev": {
     "date": "20261114",
@@ -410,7 +426,8 @@
     "jockey": "北村友",
     "weight": "512(-2)",
     "lane4": "4角は3頭の並びの内から1頭目",
-    "start_loss": -0.3
+    "start_loss": -0.3,
+    "early_shift": -0.16
    },
    "prev": {
     "date": "20261128",
@@ -435,6 +452,11 @@
       {
        "basis": "記録",
        "text": "4角は最内。直前の上がりは13位"
+      }
+     ],
+     "tags": [
+      {
+       "kind": "馬場の悪い所"
       }
      ]
     }
@@ -475,7 +497,8 @@
     "jockey": "岩田望",
     "weight": "492(+6)",
     "lane4": "4角は3頭の並びの内から2頭目",
-    "start_loss": 0.0
+    "start_loss": 0.0,
+    "early_shift": 0.42
    },
    "prev": {
     "date": "20261025",
@@ -496,6 +519,12 @@
        "basis": "談話",
        "text": "動きたい3〜4角で前が壁になった",
        "src": "B"
+      }
+     ],
+     "tags": [
+      {
+       "kind": "進路なし",
+       "place": "道中"
       }
      ]
     }
@@ -531,7 +560,8 @@
     "jockey": "浜中",
     "weight": "498(+14)",
     "lane4": "4角は2頭の並びの内から1頭目",
-    "start_loss": 0.0
+    "start_loss": 0.0,
+    "early_shift": -0.5
    },
    "prev": {
     "date": "20260815",

@@ -57,7 +57,8 @@
     "last3f": 35.9,
     "last3f_rank": 1,
     "jockey": "鮫島駿",
-    "weight": "490(+4)"
+    "weight": "490(+4)",
+    "early_shift": -0.33
    },
    "prev": {
     "date": "20260705",
@@ -134,7 +135,8 @@
     "last3f": 37.3,
     "last3f_rank": 6,
     "jockey": "佐々木",
-    "weight": "424(+2)"
+    "weight": "424(+2)",
+    "early_shift": -0.25
    },
    "prev": {
     "date": "20260815",
@@ -214,7 +216,8 @@
     "last3f_rank": 2,
     "jockey": "横山和",
     "weight": "422(-2)",
-    "lane4": "4角は2頭の並びの内から2頭目"
+    "lane4": "4角は2頭の並びの内から2頭目",
+    "early_shift": 0.11
    },
    "prev": {
     "date": "20260823",

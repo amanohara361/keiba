@@ -65,7 +65,8 @@
     "jockey": "松山",
     "weight": "460(+6)",
     "lane4": "4角は2頭の並びの内から1頭目",
-    "start_loss": 0.0
+    "start_loss": 0.0,
+    "early_shift": -0.03
    },
    "prev": {
     "date": "20260830",
@@ -152,7 +153,8 @@
     "jockey": "浜中",
     "weight": "464(+4)",
     "lane4": "4角は2頭の並びの内から2頭目",
-    "start_loss": 0.1
+    "start_loss": 0.1,
+    "early_shift": 0.69
    },
    "prev": {
     "date": "20260927",
@@ -177,6 +179,12 @@
       {
        "basis": "記録",
        "text": "前2走は逃げた馬が、今回は3角14番手"
+      }
+     ],
+     "tags": [
+      {
+       "kind": "出遅れ",
+       "place": "発走"
       }
      ]
     },
@@ -232,7 +240,8 @@
     "jockey": "ルメー",
     "weight": "464(-6)",
     "lane4": "4角は2頭の並びの内から1頭目",
-    "start_loss": -0.2
+    "start_loss": -0.2,
+    "early_shift": 0.01
    },
    "prev": {
     "date": "20261024",
@@ -288,7 +297,8 @@
     "jockey": "津村",
     "weight": "450(+6)",
     "lane4": "4角は2頭の並びの内から1頭目",
-    "start_loss": -0.4
+    "start_loss": -0.4,
+    "early_shift": -0.02
    },
    "prev": {
     "date": "20260808",
@@ -370,7 +380,8 @@
     "jockey": "北村友",
     "weight": "438(-4)",
     "lane4": "4角は3頭の並びの内から2頭目",
-    "start_loss": 0.2
+    "start_loss": 0.2,
+    "early_shift": 0.57
    },
    "prev": {
     "date": "20261031",
@@ -425,7 +436,8 @@
     "last3f_rank": 8,
     "jockey": "坂井",
     "weight": "438(+2)",
-    "start_loss": 0.0
+    "start_loss": 0.0,
+    "early_shift": 0.22
    },
    "prev": {
     "date": "20260927",
@@ -484,7 +496,8 @@
     "last3f_rank": 3,
     "jockey": "幸",
     "weight": "442(+2)",
-    "start_loss": 0.7
+    "start_loss": 0.7,
+    "early_shift": 0.59
    },
    "prev": {
     "date": "20261122",
@@ -509,6 +522,12 @@
       {
        "basis": "記録",
        "text": "出遅れの損が0.7秒、3角17番手"
+      }
+     ],
+     "tags": [
+      {
+       "kind": "出遅れ",
+       "place": "発走"
       }
      ]
     }
@@ -544,7 +563,8 @@
     "jockey": "小林美",
     "weight": "456(-4)",
     "lane4": "4角は3頭の並びの内から3頭目",
-    "start_loss": 0.9
+    "start_loss": 0.9,
+    "early_shift": 0.23
    },
    "prev": {
     "date": "20261024",
@@ -569,6 +589,12 @@
       {
        "basis": "記録",
        "text": "出遅れの損が0.9秒、3角17番手"
+      }
+     ],
+     "tags": [
+      {
+       "kind": "出遅れ",
+       "place": "発走"
       }
      ]
     },
@@ -624,7 +650,8 @@
     "jockey": "横山典",
     "weight": "500(-2)",
     "lane4": "4角は2頭の並びの内から2頭目",
-    "start_loss": -0.1
+    "start_loss": -0.1,
+    "early_shift": 0.06
    },
    "prev": {
     "date": "20261024",
@@ -685,7 +712,8 @@
     "jockey": "西村淳",
     "weight": "466(-4)",
     "lane4": "4角は3頭の並びの内から2頭目",
-    "start_loss": 0.1
+    "start_loss": 0.1,
+    "early_shift": 0.3
    },
    "prev": {
     "date": "20261010",
@@ -720,6 +748,11 @@
        "basis": "談話",
        "text": "枠の関係で外を回った",
        "src": "B"
+      }
+     ],
+     "tags": [
+      {
+       "kind": "外を回った"
       }
      ]
     }

@@ -26,6 +26,7 @@ from datetime import date
 
 import bet_rebuild
 import kaiko
+import unlucky
 import unmarked_check as uc
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -168,6 +169,11 @@ def race_sheet(card_race, odds=None):
     if notes:
         lines.append('重賞の回顧（kaiko.py。新しい順・古いものも全部。使い方は docs/朝タスク手順.md「重賞の回顧」）:')
         lines += notes
+    losses = unlucky.sheet_lines(card_race)
+    if losses:
+        lines.append('前走が「不利の重なった負け」の馬（unlucky.py。数字だけで拾ったもの・未検証。'
+                     '使い方は docs/朝タスク手順.md「不利の重なった負け」）:')
+        lines += losses
     return '\n'.join(lines)
 
 
@@ -194,9 +200,11 @@ def main(argv=None):
     if not races:
         print('対象レースがありません', file=sys.stderr)
         return 1
+    losses = unlucky.index()
     for r in races:
         odds = (ref.get(str(r.get('race_id'))) or {}).get('win_odds')
         kaiko.attach(r, day.isoformat())
+        unlucky.attach(r, day.isoformat(), losses)
         print(race_sheet(r, odds))
         print()
     return 0

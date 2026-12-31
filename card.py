@@ -474,6 +474,19 @@ def attach_kaiko(race, day):
         return 0
 
 
+def attach_unlucky(race, day):
+    """前走が「不利の重なった負け」（data/unlucky/）の馬に entries[].unlucky を付ける（2026-12-31 ユーザー依頼）。
+
+    手元のファイルを読むだけで、付け損ねてもカード作りは止めない。印・勝率には使わない。
+    """
+    try:
+        import unlucky
+        return unlucky.attach(race, day.isoformat())
+    except Exception as exc:
+        logger.warning('不利の重なった負けを付けられませんでした: %s', exc)
+        return 0
+
+
 def attach_jra_laps(entries):
     """近走のうちGⅠ（JRA公式の各馬ラップがあるレース）に recent[].lap を付ける（2026-12-22 ユーザー承認）。
 
@@ -960,6 +973,7 @@ def build_card(day, limit=DEFAULT_CANDIDATES, opener=None, sleep=time.sleep,
             race['close_rivals'] = close_rivals(race, day)
             race['pace_candidates'] = pace_candidates(race)
             attach_kaiko(race, day)
+            attach_unlucky(race, day)
 
     if with_entries:
         # 手順2の材料。重賞だけ、スポーツ紙の追い切り談話を各馬に付ける（comments.py）。

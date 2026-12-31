@@ -65,7 +65,8 @@
     "jockey": "岩田望",
     "weight": "456(+2)",
     "lane4": "4角は4頭の並びの内から3頭目",
-    "start_loss": -0.2
+    "start_loss": -0.2,
+    "early_shift": 0.18
    },
    "prev": {
     "date": "20261114",
@@ -151,7 +152,8 @@
     "jockey": "古川吉",
     "weight": "448(0)",
     "lane4": "4角は3頭の並びの内から3頭目",
-    "start_loss": 0.3
+    "start_loss": 0.3,
+    "early_shift": 0.41
    },
    "prev": {
     "date": "20261031",
@@ -241,7 +243,8 @@
     "jockey": "松若",
     "weight": "456(0)",
     "lane4": "4角は4頭の並びの内から2頭目",
-    "start_loss": -0.2
+    "start_loss": -0.2,
+    "early_shift": 0.09
    },
    "prev": {
     "date": "20261121",
@@ -319,7 +322,8 @@
     "jockey": "坂井",
     "weight": "486(+8)",
     "lane4": "4角は4頭の並びの内から4頭目",
-    "start_loss": 0.2
+    "start_loss": 0.2,
+    "early_shift": 0.23
    },
    "prev": {
     "date": "20260823",
@@ -413,7 +417,8 @@
     "start_loss": -0.6,
     "flags": [
      "展開に逆らった好走：速い流れを前で"
-    ]
+    ],
+    "early_shift": -0.11
    },
    "prev": {
     "date": "20261107",
@@ -496,7 +501,8 @@
     "jockey": "津村",
     "weight": "456(0)",
     "lane4": "4角は3頭の並びの内から3頭目",
-    "start_loss": 0.0
+    "start_loss": 0.0,
+    "early_shift": 0.23
    },
    "prev": {
     "date": "20261018",
@@ -583,7 +589,8 @@
     "jockey": "戸崎圭",
     "weight": "456(+2)",
     "lane4": "4角は2頭の並びの内から1頭目",
-    "start_loss": -0.2
+    "start_loss": -0.2,
+    "early_shift": 0.12
    },
    "prev": {
     "date": "20261010",
@@ -656,7 +663,8 @@
     "jockey": "吉村",
     "weight": "456(+2)",
     "lane4": "4角は3頭の並びの内から2頭目",
-    "start_loss": 0.1
+    "start_loss": 0.1,
+    "early_shift": 0.23
    },
    "prev": {
     "date": "20261129",
@@ -726,7 +734,8 @@
     "jockey": "松山",
     "weight": "466(+4)",
     "lane4": "4角は3頭の並びの内から1頭目",
-    "start_loss": 0.2
+    "start_loss": 0.2,
+    "early_shift": 0.64
    },
    "prev": {
     "date": "20261114",
@@ -799,7 +808,8 @@
     "jockey": "浜中",
     "weight": "494(+8)",
     "lane4": "4角は3頭の並びの内から2頭目",
-    "start_loss": -0.1
+    "start_loss": -0.1,
+    "early_shift": 0.15
    },
    "prev": {
     "date": "20261025",
@@ -868,7 +878,8 @@
     "jockey": "ルメー",
     "weight": "460(0)",
     "lane4": "4角は3頭の並びの内から1頭目",
-    "start_loss": -0.7
+    "start_loss": -0.7,
+    "early_shift": -0.09
    },
    "prev": {
     "date": "20261107",

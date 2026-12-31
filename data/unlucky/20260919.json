@@ -1,0 +1,85 @@
+{"date": "20260919", "races": [
+  {"race_id": "202606040501", "venue": "中山", "race_no": 1, "name": "2歳未勝利", "surface": "ダ", "distance": 1200, "going": "良", "field_size": 9, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": []},
+  {"race_id": "202606040502", "venue": "中山", "race_no": 2, "name": "2歳未勝利", "surface": "ダ", "distance": 1800, "going": "良", "field_size": 8, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": []},
+  {"race_id": "202606040503", "venue": "中山", "race_no": 3, "name": "2歳未勝利", "surface": "芝", "distance": 1600, "going": "良", "field_size": 12, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 9, "name": "ノルトハウゼン", "rank": 4, "gap": 0.7, "ninki": 2, "odds": 5.2, "hits": {"位置": ["前有利の日に後ろ"], "後手": ["いつもは前なのに最初のコーナー8番手（出遅れの疑い）"], "上がり": ["上がり2位"]}}]},
+  {"race_id": "202606040504", "venue": "中山", "race_no": 4, "name": "2歳新馬", "surface": "芝", "distance": 1200, "going": "良", "field_size": 16, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 13, "name": "シクラメン", "rank": 4, "gap": 0.7, "ninki": 8, "odds": 27.5, "hits": {}},
+   {"umaban": 10, "name": "フクチャンヨシ", "rank": 5, "gap": 0.9, "ninki": 2, "odds": 4.2, "hits": {}},
+   {"umaban": 14, "name": "ペルラビアンカ", "rank": 6, "gap": 1.0, "ninki": 5, "odds": 12.4, "hits": {"位置": ["遅い流れを後ろで受けた"]}}]},
+  {"race_id": "202606040505", "venue": "中山", "race_no": 5, "name": "2歳新馬", "surface": "芝", "distance": 1800, "going": "良", "field_size": 12, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 5, "name": "ツェルプスト", "rank": 4, "gap": 0.8, "ninki": 10, "odds": 82.1, "hits": {"4角": ["外有利の日に4角の最内"]}},
+   {"umaban": 3, "name": "トパーズプレミア", "rank": 5, "gap": 0.9, "ninki": 4, "odds": 18.5, "hits": {"位置": ["前有利の日に後ろ"]}},
+   {"umaban": 1, "name": "ディヴァンパーレ", "rank": 6, "gap": 1.0, "ninki": 6, "odds": 40.9, "hits": {"位置": ["前有利の日に後ろ"], "4角": ["外有利の日に4角の最内"]}}]},
+  {"race_id": "202606040506", "venue": "中山", "race_no": 6, "name": "2歳新馬", "surface": "ダ", "distance": 1200, "going": "良", "field_size": 12, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": []},
+  {"race_id": "202606040507", "venue": "中山", "race_no": 7, "name": "3歳以上1勝クラス", "surface": "ダ", "distance": 2400, "going": "良", "field_size": 14, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 3, "name": "ブレイクザアイス", "rank": 4, "gap": 0.1, "ninki": 8, "odds": 18.9, "hits": {"4角": ["内有利の日に4角の外"], "上がり": ["上がり1位"]}},
+   {"umaban": 2, "name": "ステイアンビシャス", "rank": 5, "gap": 0.4, "ninki": 4, "odds": 5.7, "hits": {}},
+   {"umaban": 5, "name": "サトノリアン", "rank": 6, "gap": 0.5, "ninki": 3, "odds": 5.0, "hits": {"4角": ["内有利の日に4角の外"]}},
+   {"umaban": 12, "name": "リオンサーガ", "rank": 7, "gap": 0.8, "ninki": 9, "odds": 21.0, "hits": {"枠": ["内枠有利の日に外枠"]}}]},
+  {"race_id": "202606040508", "venue": "中山", "race_no": 8, "name": "3歳以上1勝クラス", "surface": "ダ", "distance": 1800, "going": "良", "field_size": 13, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": []},
+  {"race_id": "202606040509", "venue": "中山", "race_no": 9, "name": "カンナS", "surface": "芝", "distance": 1200, "going": "良", "field_size": 9, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 2, "name": "ジャスパートレノ", "rank": 4, "gap": 0.5, "ninki": 1, "odds": 2.4, "hits": {}, "mark": "▲"}]},
+  {"race_id": "202606040510", "venue": "中山", "race_no": 10, "name": "九十九里特別", "surface": "芝", "distance": 2500, "going": "良", "field_size": 12, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 3, "name": "カレンラップスター", "rank": 4, "gap": 0.6, "ninki": 6, "odds": 9.9, "hits": {"上がり": ["上がり2位"]}, "mark": "相手候補"}]},
+  {"race_id": "202606040511", "venue": "中山", "race_no": 11, "name": "ながつきS", "surface": "ダ", "distance": 1800, "going": "良", "field_size": 13, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 6, "name": "レアンダー", "rank": 4, "gap": 0.7, "ninki": 11, "odds": 55.7, "hits": {}},
+   {"umaban": 12, "name": "マンマリアーレ", "rank": 5, "gap": 1.0, "ninki": 13, "odds": 75.0, "hits": {"位置": ["遅い流れを後ろで受けた"]}},
+   {"umaban": 3, "name": "モンブランミノル", "rank": 6, "gap": 1.0, "ninki": 5, "odds": 14.8, "hits": {}, "mark": "△"}]},
+  {"race_id": "202606040512", "venue": "中山", "race_no": 12, "name": "3歳以上1勝クラス", "surface": "ダ", "distance": 1200, "going": "良", "field_size": 16, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 15, "name": "ロードトライデント", "rank": 4, "gap": 0.6, "ninki": 4, "odds": 6.7, "hits": {}, "mark": "○"},
+   {"umaban": 6, "name": "トモジャオーリー", "rank": 5, "gap": 0.9, "ninki": 5, "odds": 10.1, "hits": {}, "mark": "相手候補"},
+   {"umaban": 4, "name": "ベアハンドキャッチ", "rank": 6, "gap": 0.9, "ninki": 11, "odds": 55.8, "hits": {}}]},
+  {"race_id": "202609040501", "venue": "阪神", "race_no": 1, "name": "2歳未勝利", "surface": "ダ", "distance": 1800, "going": "良", "field_size": 8, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": []},
+  {"race_id": "202609040502", "venue": "阪神", "race_no": 2, "name": "2歳未勝利", "surface": "芝", "distance": 2000, "going": "良", "field_size": 8, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 2, "name": "ドナズエクリプス", "rank": 4, "gap": 0.6, "ninki": 7, "odds": 43.4, "hits": {"位置": ["遅い流れを後ろで受けた", "前有利の日に後ろ"], "枠": ["外枠有利の日に内枠"]}}]},
+  {"race_id": "202609040503", "venue": "阪神", "race_no": 3, "name": "2歳未勝利", "surface": "ダ", "distance": 1400, "going": "良", "field_size": 11, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 2, "name": "クリコキアナ", "rank": 4, "gap": 1.0, "ninki": 3, "odds": 8.9, "hits": {}}]},
+  {"race_id": "202609040505", "venue": "阪神", "race_no": 5, "name": "2歳新馬", "surface": "芝", "distance": 1200, "going": "良", "field_size": 10, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 7, "name": "ウォータージェード", "rank": 4, "gap": 0.5, "ninki": 5, "odds": 26.7, "hits": {}},
+   {"umaban": 6, "name": "セイフェリーチェ", "rank": 5, "gap": 0.7, "ninki": 7, "odds": 36.7, "hits": {}},
+   {"umaban": 5, "name": "アリアサイン", "rank": 6, "gap": 1.0, "ninki": 3, "odds": 9.2, "hits": {"位置": ["遅い流れを後ろで受けた", "前有利の日に後ろ"]}}]},
+  {"race_id": "202609040506", "venue": "阪神", "race_no": 6, "name": "2歳新馬", "surface": "ダ", "distance": 1800, "going": "良", "field_size": 11, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": []},
+  {"race_id": "202609040507", "venue": "阪神", "race_no": 7, "name": "3歳以上1勝クラス", "surface": "芝", "distance": 2400, "going": "良", "field_size": 12, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 6, "name": "フィエールシャンテ", "rank": 4, "gap": 0.2, "ninki": 10, "odds": 18.7, "hits": {"位置": ["前有利の日に後ろ"]}},
+   {"umaban": 7, "name": "ストレートブラック", "rank": 5, "gap": 0.3, "ninki": 7, "odds": 14.4, "hits": {"位置": ["前有利の日に後ろ"]}},
+   {"umaban": 9, "name": "ゴールドアクセス", "rank": 6, "gap": 0.4, "ninki": 3, "odds": 5.7, "hits": {"位置": ["前有利の日に後ろ"]}},
+   {"umaban": 3, "name": "パンチャマハブータ", "rank": 7, "gap": 0.4, "ninki": 6, "odds": 11.1, "hits": {"位置": ["前有利の日に後ろ"], "枠": ["外枠有利の日に内枠"], "上がり": ["上がり2位"]}},
+   {"umaban": 10, "name": "ロングホリデー", "rank": 8, "gap": 0.4, "ninki": 9, "odds": 18.1, "hits": {"位置": ["前有利の日に後ろ"], "上がり": ["上がり1位"]}},
+   {"umaban": 8, "name": "タガノアルトゥーラ", "rank": 9, "gap": 0.5, "ninki": 4, "odds": 6.5, "hits": {}},
+   {"umaban": 12, "name": "ディアーモルタル", "rank": 10, "gap": 0.7, "ninki": 11, "odds": 60.2, "hits": {"位置": ["前有利の日に後ろ"]}}]},
+  {"race_id": "202609040508", "venue": "阪神", "race_no": 8, "name": "野路菊S", "surface": "芝", "distance": 1600, "going": "良", "field_size": 6, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 5, "name": "メイショウセイクウ", "rank": 4, "gap": 0.5, "ninki": 3, "odds": 7.2, "hits": {}}]},
+  {"race_id": "202609040509", "venue": "阪神", "race_no": 9, "name": "3歳以上1勝クラス", "surface": "ダ", "distance": 1800, "going": "良", "field_size": 14, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 14, "name": "シュネルアンジュ", "rank": 4, "gap": 0.6, "ninki": 1, "odds": 2.2, "hits": {"4角": ["4角で3頭の並びの大外"]}},
+   {"umaban": 12, "name": "リアンクトワ", "rank": 5, "gap": 0.6, "ninki": 11, "odds": 52.8, "hits": {"位置": ["遅い流れを後ろで受けた"], "後手": ["いつもは前なのに最初のコーナー12番手（出遅れの疑い）"]}},
+   {"umaban": 7, "name": "フィデリス", "rank": 6, "gap": 1.0, "ninki": 12, "odds": 83.0, "hits": {}}]},
+  {"race_id": "202609040510", "venue": "阪神", "race_no": 10, "name": "北摂特別", "surface": "芝", "distance": 1200, "going": "良", "field_size": 15, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 2, "name": "スネーフリンガ", "rank": 4, "gap": 0.3, "ninki": 6, "odds": 17.6, "hits": {}, "mark": "△"},
+   {"umaban": 6, "name": "リヴァイ", "rank": 5, "gap": 0.4, "ninki": 1, "odds": 2.3, "hits": {"位置": ["遅い流れを後ろで受けた", "前有利の日に後ろ"], "上がり": ["上がり2位"]}, "mark": "○"},
+   {"umaban": 7, "name": "タガノアンファン", "rank": 6, "gap": 0.5, "ninki": 3, "odds": 7.0, "hits": {"位置": ["前有利の日に後ろ"]}, "mark": "◎"},
+   {"umaban": 10, "name": "ヒーローインチーフ", "rank": 7, "gap": 0.7, "ninki": 7, "odds": 31.4, "hits": {"位置": ["遅い流れを後ろで受けた", "前有利の日に後ろ"], "4角": ["4角で3頭の並びの大外"], "上がり": ["上がり1位"]}, "mark": "相手候補"},
+   {"umaban": 13, "name": "ウチュウノセカイ", "rank": 8, "gap": 0.7, "ninki": 9, "odds": 47.4, "hits": {}},
+   {"umaban": 1, "name": "タマモブラウンタイ", "rank": 9, "gap": 0.7, "ninki": 4, "odds": 7.4, "hits": {"位置": ["遅い流れを後ろで受けた", "前有利の日に後ろ"]}, "mark": "▲"},
+   {"umaban": 14, "name": "ヤマニンレセディ", "rank": 10, "gap": 0.9, "ninki": 13, "odds": 208.8, "hits": {"位置": ["遅い流れを後ろで受けた", "前有利の日に後ろ"], "4角": ["4角で3頭の並びの大外"]}},
+   {"umaban": 11, "name": "ミキノバカラ", "rank": 11, "gap": 0.9, "ninki": 8, "odds": 46.3, "hits": {}, "mark": "△"},
+   {"umaban": 5, "name": "ダノンキラウェア", "rank": 12, "gap": 1.0, "ninki": 5, "odds": 14.9, "hits": {"位置": ["遅い流れを後ろで受けた", "前有利の日に後ろ"]}}]},
+  {"race_id": "202609040511", "venue": "阪神", "race_no": 11, "name": "大阪スポーツ杯", "surface": "ダ", "distance": 1400, "going": "良", "field_size": 16, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 11, "name": "エムズマインド", "rank": 4, "gap": 0.3, "ninki": 9, "odds": 34.9, "hits": {"上がり": ["上がり1位"]}},
+   {"umaban": 13, "name": "トウカイポワール", "rank": 5, "gap": 0.4, "ninki": 15, "odds": 100.5, "hits": {}},
+   {"umaban": 15, "name": "エブリーポッシブル", "rank": 6, "gap": 0.4, "ninki": 1, "odds": 2.3, "hits": {}, "mark": "○"},
+   {"umaban": 5, "name": "サンダーバース", "rank": 7, "gap": 0.5, "ninki": 7, "odds": 30.6, "hits": {"4角": ["4角で3頭の並びの大外"]}, "mark": "△"},
+   {"umaban": 16, "name": "シゲルソロソロ", "rank": 8, "gap": 0.6, "ninki": 8, "odds": 32.5, "hits": {"4角": ["4角で3頭の並びの大外"]}, "mark": "相手候補"},
+   {"umaban": 4, "name": "ニューオーリンズ", "rank": 9, "gap": 0.6, "ninki": 2, "odds": 3.4, "hits": {}, "mark": "◎"},
+   {"umaban": 7, "name": "ハクサンアイリス", "rank": 10, "gap": 0.6, "ninki": 5, "odds": 12.0, "hits": {}, "mark": "△"},
+   {"umaban": 3, "name": "マッシャーブルム", "rank": 11, "gap": 1.0, "ninki": 12, "odds": 74.0, "hits": {}}]},
+  {"race_id": "202609040512", "venue": "阪神", "race_no": 12, "name": "3歳以上1勝クラス", "surface": "ダ", "distance": 1200, "going": "良", "field_size": 16, "rule": 1, "written_at": "2026-12-31T17:30:08+09:00", "horses": [
+   {"umaban": 5, "name": "マダムイグレイン", "rank": 4, "gap": 0.3, "ninki": 4, "odds": 7.7, "hits": {}},
+   {"umaban": 15, "name": "セガンティーニ", "rank": 5, "gap": 0.5, "ninki": 8, "odds": 25.1, "hits": {"4角": ["内有利の日に4角の外"]}},
+   {"umaban": 3, "name": "グラスゴー", "rank": 6, "gap": 0.7, "ninki": 11, "odds": 42.4, "hits": {"位置": ["遅い流れを後ろで受けた"]}},
+   {"umaban": 7, "name": "ダディーズアイル", "rank": 7, "gap": 0.8, "ninki": 14, "odds": 74.3, "hits": {"位置": ["遅い流れを後ろで受けた"], "4角": ["内有利の日に4角の外", "4角で3頭の並びの大外"]}},
+   {"umaban": 16, "name": "ロードヴァルカン", "rank": 8, "gap": 0.8, "ninki": 2, "odds": 5.7, "hits": {}},
+   {"umaban": 9, "name": "レオナルドスター", "rank": 9, "gap": 0.8, "ninki": 12, "odds": 53.8, "hits": {"4角": ["内有利の日に4角の外", "4角で3頭の並びの大外"]}},
+   {"umaban": 8, "name": "サヨノパララックス", "rank": 10, "gap": 0.8, "ninki": 7, "odds": 20.3, "hits": {"位置": ["遅い流れを後ろで受けた"], "4角": ["内有利の日に4角の外"], "上がり": ["上がり2位"]}},
+   {"umaban": 4, "name": "ワイルドブッター", "rank": 11, "gap": 0.9, "ninki": 5, "odds": 8.2, "hits": {"位置": ["遅い流れを後ろで受けた"]}}]}
+]}

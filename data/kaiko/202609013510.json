@@ -58,7 +58,8 @@
     "last3f": 36.5,
     "last3f_rank": 1,
     "jockey": "戸崎圭",
-    "weight": "499(+1)"
+    "weight": "499(+1)",
+    "early_shift": -0.12
    },
    "prev": {
     "date": "20260530",
@@ -141,7 +142,8 @@
     "last3f": 37.4,
     "last3f_rank": 3,
     "jockey": "西村淳",
-    "weight": "552(+12)"
+    "weight": "552(+12)",
+    "early_shift": 0.18
    },
    "prev": {
     "date": "20260610",
@@ -185,7 +187,8 @@
     "last3f": 36.5,
     "last3f_rank": 1,
     "jockey": "武　豊",
-    "weight": "480(-4)"
+    "weight": "480(-4)",
+    "early_shift": 0.2
    },
    "prev": {
     "date": "20260802",
@@ -238,7 +241,8 @@
     "last3f": 39.6,
     "last3f_rank": 6,
     "jockey": "坂井瑠",
-    "weight": "486(+3)"
+    "weight": "486(+3)",
+    "early_shift": 0.04
    },
    "prev": {
     "date": "20260610",
@@ -282,7 +286,8 @@
     "last3f": 39.9,
     "last3f_rank": 8,
     "jockey": "山本聡",
-    "weight": "493(+2)"
+    "weight": "493(+2)",
+    "early_shift": 0.05
    },
    "prev": {
     "date": "20260712",

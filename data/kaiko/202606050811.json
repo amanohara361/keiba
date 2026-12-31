@@ -70,7 +70,8 @@
     "flags": [
      "展開に逆らった好走：速い流れを前で",
      "バイアスに逆らった好走：外枠有利の日"
-    ]
+    ],
+    "early_shift": -0.02
    },
    "prev": {
     "date": "20261129",
@@ -188,7 +189,8 @@
     "jockey": "川田",
     "weight": "460(-4)",
     "lane4": "4角は2頭の並びの内から2頭目",
-    "start_loss": 0.6
+    "start_loss": 0.6,
+    "early_shift": 0.06
    },
    "prev": {
     "date": "20261025",
@@ -293,7 +295,8 @@
     "flags": [
      "展開に逆らった好走：速い流れを前で",
      "バイアスに逆らった好走：外枠有利・外有利の日"
-    ]
+    ],
+    "early_shift": -0.37
    },
    "prev": {
     "date": "20261129",
@@ -404,7 +407,8 @@
     "jockey": "スミヨ",
     "weight": "502(+6)",
     "lane4": "4角は4頭の並びの内から2頭目",
-    "start_loss": 0.5
+    "start_loss": 0.5,
+    "early_shift": 0.42
    },
    "prev": {
     "date": "20261129",
@@ -447,6 +451,16 @@
       {
        "basis": "記録",
        "text": "最初のコーナー14番手、4角は4頭並びの2頭目"
+      }
+     ],
+     "tags": [
+      {
+       "kind": "出遅れ",
+       "place": "発走"
+      },
+      {
+       "kind": "進路なし",
+       "place": "道中"
       }
      ]
     },
@@ -510,7 +524,8 @@
     "jockey": "松山",
     "weight": "518(+4)",
     "lane4": "4角は3頭の並びの内から3頭目",
-    "start_loss": -0.1
+    "start_loss": -0.1,
+    "early_shift": -0.16
    },
    "prev": {
     "date": "20261025",
@@ -602,7 +617,8 @@
     "last3f_rank": 6,
     "jockey": "マーカ",
     "weight": "488(+8)",
-    "start_loss": 0.0
+    "start_loss": 0.0,
+    "early_shift": -0.08
    },
    "prev": {
     "date": "20260614",
@@ -702,7 +718,8 @@
     "jockey": "ルメー",
     "weight": "476(-2)",
     "lane4": "4角は4頭の並びの内から3頭目",
-    "start_loss": 0.0
+    "start_loss": 0.0,
+    "early_shift": -0.14
    },
    "prev": {
     "date": "20261129",
@@ -785,7 +802,8 @@
     "jockey": "岩田望",
     "weight": "490(-4)",
     "lane4": "4角は4頭の並びの内から4頭目",
-    "start_loss": 0.2
+    "start_loss": 0.2,
+    "early_shift": 0.27
    },
    "prev": {
     "date": "20261101",
@@ -876,7 +894,8 @@
     "last3f_rank": 13,
     "jockey": "武豊",
     "weight": "502(+2)",
-    "start_loss": -0.3
+    "start_loss": -0.3,
+    "early_shift": -0.05
    },
    "prev": {
     "date": "20261129",

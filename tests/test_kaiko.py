@@ -217,6 +217,48 @@ def test_公開するので長い引用を通さない():
     assert any('長い引用' in x for x in kaiko.check_record(rec))
 
 
+# ---------------- 不利の種類と度合い ----------------
+@pytest.mark.parametrize('tag, facts, want', [
+    ('出遅れ', {'start_loss': 0.5, 'early_shift': 0.0}, '大'),                 # 各馬ラップがあれば秒で決める
+    ('出遅れ', {'start_loss': 0.1, 'early_shift': 0.6}, '小'),
+    (['出遅れ', '発走'], {'early_shift': 0.31}, '大'),
+    (['接触・挟まれ', '発走'], {'early_shift': 0.1}, '小'),
+    ('出遅れ', {}, '不明'),
+    (['出遅れ', '軽い'], {}, '小'),
+    (['接触・挟まれ', '道中'], {'passing': '8-8-9-12'}, '大'),
+    (['接触・挟まれ', '道中'], {'passing': '8-8-9-10'}, '不明'),               # 下がっていないことは「軽い」の証拠にしない
+    (['進路なし', '直線'], {'passing': '3-9'}, '不明'),                        # 直線のことはコーナーの順位では分からない
+    (['進路なし', '直線', '減速'], {}, '大'),
+    ('外を回った', {'lane4': '4角は5頭の並びの内から4頭目'}, '大'),
+    ('外を回った', {'lane4': '4角は3頭の並びの内から3頭目'}, '小'),
+    ('外を回った', {}, '不明'),
+])
+def test_度合いは数字と書かれた事実から機械が決める(tag, facts, want):
+    assert kaiko.size_of(kaiko.read_tag(tag), facts) == want
+
+
+def test_最初のコーナーの位置をいつもと比べる():
+    past = [{'passing': '2-2', 'field': 10}, {'passing': '4-4', 'field': 10}, {'passing': None, 'field': None}]
+    assert kaiko.early_shift('9-9', 10, past) == 0.6
+    assert kaiko.early_shift('9-9', 10, []) is None
+
+
+def test_不利には種類のタグが要り決まりに無い言葉は通さない():
+    rec = record()
+    ev = [{'basis': '談話', 'text': '詰まった', 'src': 'A'}]
+    rec['horses'][0]['items']['不利'] = {'v': 'あり', 'ev': ev}
+    assert any('種類のタグが無い' in x for x in kaiko.check_record(rec))
+    rec['horses'][0]['items']['不利']['tags'] = [{'kind': '進路なし', 'place': '直線'}]
+    assert kaiko.check_record(rec) == []
+    r = card_race()
+    kaiko.attach(r, '2026-12-29', [rec])
+    assert '不利の種類：進路なし（直線）・度合い不明' in '\n'.join(kaiko.sheet_lines(r))
+    rec['horses'][0]['items']['不利']['tags'] = [{'kind': '大出遅れ'}]
+    assert any('決まりに無い' in x for x in kaiko.check_record(rec))
+    rec['horses'][0]['items']['臨戦']['tags'] = [{'kind': '出遅れ'}]
+    assert any('臨戦 にタグは書けない' in x for x in kaiko.check_record(rec))
+
+
 # ---------------- 数える ----------------
 def test_次走より後に書いた回顧は別に数える():
     nxt = race('n', day='20261101', surface='ダ', horses=[horse(1, 1, '1-1', odds='2.0', name='フィンガー'),

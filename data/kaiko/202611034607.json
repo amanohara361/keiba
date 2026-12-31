@@ -58,7 +58,8 @@
     "last3f": 36.5,
     "last3f_rank": 1,
     "jockey": "川田将",
-    "weight": "491(+13)"
+    "weight": "491(+13)",
+    "early_shift": -0.09
    },
    "prev": {
     "date": "20260811",
@@ -163,7 +164,8 @@
     "last3f_rank": 2,
     "jockey": "武　豊",
     "weight": "506(+8)",
-    "lane4": "4角は2頭の並びの内から1頭目"
+    "lane4": "4角は2頭の並びの内から1頭目",
+    "early_shift": -0.01
    },
    "prev": {
     "date": "20261006",
@@ -223,7 +225,8 @@
     "last3f_rank": 3,
     "jockey": "岩田望",
     "weight": "489(+1)",
-    "lane4": "4角は2頭の並びの内から2頭目"
+    "lane4": "4角は2頭の並びの内から2頭目",
+    "early_shift": 0.15
    },
    "prev": {
     "date": "20260923",
@@ -258,6 +261,11 @@
        "basis": "記録",
        "text": "3-3-4-3、4角も並びの外"
       }
+     ],
+     "tags": [
+      {
+       "kind": "外を回った"
+      }
      ]
     }
    },
@@ -290,7 +298,8 @@
     "last3f": 36.8,
     "last3f_rank": 3,
     "jockey": "松山弘",
-    "weight": "493(-10)"
+    "weight": "493(-10)",
+    "early_shift": 0.29
    },
    "prev": {
     "date": "20261006",
@@ -357,7 +366,8 @@
     "last3f": 37.7,
     "last3f_rank": 7,
     "jockey": "田口貫",
-    "weight": "512(+9)"
+    "weight": "512(+9)",
+    "early_shift": -0.12
    },
    "prev": {
     "date": "20261001",

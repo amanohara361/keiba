@@ -55,6 +55,7 @@ import reason_check
 import results as results_module
 import re
 import trio_axis
+import unlucky
 import weight_going
 
 logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')
@@ -2159,6 +2160,18 @@ def kaiko_report(end):
         return None
 
 
+def unlucky_report(end):
+    """不利の重なった負け（unlucky.py）の節。今週付けた頭数・今週走った印の馬・次走の成績。
+
+    集計に失敗しても週次レビュー全体を落とさないよう、例外はここで止めて None を返す。
+    """
+    try:
+        return unlucky.review_lines(end)
+    except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
+        logger.exception('不利の重なった負けの集計に失敗しました')
+        return None
+
+
 def kaiko_late_lines(end):
     """前の週までに書かれなかった重賞の回顧。メールとレビューの冒頭に出す。失敗しても本体は止めない。"""
     try:
@@ -2201,7 +2214,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
            fixed_form=None, filters=None, reason_lines=None,
            stake_form_report=None, rebuild_report=None, leader_lines=None,
            blind_lines=None, rank_lines=None, ev_lines=None, trio_lines=None,
-           monthly_lines=None, kaiko_lines=None):
+           monthly_lines=None, kaiko_lines=None, unlucky_lines=None):
     lines = []
     start, end = period
     lines.append(f'# 週次レビュー {start.isoformat()} 〜 {end.isoformat()}')
@@ -2309,6 +2322,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
     lines += render_trio_axis(trio_lines)
     lines += rank_lines or []
     lines += kaiko_lines or []
+    lines += unlucky_lines or []
     lines += render_pending(pending)
 
     # --- しきい値カウンタ ---
@@ -2618,7 +2632,7 @@ def main(argv=None):
                   fixed_form=fixed_form, filters=filters, reason_lines=reason_lines,
                   leader_lines=leader_lines, blind_lines=blind_report(), ev_lines=ev_report(),
                   rank_lines=rank_report(end), trio_lines=trio_axis_report((start, end)),
-                  kaiko_lines=kaiko_report(end),
+                  kaiko_lines=kaiko_report(end), unlucky_lines=unlucky_report(end),
                   stake_form_report=stake_form_report, rebuild_report=rebuild_report,
                   monthly_lines=monthly.report(history, NOT_SCORED, ORGS, os.path.join(ROOT, 'data_jra')))
     # 期限つきの宿題（2026-12-15）。期限が文章の中にしか無く、2回拾い損ねたので冒頭に出す。
