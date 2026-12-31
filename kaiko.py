@@ -474,12 +474,13 @@ def note_view(rec, horse, today):
     return view
 
 
-def attach(card_race, day, records=None):
-    """1レースの各馬に entries[].kaiko を付ける。付けた件数を返す。"""
+def attach(card_race, day, records=None, going=None):
+    """1レースの各馬に entries[].kaiko を付ける。付けた件数を返す。going を渡すと今の馬場で照合し直す。"""
     records = load_records() if records is None else records
     day, count = _digits(day), 0
     for entry in card_race.get('entries') or []:
-        today = today_of(card_race, entry, day)
+        today = today_of(card_race, entry, day, going)
+        entry.pop('kaiko', None)
         views = [note_view(rec, h, today) for rec, h in notes_for(entry.get('name'), day, records)]
         if views:
             entry['kaiko'] = views
@@ -487,9 +488,9 @@ def attach(card_race, day, records=None):
     return count
 
 
-def reason_gone(entry, views=None):
+def reason_gone(entry):
     """直近の回顧が負けで、その理由（はっきり・たぶん）が今回は消えている馬なら、その文。無ければ None。"""
-    views = views if views is not None else entry.get('kaiko') or []
+    views = entry.get('kaiko') or []
     if not views:
         return None
     v = views[0]
@@ -518,18 +519,14 @@ def view_lines(views):
     return out
 
 
-def race_lines(card_race, day, records=None, going=None):
-    """レースの回顧を馬番順に並べる（facts_sheet.py と show が使う）。無ければ空。"""
-    records = load_records() if records is None else records
-    day, out = _digits(day), []
+def sheet_lines(card_race):
+    """カードに付いている回顧を馬番順に並べる（facts_sheet.py・show）。無ければ空。"""
+    out = []
     for entry in sorted(card_race.get('entries') or [], key=lambda e: e.get('umaban') or 0):
-        today = today_of(card_race, entry, day, going)
-        views = [note_view(rec, h, today) for rec, h in notes_for(entry.get('name'), day, records)]
-        if not views:
-            continue
-        gone = reason_gone(entry, views)
-        out.append(f"- {entry.get('umaban')} {entry.get('name')}" + ('　◀ 負けた理由が今回は消えている' if gone else ''))
-        out += ['  ' + x for x in view_lines(views)]
+        if entry.get('kaiko'):
+            out.append(f"- {entry.get('umaban')} {entry.get('name')}"
+                       + ('　◀ 負けた理由が今回は消えている' if reason_gone(entry) else ''))
+            out += ['  ' + x for x in view_lines(entry['kaiko'])]
     return out
 
 
@@ -1069,7 +1066,8 @@ def main(argv=None):
         for r in card['races']:
             if a.venue and r.get('venue') != a.venue:
                 continue
-            lines = race_lines(r, a.day, records, going.get(_surface(r.get('surface'))))
+            attach(r, a.day, records, going.get(_surface(r.get('surface'))))
+            lines = sheet_lines(r)
             if lines:
                 print(f"【重賞の回顧】{r['venue']}{r['race_no']}R {r['name']}")
                 print('\n'.join(lines) + '\n')

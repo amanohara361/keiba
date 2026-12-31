@@ -911,6 +911,9 @@ def parse_nk_result(page, race_id):
 
     mcorner = re.search(r'<table[^>]*class="[^"]*Corner_Num[^"]*"[^>]*>(.*?)</table>', page, re.S)
     corners = []
+    # コーナーの並びをそのまま残す。( ) の中は内側から書かれるので、何頭目の外を回ったかが分かる（kaiko.py）。
+    corner_text = {no: _text(cell) for no, cell in re.findall(
+        r'<strong>\s*(\d)\s*</strong>.*?<td>(.*?)</td>', mcorner.group(1), re.S)} if mcorner else {}
     if mcorner:
         biggest = max(h['馬番'] for h in horses)
         for cell in re.findall(r'<td>(.*?)</td>', mcorner.group(1), re.S):
@@ -950,7 +953,7 @@ def parse_nk_result(page, race_id):
         '馬場': surface, '距離': dist, '馬場状態': going,
         '頭数': n, '勝ちタイム': wt, '上がり3F': ag3,
         '前半3F': first3, '後半3F': last3, 'ラップ': laps,
-        'horses': horses, '_source': 'netkeiba-race',
+        'コーナー': corner_text, 'horses': horses, '_source': 'netkeiba-race',
     }
 
 
