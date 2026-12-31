@@ -167,9 +167,9 @@
  "_pace": {
   "first600": 37.4,
   "last600": 37.9,
-  "tempo": "平均",
+  "tempo": "速い",
   "shape": "平坦",
-  "gap": -0.7,
+  "gap": -0.8,
   "base": "全場",
   "base_races": 6
  },
