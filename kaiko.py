@@ -576,7 +576,7 @@ def view_lines(views):
                 f"{v.get('mark') or '無印'} {v['rank']}着/{v['field']}頭・{v['ninki']}人気")
         out.append(f"{head}：{v['summary']}【{v['clarity']}】")
         for c in v['causes']:
-            what = '負けた理由' if c['dir'] == '-' else '好走の助け'
+            what = '好走の助け' if c['dir'] == '+' else '負けた理由' if (v.get('rank') or 9) > 3 else '割引だった点'
             out.append(f"    {what}（{c['item']}・{c['clarity']}）{c['text']} → 今回は{c['now']}")
         out += [f'    ★{x}' for x in v.get('flags') or []]
     return out
@@ -919,6 +919,45 @@ def followup_lines(records, races):
     return out if got else ['（まだ次走が無い）']
 
 
+AGAINST_SINCE = '20270101'   # ここから先の好走だけで判定する（追跡台帳。見つけた期間は 2026-07-26〜12-27）
+AGAINST = ('好走ぜんぶ', '展開：遅い流れを後ろから', '展開：速い流れを前で', 'バイアスに逆らった')
+
+
+def against_next(races, since=AGAINST_SINCE):
+    """中央の平地**全レース**で、流れ・バイアスに逆らって好走した馬の次走。機械の条件だけなので書き手に左右されない。"""
+    runs, shift = _next_runs(races), going_shift(races)
+    out = {k: [] for k in AGAINST}
+    for race in races:
+        if race['日付'] < since:
+            continue
+        good = [h for h in race['horses'] if _int(h.get('着順')) and good_run(h)]
+        if not good:
+            continue
+        pace, bias = pace_of(race, races, shift), day_bias(race, races)
+        for h in good:
+            nxt = next((x for x in runs[horse_key(h['馬名'])] if x[0]['日付'] > race['日付']), None)
+            if not nxt:
+                continue
+            got = (_int(nxt[1]['着順']) == 1, nxt[2])
+            flags = ''.join(flags_of(race, h, pace, bias))
+            for k, word in zip(AGAINST, ('', '遅い流れを後ろから', '速い流れを前で', 'バイアスに逆らった')):
+                if word in flags:
+                    out[k].append(got)
+    return out
+
+
+def against_lines(races, since=AGAINST_SINCE):
+    got = against_next(races, since)
+    if not got[AGAINST[0]]:
+        return [f'（{since[:4]}-{since[4:6]}-{since[6:]} 以降の好走馬の次走はまだ無い）']
+    out = ['| 好走の中身 | 次走の頭数 | 勝ち／市場の見込み | 比 |', '|---|---|---|---|']
+    for k, xs in got.items():
+        w, e = sum(x for x, _ in xs), sum(p for _, p in xs)
+        sd = math.sqrt(sum(p * (1 - p) for _, p in xs))
+        out.append(f'| {k} | {len(xs)} | {w}／{e:.1f} | ' + (f'{w / e:.2f}倍 ±{sd / e:.2f} |' if e else '— |'))
+    return out
+
+
 TAG = '【回顧】'
 
 
@@ -950,6 +989,8 @@ def review_lines(end):
         out.append('直近3週の対象の重賞は、すべて回顧がある。')
     out += [''] + stats_lines(records) + ['', '回顧を書いた馬の次走（中央・平地）：', '']
     out += followup_lines(records, _jra_races())
+    out += ['', f'流れ・バイアスに逆らって好走した馬の次走（中央の平地全レース、{AGAINST_SINCE[:4]}年1月以降の好走だけ）：', '']
+    out += against_lines(_jra_races())
     sheets = [_load(p, {}) for p in sorted(glob.glob(os.path.join(ROOT, 'data', 'bets', '20*.json')))]
     u = usage(sheets)
     out += ['', f"朝の予想で根拠に使った頭数：{TAG} {u[TAG]}頭・【ラップ】 {u['【ラップ】']}頭"

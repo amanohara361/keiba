@@ -1,0 +1,529 @@
+{
+ "race_id": "202611034608",
+ "org": "nar",
+ "date": "20261103",
+ "venue": "金沢",
+ "race_no": 8,
+ "name": "ＪＢＣスプリント",
+ "grade": "Jpn1",
+ "surface": "ダ",
+ "distance": 1400,
+ "going": "稍重",
+ "field_size": 12,
+ "written_at": "2026-12-31T11:27:40+09:00",
+ "backfilled": true,
+ "pace": {
+  "first600": 36.7,
+  "last600": 36.6,
+  "tempo": "平均",
+  "shape": "平坦",
+  "gap": 0.4,
+  "base": "同じ場",
+  "base_races": 315
+ },
+ "bias": {
+  "races": 7,
+  "verdict": [
+   "偏りは見えない"
+  ],
+  "z": {
+   "前後": 0.5,
+   "枠": -0.5,
+   "4角の内外": -0.3
+  }
+ },
+ "race_note": "先手の2が早々に下がり、3角で8が動いて先頭が入れ替わった。出遅れた11が大外から差し切り、早めに動いた8と先行した12は止まった。",
+ "sources": [
+  {
+   "id": "A",
+   "title": "ラジオNIKKEI JBCスプリントの結果とコメント（2026-11-03）",
+   "url": "https://www.radionikkei.jp/keiba_article/news/post_38962.html"
+  },
+  {
+   "id": "B",
+   "title": "競馬の魅力 マイルCS南部杯の結果とコメント（2026-10-12）",
+   "url": "https://www.keibanomiryoku.com/article/mile-championship-nambu-hai-2026-results.html"
+  }
+ ],
+ "horses": [
+  {
+   "umaban": 11,
+   "name": "メイショウハチロー",
+   "mark": "○",
+   "why": [
+    "○",
+    "1着"
+   ],
+   "facts": {
+    "rank": 1,
+    "ninki": 2,
+    "odds": null,
+    "gap": 0.0,
+    "passing": "8-8-3-3",
+    "last3f": 36.6,
+    "last3f_rank": 3,
+    "jockey": "吉原寛",
+    "weight": "493(-7)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20261012",
+    "race": "第３９回 マイルチャンピオンシップ南部杯〔Ｒｏａｄ　ｔｏ　ＪＢＣ〕JpnＩオープン",
+    "where": "盛岡",
+    "rank": 1,
+    "days": 22,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "出遅れたが、慌てずリズムを作った",
+       "src": "A"
+      },
+      {
+       "basis": "談話",
+       "text": "前走の南部杯も駐立とスタートが良くなかった",
+       "src": "B"
+      }
+     ]
+    },
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "後方から大外を回って差した",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "初角8番手から3角3番手、4角は並びの外"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "調教師は成長とコンディションがかみ合ったとした",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "+",
+     "text": "この秋は成長と体調がかみ合っている",
+     "cond": {
+      "state": true
+     }
+    },
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "2走続けてスタートが決まらない",
+     "cond": {
+      "habit": true
+     }
+    }
+   ],
+   "summary": "出遅れて大外を回っても差し切った。着差以上に強いが、スタートの遅れは続いている",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 10,
+   "name": "ウィルソンテソーロ",
+   "mark": "▲",
+   "why": [
+    "▲",
+    "2着"
+   ],
+   "facts": {
+    "rank": 2,
+    "ninki": 3,
+    "odds": null,
+    "gap": 0.3,
+    "passing": "7-7-6-6",
+    "last3f": 36.5,
+    "last3f_rank": 2,
+    "jockey": "川田将",
+    "weight": "487(+2)"
+   },
+   "prev": {
+    "date": "20261012",
+    "race": "第３９回 マイルチャンピオンシップ南部杯〔Ｒｏａｄ　ｔｏ　ＪＢＣ〕JpnＩオープン",
+    "where": "盛岡",
+    "rank": 3,
+    "days": 22,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "内を通って伸びた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "7番手から上がり2位で0.3秒差"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "前走から間隔が短く、立て直しを優先した",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "南部杯から中21日"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "内を通ってロスなく差した",
+     "cond": {
+      "habit": true
+     }
+    },
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "間隔が短く上積みを狙いにくかった",
+     "cond": {
+      "state": true
+     }
+    }
+   ],
+   "summary": "間隔が短い中でも内を通って2着。力は保っているが、勝ち切れない競馬が続く",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 5,
+   "name": "ハッピーマン",
+   "mark": null,
+   "why": [
+    "3着"
+   ],
+   "facts": {
+    "rank": 3,
+    "ninki": 7,
+    "odds": null,
+    "gap": 0.6,
+    "passing": "6-6-5-5",
+    "last3f": 37.1,
+    "last3f_rank": 5,
+    "jockey": "岩田望",
+    "weight": "479(+10)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260923",
+    "race": "第３７回 オーバルスプリント［指定交流］JpnIII３上オープン",
+    "where": "浦和",
+    "rank": 5,
+    "days": 41,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1400,
+    "going": "重"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "6番手から3〜4角で5番手、0.6秒差"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "前走で減った8キロを戻し、+10キロの479キロ"
+      }
+     ]
+    }
+   },
+   "causes": [],
+   "summary": "好位の後ろから3着。騎手は勝負どころの反応に注文。前走5着から良くなった理由は絞れない",
+   "morning": ""
+  },
+  {
+   "umaban": 8,
+   "name": "ゼーロス",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 4,
+    "ninki": 5,
+    "odds": null,
+    "gap": 0.6,
+    "passing": "3-3-1-1",
+    "last3f": 37.1,
+    "last3f_rank": 5,
+    "jockey": "笹川翼",
+    "weight": "485(+2)"
+   },
+   "prev": {
+    "date": "20261008",
+    "race": "第６０回 東京盃JpnII３上選定馬重賞",
+    "where": "大井",
+    "rank": 1,
+    "days": 26,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1200,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "流れが速くなった所で反応しすぎ、早めに先頭へ立った",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "3番手から3角先頭、上がり5位で0.6秒差"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "早く動きすぎて最後に止まった",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "3角で早く先頭に立ちすぎて0.6秒差の4着。初の1400mで、仕掛けを待てる形なら見直せる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 12,
+   "name": "マテンロウコマンド",
+   "mark": "◎",
+   "why": [
+    "◎"
+   ],
+   "facts": {
+    "rank": 7,
+    "ninki": 1,
+    "odds": null,
+    "gap": 1.1,
+    "passing": "2-2-2-2",
+    "last3f": 37.7,
+    "last3f_rank": 8,
+    "jockey": "松山弘",
+    "weight": "512(+6)",
+    "lane4": "4角は2頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20260903",
+    "race": "第２６回 サマーチャンピオンJpnIIIオープン",
+    "where": "佐賀",
+    "rank": 1,
+    "days": 61,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1400,
+    "going": "稍重"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "外枠で苦しい形になり、4角で早くも手応えが悪くなった",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "2-2-2-2から上がり8位"
+      }
+     ]
+    },
+    "馬場": {
+     "v": "合わなかった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "金沢の砂が合わなかった可能性がある",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "大外枠から脚を使って先行した",
+     "cond": {
+      "draw": "外"
+     }
+    },
+    {
+     "item": "馬場",
+     "dir": "-",
+     "text": "金沢の砂が合わなかった可能性",
+     "cond": {
+      "venue": [
+       "金沢"
+      ]
+     }
+    }
+   ],
+   "summary": "大外枠から先行して4角で一杯。金沢の砂も疑われ、枠と場が変われば見直せる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 4,
+   "name": "インユアパレス",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 8,
+    "ninki": 4,
+    "odds": null,
+    "gap": 1.4,
+    "passing": "5-5-4-4",
+    "last3f": 37.9,
+    "last3f_rank": 9,
+    "jockey": "戸崎圭",
+    "weight": "488(+2)",
+    "lane4": "4角は2頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20260923",
+    "race": "第３７回 オーバルスプリント［指定交流］JpnIII３上オープン",
+    "where": "浦和",
+    "rank": 2,
+    "days": 41,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1400,
+    "going": "重"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "道中かかった感じがあり、最後に響いた",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "折り合いを欠いて脚がたまらなかった",
+     "cond": {
+      "habit": true
+     }
+    }
+   ],
+   "summary": "好位でかかり気味になり最後に止まった。折り合えるかが次の確認点",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 9,
+   "name": "ティントレット",
+   "mark": "partners",
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 10,
+    "ninki": 6,
+    "odds": null,
+    "gap": 2.2,
+    "passing": "4-4-8-8",
+    "last3f": 38.7,
+    "last3f_rank": 11,
+    "jockey": "Ｃデム",
+    "weight": "492(-5)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20261008",
+    "race": "第６０回 東京盃JpnII３上選定馬重賞",
+    "where": "大井",
+    "rank": 5,
+    "days": 26,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1200,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "追い通しの上、後ろから来た馬にひるみ力を出せなかった",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "4番手から3角8番手へ後退"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "追い上げてきた馬にひるんだ",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "道中で他馬にひるんで後退し10着。力を出した負けではないので着順は割り引ける",
+   "morning": "後から分かった"
+  }
+ ]
+}

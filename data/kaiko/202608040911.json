@@ -1,0 +1,682 @@
+{
+ "race_id": "202608040911",
+ "org": "jra",
+ "date": "20261025",
+ "venue": "京都",
+ "race_no": 11,
+ "name": "菊花賞",
+ "grade": "G1",
+ "surface": "芝",
+ "distance": 3000,
+ "going": "良",
+ "field_size": 18,
+ "written_at": "2026-12-31T11:27:39+09:00",
+ "backfilled": true,
+ "pace": {
+  "first600": 35.4,
+  "last600": 35.4,
+  "tempo": null,
+  "shape": "平坦",
+  "gap": null,
+  "base": "全場",
+  "base_races": 1
+ },
+ "bias": {
+  "races": 0,
+  "verdict": [
+   "判断保留"
+  ],
+  "z": {}
+ },
+ "race_note": "良の3000m。1000m過ぎから12秒台後半〜13秒台に緩み、2周目の坂で動きが出る出入りの激しい流れ。内で動かず待った馬と後方で脚をためた馬が1・2着。",
+ "sources": [
+  {
+   "id": "A",
+   "title": "ラジオNIKKEI 菊花賞の結果とコメント（2026-10-25）",
+   "url": "https://www.radionikkei.jp/keiba_article/news/post_38900.html"
+  },
+  {
+   "id": "B",
+   "title": "競馬の魅力 菊花賞の結果とレース後コメント（2026-10-25）",
+   "url": "https://www.keibanomiryoku.com/article/kikuka-sho-2026-results.html"
+  }
+ ],
+ "horses": [
+  {
+   "umaban": 9,
+   "name": "ゴーイントゥスカイ",
+   "mark": "○",
+   "why": [
+    "○",
+    "1着"
+   ],
+   "facts": {
+    "rank": 1,
+    "ninki": 3,
+    "odds": 12.0,
+    "gap": 0.0,
+    "passing": "9-9-7-7",
+    "last3f": 35.4,
+    "last3f_rank": 4,
+    "jockey": "武豊",
+    "weight": "498(-4)",
+    "lane4": "4角は5頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260913",
+    "race": "朝日セントライト記念(GII)",
+    "where": "4中山4",
+    "rank": 6,
+    "days": 42,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2200,
+    "going": "稍"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "内めのいい位置で折り合い、直線に懸けた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "前走は1角14番手、今回は9-9-7-7"
+      }
+     ]
+    },
+    "距離": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "青葉賞2400m1着・ダービー4着、初の3000mも勝利"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "+",
+     "text": "2400m以上で安定して走る",
+     "cond": {
+      "dist_from": 2400
+     }
+    },
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "内で動かず脚をためた",
+     "cond": {
+      "jockey": "武豊"
+     }
+    }
+   ],
+   "summary": "内で動かず脚をためて3000mを勝ち切った。距離は長いほど良く、折り合いも進歩している",
+   "morning": "朝に分かっていた"
+  },
+  {
+   "umaban": 6,
+   "name": "バステール",
+   "mark": null,
+   "why": [
+    "2着"
+   ],
+   "facts": {
+    "rank": 2,
+    "ninki": 8,
+    "odds": 33.8,
+    "gap": 0.0,
+    "passing": "16-16-16-12",
+    "last3f": 34.9,
+    "last3f_rank": 1,
+    "jockey": "川田",
+    "weight": "464(-8)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260913",
+    "race": "朝日セントライト記念(GII)",
+    "where": "4中山4",
+    "rank": 13,
+    "days": 42,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2200,
+    "going": "稍"
+   },
+   "items": {
+    "距離": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "リズムよく走れた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "初の3000mで上がり最速、タイム差なしの2着"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "+",
+     "text": "長い距離で脚をためられる",
+     "cond": {
+      "dist_from": 2400
+     }
+    }
+   ],
+   "summary": "16番手から上がり最速でハナ差2着。ダービー3着と合わせ、2400m以上なら後方からでも届く",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 10,
+   "name": "ダノンヒストリー",
+   "mark": "△",
+   "why": [
+    "△",
+    "3着"
+   ],
+   "facts": {
+    "rank": 3,
+    "ninki": 2,
+    "odds": 3.0,
+    "gap": 0.1,
+    "passing": "6-7-4-3",
+    "last3f": 35.6,
+    "last3f_rank": 5,
+    "jockey": "ルメー",
+    "weight": "482(+4)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260816",
+    "race": "阿寒湖特別(2勝クラス)",
+    "where": "1札幌8",
+    "rank": 1,
+    "days": 70,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2600,
+    "going": "良"
+   },
+   "items": {
+    "距離": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "2600mを2連勝、初の3000mも0.1差3着"
+      }
+     ]
+    },
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "前半はちょうどいい位置で、徐々に上げられた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "6-7-4-3"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "+",
+     "text": "2600m以上で崩れていない",
+     "cond": {
+      "dist_from": 2400
+     }
+    }
+   ],
+   "summary": "2勝クラスからの挑戦で0.1差3着。長距離の力は本物で、手前を替えるのが遅いのが課題",
+   "morning": "朝に分かっていた"
+  },
+  {
+   "umaban": 2,
+   "name": "コンジェスタス",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 8,
+    "ninki": 6,
+    "odds": 23.7,
+    "gap": 0.5,
+    "passing": "9-9-8-7",
+    "last3f": 35.8,
+    "last3f_rank": 7,
+    "jockey": "西村淳",
+    "weight": "530(+2)",
+    "lane4": "4角は5頭の並びの内から4頭目"
+   },
+   "prev": {
+    "date": "20260921",
+    "race": "神戸新聞杯(GII)",
+    "where": "4阪神7",
+    "rank": 6,
+    "days": 34,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2400,
+    "going": "良"
+   },
+   "items": {
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "状態は良かった",
+       "src": "B"
+      }
+     ]
+    }
+   },
+   "causes": [],
+   "summary": "状態は良く、9番手前後から0.5差の8着。大きく負けてはいないが、理由は不明",
+   "morning": ""
+  },
+  {
+   "umaban": 3,
+   "name": "アウダーシア",
+   "mark": "partners",
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 9,
+    "ninki": 5,
+    "odds": 22.9,
+    "gap": 0.7,
+    "passing": "14-14-8-7",
+    "last3f": 36.1,
+    "last3f_rank": 12,
+    "jockey": "津村",
+    "weight": "506(0)",
+    "lane4": "4角は5頭の並びの内から5頭目"
+   },
+   "prev": {
+    "date": "20260913",
+    "race": "朝日セントライト記念(GII)",
+    "where": "4中山4",
+    "rank": 3,
+    "days": 42,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2200,
+    "going": "稍"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "外を回る競馬になって苦しくなった",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "4角は5頭並びのいちばん外"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "4角で5頭分の外を回った",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "4角で5頭分の外を回って0.7差9着。内で運べれば差は詰まる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 5,
+   "name": "ジャスティンシカゴ",
+   "mark": "▲",
+   "why": [
+    "▲"
+   ],
+   "facts": {
+    "rank": 10,
+    "ninki": 4,
+    "odds": 20.2,
+    "gap": 0.9,
+    "passing": "6-6-12-12",
+    "last3f": 36.0,
+    "last3f_rank": 9,
+    "jockey": "原",
+    "weight": "500(-8)",
+    "lane4": "4角は2頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20260913",
+    "race": "朝日セントライト記念(GII)",
+    "where": "4中山4",
+    "rank": 1,
+    "days": 42,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2200,
+    "going": "稍"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "緩急のある流れで自分のリズムで運べなかった",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "1周目6番手から2周目の3角で12番手へ後退"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "緩急の激しい流れでリズムを崩した",
+     "cond": {
+      "dist_from": 2600
+     }
+    }
+   ],
+   "summary": "緩急の激しい流れで道中12番手まで下がって10着。2000〜2200mで前へ行く形なら見直せる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 17,
+   "name": "チャリングクロス",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 11,
+    "ninki": 15,
+    "odds": 203.1,
+    "gap": 1.0,
+    "passing": "9-9-14-14",
+    "last3f": 36.0,
+    "last3f_rank": 9,
+    "jockey": "石川",
+    "weight": "494(-12)",
+    "lane4": "4角は2頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20260830",
+    "race": "日本海S(3勝クラス)",
+    "where": "3新潟4",
+    "rank": 7,
+    "days": 56,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2200,
+    "going": "良"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "2周目に内から押し出されてリズムを崩した",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "9番手から3角14番手へ下がった"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "2周目に内から押し出された",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "2周目に押し出されて位置を下げ11着。それでも1.0差で、着順ほど悪くない",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 1,
+   "name": "エムズビギン",
+   "mark": "partners",
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 13,
+    "ninki": 9,
+    "odds": 53.0,
+    "gap": 1.2,
+    "passing": "18-17-16-18",
+    "last3f": 35.9,
+    "last3f_rank": 8,
+    "jockey": "岩田望",
+    "weight": "500(-8)"
+   },
+   "prev": {
+    "date": "20260921",
+    "race": "神戸新聞杯(GII)",
+    "where": "4阪神7",
+    "rank": 5,
+    "days": 34,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2400,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "折り合い重視で、3〜4角がスムーズでなかった",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "18番手から4角も最後方"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "最後方で3〜4角もスムーズさを欠いた",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "最後方のまま3〜4角もスムーズに行けず13着。位置を取れるかが鍵",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 8,
+   "name": "ロブチェン",
+   "mark": "◎",
+   "why": [
+    "◎"
+   ],
+   "facts": {
+    "rank": 14,
+    "ninki": 1,
+    "odds": 1.8,
+    "gap": 1.3,
+    "passing": "12-12-8-5",
+    "last3f": 36.7,
+    "last3f_rank": 14,
+    "jockey": "松山",
+    "weight": "514(-4)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260921",
+    "race": "神戸新聞杯(GII)",
+    "where": "4阪神7",
+    "rank": 1,
+    "days": 34,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2400,
+    "going": "良"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "ゲートで立ち上がり出遅れた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "近5走の1角は9番手以内、今回は12番手"
+      }
+     ]
+    },
+    "距離": {
+     "v": "長かった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "調教師は距離の壁がはっきり出たと話した",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "4角5番手から上がり14位で失速"
+      }
+     ]
+    },
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "3〜4角で外から来られて体勢を崩した",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "-",
+     "text": "3000mは長かった",
+     "cond": {
+      "dist_from": 2600
+     }
+    },
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "ゲートで立ち上がって出遅れた",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "出遅れ、早めに動いて外から来られ、距離の壁もあって14着。2400mまでなら見直せる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 11,
+   "name": "アスクエジンバラ",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 17,
+    "ninki": 7,
+    "odds": 32.8,
+    "gap": 4.0,
+    "passing": "4-4-4-7",
+    "last3f": 39.4,
+    "last3f_rank": 16,
+    "jockey": "岩田康",
+    "weight": "476(+6)",
+    "lane4": "4角は5頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20260913",
+    "race": "朝日セントライト記念(GII)",
+    "where": "4中山4",
+    "rank": 4,
+    "days": 42,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2200,
+    "going": "稍"
+   },
+   "items": {
+    "距離": {
+     "v": "長かった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "2000m前後が一番良さそう",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "4番手から2周目で後退し4.0差"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "-",
+     "text": "3000mは持たなかった",
+     "cond": {
+      "dist_from": 2600
+     }
+    }
+   ],
+   "summary": "好位から2周目で手応えを失い17着。無理をしておらず、2000m前後に戻れば見直せる",
+   "morning": "後から分かった"
+  }
+ ]
+}

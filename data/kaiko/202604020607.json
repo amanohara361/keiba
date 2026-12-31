@@ -1,0 +1,560 @@
+{
+ "race_id": "202604020607",
+ "org": "jra",
+ "date": "20260809",
+ "venue": "新潟",
+ "race_no": 7,
+ "name": "レパードS",
+ "grade": "G3",
+ "surface": "ダ",
+ "distance": 1800,
+ "going": "良",
+ "field_size": 12,
+ "written_at": "2026-12-31T11:27:39+09:00",
+ "backfilled": true,
+ "pace": {
+  "first600": 35.9,
+  "last600": 37.6,
+  "tempo": "平均",
+  "shape": "消耗戦（前半が速い）",
+  "gap": -0.2,
+  "base": "同じ場",
+  "base_races": 37
+ },
+ "bias": {
+  "races": 4,
+  "verdict": [
+   "偏りは見えない"
+  ],
+  "z": {
+   "前後": 0.2,
+   "枠": -0.1,
+   "4角の内外": 0.9
+  }
+ },
+ "race_note": "平均の流れだが、逃げた◎は息を入れたい所で一度ペースを上げさせられた。4着まではすべて4角4番手以内で、2頭がスタート直後につまずいて崩れた。",
+ "sources": [
+  {
+   "id": "A",
+   "title": "ラジオNIKKEI レパードSの結果とコメント（2026-08-09）",
+   "url": "https://www.radionikkei.jp/keiba_article/news/post_38283.html"
+  },
+  {
+   "id": "B",
+   "title": "競馬の魅力 レパードSの結果とレース後のコメント（2026-08-09）",
+   "url": "https://www.keibanomiryoku.com/article/leopard-stakes-2026-results.html"
+  }
+ ],
+ "horses": [
+  {
+   "umaban": 4,
+   "name": "チェリヴェント",
+   "mark": "△",
+   "why": [
+    "△",
+    "1着"
+   ],
+   "facts": {
+    "rank": 1,
+    "ninki": 6,
+    "odds": 20.8,
+    "gap": 0.0,
+    "passing": "4-5-4-4",
+    "last3f": 37.6,
+    "last3f_rank": 1,
+    "jockey": "吉村誠之",
+    "weight": "504(+4)",
+    "lane4": "4角は3頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260607",
+    "race": "3歳以上1勝クラス",
+    "where": "3阪神2",
+    "rank": 1,
+    "days": 63,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1800,
+    "going": "稍"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "砂をまともに受けない形を意識し、控えて運べた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "4-5-4-4から上がり最速"
+      }
+     ]
+    },
+    "距離": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "最後まで長く脚を使えた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "近4走のダ1800で1着・2着・3着が1回ずつあり、今回も1着"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "先行勢の後ろで控え、長く脚を使えた",
+     "cond": {
+      "habit": true
+     }
+    }
+   ],
+   "summary": "4番手で控え、長く脚を使って差し切り。流れにもバイアスにも偏りは見えず、着順どおりに見る",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 11,
+   "name": "パイロマンサー",
+   "mark": null,
+   "why": [
+    "2着"
+   ],
+   "facts": {
+    "rank": 2,
+    "ninki": 4,
+    "odds": 5.9,
+    "gap": 0.0,
+    "passing": "2-2-2-2",
+    "last3f": 37.9,
+    "last3f_rank": 2,
+    "jockey": "岩田望来",
+    "weight": "524(0)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260328",
+    "race": "UAEダービー(GII)",
+    "where": "メイダン",
+    "rank": 3,
+    "days": 134,
+    "oversea": true,
+    "surface": "ダ",
+    "distance": 1900,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "いい位置で運べたが、人気馬に挟まれ厳しくマークされた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "2-2-2-2の番手"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "4か月ぶりでも辛抱して走った",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "UAEダービー以来134日ぶりの帰国初戦"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "海外遠征明け134日ぶりの初戦",
+     "cond": {
+      "after_oversea": true
+     }
+    },
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "番手で流れに乗れた",
+     "cond": {
+      "habit": true
+     }
+    }
+   ],
+   "summary": "海外遠征明けの初戦を2番手から運んで勝ち馬と同タイム。使われた次は上積みを見込める",
+   "morning": "朝に分かっていた"
+  },
+  {
+   "umaban": 12,
+   "name": "メルカントゥール",
+   "mark": "○",
+   "why": [
+    "○",
+    "3着"
+   ],
+   "facts": {
+    "rank": 3,
+    "ninki": 1,
+    "odds": 2.7,
+    "gap": 0.1,
+    "passing": "4-2-2-3",
+    "last3f": 38.0,
+    "last3f_rank": 5,
+    "jockey": "坂井瑠星",
+    "weight": "530(+8)"
+   },
+   "prev": {
+    "date": "20260502",
+    "race": "ユニコーンS(GIII)",
+    "where": "3京都3",
+    "rank": 2,
+    "days": 99,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1900,
+    "going": "稍"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "最初から最後まで左手前のまま走った",
+       "src": "A"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "状態は良かった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "直線で手前を替えられなかった",
+     "cond": {
+      "habit": true
+     }
+    }
+   ],
+   "summary": "手前を替えないまま0.1差の3着。状態は良かったので、手前が直れば上がある",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 6,
+   "name": "ドンエレクトス",
+   "mark": "◎",
+   "why": [
+    "◎"
+   ],
+   "facts": {
+    "rank": 4,
+    "ninki": 3,
+    "odds": 4.6,
+    "gap": 0.3,
+    "passing": "1-1-1-1",
+    "last3f": 38.3,
+    "last3f_rank": 6,
+    "jockey": "荻野極",
+    "weight": "470(+2)",
+    "lane4": "4角は2頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20260509",
+    "race": "青竜S(OP)",
+    "where": "2東京5",
+    "rank": 1,
+    "days": 92,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "促しながらハナは取れた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "1-1-1-1"
+      }
+     ]
+    },
+    "ペース": {
+     "v": "向かなかった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "息を入れたい所でペースを上げる形になった",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "4F目13.0秒から5F目12.1秒へ急に速くなった"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "ペース",
+     "dir": "-",
+     "text": "逃げて息を入れる所で早めに踏まされた",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "逃げて息を入れたい所で踏まされ0.3差。自分のリズムで行ければ見直せる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 9,
+   "name": "ショウナンバンライ",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 6,
+    "ninki": 2,
+    "odds": 4.1,
+    "gap": 0.9,
+    "passing": "9-10-9-9",
+    "last3f": 37.9,
+    "last3f_rank": 2,
+    "jockey": "田山旺佑",
+    "weight": "474(0)"
+   },
+   "prev": {
+    "date": "20260712",
+    "race": "八女特別(2勝クラス)",
+    "where": "2小倉6",
+    "rank": 1,
+    "days": 28,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1700,
+    "going": "良"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "前半の進みが悪く、使ってきた影響かもしれない",
+       "src": "B"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "使ってきた影響で前半の進みが悪かった",
+     "cond": {
+      "state": true
+     }
+    }
+   ],
+   "summary": "前半から進みが悪く6着。使ってきた疲れの可能性があり、間隔を空けた時に見直す",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 5,
+   "name": "マクリール",
+   "mark": "▲",
+   "why": [
+    "▲"
+   ],
+   "facts": {
+    "rank": 9,
+    "ninki": 5,
+    "odds": 13.5,
+    "gap": 1.9,
+    "passing": "11-11-10-10",
+    "last3f": 38.7,
+    "last3f_rank": 7,
+    "jockey": "戸崎圭太",
+    "weight": "472(+8)"
+   },
+   "prev": {
+    "date": "20260607",
+    "race": "小金井特別(2勝クラス)",
+    "where": "3東京2",
+    "rank": 1,
+    "days": 63,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "スタートでつまずいて後方になり、ついて行けなかった",
+       "src": "B"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "スタートでつまずいて後方になった",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "スタートでつまずき、後方のまま流れに乗れず9着。力負けとは決めつけず、五分に出た時に見直す",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 3,
+   "name": "ヒシアムルーズ",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 10,
+    "ninki": 9,
+    "odds": 50.0,
+    "gap": 2.6,
+    "passing": "2-2-4-4",
+    "last3f": 40.3,
+    "last3f_rank": 11,
+    "jockey": "佐々木大",
+    "weight": "482(+8)",
+    "lane4": "4角は3頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20260530",
+    "race": "3歳1勝クラス",
+    "where": "2東京11",
+    "rank": 1,
+    "days": 71,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "コーナーで内に頼る走りになり、全体に響いた",
+       "src": "B"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "コーナーで内へもたれた",
+     "cond": {
+      "habit": true
+     }
+    }
+   ],
+   "summary": "コーナーで内へもたれて全体の走りが崩れ10着。左回りでは割り引く",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 2,
+   "name": "ファイアマン",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 11,
+    "ninki": 8,
+    "odds": 26.2,
+    "gap": 3.1,
+    "passing": "6-5-10-11",
+    "last3f": 39.9,
+    "last3f_rank": 10,
+    "jockey": "原優介",
+    "weight": "500(+4)"
+   },
+   "prev": {
+    "date": "20260523",
+    "race": "3歳1勝クラス",
+    "where": "2東京9",
+    "rank": 1,
+    "days": 78,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1600,
+    "going": "重"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "最初につまずいたことが全てだった",
+       "src": "B"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "スタート直後につまずいた",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "最初のつまずきが全てとの談話。ただ6番手まで行って3角から後退、3.1差で力の差も残る",
+   "morning": "後から分かった"
+  }
+ ]
+}

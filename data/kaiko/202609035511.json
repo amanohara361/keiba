@@ -1,0 +1,337 @@
+{
+ "race_id": "202609035511",
+ "org": "nar",
+ "date": "20260903",
+ "venue": "佐賀",
+ "race_no": 11,
+ "name": "サマーチャンピオン",
+ "grade": "Jpn3",
+ "surface": "ダ",
+ "distance": 1400,
+ "going": "稍重",
+ "field_size": 9,
+ "written_at": "2026-12-31T11:27:40+09:00",
+ "backfilled": true,
+ "pace": {
+  "first600": 36.8,
+  "last600": 38.3,
+  "tempo": "平均",
+  "shape": "消耗戦（前半が速い）",
+  "gap": -0.2,
+  "base": "同じ場",
+  "base_races": 344
+ },
+ "bias": {
+  "races": 11,
+  "verdict": [
+   "偏りは見えない"
+  ],
+  "z": {
+   "前後": 0.5,
+   "枠": 0.1,
+   "4角の内外": -0.3
+  }
+ },
+ "race_note": "平均的な流れ。3が向正面で先頭に立ち、2が4角でかわして抜け出した。上がりは2と6だけが38秒台前半。",
+ "sources": [
+  {
+   "id": "A",
+   "title": "競馬の魅力 サマーチャンピオンの結果とコメント（2026-09-03）",
+   "url": "https://www.keibanomiryoku.com/article/summer-champion-2026-results.html"
+  }
+ ],
+ "horses": [
+  {
+   "umaban": 2,
+   "name": "マテンロウコマンド",
+   "mark": null,
+   "why": [
+    "1着"
+   ],
+   "facts": {
+    "rank": 1,
+    "ninki": 1,
+    "odds": null,
+    "gap": 0.0,
+    "passing": "1-2-2-1",
+    "last3f": 38.3,
+    "last3f_rank": 2,
+    "jockey": "松山弘",
+    "weight": "506(-4)"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "ゲートが上手になり、2番枠も展開に合った",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "1-2-2-1。4角先頭から0.3差"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "返し馬で落ち着き、ゲート裏の雰囲気も良かった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "内枠から速いスタートで好位を取れた",
+     "cond": {
+      "draw": "内"
+     }
+    }
+   ],
+   "summary": "速いスタートから内の好位で運び、59.5kgで快勝。ゲートが安定し、先行できる形なら信頼できる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 6,
+   "name": "インユアパレス",
+   "mark": null,
+   "why": [
+    "2着"
+   ],
+   "facts": {
+    "rank": 2,
+    "ninki": 2,
+    "odds": null,
+    "gap": 0.3,
+    "passing": "6-6-5-4",
+    "last3f": 38.1,
+    "last3f_rank": 1,
+    "jockey": "川田将",
+    "weight": "502(+18)"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "馬体重+18kgの502kg"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "馬体重が18kg増えていた",
+     "cond": {
+      "weight": true
+     }
+    }
+   ],
+   "summary": "+18kgで6番手から上がり最速、0.3差の2着。体が絞れれば前進できる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 4,
+   "name": "ハッピーマン",
+   "mark": null,
+   "why": [
+    "3着"
+   ],
+   "facts": {
+    "rank": 3,
+    "ninki": 5,
+    "odds": null,
+    "gap": 0.7,
+    "passing": "4-4-3-3",
+    "last3f": 38.7,
+    "last3f_rank": 3,
+    "jockey": "坂井瑠",
+    "weight": "477(+1)"
+   },
+   "prev": {
+    "date": "20260415",
+    "race": "第３７回 東京スプリントJpnIII４上選定馬重賞",
+    "where": "大井",
+    "rank": 9,
+    "days": 141,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1200,
+    "going": "良"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "東京スプリントから141日ぶり"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "141日の休み明け",
+     "cond": {
+      "layoff": 120
+     }
+    }
+   ],
+   "summary": "141日ぶり・58.5kgで0.7差の3着。休み明けとしては走っており、使って前進を見込める",
+   "morning": "朝に分かっていた"
+  },
+  {
+   "umaban": 3,
+   "name": "ヤマニンチェルキ",
+   "mark": "▲",
+   "why": [
+    "▲"
+   ],
+   "facts": {
+    "rank": 5,
+    "ninki": 4,
+    "odds": null,
+    "gap": 1.6,
+    "passing": "3-1-1-2",
+    "last3f": 39.9,
+    "last3f_rank": 7,
+    "jockey": "岩田望",
+    "weight": "540(+16)"
+   },
+   "prev": {
+    "date": "20260624",
+    "race": "第３０回 さきたま杯［指定交流］JpnＩ３上オープン",
+    "where": "浦和",
+    "rank": 10,
+    "days": 71,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1400,
+    "going": "稍重"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "71日ぶりで+16kgの540kg。斤量59kg"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "馬体重が16kg増えていた",
+     "cond": {
+      "weight": true
+     }
+    }
+   ],
+   "summary": "+16kg・59kgで一度先頭に立ち、4角から後退して5着。体重が戻るかを当日確かめる",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 5,
+   "name": "ミスズグランドオー",
+   "mark": "◎",
+   "why": [
+    "◎"
+   ],
+   "facts": {
+    "rank": 6,
+    "ninki": 6,
+    "odds": null,
+    "gap": 2.9,
+    "passing": "5-5-6-6",
+    "last3f": 40.9,
+    "last3f_rank": 9,
+    "jockey": "井上瑛",
+    "weight": "525(+1)"
+   },
+   "prev": {
+    "date": "20260719",
+    "race": "第２３回 トレノ賞（ダノングッド賞）３歳以上",
+    "where": "高知",
+    "rank": 3,
+    "days": 46,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1300,
+    "going": "不良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "5-5-6-6。1着だった近2勝は1〜2番手で運んだ"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "相手が速く、先行できなかった",
+     "cond": {
+      "ability": true
+     }
+    }
+   ],
+   "summary": "いつもの先行ができず5〜6番手から後退して2.9差の6着。中央勢相手では位置が取れない",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 8,
+   "name": "テイエムフォンテ",
+   "mark": "○",
+   "why": [
+    "○"
+   ],
+   "facts": {
+    "rank": 9,
+    "ninki": 8,
+    "odds": null,
+    "gap": 4.3,
+    "passing": "9-9-9-9",
+    "last3f": 40.0,
+    "last3f_rank": 8,
+    "jockey": "中山蓮",
+    "weight": "498(+13)"
+   },
+   "prev": {
+    "date": "20260711",
+    "race": "遠賀川（おんががわ）賞Ａ１",
+    "where": "佐賀",
+    "rank": 4,
+    "days": 54,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1400,
+    "going": "良"
+   },
+   "items": {},
+   "causes": [],
+   "summary": "最後方のまま4.3差の9着。近走も地元戦で4〜7着が続いており、今回だけの理由は不明",
+   "morning": ""
+  }
+ ]
+}

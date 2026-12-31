@@ -1,0 +1,599 @@
+{
+ "race_id": "202606050711",
+ "org": "jra",
+ "date": "20261226",
+ "venue": "中山",
+ "race_no": 11,
+ "name": "ホープフルステークス",
+ "grade": "G1",
+ "surface": "芝",
+ "distance": 2000,
+ "going": "稍重",
+ "field_size": 17,
+ "written_at": "2026-12-31T11:27:39+09:00",
+ "backfilled": false,
+ "pace": {
+  "first600": 36.6,
+  "last600": 36.1,
+  "tempo": "平均",
+  "shape": "平坦",
+  "gap": -0.2,
+  "base": "同じ場",
+  "base_races": 21
+ },
+ "bias": {
+  "races": 2,
+  "verdict": [
+   "判断保留"
+  ],
+  "z": {}
+ },
+ "race_note": "平均の流れ。3番手の馬と後方から外を伸びた馬の決着で、4角で内の悪い所を通った馬が苦しくなった。",
+ "sources": [
+  {
+   "id": "A",
+   "title": "ラジオNIKKEI ホープフルSの結果とコメント（2026-12-26）",
+   "url": "https://www.radionikkei.jp/keiba_article/news/post_39402.html"
+  },
+  {
+   "id": "B",
+   "title": "競馬の魅力 ホープフルS2026の結果",
+   "url": "https://www.keibanomiryoku.com/article/hopeful-stakes-2026-results.html"
+  }
+ ],
+ "horses": [
+  {
+   "umaban": 11,
+   "name": "スタースポット",
+   "mark": "△",
+   "why": [
+    "△",
+    "1着"
+   ],
+   "facts": {
+    "rank": 1,
+    "ninki": 5,
+    "odds": 11.6,
+    "gap": 0.0,
+    "passing": "2-2-2-2",
+    "last3f": 36.1,
+    "last3f_rank": 4,
+    "jockey": "ルメー",
+    "weight": "508(0)",
+    "lane4": "4角は3頭の並びの内から3頭目",
+    "start_loss": -0.3
+   },
+   "prev": {
+    "date": "20260926",
+    "race": "芙蓉S",
+    "where": "4中山8",
+    "rank": 1,
+    "days": 91,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2000,
+    "going": "重"
+   },
+   "items": {
+    "馬場": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "前走と同じ緩い馬場で力を出せると見ていた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "道悪は重・稍重とも1着"
+      }
+     ]
+    },
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "好発から3番手で折り合った",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "通過2-2-2-2、4角は3頭分の外"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "馬場",
+     "dir": "+",
+     "text": "時計の掛かる緩い芝が合う",
+     "cond": {
+      "going": [
+       "稍重",
+       "重",
+       "不良"
+      ]
+     }
+    },
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "好発から先団で折り合えた",
+     "cond": {
+      "habit": true
+     }
+    }
+   ],
+   "summary": "緩い馬場で先団から押し切り。良の瞬発力勝負の重賞はまだ走っていない",
+   "morning": "朝に分かっていた"
+  },
+  {
+   "umaban": 13,
+   "name": "アゴルディーノ",
+   "mark": "partners",
+   "why": [
+    "2着"
+   ],
+   "facts": {
+    "rank": 2,
+    "ninki": 7,
+    "odds": 32.8,
+    "gap": 0.1,
+    "passing": "11-11-13-12",
+    "last3f": 35.2,
+    "last3f_rank": 1,
+    "jockey": "横山和",
+    "weight": "450(+10)",
+    "lane4": "4角は3頭の並びの内から3頭目",
+    "start_loss": -0.1
+   },
+   "prev": {
+    "date": "20261010",
+    "race": "サウジRC",
+    "where": "4東京3",
+    "rank": 1,
+    "days": 77,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "思い描いた競馬ができた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "11番手から上がり最速35.2秒"
+      }
+     ]
+    },
+    "距離": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "1200mから延ばし、初の2000mで上がり最速"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "中団の後ろで脚をため、上がり最速",
+     "cond": {
+      "habit": true
+     }
+    },
+    {
+     "item": "距離",
+     "dir": "+",
+     "text": "2000mでも末脚が鈍らなかった",
+     "cond": {
+      "dist_from": 2000
+     }
+    }
+   ],
+   "summary": "初の2000mで上がり最速のクビ差2着。延長は苦にならず、7番人気より中身は上",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 2,
+   "name": "オンユアマークス",
+   "mark": "○",
+   "why": [
+    "○",
+    "3着"
+   ],
+   "facts": {
+    "rank": 3,
+    "ninki": 2,
+    "odds": 4.5,
+    "gap": 0.6,
+    "passing": "17-17-16-15",
+    "last3f": 35.5,
+    "last3f_rank": 2,
+    "jockey": "武豊",
+    "weight": "472(-2)",
+    "lane4": "4角は3頭の並びの内から2頭目",
+    "start_loss": 0.7
+   },
+   "prev": {
+    "date": "20261123",
+    "race": "東スポ2歳S",
+    "where": "5東京6",
+    "rank": 1,
+    "days": 33,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1800,
+    "going": "良"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "ゲートが遅く、4角で不利を受けてブレーキ",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "スタートで0.7秒の遅れ、17頭の最後方から"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "少し入れ込んでいた",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "出遅れて最後方、4角で不利を受けた",
+     "cond": {
+      "once": true
+     }
+    },
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "レース前に入れ込んだ",
+     "cond": {
+      "state": true
+     }
+    }
+   ],
+   "summary": "出遅れと4角の不利がありながら上がり2位で3着。着差以上に走っている",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 4,
+   "name": "ショウナンガレオン",
+   "mark": "◎",
+   "why": [
+    "◎"
+   ],
+   "facts": {
+    "rank": 4,
+    "ninki": 1,
+    "odds": 2.4,
+    "gap": 0.7,
+    "passing": "8-10-10-6",
+    "last3f": 36.1,
+    "last3f_rank": 4,
+    "jockey": "鮫島駿",
+    "weight": "492(0)",
+    "lane4": "4角は3頭の並びの内から3頭目",
+    "start_loss": -0.2
+   },
+   "prev": {
+    "date": "20261123",
+    "race": "東スポ2歳S",
+    "where": "5東京6",
+    "rank": 2,
+    "days": 33,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1800,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "先行争いを避けて一歩引き、外の良い所を通った",
+       "src": "B"
+      }
+     ]
+    }
+   },
+   "causes": [],
+   "summary": "状態も運びも悪くなく0.7差の4着。騎手も敗因を探しており、理由は不明",
+   "morning": ""
+  },
+  {
+   "umaban": 15,
+   "name": "ソブリオ",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 5,
+    "ninki": 3,
+    "odds": 5.6,
+    "gap": 1.1,
+    "passing": "13-13-14-9",
+    "last3f": 36.1,
+    "last3f_rank": 4,
+    "jockey": "Ｃデム",
+    "weight": "490(+4)",
+    "lane4": "4角は3頭の並びの内から3頭目",
+    "start_loss": 0.2
+   },
+   "prev": {
+    "date": "20261114",
+    "race": "2歳新馬",
+    "where": "5京都3",
+    "rank": 1,
+    "days": 42,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2000,
+    "going": "良"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "2戦目で幼さが残っていた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "新馬1戦だけで重賞に挑戦"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "キャリア1戦で幼さが出た",
+     "cond": {
+      "state": true
+     }
+    }
+   ],
+   "summary": "新馬から直行の経験不足で1.1差5着。経験を積んでの変わり身を見たい",
+   "morning": "朝に分かっていた"
+  },
+  {
+   "umaban": 1,
+   "name": "ノヴァヴェローチェ",
+   "mark": "▲",
+   "why": [
+    "▲"
+   ],
+   "facts": {
+    "rank": 9,
+    "ninki": 4,
+    "odds": 6.3,
+    "gap": 1.5,
+    "passing": "2-2-2-2",
+    "last3f": 37.6,
+    "last3f_rank": 13,
+    "jockey": "北村友",
+    "weight": "512(-2)",
+    "lane4": "4角は3頭の並びの内から1頭目",
+    "start_loss": -0.3
+   },
+   "prev": {
+    "date": "20261128",
+    "race": "京都2歳S",
+    "where": "5京都7",
+    "rank": 2,
+    "days": 28,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2000,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "最内枠から逃げ、4角で馬場の悪い所を通った",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "4角は最内。直前の上がりは13位"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "内枠で4角の荒れた所を通り加速できず",
+     "cond": {
+      "draw": "内",
+      "going": [
+       "稍重",
+       "重",
+       "不良"
+      ]
+     }
+    }
+   ],
+   "summary": "最内枠で荒れた内を通らされて失速。枠か馬場が変われば見直せる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 14,
+   "name": "ダノンカンタービレ",
+   "mark": "partners",
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 11,
+    "ninki": 8,
+    "odds": 34.3,
+    "gap": 1.5,
+    "passing": "13-13-11-12",
+    "last3f": 36.8,
+    "last3f_rank": 9,
+    "jockey": "岩田望",
+    "weight": "492(+6)",
+    "lane4": "4角は3頭の並びの内から2頭目",
+    "start_loss": 0.0
+   },
+   "prev": {
+    "date": "20261025",
+    "race": "2歳新馬",
+    "where": "4京都9",
+    "rank": 1,
+    "days": 62,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1800,
+    "going": "稍"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "動きたい3〜4角で前が壁になった",
+       "src": "B"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "3〜4角で前が詰まり動けなかった",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "序盤に力み、勝負所で前が詰まって11着。着順ほど悪くない",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 3,
+   "name": "デアグランツ",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 14,
+    "ninki": 6,
+    "odds": 21.8,
+    "gap": 1.9,
+    "passing": "5-5-4-4",
+    "last3f": 37.8,
+    "last3f_rank": 14,
+    "jockey": "浜中",
+    "weight": "498(+14)",
+    "lane4": "4角は2頭の並びの内から1頭目",
+    "start_loss": 0.0
+   },
+   "prev": {
+    "date": "20260815",
+    "race": "コスモス賞",
+    "where": "1札幌7",
+    "rank": 1,
+    "days": 133,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1800,
+    "going": "良"
+   },
+   "items": {
+    "馬場": {
+     "v": "合わなかった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "特殊な馬場で脚を取られた",
+       "src": "B"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "久々で14キロ増。騎手は成長分と見る",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "133日ぶり、馬体重14キロ増"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "馬場",
+     "dir": "-",
+     "text": "荒れた緩い馬場で脚を取られた",
+     "cond": {
+      "going": [
+       "稍重",
+       "重",
+       "不良"
+      ]
+     }
+    },
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "133日ぶりで14キロ増",
+     "cond": {
+      "layoff": 120
+     }
+    }
+   ],
+   "summary": "久々と荒れた馬場で14着。重の新馬は勝っており、馬場だけが理由とは言い切れない",
+   "morning": "一部は朝に分かっていた"
+  }
+ ]
+}
