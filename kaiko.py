@@ -601,7 +601,7 @@ def build_draft(race_id, now=None, extra=()):
     days = _days(day, now.strftime('%Y%m%d'))
     rec = {
         'race_id': str(race_id), 'org': org, 'date': day, 'venue': race['競馬場'], 'race_no': race['R'],
-        'name': (card or {}).get('name') or race['レース名'],
+        'name': nar_name(race['レース名']) if org == 'nar' else (card or {}).get('name') or race['レース名'],
         'grade': race.get('格') or (card or {}).get('grade'),
         'surface': race['馬場'], 'distance': race['距離'], 'going': race.get('馬場状態'), 'field_size': race['頭数'],
         'written_at': now.isoformat(timespec='seconds'), 'backfilled': bool(days is not None and days > BACKFILL_DAYS),
@@ -783,7 +783,7 @@ def graded_races(since=SINCE, until='99999999'):
     for path in glob.glob(os.path.join(NAR_DIR, '*.json')):
         r = _load(path, {})
         if since <= r.get('日付', '') <= until:
-            out.append((r['日付'], str(r['race_id']), 'nar', r['レース名'], r['格']))
+            out.append((r['日付'], str(r['race_id']), 'nar', nar_name(r['レース名']), r['格']))
     return sorted(out)
 
 
@@ -914,6 +914,13 @@ def nar_grade(name):
         return None
     roman = (m.group(2) or m.group(3)).translate(str.maketrans({'Ｉ': 'I', 'Ⅰ': 'I', 'Ⅱ': 'II', 'Ⅲ': 'III'}))
     return ('Jpn' if m.group(1) else 'G') + str(len(roman))
+
+
+def nar_name(name):
+    """'第２８回 ジャパンダートクラシックJpnＩ３歳選定馬重賞' → 'ジャパンダートクラシック'。"""
+    text = re.sub(r'^第[０-９0-9]+回\s*', '', str(name or '')).strip()
+    m = JPN.search(text)
+    return re.sub(r'[（〔［(].*$', '', text[:m.start()] if m else text).strip() or text
 
 
 def nar_races_from(data):
