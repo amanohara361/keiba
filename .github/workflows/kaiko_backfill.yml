@@ -1,0 +1,40 @@
+name: 地方のダート交流重賞の結果をさかのぼって取り込む（1回だけ・終わったら消す）
+on:
+  push:
+    branches: ['claude/g1-kaiko-12e2xv']
+    paths: ['.github/workflows/kaiko_backfill.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 列の名前を確かめて取り込む
+        run: |
+          python - <<'PY'
+          import datetime, kaiko, nar
+          cache = {}
+          def fetch(m):
+              if m not in cache:
+                  cache[m] = nar.race_data(nar.MONTHLY, m)
+              return cache[m]
+          d = fetch(datetime.date(2026, 12, 1))
+          print('racelist:', list(d['racelist'][0]))
+          print('horselist:', list(d['horselist'][0]))
+          r = [x for x in d['racelist'] if '東京大賞典' in x['レース名']]
+          print(r)
+          print(kaiko.nar_facts([datetime.date(2026, m, 1) for m in range(7, 13)], fetch))
+          PY
+      - name: コミット
+        run: |
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/kaiko/nar
+          git diff --staged --quiet || git commit -m '地方のダート交流重賞の結果（回顧用・7〜12月）'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
