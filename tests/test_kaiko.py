@@ -240,10 +240,16 @@ def test_逆らった好走の次走は決めた日より後だけ数える():
     assert len(kaiko.against_next([a, b, c])['好走ぜんぶ']) == 1
 
 
-def test_週次レビューに未記入の重賞が出る(monkeypatch):
-    monkeypatch.setattr(kaiko, 'todo', lambda *a, **k: [('20270105', '202706010111', 'jra', '中山金杯', 'G3')])
-    text = '\n'.join(kaiko.review_lines(date(2027, 1, 11)))
-    assert '回顧がまだの重賞 1レース' in text and '中山金杯' in text
+def test_今週書く重賞と前の週までの書き漏れを分ける(monkeypatch):
+    rows = [('20270105', '202706010211', 'jra', '中山金杯', 'G3'), ('20270117', '202706010611', 'jra', '京成杯', 'G3')]
+    monkeypatch.setattr(kaiko, 'todo', lambda *a, until='9', **k: [x for x in rows if x[0] <= until])
+    end = date(2027, 1, 11)
+    text = '\n'.join(kaiko.review_lines(end))
+    assert '今週書く回顧 1レース' in text and '中山金杯' in text and '⚠' not in text
+    assert review.kaiko_late_lines(end) == []
+    end = date(2027, 3, 29)                       # 何週たっても書き漏れは消えない
+    assert '書かれていない回顧 2レース' in '\n'.join(kaiko.review_lines(end))
+    assert '書き漏れ 2レース' in review.kaiko_late_lines(end)[0]
 
 
 def test_回顧の節が作れなくても週次レビューは止めない(monkeypatch):

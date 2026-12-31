@@ -975,18 +975,33 @@ def usage(sheets):
     return out
 
 
+def unwritten(end):
+    """回顧がまだの重賞を (今週ぶん, 前の週までの書き漏れ) に分ける。end は集計の終わり（月曜の date）。"""
+    rows = todo(until=end.strftime('%Y%m%d'))
+    start = (end - timedelta(days=6)).strftime('%Y%m%d')
+    return [x for x in rows if x[0] >= start], [x for x in rows if x[0] < start]
+
+
+def late_lines(end):
+    """週次レビューのメールの冒頭に出す書き漏れ。無ければ空（週次検証が書かなかった週に気づくため）。"""
+    late = unwritten(end)[1]
+    return [f"⚠ 重賞の回顧の書き漏れ {len(late)}レース（週次検証が書いていない）：" + '、'.join(x[3] for x in late)] if late else []
+
+
 def review_lines(end):
     """週次レビューに載せる節。end は集計の終わり（date）。"""
     until = end.strftime('%Y%m%d')
     records = [r for r in load_records() if r['date'] <= until]
-    left = todo((end - timedelta(days=20)).strftime('%Y%m%d'), until)
+    left, late = unwritten(end)
     out = ['## 重賞の回顧（なぜ走ったか・走らなかったか）', '',
            '`kaiko.py` の出力。手順は docs/重賞の回顧手順.md、判定の条件は追跡台帳。', '']
+    names = lambda rows: '、'.join(f'{n}（{g}・{i}）' for _, i, _, n, g in rows)
+    if late:
+        out += [f'⚠ **前の週までに書かれていない回顧 {len(late)}レース**：{names(late)}', '']
     if left:
-        out.append(f'**回顧がまだの重賞 {len(left)}レース**（週次検証で書く）：'
-                   + '、'.join(f'{n}（{g}・{i}）' for _, i, _, n, g in left))
-    else:
-        out.append('直近3週の対象の重賞は、すべて回顧がある。')
+        out.append(f'**今週書く回顧 {len(left)}レース**（週次検証で書く）：{names(left)}')
+    if not left and not late:
+        out.append('結果が出ている対象の重賞は、すべて回顧がある。')
     out += [''] + stats_lines(records) + ['', '回顧を書いた馬の次走（中央・平地）：', '']
     out += followup_lines(records, _jra_races())
     out += ['', f'流れ・バイアスに逆らって好走した馬の次走（中央の平地全レース、{AGAINST_SINCE[:4]}年1月以降の好走だけ）：', '']
@@ -1106,7 +1121,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description='重賞の回顧を馬ごとに貯める')
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('todo')
-    p.add_argument('--since', default=(datetime.now(JST) - timedelta(days=21)).strftime('%Y%m%d'))
+    p.add_argument('--since', default=SINCE)
     p = sub.add_parser('draft')
     p.add_argument('race_ids', nargs='+')
     p = sub.add_parser('fill')

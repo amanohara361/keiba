@@ -2159,6 +2159,15 @@ def kaiko_report(end):
         return None
 
 
+def kaiko_late_lines(end):
+    """前の週までに書かれなかった重賞の回顧。メールとレビューの冒頭に出す。失敗しても本体は止めない。"""
+    try:
+        return kaiko.late_lines(end)
+    except Exception:  # noqa: BLE001
+        logger.exception('重賞の回顧の書き漏れを調べられませんでした')
+        return []
+
+
 def render_trio_axis(trio_lines):
     if not trio_lines:
         return []
@@ -2613,7 +2622,7 @@ def main(argv=None):
                   stake_form_report=stake_form_report, rebuild_report=rebuild_report,
                   monthly_lines=monthly.report(history, NOT_SCORED, ORGS, os.path.join(ROOT, 'data_jra')))
     # 期限つきの宿題（2026-12-15）。期限が文章の中にしか無く、2回拾い損ねたので冒頭に出す。
-    deadline_lines = deadlines.report_lines(end, deadlines.load())
+    deadline_lines = deadlines.report_lines(end, deadlines.load()) + kaiko_late_lines(end)
     if deadline_lines:
         head, sep, rest = text.partition('\n')
         text = head + '\n\n' + '\n'.join(deadline_lines) + '\n' + sep + rest
