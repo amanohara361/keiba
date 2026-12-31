@@ -64,6 +64,7 @@ GRADES = ('G1', 'G2', 'G3')
 # ペースとバイアスの基準（2026-12-31 に先に決めた。結果を見て動かさない）
 PACE_GAP = 0.8              # 前後半の差（前半600m−上がり600m）が、同じ場・芝ダ・距離の平均から0.8秒以上
 PACE_MIN = 5                # 平均を出すのに要るレース数
+GOING_MIN = 20              # 馬場状態のずれを直すのに要るレース数
 BIAS_MIN_RACES = 4          # 同じ日・場・芝ダ・馬場状態の、そのレース以外の鞍数
 BIAS_Z = 1.5
 
@@ -241,8 +242,27 @@ def day_bias(race, races):
     return {'races': len(same), 'verdict': verdict or ['偏りは見えない'], 'z': zs}
 
 
-def pace_of(race, races):
+def going_shift(races):
+    """馬場状態ごとの前後半の差のずれ（同じ場・距離の平均から何秒前傾になるか）。{(芝ダ, 馬場状態): 秒}
+
+    道悪は上がりがかかるので、差をそのまま比べると芝の道悪はみな「速い」に寄る
+    （2026年下期 芝：良+0.1 稍重−0.3 重−0.5 不良−0.9。2026-12-31）。GOING_MIN 鞍に足りない馬場状態は直さない。
+    """
+    cells, shift = collections.defaultdict(list), collections.defaultdict(list)
+    rows = [(r, half_gap(r)) for r in races]
+    rows = [(r, g) for r, g in rows if g is not None and r.get('馬場状態')]
+    for r, g in rows:
+        cells[(r['競馬場'], r['馬場'], r['距離'])].append(g)
+    for r, g in rows:
+        cell = cells[(r['競馬場'], r['馬場'], r['距離'])]
+        if len(cell) > PACE_MIN:
+            shift[(r['馬場'], r['馬場状態'])].append(g - (sum(cell) - g) / (len(cell) - 1))
+    return {k: sum(v) / len(v) for k, v in shift.items() if len(v) >= GOING_MIN}
+
+
+def pace_of(race, races, shift=None):
     """流れ。前後半の差を同じ場・距離の平均と比べて 速い・平均・遅い、前後半の差そのもので質を言う。
+    比べるときは馬場状態のずれ（going_shift）を引く。
 
     前半の時計だけを比べると、クラスの高い重賞はほとんど「速い」になる（2026-12-31 に52レースで29レース）。
     同じ場・距離が5鞍に足りなければ、ほかの場も含む同じ距離で代える（base に書く）。
@@ -251,13 +271,15 @@ def pace_of(race, races):
     out = {'first600': first, 'last600': last, 'tempo': None, 'shape': None, 'gap': None, 'base': None, 'base_races': 0}
     if mine is None:
         return out
+    shift = going_shift(races) if shift is None else shift
+    adj = lambda r: half_gap(r) - shift.get((r['馬場'], r.get('馬場状態')), 0)
     out['shape'] = '消耗戦（前半が速い）' if mine <= -1.0 else '瞬発力勝負（後半が速い）' if mine >= 1.0 else '平坦'
     pool = [r for r in races if str(r['race_id']) != str(race['race_id']) and r['馬場'] == race['馬場']
             and r['距離'] == race['距離'] and half_gap(r) is not None]
     for name, rows in (('同じ場', [r for r in pool if r['競馬場'] == race['競馬場']]), ('全場', pool)):
         out['base'], out['base_races'] = name, len(rows)
         if len(rows) >= PACE_MIN:
-            out['gap'] = round(mine - sum(map(half_gap, rows)) / len(rows), 1)
+            out['gap'] = round(adj(race) - sum(map(adj, rows)) / len(rows), 1)
             out['tempo'] = '速い' if out['gap'] <= -PACE_GAP else '遅い' if out['gap'] >= PACE_GAP else '平均'
             break
     return out
@@ -267,6 +289,23 @@ def good_run(horse):
     """好走：3着以内、または4・5着で人気より上の着順。"""
     rank, pop = _int(horse.get('着順')), _int(horse.get('人気'))
     return rank is not None and (rank <= 3 or (rank <= 5 and pop is not None and rank < pop))
+
+
+def pace_side(race, horse):
+    """流れをどちら側で受けたか。最初のコーナーと4角の位置がどちらも前なら「前」、どちらも後ろなら「後ろ」。
+
+    前にいて失速した馬は「前」（4角だけを見ると、つぶれた先行馬が「後ろで向いた」になる）。
+    後ろから4角までに押し上げた馬は、どちらとも言えないので None。
+    """
+    n = race.get('頭数') or len(race['horses'])
+    first = _int(str(horse.get('通過') or '').split('-')[0])
+    front = [jra_bias.leg_style(first, n) in ('逃', '先')] if first else []
+    leg = horse.get('_leg')
+    if front and front[0]:
+        return '前'
+    if leg in ('差', '追'):
+        return '後ろ'
+    return '前' if leg in ('逃', '先') and not front else None
 
 
 def _against(race, horse, bias):
@@ -284,13 +323,13 @@ def _against(race, horse, bias):
 
 def machine_items(race, horse, pace, bias):
     """記録だけで決まる項目（ペース・バイアス）を機械が埋める。条件が当てはまらなければ書かない（＝不明）。"""
-    items, leg = {}, horse.get('_leg')
-    front, back = leg in ('逃', '先'), leg in ('差', '追')
+    items, side = {}, pace_side(race, horse)
+    front, back = side == '前', side == '後ろ'
     if pace.get('tempo') in ('速い', '遅い') and (front or back):
         good = back if pace['tempo'] == '速い' else front
         items['ペース'] = {'v': '向いた' if good else '向かなかった', 'ev': [
             {'basis': '記録', 'text': f"前後半の差が平均より{abs(pace['gap'])}秒{'前' if pace['tempo'] == '速い' else '後'}傾の流れを"
-                                    f"4角{'前め' if front else '中団より後ろ'}で受けた"}]}
+                                    f"{'前め' if front else '中団より後ろ'}で受けた"}]}
     against, along = _against(race, horse, bias)
     if against or along:
         items['バイアス'] = {'v': '逆らった' if against else '沿った', 'ev': [
@@ -302,9 +341,8 @@ def flags_of(race, horse, pace, bias):
     """流れ・バイアスに逆らった好走に付ける印。条件は毎回同じ。"""
     if not good_run(horse):
         return []
-    out = []
-    leg = horse.get('_leg')
-    front, back = leg in ('逃', '先'), leg in ('差', '追')
+    out, side = [], pace_side(race, horse)
+    front, back = side == '前', side == '後ろ'
     if pace.get('tempo') == '速い' and front:
         out.append('展開に逆らった好走：速い流れを前で')
     if pace.get('tempo') == '遅い' and back:
@@ -373,6 +411,12 @@ def status_of(cond, today, run_date=None):
     if cond.get('jockey'):
         now = re.sub(r'^[△▲☆◇★]', '', str(today.get('jockey') or ''))[:2]
         got.append(LATER if not now else STAYS if now == cond['jockey'][:2] else GONE)
+    if cond.get('field_from'):
+        n = today.get('field_size')
+        got.append(LATER if not n else STAYS if n >= cond['field_from'] else GONE)
+    if cond.get('kinryo_from'):
+        kg = _num(today.get('kinryo'))
+        got.append(LATER if not kg else STAYS if kg >= cond['kinryo_from'] else GONE)
     if cond.get('once'):
         got.append(GONE)
     if cond.get('habit') or cond.get('ability'):
@@ -385,6 +429,7 @@ def status_of(cond, today, run_date=None):
 
 
 COND_KEYS = {'surface', 'going', 'dist_from', 'dist_to', 'turn', 'venue', 'draw', 'after_oversea', 'layoff', 'jockey',
+             'field_from', 'kinryo_from',
              'once', 'habit', 'ability', 'weight', 'state', 'pace', 'bias'}
 JRA_VENUES = '札幌 函館 福島 新潟 東京 中山 中京 京都 阪神 小倉'.split()
 NAR_VENUES = '門別 盛岡 水沢 浦和 船橋 大井 川崎 金沢 笠松 名古屋 園田 姫路 高知 佐賀 帯広'.split()
@@ -437,6 +482,7 @@ def today_of(card_race, entry, day, going=None):
         'turn': card_race.get('turn') or cond.get('turn'), 'venue': card_race.get('venue'),
         'field_size': card_race.get('field_size') or len(card_race.get('entries') or []),
         'umaban': entry.get('umaban'), 'jockey': entry.get('jockey'),
+        'kinryo': entry.get('kinryo') or entry.get('weight_carried'),
         'days_since': _days(runs[0]['date'], day) if runs else None,
         'last_oversea': max(overs) if overs else None,
     }
@@ -488,8 +534,8 @@ def attach(card_race, day, records=None, going=None):
     return count
 
 
-def reason_gone(entry):
-    """直近の回顧が負けで、その理由（はっきり・たぶん）が今回は消えている馬なら、その文。無ければ None。"""
+def _last_loss(entry):
+    """直近の走りが回顧のある負けなら (その回顧, 確かさのある負けの理由)。"""
     views = entry.get('kaiko') or []
     if not views:
         return None
@@ -498,10 +544,27 @@ def reason_gone(entry):
     if runs and runs[0]['date'] > v['date'] or not v.get('rank') or v['rank'] <= 3:
         return None
     bad = [c for c in v['causes'] if c['dir'] == '-' and c['clarity'] != '不明']
+    return (v, bad) if bad else None
+
+
+def reason_gone(entry):
+    """直近の負けの理由（はっきり・たぶん）が、今回は**全部**消えている馬なら、その文。無ければ None。"""
+    v, bad = _last_loss(entry) or (None, [])
     if not bad or any(c['now'] != GONE for c in bad):
         return None
     return (f"回顧：{v['race']}{v['rank']}着の理由は今回消えている（"
             + '、'.join(f"{c['text']}＝{c['clarity']}" for c in bad) + '）')
+
+
+def headline(entry):
+    """馬名の横に出す一言。全部消えた馬と、一部だけ消えた馬（残りも併記）を分ける。"""
+    if reason_gone(entry):
+        return '　◀ 負けた理由が今回は消えている'
+    _, bad = _last_loss(entry) or (None, [])
+    gone, rest = [c for c in bad if c['now'] == GONE], [c for c in bad if c['now'] != GONE]
+    if not gone:
+        return ''
+    return f"　◁ 負けた理由のうち{'・'.join(c['item'] for c in gone)}は消えている（{'・'.join(c['item'] + 'は' + c['now'] for c in rest)}）"
 
 
 def view_lines(views):
@@ -524,8 +587,7 @@ def sheet_lines(card_race):
     out = []
     for entry in sorted(card_race.get('entries') or [], key=lambda e: e.get('umaban') or 0):
         if entry.get('kaiko'):
-            out.append(f"- {entry.get('umaban')} {entry.get('name')}"
-                       + ('　◀ 負けた理由が今回は消えている' if reason_gone(entry) else ''))
+            out.append(f"- {entry.get('umaban')} {entry.get('name')}{headline(entry)}")
             out += ['  ' + x for x in view_lines(entry['kaiko'])]
     return out
 
@@ -833,7 +895,7 @@ def followup(records, races):
             back = _digits(rec['written_at'])[:8] >= race['日付']
             today = {'surface': race['馬場'], 'distance': race['距離'], 'going': race.get('馬場状態'),
                      'venue': race['競馬場'], 'field_size': race['頭数'], 'umaban': _int(run['馬番']),
-                     'jockey': run.get('騎手'), 'days_since': _days(rec['date'], race['日付'])}
+                     'jockey': run.get('騎手'), 'kinryo': run.get('斤量'), 'days_since': _days(rec['date'], race['日付'])}
             view = note_view(rec, h, today)
             groups = []
             if h['facts']['rank'] > 3:
