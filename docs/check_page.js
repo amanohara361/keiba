@@ -36,6 +36,81 @@
     }
   }
 
+  // 結果（day_results.py が書く）を重ねる。まだ無いレースはそのまま
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  const yen = (n) => `${n.toLocaleString('ja-JP')}円`;
+  const signed = (n) => `${n > 0 ? '+' : n < 0 ? '−' : '±'}${yen(Math.abs(n))}`;
+  const placeOf = (r, umaban) => (r.ranks[umaban] ? `${r.ranks[umaban]}着` : r.out[umaban] || '');
+
+  function showRace(block, r) {
+    const box = el('div', 'result');
+    box.append(el('div', 'section-label', '結果'));
+    if (r.cancelled) box.append(el('div', 'note-line', 'レースは取りやめになりました（買い目は返還）'));
+    const list = el('ol');
+    for (const h of r.top) {
+      const li = el('li');
+      li.append(el('span', '', `${h.rank}着`), el('span', '', h.mark), el('span', '', h.umaban),
+        el('span', 'name', h.name), el('span', 'ninki', h.ninki ? `${h.ninki}番人気` : ''));
+      list.append(li);
+    }
+    box.append(list);
+    if (r.payouts.length) {
+      const more = el('details');
+      const table = el('div', 'pay');
+      r.payouts.forEach(([kind, horses, amount], i) => {
+        const same = i > 0 && r.payouts[i - 1][0] === kind;
+        table.append(el('span', '', same ? '' : kind), el('span', '', horses), el('span', '', yen(amount)));
+      });
+      more.append(el('summary', '', '払戻（100円あたり）'), table);
+      box.append(more);
+    }
+    block.querySelector('.race-head').after(box);
+    for (const tile of block.querySelectorAll('.mark[data-umaban]')) {
+      const place = placeOf(r, tile.dataset.umaban);
+      if (place) tile.append(el('div', `mark-rank${r.ranks[tile.dataset.umaban] <= 3 ? ' placed' : ''}`, place));
+      if (tile.dataset.mark !== '◎' || !place) continue;
+      const jump = document.querySelector(`.jump a[href="#${block.id}"]`);
+      if (jump) jump.append(` ◎${place}`);
+    }
+  }
+
+  function showBuy(item, r) {
+    const back = r.bets.reduce((sum, b) => sum + b.back, 0);
+    const text = r.bets.map((b) => `${b.bet} ${b.label}${b.back ? ` ${yen(b.back)}` : ''}`).join('／');
+    item.classList.add('settled');
+    item.append(el('div', `buy-result${back ? ' hit' : ''}`, text));
+  }
+
+  const filled = new Set();
+  async function results() {
+    const res = await fresh(`${root}/history/results/${shown}.json`);
+    if (!res.ok) return;   // まだ1レースも終わっていない日・2026-12-30 以前
+    const all = await res.json();
+    for (const [id, r] of Object.entries(all)) {
+      if (filled.has(id)) continue;
+      filled.add(id);
+      const block = document.getElementById(`r${id}`);
+      if (block) showRace(block, r);
+      const item = document.querySelector(`.buy-race[data-race="${id}"]`);
+      if (item && r.bets.length) showBuy(item, r);
+    }
+    const lines = Object.values(all).flatMap((r) => r.bets);
+    if (!lines.length) return;
+    const stake = lines.reduce((sum, b) => sum + b.stake, 0);
+    const back = lines.reduce((sum, b) => sum + b.back, 0);
+    const buy = document.querySelector('.buy');
+    const sum = buy.querySelector('.buy-sum') || buy.appendChild(el('div', 'buy-sum'));
+    const waiting = [...buy.querySelectorAll('.buy-race:not(.stopped)')]
+      .filter((e) => e.querySelector('.buy-line') && !all[e.dataset.race]).length;
+    sum.textContent = `買い目どおりなら 購入 ${yen(stake)} → 払戻 ${yen(back)}（${signed(back - stake)}）`
+      + (waiting ? `・結果待ち ${waiting}レース` : '');
+  }
+
   // 新しい検算が出ていたら読み直す（スマホで開いたままでも古いオッズを見続けないように）
   async function refresh() {
     if (document.hidden || !(onLatest || shown === today())) return;
@@ -50,7 +125,14 @@
   const quiet = (work) => work().catch((err) => console.log(err));   // 圏外でも表示はそのまま使える
   clock();
   quiet(dayNav);
+  const tick = () => {
+    clock();
+    if (document.hidden) return;
+    quiet(refresh);
+    if (onLatest || shown === today()) quiet(results);
+  };
+  quiet(results);
   quiet(refresh);
-  setInterval(() => { clock(); quiet(refresh); }, 60e3);
-  document.addEventListener('visibilitychange', () => { clock(); quiet(refresh); });
+  setInterval(tick, 60e3);
+  document.addEventListener('visibilitychange', tick);
 })();
