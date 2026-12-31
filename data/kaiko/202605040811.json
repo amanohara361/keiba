@@ -1,0 +1,565 @@
+{
+ "race_id": "202605040811",
+ "org": "jra",
+ "date": "20261024",
+ "venue": "東京",
+ "race_no": 11,
+ "name": "アルテミスS",
+ "grade": "G3",
+ "surface": "芝",
+ "distance": 1600,
+ "going": "稍重",
+ "field_size": 13,
+ "written_at": "2026-12-31T11:27:39+09:00",
+ "backfilled": true,
+ "pace": {
+  "first600": 36.2,
+  "last600": 34.6,
+  "tempo": "平均",
+  "shape": "瞬発力勝負（後半が速い）",
+  "gap": 0.4,
+  "base": "同じ場",
+  "base_races": 32
+ },
+ "bias": {
+  "races": 2,
+  "verdict": [
+   "判断保留"
+  ],
+  "z": {}
+ },
+ "race_note": "遅めの流れから最後の600mが34.6秒の切れ味勝負。稍重で荒れた所もあり、馬場の合う合わないがはっきり出た。",
+ "sources": [
+  {
+   "id": "A",
+   "title": "競馬のみりょく アルテミスSの結果とコメント（2026-10-24）",
+   "url": "https://www.keibanomiryoku.com/article/artemis-stakes-2026-results.html"
+  }
+ ],
+ "horses": [
+  {
+   "umaban": 9,
+   "name": "プルヴィナル",
+   "mark": "▲",
+   "why": [
+    "▲",
+    "1着"
+   ],
+   "facts": {
+    "rank": 1,
+    "ninki": 1,
+    "odds": 2.9,
+    "gap": 0.0,
+    "passing": "4-2",
+    "last3f": 34.6,
+    "last3f_rank": 4,
+    "jockey": "ルメー",
+    "weight": "470(+6)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260919",
+    "race": "2歳新馬",
+    "where": "4中山5",
+    "rank": 1,
+    "days": 35,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1800,
+    "going": "良"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "ゲートで緊張し、出遅れた",
+       "src": "A"
+      }
+     ]
+    },
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "遅いとみて外から位置を上げ、折り合いもついた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "3角4番手から4角2番手"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "体が大きくなり力強さも増した",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "470kg（+6）"
+      }
+     ]
+    },
+    "馬場": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "初の稍重で押し切った"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "遅い流れを見て早めに位置を上げた",
+     "cond": {
+      "pace": "遅い"
+     }
+    },
+    {
+     "item": "臨戦",
+     "dir": "+",
+     "text": "馬体が増えて力がついた",
+     "cond": {
+      "weight": true
+     }
+    }
+   ],
+   "summary": "出遅れを自分から動いて取り返し押し切り。着順どおり強く、距離が延びてもよさそう",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 13,
+   "name": "ローズサルーテ",
+   "mark": null,
+   "why": [
+    "2着"
+   ],
+   "facts": {
+    "rank": 2,
+    "ninki": 10,
+    "odds": 33.8,
+    "gap": 0.2,
+    "passing": "11-7",
+    "last3f": 34.1,
+    "last3f_rank": 1,
+    "jockey": "小林美",
+    "weight": "460(+8)",
+    "lane4": "4角は4頭の並びの内から4頭目"
+   },
+   "prev": {
+    "date": "20260922",
+    "race": "2歳新馬",
+    "where": "4中山7",
+    "rank": 1,
+    "days": 32,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "重"
+   },
+   "items": {
+    "馬場": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "荒れた馬場でも頑張り、馬場は味方した（調教師も）",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "重の新馬1着に続き、稍重で上がり最速"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "仕上がりが非常に良かった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "馬場",
+     "dir": "+",
+     "text": "道悪で切れ味が落ちない",
+     "cond": {
+      "going": [
+       "稍重",
+       "重",
+       "不良"
+      ]
+     }
+    }
+   ],
+   "summary": "2戦とも道悪で1・2着、上がり最速。馬場の助けは大きく、良の切れ味勝負は未確認",
+   "morning": "朝に分かっていた"
+  },
+  {
+   "umaban": 5,
+   "name": "シティオブドリーム",
+   "mark": "◎",
+   "why": [
+    "◎",
+    "3着"
+   ],
+   "facts": {
+    "rank": 3,
+    "ninki": 3,
+    "odds": 6.0,
+    "gap": 0.4,
+    "passing": "2-4",
+    "last3f": 34.5,
+    "last3f_rank": 3,
+    "jockey": "横山典",
+    "weight": "502(+8)",
+    "lane4": "4角は3頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20260919",
+    "race": "野路菊S(OP)",
+    "where": "4阪神5",
+    "rank": 2,
+    "days": 35,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "3〜4角で馬場の悪い所へ押し込められた（調教師）",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "2番手から4角は3頭並びの最内で4番手へ下がった"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "3〜4角で荒れた内へ押し込められた",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "勝負所で荒れた内へ押し込まれて0.4秒差3着。負ける形でも崩れず、着順以上に評価",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 2,
+   "name": "マリアンデール",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 6,
+    "ninki": 7,
+    "odds": 20.3,
+    "gap": 0.9,
+    "passing": "6-7",
+    "last3f": 34.7,
+    "last3f_rank": 5,
+    "jockey": "横山武",
+    "weight": "430(-6)",
+    "lane4": "4角は4頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20260921",
+    "race": "2歳未勝利",
+    "where": "4阪神7",
+    "rank": 1,
+    "days": 33,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "枠が良く、ゲートも我慢してスタートが決まった",
+       "src": "A"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "まだ非力で、完成はこれから",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "430kg（-6）"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "体の力がまだ足りない",
+     "cond": {
+      "ability": true
+     }
+    }
+   ],
+   "summary": "枠もスタートも良くて0.9秒差6着。運の負けではなく、体の力がつくまでは割引",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 12,
+   "name": "サトノスプレマシー",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 7,
+    "ninki": 11,
+    "odds": 37.8,
+    "gap": 0.9,
+    "passing": "9-7",
+    "last3f": 34.7,
+    "last3f_rank": 5,
+    "jockey": "田辺",
+    "weight": "454(+6)",
+    "lane4": "4角は4頭の並びの内から3頭目"
+   },
+   "prev": {
+    "date": "20260816",
+    "race": "2歳未勝利",
+    "where": "2新潟8",
+    "rank": 1,
+    "days": 69,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "直線で狭くなり、進路を切り替える損があった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "直線で狭くなり切り替えた",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "直線で狭くなって切り替えて7着。前が開いていれば着順は上がった",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 6,
+   "name": "リスグロワール",
+   "mark": "○",
+   "why": [
+    "○"
+   ],
+   "facts": {
+    "rank": 8,
+    "ninki": 2,
+    "odds": 3.5,
+    "gap": 1.0,
+    "passing": "2-3",
+    "last3f": 35.2,
+    "last3f_rank": 10,
+    "jockey": "坂井",
+    "weight": "434(+4)"
+   },
+   "prev": {
+    "date": "20260906",
+    "race": "2歳新馬",
+    "where": "4阪神2",
+    "rank": 1,
+    "days": 48,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1800,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "遅い流れの2番手で運べた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "2-3"
+      }
+     ]
+    }
+   },
+   "causes": [],
+   "summary": "遅い流れの2番手と好条件だったのに、直線で反応が無く8着。負けた理由は不明",
+   "morning": ""
+  },
+  {
+   "umaban": 4,
+   "name": "ピコベリー",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 11,
+    "ninki": 5,
+    "odds": 15.2,
+    "gap": 1.8,
+    "passing": "8-7",
+    "last3f": 35.6,
+    "last3f_rank": 12,
+    "jockey": "津村",
+    "weight": "464(-4)",
+    "lane4": "4角は4頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260815",
+    "race": "2歳新馬",
+    "where": "2新潟7",
+    "rank": 1,
+    "days": 70,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1800,
+    "going": "良"
+   },
+   "items": {
+    "馬場": {
+     "v": "合わなかった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "馬場に苦しみ、走りにくそうだった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "馬場",
+     "dir": "-",
+     "text": "緩い馬場で走りにくかった",
+     "cond": {
+      "going": [
+       "稍重",
+       "重",
+       "不良"
+      ]
+     }
+    }
+   ],
+   "summary": "ゲートは決まったが、初の道悪で走りにくく11着。良に戻れば見直せる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 11,
+   "name": "カナデルペガサス",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 12,
+    "ninki": 12,
+    "odds": 61.5,
+    "gap": 1.8,
+    "passing": "12-12",
+    "last3f": 35.0,
+    "last3f_rank": 8,
+    "jockey": "今村",
+    "weight": "476(-4)"
+   },
+   "prev": {
+    "date": "20260815",
+    "race": "2歳新馬",
+    "where": "2新潟7",
+    "rank": 1,
+    "days": 70,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1400,
+    "going": "良"
+   },
+   "items": {
+    "馬場": {
+     "v": "合わなかった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "軽い走りの馬で、この馬場は向かなかった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "馬場",
+     "dir": "-",
+     "text": "軽い走りで道悪が合わない",
+     "cond": {
+      "going": [
+       "稍重",
+       "重",
+       "不良"
+      ]
+     }
+    }
+   ],
+   "summary": "軽い走りで道悪が合わず最後方のまま12着。良で見直す",
+   "morning": "後から分かった"
+  }
+ ]
+}

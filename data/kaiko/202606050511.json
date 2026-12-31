@@ -1,0 +1,698 @@
+{
+ "race_id": "202606050511",
+ "org": "jra",
+ "date": "20261219",
+ "venue": "中山",
+ "race_no": 11,
+ "name": "ターコイズステークス",
+ "grade": "G3",
+ "surface": "芝",
+ "distance": 1600,
+ "going": "良",
+ "field_size": 16,
+ "written_at": "2026-12-31T11:27:39+09:00",
+ "backfilled": false,
+ "pace": {
+  "first600": 34.9,
+  "last600": 34.0,
+  "tempo": "平均",
+  "shape": "平坦",
+  "gap": -0.1,
+  "base": "同じ場",
+  "base_races": 26
+ },
+ "bias": {
+  "races": 4,
+  "verdict": [
+   "偏りは見えない"
+  ],
+  "z": {
+   "前後": 1.5,
+   "枠": 0.2,
+   "4角の内外": -1.2
+  }
+ },
+ "race_note": "平均の流れで、2番手以内の2頭が3着までに残る中、ジョイフルニュースが6番手から0.8差で突き抜けた。2着以下は0.8〜2.3秒差で混戦。",
+ "sources": [
+  {
+   "id": "A",
+   "title": "競馬の魅力 ターコイズSの結果とコメント（2026-12-19）",
+   "url": "https://www.keibanomiryoku.com/article/turquoise-stakes-2026-results.html"
+  }
+ ],
+ "horses": [
+  {
+   "umaban": 12,
+   "name": "ジョイフルニュース",
+   "mark": "◎",
+   "why": [
+    "◎",
+    "1着"
+   ],
+   "facts": {
+    "rank": 1,
+    "ninki": 1,
+    "odds": 1.9,
+    "gap": 0.0,
+    "passing": "5-6-6",
+    "last3f": 34.0,
+    "last3f_rank": 2,
+    "jockey": "ルメー",
+    "weight": "464(+6)"
+   },
+   "prev": {
+    "date": "20261012",
+    "race": "スワン",
+    "where": "京都",
+    "rank": 5,
+    "days": 68,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1400,
+    "going": null
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "スタートが早く、好位を取れた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "5-6-6番手"
+      }
+     ]
+    },
+    "距離": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "マイルが合う",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "中山芝1600mは近走1着・2着に続き1着"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "追い切りの動きが抜群だった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "+",
+     "text": "中山の芝1600mで崩れない",
+     "cond": {
+      "venue": [
+       "中山"
+      ],
+      "dist_from": 1600,
+      "dist_to": 1600
+     }
+    },
+    {
+     "item": "臨戦",
+     "dir": "+",
+     "text": "追い切りが抜群で状態が良かった",
+     "cond": {
+      "state": true
+     }
+    }
+   ],
+   "summary": "外めの12番枠も問題にせず0.8差の圧勝。中山マイルは3戦続けて連対で、着差どおり強い",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 15,
+   "name": "ワタシマツワ",
+   "mark": null,
+   "why": [
+    "2着"
+   ],
+   "facts": {
+    "rank": 2,
+    "ninki": 11,
+    "odds": 49.8,
+    "gap": 0.8,
+    "passing": "2-2-2",
+    "last3f": 35.3,
+    "last3f_rank": 8,
+    "jockey": "小林美",
+    "weight": "428(-2)"
+   },
+   "prev": {
+    "date": "20261011",
+    "race": "アイルランドT",
+    "where": "東京",
+    "rank": 11,
+    "days": 69,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1800,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "外枠でもスタートを生かし、狙いどおり運べた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "2-2-2番手"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "スタートが速く、外枠でも番手を取れる",
+     "cond": {
+      "habit": true
+     }
+    }
+   ],
+   "summary": "外枠から番手を取って2着。勝ち馬には0.8差の完敗だが、先行力は重賞でも通用した",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 2,
+   "name": "エリカエクスプレス",
+   "mark": "○",
+   "why": [
+    "○",
+    "3着"
+   ],
+   "facts": {
+    "rank": 3,
+    "ninki": 2,
+    "odds": 5.3,
+    "gap": 1.0,
+    "passing": "1-1-1",
+    "last3f": 35.6,
+    "last3f_rank": 14,
+    "jockey": "武豊",
+    "weight": "476(+4)"
+   },
+   "prev": {
+    "date": "20261012",
+    "race": "スワン",
+    "where": "京都",
+    "rank": 8,
+    "days": 68,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1400,
+    "going": null
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "流れに乗れた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "1-1-1番手"
+      }
+     ]
+    },
+    "距離": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "マイルは合う",
+       "src": "A"
+      }
+     ]
+    },
+    "馬場": {
+     "v": "合わなかった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "もう少し軽い馬場の方がいい",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "馬場",
+     "dir": "-",
+     "text": "冬の中山の時計がかかる芝が重かった",
+     "cond": {
+      "venue": [
+       "中山"
+      ]
+     }
+    }
+   ],
+   "summary": "内枠からすんなり逃げて1.0差。騎手は軽い馬場を望んでおり、東京や京都の方が粘れる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 6,
+   "name": "リラボニート",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 4,
+    "ninki": 13,
+    "odds": 60.6,
+    "gap": 1.0,
+    "passing": "2-3-3",
+    "last3f": 35.4,
+    "last3f_rank": 10,
+    "jockey": "丹内",
+    "weight": "470(0)",
+    "lane4": "4角は2頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20260905",
+    "race": "京成杯AH",
+    "where": "中山",
+    "rank": 12,
+    "days": 105,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "前の2頭の間を割ろうとしたが、進路が見つからなかった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "直線で進路が見つからなかった",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "直線で進路がなく1.0差、2着とは0.2差。スムーズなら2着争いに加われた",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 1,
+   "name": "ミアネーロ",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 7,
+    "ninki": 6,
+    "odds": 14.4,
+    "gap": 1.2,
+    "passing": "9-8-7",
+    "last3f": 35.1,
+    "last3f_rank": 7,
+    "jockey": "マーカ",
+    "weight": "502(-2)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20261011",
+    "race": "アイルランドT",
+    "where": "東京",
+    "rank": 5,
+    "days": 69,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1800,
+    "going": "良"
+   },
+   "items": {
+    "距離": {
+     "v": "短かった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "2000m以上の方がいい",
+       "src": "A"
+      }
+     ]
+    },
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "逃げ馬について行けず、中団からになった",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "9-8-7番手"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "-",
+     "text": "1600mでは前半について行けない",
+     "cond": {
+      "dist_to": 1600
+     }
+    }
+   ],
+   "summary": "1600mの前半に付いて行けず中団から1.2差。1800m以上、できれば2000mで見直す",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 11,
+   "name": "ウイントワイライト",
+   "mark": "partners",
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 8,
+    "ninki": 9,
+    "odds": 32.4,
+    "gap": 1.2,
+    "passing": "16-16-16",
+    "last3f": 33.6,
+    "last3f_rank": 1,
+    "jockey": "横山典",
+    "weight": "460(-2)"
+   },
+   "prev": {
+    "date": "20261128",
+    "race": "キャピタルS",
+    "where": "東京",
+    "rank": 9,
+    "days": 21,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "二の脚がつかず後方待機になり、縦長で届かなかった",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "16-16-16番手から上がり最速の33.6秒"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "二の脚がつかず最後方になった",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "最後方から上がり最速で1.2差。流れが速く前が止まる形なら着順を上げられる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 14,
+   "name": "マスターソアラ",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 11,
+    "ninki": 3,
+    "odds": 11.5,
+    "gap": 1.4,
+    "passing": "9-11-11",
+    "last3f": 34.9,
+    "last3f_rank": 4,
+    "jockey": "大野",
+    "weight": "488(-4)",
+    "lane4": "4角は3頭の並びの内から3頭目"
+   },
+   "prev": {
+    "date": "20261018",
+    "race": "秋華賞",
+    "where": "京都",
+    "rank": 8,
+    "days": 62,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2000,
+    "going": "良"
+   },
+   "items": {
+    "距離": {
+     "v": "短かった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "中山ならもう少し長い距離がいい",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "中山は2000mの紫苑S1着、1600mは9-11-11番手で11着"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "-",
+     "text": "中山の1600mでは追走で手一杯になる",
+     "cond": {
+      "venue": [
+       "中山"
+      ],
+      "dist_to": 1600
+     }
+    }
+   ],
+   "summary": "中山の1600mは忙しく11着。中山なら1800m以上、マイルなら東京で見直す",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 4,
+   "name": "タイセイボーグ",
+   "mark": "▲",
+   "why": [
+    "▲"
+   ],
+   "facts": {
+    "rank": 12,
+    "ninki": 5,
+    "odds": 13.0,
+    "gap": 1.7,
+    "passing": "8-8-9",
+    "last3f": 35.6,
+    "last3f_rank": 14,
+    "jockey": "西村淳",
+    "weight": "492(-4)",
+    "lane4": "4角は2頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20261018",
+    "race": "秋華賞",
+    "where": "京都",
+    "rank": 10,
+    "days": 62,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2000,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "8-8-9番手から上がり14位"
+      }
+     ]
+    }
+   },
+   "causes": [],
+   "summary": "マイルに戻しても1.7差で、3戦続けて大敗。談話が無く理由は不明。立て直しを見るまで割り引く",
+   "morning": ""
+  },
+  {
+   "umaban": 8,
+   "name": "セフィロ",
+   "mark": "partners",
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 13,
+    "ninki": 10,
+    "odds": 40.6,
+    "gap": 1.7,
+    "passing": "15-15-14",
+    "last3f": 34.6,
+    "last3f_rank": 3,
+    "jockey": "三浦",
+    "weight": "480(0)"
+   },
+   "prev": {
+    "date": "20261115",
+    "race": "オーロC",
+    "where": "東京",
+    "rank": 3,
+    "days": 34,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1400,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "ゲートでの癖が相変わらずで、掘れた所も走った",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "15-15-14番手から上がり3位の34.6秒"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "ゲートの癖で後ろからになる",
+     "cond": {
+      "habit": true
+     }
+    }
+   ],
+   "summary": "ゲートの癖で後方から。上がりは3位で脚はあるが、癖は次も残ると見ておく",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 13,
+   "name": "ドロップオブライト",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 14,
+    "ninki": 7,
+    "odds": 20.5,
+    "gap": 1.7,
+    "passing": "9-10-9",
+    "last3f": 35.5,
+    "last3f_rank": 13,
+    "jockey": "岩田康",
+    "weight": "438(-12)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260905",
+    "race": "京成杯AH",
+    "where": "中山",
+    "rank": 3,
+    "days": 105,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "105日ぶりで12kg減"
+      }
+     ]
+    },
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "内枠だから走れる面がある",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "外の13番枠で良さが出なかった",
+     "cond": {
+      "draw": "外"
+     }
+    },
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "間隔を空けて馬体が大きく減った",
+     "cond": {
+      "weight": true
+     }
+    }
+   ],
+   "summary": "最も重い56.5kg・外枠・12kg減が重なり1.7差。内枠で馬体が戻れば見直せる",
+   "morning": "一部は朝に分かっていた"
+  }
+ ]
+}

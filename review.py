@@ -45,6 +45,7 @@ import deadlines
 import discipline
 import edge_check
 import jockey_edge
+import kaiko
 import leader_check
 import monthly
 import nar as nar_module
@@ -2146,6 +2147,27 @@ def trio_axis_report(period):
         return None
 
 
+def kaiko_report(end):
+    """重賞の回顧（kaiko.py）の節。まだ書いていない重賞・埋まり具合・次走の成績。
+
+    集計に失敗しても週次レビュー全体を落とさないよう、例外はここで止めて None を返す。
+    """
+    try:
+        return kaiko.review_lines(end)
+    except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
+        logger.exception('重賞の回顧の集計に失敗しました')
+        return None
+
+
+def kaiko_late_lines(end):
+    """前の週までに書かれなかった重賞の回顧。メールとレビューの冒頭に出す。失敗しても本体は止めない。"""
+    try:
+        return kaiko.late_lines(end)
+    except Exception:  # noqa: BLE001
+        logger.exception('重賞の回顧の書き漏れを調べられませんでした')
+        return []
+
+
 def render_trio_axis(trio_lines):
     if not trio_lines:
         return []
@@ -2179,7 +2201,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
            fixed_form=None, filters=None, reason_lines=None,
            stake_form_report=None, rebuild_report=None, leader_lines=None,
            blind_lines=None, rank_lines=None, ev_lines=None, trio_lines=None,
-           monthly_lines=None):
+           monthly_lines=None, kaiko_lines=None):
     lines = []
     start, end = period
     lines.append(f'# 週次レビュー {start.isoformat()} 〜 {end.isoformat()}')
@@ -2286,6 +2308,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
     lines += render_ev(ev_lines)
     lines += render_trio_axis(trio_lines)
     lines += rank_lines or []
+    lines += kaiko_lines or []
     lines += render_pending(pending)
 
     # --- しきい値カウンタ ---
@@ -2595,10 +2618,11 @@ def main(argv=None):
                   fixed_form=fixed_form, filters=filters, reason_lines=reason_lines,
                   leader_lines=leader_lines, blind_lines=blind_report(), ev_lines=ev_report(),
                   rank_lines=rank_report(end), trio_lines=trio_axis_report((start, end)),
+                  kaiko_lines=kaiko_report(end),
                   stake_form_report=stake_form_report, rebuild_report=rebuild_report,
                   monthly_lines=monthly.report(history, NOT_SCORED, ORGS, os.path.join(ROOT, 'data_jra')))
     # 期限つきの宿題（2026-12-15）。期限が文章の中にしか無く、2回拾い損ねたので冒頭に出す。
-    deadline_lines = deadlines.report_lines(end, deadlines.load())
+    deadline_lines = deadlines.report_lines(end, deadlines.load()) + kaiko_late_lines(end)
     if deadline_lines:
         head, sep, rest = text.partition('\n')
         text = head + '\n\n' + '\n'.join(deadline_lines) + '\n' + sep + rest

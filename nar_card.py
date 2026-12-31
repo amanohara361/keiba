@@ -728,6 +728,11 @@ def build_card(day, levels=('重賞', '準重賞'), with_entries=True, fetcher=N
             # 交流重賞かどうか。中央馬が1頭でもいれば、そのレースの近走は
             # 地方のデータだけでは揃わない。判断側にそれを先に知らせる。
             race['jra_horses'] = [e['umaban'] for e in entries if e.get('belongs_jra')]
+            try:      # 重賞の回顧（中央の重賞とダート交流重賞）。付け損ねてもカード作りは止めない。
+                import kaiko
+                kaiko.attach(race, day.isoformat())
+            except Exception as exc:  # noqa: BLE001
+                logger.warning('重賞の回顧を付けられませんでした: %s', exc)
 
     return {
         'date': day.isoformat(),

@@ -461,6 +461,19 @@ def build_entries(race_id, opener=None, interval=HORSE_INTERVAL, sleep=time.slee
     return out
 
 
+def attach_kaiko(race, day):
+    """重賞の回顧（data/kaiko/）を各馬に entries[].kaiko として付ける（2026-12-31 ユーザー依頼）。
+
+    近走5走より前の回顧も含めて全部。手元のファイルを読むだけで、付け損ねてもカード作りは止めない。
+    """
+    try:
+        import kaiko
+        return kaiko.attach(race, day.isoformat())
+    except Exception as exc:
+        logger.warning('重賞の回顧を付けられませんでした: %s', exc)
+        return 0
+
+
 def attach_jra_laps(entries):
     """近走のうちGⅠ（JRA公式の各馬ラップがあるレース）に recent[].lap を付ける（2026-12-22 ユーザー承認）。
 
@@ -946,6 +959,7 @@ def build_card(day, limit=DEFAULT_CANDIDATES, opener=None, sleep=time.sleep,
             race['all_female'] = all_female(race['entries'])
             race['close_rivals'] = close_rivals(race, day)
             race['pace_candidates'] = pace_candidates(race)
+            attach_kaiko(race, day)
 
     if with_entries:
         # 手順2の材料。重賞だけ、スポーツ紙の追い切り談話を各馬に付ける（comments.py）。

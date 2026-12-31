@@ -1,0 +1,528 @@
+{
+ "race_id": "202608050311",
+ "org": "jra",
+ "date": "20261114",
+ "venue": "京都",
+ "race_no": 11,
+ "name": "デイリー2歳",
+ "grade": "G2",
+ "surface": "芝",
+ "distance": 1600,
+ "going": "良",
+ "field_size": 13,
+ "written_at": "2026-12-31T11:27:40+09:00",
+ "backfilled": true,
+ "pace": {
+  "first600": 35.5,
+  "last600": 33.9,
+  "tempo": "平均",
+  "shape": "瞬発力勝負（後半が速い）",
+  "gap": 0.6,
+  "base": "同じ場",
+  "base_races": 25
+ },
+ "bias": {
+  "races": 5,
+  "verdict": [
+   "偏りは見えない"
+  ],
+  "z": {
+   "前後": -0.0,
+   "枠": 1.3,
+   "4角の内外": -0.3
+  }
+ },
+ "race_note": "逃げた馬が中盤を12秒台で緩め、最後の400mが22.0秒。3角で3番手以内にいた馬がそのまま1〜3着。",
+ "sources": [
+  {
+   "id": "A",
+   "title": "ラジオNIKKEI デイリー杯2歳Sの結果とコメント（2026-11-14）",
+   "url": "https://www.radionikkei.jp/keiba_article/news/post_39053.html"
+  },
+  {
+   "id": "B",
+   "title": "競馬のみりょく デイリー杯2歳Sの結果とコメント（2026-11-14）",
+   "url": "https://www.keibanomiryoku.com/article/daily-hai-nisai-stakes-2026-results.html"
+  }
+ ],
+ "horses": [
+  {
+   "umaban": 5,
+   "name": "ブラッドバローズ",
+   "mark": "◎",
+   "why": [
+    "◎",
+    "1着"
+   ],
+   "facts": {
+    "rank": 1,
+    "ninki": 3,
+    "odds": 5.2,
+    "gap": 0.0,
+    "passing": "1-1",
+    "last3f": 33.9,
+    "last3f_rank": 9,
+    "jockey": "松山",
+    "weight": "462(+4)"
+   },
+   "prev": {
+    "date": "20260919",
+    "race": "野路菊S(OP)",
+    "where": "4阪神5",
+    "rank": 1,
+    "days": 56,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "先頭に立ち、自分の流れで脚をためられた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "1-1。前半35.5秒、上がり33.9秒"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "今日は少し入れ込んでいた",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "先手を取って流れを落とせた",
+     "cond": {
+      "pace": "遅い"
+     }
+    }
+   ],
+   "summary": "読みどおり先手で流れを落として逃げ切り。同型がいて流れが速くなる時は割引",
+   "morning": "朝に分かっていた"
+  },
+  {
+   "umaban": 11,
+   "name": "シェフザーデ",
+   "mark": "▲",
+   "why": [
+    "▲",
+    "2着"
+   ],
+   "facts": {
+    "rank": 2,
+    "ninki": 1,
+    "odds": 3.5,
+    "gap": 0.1,
+    "passing": "2-3",
+    "last3f": 33.8,
+    "last3f_rank": 6,
+    "jockey": "吉村",
+    "weight": "454(0)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20261018",
+    "race": "2歳新馬",
+    "where": "4京都7",
+    "rank": 1,
+    "days": 27,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1400,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "前を見過ぎた。2番手で逃げ馬を見る形が良かったかも",
+       "src": "B"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "緩い流れで仕掛けが遅れた",
+     "cond": {
+      "pace": "遅い"
+     }
+    }
+   ],
+   "summary": "緩い流れで逃げ馬を捕まえる動きが遅れて0.1秒差2着。力負けではない",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 7,
+   "name": "リュウトウコヤク",
+   "mark": null,
+   "why": [
+    "3着"
+   ],
+   "facts": {
+    "rank": 3,
+    "ninki": 11,
+    "odds": 51.7,
+    "gap": 0.2,
+    "passing": "2-3",
+    "last3f": 33.8,
+    "last3f_rank": 6,
+    "jockey": "浜中",
+    "weight": "472(0)",
+    "lane4": "4角は2頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20261017",
+    "race": "もみじS(OP)",
+    "where": "4京都6",
+    "rank": 5,
+    "days": 28,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1400,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "勝ち馬の後ろで滑らかに運べた。遅い流れで位置どおりの決着",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "2-3から0.2秒差"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "遅い流れを2〜3番手で運べた",
+     "cond": {
+      "pace": "遅い"
+     }
+    }
+   ],
+   "summary": "スタートを決め、前残りの流れに乗った11番人気の3着。展開の助けが大きく次は割引",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 8,
+   "name": "キューティボンド",
+   "mark": "○",
+   "why": [
+    "○"
+   ],
+   "facts": {
+    "rank": 4,
+    "ninki": 2,
+    "odds": 3.6,
+    "gap": 0.2,
+    "passing": "2-2",
+    "last3f": 34.0,
+    "last3f_rank": 12,
+    "jockey": "川田",
+    "weight": "442(-6)"
+   },
+   "prev": {
+    "date": "20261010",
+    "race": "2歳新馬",
+    "where": "4京都3",
+    "rank": 1,
+    "days": 35,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "2戦目で気の高ぶりがかなりあった",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "442kg（-6）。体の維持が課題とされていた"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "気の高ぶりと馬体減",
+     "cond": {
+      "state": true
+     }
+    }
+   ],
+   "summary": "気が高ぶり馬体も減って0.2秒差4着。落ち着きと体重が戻れば上げられる",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 1,
+   "name": "ルースソラール",
+   "mark": "partners",
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 5,
+    "ninki": 7,
+    "odds": 19.2,
+    "gap": 0.3,
+    "passing": "13-10",
+    "last3f": 33.1,
+    "last3f_rank": 1,
+    "jockey": "Ｍデム",
+    "weight": "454(+2)",
+    "lane4": "4角は3頭の並びの内から3頭目"
+   },
+   "prev": {
+    "date": "20261018",
+    "race": "2歳1勝クラス",
+    "where": "4東京7",
+    "rank": 3,
+    "days": 27,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1400,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "外を回り過ぎたのが痛かった",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "13-10から上がり最速。4角は3頭並びの外"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "後方から大きく外を回った",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "前残りの中、外を回って上がり最速で5着。着順以上に走っている",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 6,
+   "name": "トップチェッカー",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 6,
+    "ninki": 6,
+    "odds": 14.6,
+    "gap": 0.4,
+    "passing": "9-8",
+    "last3f": 33.7,
+    "last3f_rank": 5,
+    "jockey": "Ｃデム",
+    "weight": "496(+4)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260823",
+    "race": "新潟2歳S(GIII)",
+    "where": "3新潟2",
+    "rank": 3,
+    "days": 83,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "初速が速くなく中団から。前が有利な流れだった",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "9-8から上がり5位"
+      }
+     ]
+    },
+    "距離": {
+     "v": "短かった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "距離が延びれば良くなりそう",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "-",
+     "text": "1600mでは初速が足りない",
+     "cond": {
+      "dist_to": 1600
+     }
+    },
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "前へ行けず中団からになる",
+     "cond": {
+      "habit": true
+     }
+    }
+   ],
+   "summary": "前残りを中団から0.4秒差6着。距離が延びて追走が楽になれば見直せる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 2,
+   "name": "スマートピナクル",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 8,
+    "ninki": 4,
+    "odds": 7.5,
+    "gap": 0.4,
+    "passing": "7-6",
+    "last3f": 33.8,
+    "last3f_rank": 6,
+    "jockey": "武豊",
+    "weight": "460(+4)",
+    "lane4": "4角は2頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20261024",
+    "race": "2歳新馬",
+    "where": "4京都8",
+    "rank": 1,
+    "days": 21,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "稍"
+   },
+   "items": {},
+   "causes": [],
+   "summary": "中団から0.4秒差の8着で、差は小さい。談話に具体的な敗因が無く、理由は不明",
+   "morning": ""
+  },
+  {
+   "umaban": 4,
+   "name": "インカルナータ",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 9,
+    "ninki": 9,
+    "odds": 24.7,
+    "gap": 0.6,
+    "passing": "11-10",
+    "last3f": 33.6,
+    "last3f_rank": 3,
+    "jockey": "北村友",
+    "weight": "494(+6)",
+    "lane4": "4角は3頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260823",
+    "race": "新潟2歳S(GIII)",
+    "where": "3新潟2",
+    "rank": 9,
+    "days": 83,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "レース前の気の高ぶりが非常に強かった",
+       "src": "B"
+      }
+     ]
+    },
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "次第にバランスを崩し、最後は右へもたれた",
+       "src": "B"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "レース前から気が高ぶる",
+     "cond": {
+      "habit": true
+     }
+    }
+   ],
+   "summary": "前走に続きレース前の気の高ぶりで力を出せず9着。落ち着くまでは割引",
+   "morning": "一部は朝に分かっていた"
+  }
+ ]
+}

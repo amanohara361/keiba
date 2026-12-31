@@ -1,0 +1,449 @@
+{
+ "race_id": "202606040111",
+ "org": "jra",
+ "date": "20260905",
+ "venue": "中山",
+ "race_no": 11,
+ "name": "京成杯AH",
+ "grade": "G3",
+ "surface": "芝",
+ "distance": 1600,
+ "going": "良",
+ "field_size": 16,
+ "written_at": "2026-12-31T11:27:39+09:00",
+ "backfilled": true,
+ "pace": {
+  "first600": 34.3,
+  "last600": 33.6,
+  "tempo": "平均",
+  "shape": "平坦",
+  "gap": -0.3,
+  "base": "同じ場",
+  "base_races": 26
+ },
+ "bias": {
+  "races": 3,
+  "verdict": [
+   "判断保留"
+  ],
+  "z": {}
+ },
+ "race_note": "平均ペースで最後まで11秒台が続いた。1〜3着は好位から中団で運んだ馬。朝の印は記録が無い。",
+ "sources": [
+  {
+   "id": "A",
+   "title": "競馬のみりょく 京成杯オータムHの結果とコメント（2026-09-05）",
+   "url": "https://www.keibanomiryoku.com/article/keisei-hai-autumn-handicap-2026-results.html"
+  }
+ ],
+ "horses": [
+  {
+   "umaban": 8,
+   "name": "ピコローズ",
+   "mark": null,
+   "why": [
+    "1着"
+   ],
+   "facts": {
+    "rank": 1,
+    "ninki": 10,
+    "odds": 19.6,
+    "gap": 0.0,
+    "passing": "7-7-6",
+    "last3f": 33.6,
+    "last3f_rank": 3,
+    "jockey": "三浦",
+    "weight": "444(+4)",
+    "lane4": "4角は2頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20260725",
+    "race": "新潟日報賞(3勝クラス)",
+    "where": "2新潟1",
+    "rank": 1,
+    "days": 42,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1400,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "内でぎりぎりまで我慢し、空いた間を抜けた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "7-7-6、4角は2頭並びの内側から上がり3位"
+      }
+     ]
+    },
+    "距離": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "マイルでも最後まで伸び切った",
+       "src": "A"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "追い切ったうえで馬体を増やして出せた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "444kg（+4）"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "内で脚をため、直線で間が空いた",
+     "cond": {
+      "once": true
+     }
+    },
+    {
+     "item": "臨戦",
+     "dir": "+",
+     "text": "馬体を減らさず出せた",
+     "cond": {
+      "weight": true
+     }
+    }
+   ],
+   "summary": "中団の内でため、空いた所を抜けた10番人気の勝利。進路の運もあり、次は人気と相談",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 7,
+   "name": "エコロブルーム",
+   "mark": null,
+   "why": [
+    "2着"
+   ],
+   "facts": {
+    "rank": 2,
+    "ninki": 5,
+    "odds": 8.4,
+    "gap": 0.1,
+    "passing": "5-5-4",
+    "last3f": 33.9,
+    "last3f_rank": 7,
+    "jockey": "武豊",
+    "weight": "476(+4)",
+    "lane4": "4角は2頭の並びの内から1頭目"
+   },
+   "prev": {
+    "date": "20260531",
+    "race": "安土城S(L)",
+    "where": "3京都12",
+    "rank": 1,
+    "days": 97,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1400,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "直線までは完璧な運びだった",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "5-5-4から0.1秒差"
+      }
+     ]
+    },
+    "距離": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "芝1600mは近走で1・2着、今回も2着"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "+",
+     "text": "芝1600mで堅実",
+     "cond": {
+      "dist_to": 1600
+     }
+    }
+   ],
+   "summary": "好位から理想の運びで0.1秒差2着。芝1600mは近走で連対続き",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 3,
+   "name": "ドロップオブライト",
+   "mark": null,
+   "why": [
+    "3着"
+   ],
+   "facts": {
+    "rank": 3,
+    "ninki": 8,
+    "odds": 14.1,
+    "gap": 0.2,
+    "passing": "5-3-3",
+    "last3f": 34.2,
+    "last3f_rank": 9,
+    "jockey": "岩田康",
+    "weight": "450(+2)"
+   },
+   "prev": {
+    "date": "20260726",
+    "race": "関屋記念(GIII)",
+    "where": "2新潟2",
+    "rank": 12,
+    "days": 41,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "不"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "好スタートから完璧な競馬ができた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "5-3-3。同じ中山1600mの勝ちも2-3-3だった"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "近走は不振でも調教は良かった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "中山1600mで前につけられた",
+     "cond": {
+      "venue": [
+       "中山"
+      ]
+     }
+    }
+   ],
+   "summary": "近走の後方のままの大敗から、中山で前につけて3着。前に行けた時だけ買える",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 12,
+   "name": "ディールメーカー",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 8,
+    "ninki": 7,
+    "odds": 11.9,
+    "gap": 0.6,
+    "passing": "2-5-6",
+    "last3f": 34.4,
+    "last3f_rank": 11,
+    "jockey": "横山武",
+    "weight": "494(0)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260628",
+    "race": "ラジオNIKKEI賞(GIII)",
+    "where": "2福島2",
+    "rank": 2,
+    "days": 69,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1800,
+    "going": "良"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "久々で馬が重かった",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "69日ぶり。2番手から6番手へ下がった"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "間隔が空いて動きが重かった",
+     "cond": {
+      "layoff": 60
+     }
+    }
+   ],
+   "summary": "作戦どおり前へ行ったが、久々で重くて8着。使ったあとの上積みを見込める",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 2,
+   "name": "ミナデオロ",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 9,
+    "ninki": 6,
+    "odds": 11.5,
+    "gap": 0.6,
+    "passing": "12-13-14",
+    "last3f": 33.7,
+    "last3f_rank": 4,
+    "jockey": "ミシェ",
+    "weight": "508(-2)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260816",
+    "race": "中京記念(GIII)",
+    "where": "2中京8",
+    "rank": 5,
+    "days": 20,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "スタート前に興奮し、調子が上がるまで時間がかかった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "発走前に興奮して後方からになった",
+     "cond": {
+      "state": true
+     }
+    }
+   ],
+   "summary": "発走前の興奮で後方から。上がり4位で追い上げたが届かず9着",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 10,
+   "name": "ヴァルキリーバース",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 16,
+    "ninki": 3,
+    "odds": 6.2,
+    "gap": 1.7,
+    "passing": "12-10-12",
+    "last3f": 35.0,
+    "last3f_rank": 14,
+    "jockey": "ルメー",
+    "weight": "478(+4)",
+    "lane4": "4角は2頭の並びの内から2頭目"
+   },
+   "prev": {
+    "date": "20260621",
+    "race": "府中牝馬S(GIII)",
+    "where": "3東京6",
+    "rank": 14,
+    "days": 76,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1800,
+    "going": "稍"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "発汗と気の高ぶりがあり、状態が良くなかった",
+       "src": "A"
+      }
+     ]
+    },
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "スタートからまったく進まなかった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "発汗・気の高ぶりで走れる状態になかった",
+     "cond": {
+      "state": true
+     }
+    }
+   ],
+   "summary": "3番人気で最下位の理由は当日の状態。力負けではなく、次はパドックの発汗を見る",
+   "morning": "後から分かった"
+  }
+ ]
+}

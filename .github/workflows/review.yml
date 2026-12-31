@@ -73,6 +73,13 @@ jobs:
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # 地方のダート交流重賞の結果（今月と前月の月次CSV2本）。重賞の回顧（kaiko.py）を週次検証で書くための材料。
+      # 失敗してもレビューは作る。翌週また取りに行く。
+      - name: ダート交流重賞の結果を回顧用に取り込む
+        if: steps.guard.outputs.skip != 'true'
+        continue-on-error: true
+        run: python kaiko.py nar-facts
+
       - name: レビューを作成
         if: steps.guard.outputs.skip != 'true'
         env:

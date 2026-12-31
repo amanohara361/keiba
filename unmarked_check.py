@@ -29,6 +29,8 @@ import json
 import os
 import re
 
+import kaiko
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 CARDS_DIR = os.path.join(HERE, 'data', 'cards')
 
@@ -339,6 +341,11 @@ def upturn_materials(entry, card_race, loss_date=None):
         rank = 1 + sum(1 for b in field if b < mine)
         if rank <= LAST3F_TOP:
             out.append(f'上がり：近走の最速{mine:.1f}は出走馬で{rank}位')
+
+    # ⑥ 重賞の回顧：直近の負けの理由（はっきり・たぶん）が今回は消えている（2026-12-31 ユーザー依頼）
+    gone = kaiko.reason_gone(entry)
+    if gone:
+        out.append(gone)
 
     # ⑤ 乗り替わり（追い切りBと同じく、ほかの材料があるときだけ添える）
     if last.get('jockey') and entry.get('jockey') and \

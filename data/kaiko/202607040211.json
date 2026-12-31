@@ -1,0 +1,674 @@
+{
+ "race_id": "202607040211",
+ "org": "jra",
+ "date": "20261206",
+ "venue": "中京",
+ "race_no": 11,
+ "name": "チャンピオン",
+ "grade": "G1",
+ "surface": "ダ",
+ "distance": 1800,
+ "going": "重",
+ "field_size": 16,
+ "written_at": "2026-12-31T11:27:39+09:00",
+ "backfilled": true,
+ "pace": {
+  "first600": 35.7,
+  "last600": 35.8,
+  "tempo": "平均",
+  "shape": "平坦",
+  "gap": 0.4,
+  "base": "同じ場",
+  "base_races": 43
+ },
+ "bias": {
+  "races": 3,
+  "verdict": [
+   "判断保留"
+  ],
+  "z": {}
+ },
+ "race_note": "重馬場で中盤12.7〜12.9秒と緩み、残り400mからの1ハロンは11.4秒。逃げたパイロマンサーと内を突いた2頭が並んで入線し、4着以下は0.3秒以上離れた。",
+ "sources": [
+  {
+   "id": "A",
+   "title": "競馬の魅力 チャンピオンズCの結果とコメント（2026-12-06）",
+   "url": "https://www.keibanomiryoku.com/article/champions-cup-2026-results.html"
+  },
+  {
+   "id": "B",
+   "title": "ラジオNIKKEI チャンピオンズCの結果とコメント（2026-12-06）",
+   "url": "https://www.radionikkei.jp/keiba_article/news/post_39236.html"
+  }
+ ],
+ "horses": [
+  {
+   "umaban": 11,
+   "name": "ミッキーファイト",
+   "mark": "◎",
+   "why": [
+    "◎",
+    "1着"
+   ],
+   "facts": {
+    "rank": 1,
+    "ninki": 1,
+    "odds": 1.9,
+    "gap": 0.0,
+    "passing": "5-3-3-6",
+    "last3f": 35.8,
+    "last3f_rank": 2,
+    "jockey": "戸崎圭",
+    "weight": "556(+4)",
+    "start_loss": -0.5
+   },
+   "prev": {
+    "date": "20260930",
+    "race": "日本テレビ盃(JpnII)",
+    "where": "船橋",
+    "rank": 1,
+    "days": 67,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1800,
+    "going": "不"
+   },
+   "items": {
+    "馬場": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "水分を含んだ馬場は心配していなかった",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "稍重〜不良はここまで4勝2着1回、今回も1着"
+      }
+     ]
+    },
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "発馬でつまずき、直線は内で進路を探して苦労した",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "3番手から4角で6番手へ下がった"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "馬場",
+     "dir": "+",
+     "text": "脚抜きの良い馬場で崩れない",
+     "cond": {
+      "going": [
+       "稍重",
+       "重",
+       "不良"
+      ]
+     }
+    },
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "つまずきと直線の進路探しで手間取った",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "つまずいて内に入り、進路を探しながら差し切った。着差以上に強く、道悪でも信頼できる",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 12,
+   "name": "ウィルソンテソーロ",
+   "mark": "○",
+   "why": [
+    "○",
+    "2着"
+   ],
+   "facts": {
+    "rank": 2,
+    "ninki": 4,
+    "odds": 8.9,
+    "gap": 0.0,
+    "passing": "7-7-8-9",
+    "last3f": 35.6,
+    "last3f_rank": 1,
+    "jockey": "川田",
+    "weight": "486(-1)",
+    "lane4": "4角は2頭の並びの内から1頭目",
+    "start_loss": -0.2
+   },
+   "prev": {
+    "date": "20261103",
+    "race": "JBCスプリント(JpnI)",
+    "where": "金沢",
+    "rank": 2,
+    "days": 33,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1400,
+    "going": "稍"
+   },
+   "items": {
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "状態が非常に良かった",
+       "src": "A"
+      }
+     ]
+    },
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "最後は狭い所をよく我慢して伸びた",
+       "src": "B"
+      }
+     ]
+    },
+    "距離": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "1400〜1600mの近5走から延ばして上がり最速の35.6秒"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "+",
+     "text": "1800mに延びて末脚が生きた",
+     "cond": {
+      "dist_from": 1800
+     }
+    },
+    {
+     "item": "臨戦",
+     "dir": "+",
+     "text": "状態が非常に良かった",
+     "cond": {
+      "state": true
+     }
+    }
+   ],
+   "summary": "1800mに戻って上がり最速の0.0差。種牡馬入りの予定で、出てくるなら軽く見ない",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 4,
+   "name": "パイロマンサー",
+   "mark": "△",
+   "why": [
+    "△",
+    "3着"
+   ],
+   "facts": {
+    "rank": 3,
+    "ninki": 7,
+    "odds": 23.8,
+    "gap": 0.0,
+    "passing": "1-1-1-1",
+    "last3f": 36.1,
+    "last3f_rank": 4,
+    "jockey": "ルメー",
+    "weight": "522(+1)",
+    "lane4": "4角は2頭の並びの内から1頭目",
+    "start_loss": -0.8
+   },
+   "prev": {
+    "date": "20261007",
+    "race": "ジャパンダートクラシ(JpnI)",
+    "where": "大井",
+    "rank": 5,
+    "days": 60,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 2000,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "速いスタートから逃げられた",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "1-1-1-1番手"
+      }
+     ]
+    },
+    "馬場": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "稍重・重は3戦3勝、今回も逃げて0.0差"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "チークピーシーズで反応が良くなった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "馬場",
+     "dir": "+",
+     "text": "道悪で崩れない",
+     "cond": {
+      "going": [
+       "稍重",
+       "重",
+       "不良"
+      ]
+     }
+    },
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "直線で物見をして内を空けた",
+     "cond": {
+      "habit": true
+     }
+    }
+   ],
+   "summary": "直線の物見で内を空けて0.0差。3歳で伸びしろがあり、道悪と先手がそろえば上位",
+   "morning": "朝に分かっていた"
+  },
+  {
+   "umaban": 10,
+   "name": "ロードクロンヌ",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 5,
+    "ninki": 5,
+    "odds": 11.1,
+    "gap": 0.3,
+    "passing": "2-2-2-2",
+    "last3f": 36.3,
+    "last3f_rank": 8,
+    "jockey": "横山和",
+    "weight": "504(+2)",
+    "lane4": "4角は2頭の並びの内から2頭目",
+    "start_loss": -0.8
+   },
+   "prev": {
+    "date": "20261108",
+    "race": "みやこS(GIII)",
+    "where": "5京都2",
+    "rank": 1,
+    "days": 28,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1800,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "思い描いた位置を取れた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "2-2-2-2番手"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "直線の右手前が苦手かもしれない",
+     "cond": {
+      "turn": "左"
+     }
+    }
+   ],
+   "summary": "理想の2番手から0.3差。騎手は右手前が苦手かもと話す。右回りの京都の方が信頼できる",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 5,
+   "name": "シルバーレシオ",
+   "mark": "▲",
+   "why": [
+    "▲"
+   ],
+   "facts": {
+    "rank": 6,
+    "ninki": 3,
+    "odds": 7.6,
+    "gap": 0.6,
+    "passing": "10-9-9-7",
+    "last3f": 36.1,
+    "last3f_rank": 4,
+    "jockey": "Ｃデム",
+    "weight": "508(-8)",
+    "lane4": "4角は2頭の並びの内から1頭目",
+    "start_loss": 0.2
+   },
+   "prev": {
+    "date": "20261007",
+    "race": "ジャパンダートクラシ(JpnI)",
+    "where": "大井",
+    "rank": 1,
+    "days": 60,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 2000,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "想定より速く出て、中団で脚をためられた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "10-9-9-7番手"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "望んだ形で運び、前との差が残った",
+     "cond": {
+      "ability": true
+     }
+    }
+   ],
+   "summary": "中団から良い脚を使って0.6差。騎手は完成は来年以降と見ており、古馬の上位とはまだ差がある",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 3,
+   "name": "テンカジョウ",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 8,
+    "ninki": 14,
+    "odds": 143.5,
+    "gap": 1.0,
+    "passing": "14-13-11-11",
+    "last3f": 36.4,
+    "last3f_rank": 9,
+    "jockey": "池添",
+    "weight": "498(+5)",
+    "lane4": "4角は2頭の並びの内から2頭目",
+    "start_loss": 0.6
+   },
+   "prev": {
+    "date": "20261103",
+    "race": "JBCレディスクラシ(JpnI)",
+    "where": "金沢",
+    "rank": 4,
+    "days": 33,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1500,
+    "going": "稍"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "ゲートで我慢させていた時に馬が動き、出遅れた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "発馬で0.6秒遅れ、14-13番手"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "ゲートで馬が動いて出遅れた",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "出遅れて後方から。中団で運ぶ予定が崩れた1.0差で、五分に出れば見直せる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 1,
+   "name": "ヴァルツァーシャル",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 12,
+    "ninki": 11,
+    "odds": 42.6,
+    "gap": 1.5,
+    "passing": "12-11-13-13",
+    "last3f": 36.6,
+    "last3f_rank": 11,
+    "jockey": "斎藤",
+    "weight": "512(+2)",
+    "lane4": "4角は3頭の並びの内から2頭目",
+    "start_loss": 0.2
+   },
+   "prev": {
+    "date": "20261108",
+    "race": "みやこS(GIII)",
+    "where": "5京都2",
+    "rank": 4,
+    "days": 28,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1800,
+    "going": "良"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "3〜4角で内の馬に外へ張られた",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "3〜4角で外へ張られた",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "3〜4角で外へ張られ、前が止まらない馬場で1.5差。みやこS4着の力はあり見直せる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 13,
+   "name": "ダブルハートボンド",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 13,
+    "ninki": 2,
+    "odds": 6.1,
+    "gap": 1.6,
+    "passing": "5-6-5-3",
+    "last3f": 37.3,
+    "last3f_rank": 15,
+    "jockey": "坂井",
+    "weight": "476(-8)",
+    "lane4": "4角は3頭の並びの内から2頭目",
+    "start_loss": -0.5
+   },
+   "prev": {
+    "date": "20261006",
+    "race": "レディスプレリュード(JpnII)",
+    "where": "大井",
+    "rank": 4,
+    "days": 61,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1800,
+    "going": "良"
+   },
+   "items": {
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "状態は良好だった",
+       "src": "A"
+      }
+     ]
+    },
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "前半の行きっぷりが悪く、勝負所で反応できなかった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [],
+   "summary": "状態は良いのに行きっぷりが悪く1.6差。理由は不明で、前走4着に続く凡走。動きが戻るまで割り引く",
+   "morning": ""
+  },
+  {
+   "umaban": 9,
+   "name": "バトルクライ",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 15,
+    "ninki": 15,
+    "odds": 206.7,
+    "gap": 1.8,
+    "passing": "12-13-13-16",
+    "last3f": 37.0,
+    "last3f_rank": 14,
+    "jockey": "原",
+    "weight": "512(0)",
+    "start_loss": 0.4
+   },
+   "prev": {
+    "date": "20261114",
+    "race": "武蔵野S(GIII)",
+    "where": "5東京3",
+    "rank": 8,
+    "days": 22,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1600,
+    "going": "良"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "不利もあり、ロスの多い競馬になった",
+       "src": "A"
+      }
+     ]
+    },
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "力んで内に入れず、折り合いを欠いた",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "道中で不利を受けた",
+     "cond": {
+      "once": true
+     }
+    },
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "力んでハミをかみ、内に入れなかった",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "力んで内に入れず、不利も重なった1.8差。1800mが合わないとは決められない",
+   "morning": "後から分かった"
+  }
+ ]
+}

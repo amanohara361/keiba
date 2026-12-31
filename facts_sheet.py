@@ -25,6 +25,7 @@ import sys
 from datetime import date
 
 import bet_rebuild
+import kaiko
 import unmarked_check as uc
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -163,6 +164,10 @@ def race_sheet(card_race, odds=None):
         if b:
             parts.append(b)
         lines.append('- ' + '｜'.join(parts))
+    notes = kaiko.sheet_lines(card_race)
+    if notes:
+        lines.append('重賞の回顧（kaiko.py。新しい順・古いものも全部。使い方は docs/朝タスク手順.md「重賞の回顧」）:')
+        lines += notes
     return '\n'.join(lines)
 
 
@@ -191,6 +196,7 @@ def main(argv=None):
         return 1
     for r in races:
         odds = (ref.get(str(r.get('race_id'))) or {}).get('win_odds')
+        kaiko.attach(r, day.isoformat())
         print(race_sheet(r, odds))
         print()
     return 0

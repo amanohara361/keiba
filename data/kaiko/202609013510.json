@@ -1,0 +1,304 @@
+{
+ "race_id": "202609013510",
+ "org": "nar",
+ "date": "20260901",
+ "venue": "盛岡",
+ "race_no": 10,
+ "name": "不来方賞",
+ "grade": "Jpn2",
+ "surface": "ダ",
+ "distance": 2000,
+ "going": "稍重",
+ "field_size": 11,
+ "written_at": "2026-12-31T11:27:40+09:00",
+ "backfilled": true,
+ "pace": {
+  "first600": 36.2,
+  "last600": 36.5,
+  "tempo": "平均",
+  "shape": "平坦",
+  "gap": 0.7,
+  "base": "全場",
+  "base_races": 113
+ },
+ "bias": {
+  "races": 10,
+  "verdict": [
+   "偏りは見えない"
+  ],
+  "z": {
+   "前後": 0.4,
+   "枠": -0.4,
+   "4角の内外": -0.5
+  }
+ },
+ "race_note": "平均的な流れを2が逃げて上がりも最速。後続に1.0秒、3着には1.7秒の差をつけ、力の違う内容だった。",
+ "sources": [
+  {
+   "id": "A",
+   "title": "競馬の魅力 不来方賞の結果とコメント（2026-09-01）",
+   "url": "https://www.keibanomiryoku.com/article/kozukata-sho-2026-results.html"
+  }
+ ],
+ "horses": [
+  {
+   "umaban": 2,
+   "name": "イッテラッシャイ",
+   "mark": "○",
+   "why": [
+    "○",
+    "1着"
+   ],
+   "facts": {
+    "rank": 1,
+    "ninki": 1,
+    "odds": null,
+    "gap": 0.0,
+    "passing": "1-1-1-1",
+    "last3f": 36.5,
+    "last3f_rank": 1,
+    "jockey": "戸崎圭",
+    "weight": "499(+1)"
+   },
+   "prev": {
+    "date": "20260530",
+    "race": "鳳雛S(L)",
+    "where": "3京都11",
+    "rank": 1,
+    "days": 94,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1800,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "内枠でスタートと二の脚が速く、自然に先行できた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "1-1-1-1。近走も1着はすべて逃げか2番手以内"
+      }
+     ]
+    },
+    "距離": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "長いかと心配したが問題なくこなした",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "初の2000mで上がり最速・1.0秒差"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "状態は良かった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "内枠から速い二の脚で先手を取れた",
+     "cond": {
+      "draw": "内"
+     }
+    }
+   ],
+   "summary": "楽に先手を取って1.0秒差の逃げ切り。2000mもこなした。負けた2戦は逃げていない点に注意",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 9,
+   "name": "ロックターミガン",
+   "mark": "▲",
+   "why": [
+    "▲",
+    "2着"
+   ],
+   "facts": {
+    "rank": 2,
+    "ninki": 3,
+    "odds": null,
+    "gap": 1.0,
+    "passing": "4-3-3-2",
+    "last3f": 37.4,
+    "last3f_rank": 3,
+    "jockey": "西村淳",
+    "weight": "552(+12)"
+   },
+   "prev": {
+    "date": "20260610",
+    "race": "第７２回 東京ダービー（ジャスティンミラノ賞）JpnＩ３歳選定馬重賞",
+    "where": "大井",
+    "rank": 4,
+    "days": 83,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 2000,
+    "going": "重"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "83日ぶりで馬体重+12kgの552kg"
+      }
+     ]
+    }
+   },
+   "causes": [],
+   "summary": "3番手から2着に上がったが、勝ち馬には1.0秒離された。差がついた理由は不明",
+   "morning": ""
+  },
+  {
+   "umaban": 7,
+   "name": "シーズザスローン",
+   "mark": "partners",
+   "why": [
+    "3着"
+   ],
+   "facts": {
+    "rank": 3,
+    "ninki": 4,
+    "odds": null,
+    "gap": 1.7,
+    "passing": "8-8-7-6",
+    "last3f": 36.5,
+    "last3f_rank": 1,
+    "jockey": "武　豊",
+    "weight": "480(-4)"
+   },
+   "prev": {
+    "date": "20260802",
+    "race": "ポプラS(3勝クラス)",
+    "where": "1札幌4",
+    "rank": 4,
+    "days": 30,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1700,
+    "going": "良"
+   },
+   "items": {
+    "距離": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "ダート1700mまでの経験から、初の2000mで上がり36.5秒の1位タイ"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "+",
+     "text": "初の2000mで末脚が生きた",
+     "cond": {
+      "dist_from": 2000
+     }
+    }
+   ],
+   "summary": "後方から上がり最速タイで3着。初の2000mに対応した。前とは1.7差で、相手関係に注意",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 6,
+   "name": "リアライズグリント",
+   "mark": "◎",
+   "why": [
+    "◎"
+   ],
+   "facts": {
+    "rank": 4,
+    "ninki": 2,
+    "odds": null,
+    "gap": 3.3,
+    "passing": "3-4-4-4",
+    "last3f": 39.6,
+    "last3f_rank": 6,
+    "jockey": "坂井瑠",
+    "weight": "486(+3)"
+   },
+   "prev": {
+    "date": "20260610",
+    "race": "第７２回 東京ダービー（ジャスティンミラノ賞）JpnＩ３歳選定馬重賞",
+    "where": "大井",
+    "rank": 3,
+    "days": 83,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 2000,
+    "going": "重"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "東京ダービーから83日ぶり"
+      }
+     ]
+    }
+   },
+   "causes": [],
+   "summary": "3〜4番手から上がり39.6秒と止まり3.3差の4着。談話が見つからず、大きく負けた理由は不明",
+   "morning": ""
+  },
+  {
+   "umaban": 5,
+   "name": "レジェンドバローズ",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 5,
+    "ninki": 6,
+    "odds": null,
+    "gap": 3.5,
+    "passing": "2-2-2-3",
+    "last3f": 39.9,
+    "last3f_rank": 8,
+    "jockey": "山本聡",
+    "weight": "493(+2)"
+   },
+   "prev": {
+    "date": "20260712",
+    "race": "第３９回 やまびこ賞　３歳",
+    "where": "盛岡",
+    "rank": 1,
+    "days": 51,
+    "oversea": false,
+    "surface": "ダ",
+    "distance": 1800,
+    "going": "不良"
+   },
+   "items": {},
+   "causes": [],
+   "summary": "2番手で運んだが3.5差の5着。地元戦から相手が一気に強くなった一戦で、ほかの理由は不明",
+   "morning": ""
+  }
+ ]
+}

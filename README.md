@@ -160,6 +160,7 @@ CI で依存インストールが失敗して定刻を落とす、という事�
 ```
 check.py         直前検算の実行（GitHub Actions が呼ぶ）。中央・地方の両方を見る
 review.py        週次レビューの集計（同上・月曜）
+kaiko.py         重賞の回顧（なぜ走ったか・走らなかったか）を馬ごとに貯め、次走のカードに付ける
 monthly.py       月別の成績（週次レビューに載せる。記録だけで、判断は年末に1回）
 card.py          中央の出馬表データ収集と1次スクリーニング（方針B の取得側）
 nar.py           地方の公式CSV（keiba.go.jp）の取得・解析・オッズ・確定結果
@@ -184,6 +185,7 @@ data/bets/       朝タスクが書く買い目（予想側 → 検算側の唯�
 data/checks/     検算の記録（1日に複数回追記される）
 data/results/    確定した着順と払戻（一度取れば取り直さない）
 data/review/     週次レビューの出力（人が読む）
+data/kaiko/      重賞の回顧（週次検証が書く。形は data/kaiko/README.md）
 data/trends/     要因別の過去データ（races/ に1レース1ファイル、summary.md が集計）
 
 jra_bias.py      トラックバイアス判定（既存・手つかず）

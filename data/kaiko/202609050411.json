@@ -1,0 +1,749 @@
+{
+ "race_id": "202609050411",
+ "org": "jra",
+ "date": "20261213",
+ "venue": "阪神",
+ "race_no": 11,
+ "name": "阪神JF",
+ "grade": "G1",
+ "surface": "芝",
+ "distance": 1600,
+ "going": "良",
+ "field_size": 18,
+ "written_at": "2026-12-31T11:27:40+09:00",
+ "backfilled": true,
+ "pace": {
+  "first600": 35.1,
+  "last600": 33.4,
+  "tempo": "平均",
+  "shape": "瞬発力勝負（後半が速い）",
+  "gap": -0.1,
+  "base": "同じ場",
+  "base_races": 25
+ },
+ "bias": {
+  "races": 5,
+  "verdict": [
+   "偏りは見えない"
+  ],
+  "z": {
+   "前後": -1.0,
+   "枠": -1.4,
+   "4角の内外": -0.3
+  }
+ },
+ "race_note": "前半600m35.1秒の平均ペースから、残り3ハロンが11.5-10.9-11.4の上がり勝負。中団で控えたジーティーマイカが抜け、出遅れて14番手のシルバーウィルが上がり最速で2着。",
+ "sources": [
+  {
+   "id": "A",
+   "title": "ラジオNIKKEI 阪神JFの結果とコメント（2026-12-13）",
+   "url": "https://www.radionikkei.jp/keiba_article/news/post_39288.html"
+  },
+  {
+   "id": "B",
+   "title": "競馬の魅力 阪神JFの結果とレース後コメント（2026-12-13）",
+   "url": "https://www.keibanomiryoku.com/article/hanshin-juvenile-fillies-2026-results.html"
+  }
+ ],
+ "horses": [
+  {
+   "umaban": 1,
+   "name": "ジーティーマイカ",
+   "mark": "○",
+   "why": [
+    "○",
+    "1着"
+   ],
+   "facts": {
+    "rank": 1,
+    "ninki": 1,
+    "odds": 2.7,
+    "gap": 0.0,
+    "passing": "7-7",
+    "last3f": 33.4,
+    "last3f_rank": 3,
+    "jockey": "松山",
+    "weight": "460(+6)",
+    "lane4": "4角は2頭の並びの内から1頭目",
+    "start_loss": 0.0
+   },
+   "prev": {
+    "date": "20260830",
+    "race": "中京2歳S(GIII)",
+    "where": "3中京4",
+    "rank": 1,
+    "days": 105,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1400,
+    "going": "良"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "リズムよく中団で控え、前が開くと伸びた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "7-7から上がり3位で抜けた"
+      }
+     ]
+    },
+    "距離": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "1200・1400mの2勝に続き、初の1600mも1着"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "返し馬も調教の過程も良かった",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "+",
+     "text": "中団で折り合い、決め手を使える",
+     "cond": {
+      "habit": true
+     }
+    },
+    {
+     "item": "距離",
+     "dir": "+",
+     "text": "1600mまでは対応できる",
+     "cond": {
+      "dist_to": 1600
+     }
+    }
+   ],
+   "summary": "初の1600mを中団から抜けて3戦3勝。折り合いがつき、1600mまで不安はない",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 5,
+   "name": "シルバーウィル",
+   "mark": "partners",
+   "why": [
+    "2着"
+   ],
+   "facts": {
+    "rank": 2,
+    "ninki": 6,
+    "odds": 17.0,
+    "gap": 0.1,
+    "passing": "14-13",
+    "last3f": 33.1,
+    "last3f_rank": 1,
+    "jockey": "浜中",
+    "weight": "464(+4)",
+    "lane4": "4角は2頭の並びの内から2頭目",
+    "start_loss": 0.1
+   },
+   "prev": {
+    "date": "20260927",
+    "race": "サフラン賞(1勝クラス)",
+    "where": "4中山9",
+    "rank": 1,
+    "days": 77,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "稍"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "隣の馬が騒いだ影響でスタートが遅れた",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "前2走は逃げた馬が、今回は3角14番手"
+      }
+     ]
+    },
+    "馬場": {
+     "v": "合った",
+     "ev": [
+      {
+       "basis": "記録",
+       "text": "初の良馬場で上がり最速の33.1秒"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "隣の馬の影響で出遅れた",
+     "cond": {
+      "once": true
+     }
+    },
+    {
+     "item": "馬場",
+     "dir": "+",
+     "text": "良馬場でも決め手を使える",
+     "cond": {
+      "going": [
+       "良"
+      ]
+     }
+    }
+   ],
+   "summary": "出遅れて14番手から上がり最速で0.1差2着。逃げなくても走れ、着順以上に評価できる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 9,
+   "name": "プルヴィナル",
+   "mark": "◎",
+   "why": [
+    "◎",
+    "3着"
+   ],
+   "facts": {
+    "rank": 3,
+    "ninki": 2,
+    "odds": 3.2,
+    "gap": 0.4,
+    "passing": "5-5",
+    "last3f": 33.9,
+    "last3f_rank": 9,
+    "jockey": "ルメー",
+    "weight": "464(-6)",
+    "lane4": "4角は2頭の並びの内から1頭目",
+    "start_loss": -0.2
+   },
+   "prev": {
+    "date": "20261024",
+    "race": "アルテミスS(GIII)",
+    "where": "4東京8",
+    "rank": 1,
+    "days": 50,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "稍"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "前半にハミを取りすぎて力んだ",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "前半に力んで脚を使った",
+     "cond": {
+      "state": true
+     }
+    }
+   ],
+   "summary": "好位でも前半に力み、上がり勝負で切れ負けして0.4差3着。落ち着いて運べれば上がある",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 7,
+   "name": "ルークウォーム",
+   "mark": "▲",
+   "why": [
+    "▲"
+   ],
+   "facts": {
+    "rank": 4,
+    "ninki": 3,
+    "odds": 7.9,
+    "gap": 0.5,
+    "passing": "1-1",
+    "last3f": 34.3,
+    "last3f_rank": 11,
+    "jockey": "津村",
+    "weight": "450(+6)",
+    "lane4": "4角は2頭の並びの内から1頭目",
+    "start_loss": -0.4
+   },
+   "prev": {
+    "date": "20260808",
+    "race": "ダリア賞(OP)",
+    "where": "2新潟5",
+    "rank": 1,
+    "days": 127,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1400,
+    "going": "良"
+   },
+   "items": {
+    "距離": {
+     "v": "長かった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "最後の100mを見ると1600mはやや長い",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "1400mの逃げは2戦2勝、1600mは逃げて上がり11位"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "久々で一歩目のダッシュがつかなかった",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "約4か月ぶり"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "-",
+     "text": "1600mはやや長い",
+     "cond": {
+      "dist_from": 1600
+     }
+    },
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "約4か月ぶり",
+     "cond": {
+      "layoff": 100
+     }
+    }
+   ],
+   "summary": "約4か月ぶりの1600mで残り200mまで先頭、0.5差4着。1400mなら着順を上げられる",
+   "morning": "朝に分かっていた"
+  },
+  {
+   "umaban": 8,
+   "name": "イモージェン",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 6,
+    "ninki": 12,
+    "odds": 69.7,
+    "gap": 0.5,
+    "passing": "16-15",
+    "last3f": 33.3,
+    "last3f_rank": 2,
+    "jockey": "北村友",
+    "weight": "438(-4)",
+    "lane4": "4角は3頭の並びの内から2頭目",
+    "start_loss": 0.2
+   },
+   "prev": {
+    "date": "20261031",
+    "race": "KBSファンタジーS(GIII)",
+    "where": "4京都10",
+    "rank": 5,
+    "days": 43,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1400,
+    "going": "良"
+   },
+   "items": {
+    "臨戦": {
+     "v": "割引材料あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "テンションの振れが大きく、レース前から力んでいた",
+       "src": "A"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "臨戦",
+     "dir": "-",
+     "text": "レース前から力んでいた",
+     "cond": {
+      "state": true
+     }
+    }
+   ],
+   "summary": "レース前から力み、控えて上がり2位で0.5差6着。当日落ち着いていれば前進がある",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 12,
+   "name": "リサナウト",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 10,
+    "ninki": 5,
+    "odds": 10.8,
+    "gap": 0.7,
+    "passing": "11-12",
+    "last3f": 33.8,
+    "last3f_rank": 8,
+    "jockey": "坂井",
+    "weight": "438(+2)",
+    "start_loss": 0.0
+   },
+   "prev": {
+    "date": "20260927",
+    "race": "サフラン賞(1勝クラス)",
+    "where": "4中山9",
+    "rank": 2,
+    "days": 77,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "稍"
+   },
+   "items": {
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "枠が内なら、流れが違えばと振り返った",
+       "src": "A"
+      },
+      {
+       "basis": "記録",
+       "text": "前2走の最初の角は5番手以内、今回は11番手"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "枠と流れで後ろの位置になった",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "前へ行けず11番手から0.7差10着。先行できる枠や頭数なら見直せる",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 11,
+   "name": "サルーミアモール",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 12,
+    "ninki": 17,
+    "odds": 239.6,
+    "gap": 0.9,
+    "passing": "17-18",
+    "last3f": 33.4,
+    "last3f_rank": 3,
+    "jockey": "幸",
+    "weight": "442(+2)",
+    "start_loss": 0.7
+   },
+   "prev": {
+    "date": "20261122",
+    "race": "2歳未勝利",
+    "where": "5東京5",
+    "rank": 1,
+    "days": 21,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1400,
+    "going": "良"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "ゲートをうまく出られなかった",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "出遅れの損が0.7秒、3角17番手"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "大きく出遅れた",
+     "cond": {
+      "once": true
+     }
+    }
+   ],
+   "summary": "0.7秒の出遅れで最後方、上がり3位でも0.9差12着。着順は割り引いて見てよい",
+   "morning": "後から分かった"
+  },
+  {
+   "umaban": 3,
+   "name": "ローズサルーテ",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 13,
+    "ninki": 7,
+    "odds": 21.6,
+    "gap": 0.9,
+    "passing": "17-15",
+    "last3f": 33.6,
+    "last3f_rank": 7,
+    "jockey": "小林美",
+    "weight": "456(-4)",
+    "lane4": "4角は3頭の並びの内から3頭目",
+    "start_loss": 0.9
+   },
+   "prev": {
+    "date": "20261024",
+    "race": "アルテミスS(GIII)",
+    "where": "4東京8",
+    "rank": 2,
+    "days": 50,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "稍"
+   },
+   "items": {
+    "不利": {
+     "v": "あり",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "発走がうまくいかず、欲しい位置を取れなかった",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "出遅れの損が0.9秒、3角17番手"
+      }
+     ]
+    },
+    "馬場": {
+     "v": "合わなかった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "初の良馬場で、重い馬場の方が合うかもしれない",
+       "src": "B"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "不利",
+     "dir": "-",
+     "text": "大きく出遅れた",
+     "cond": {
+      "once": true
+     }
+    },
+    {
+     "item": "馬場",
+     "dir": "-",
+     "text": "良より重い馬場が合いそう",
+     "cond": {
+      "going": [
+       "良"
+      ]
+     }
+    }
+   ],
+   "summary": "0.9秒の出遅れで17番手、上がり勝負で届かず13着。道悪で五分に出れば見直せる",
+   "morning": "一部は朝に分かっていた"
+  },
+  {
+   "umaban": 17,
+   "name": "シティオブドリーム",
+   "mark": "△",
+   "why": [
+    "△"
+   ],
+   "facts": {
+    "rank": 14,
+    "ninki": 4,
+    "odds": 9.3,
+    "gap": 1.2,
+    "passing": "5-5",
+    "last3f": 34.7,
+    "last3f_rank": 14,
+    "jockey": "横山典",
+    "weight": "500(-2)",
+    "lane4": "4角は2頭の並びの内から2頭目",
+    "start_loss": -0.1
+   },
+   "prev": {
+    "date": "20261024",
+    "race": "アルテミスS(GIII)",
+    "where": "4東京8",
+    "rank": 3,
+    "days": 50,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 1600,
+    "going": "稍"
+   },
+   "items": {
+    "位置取り": {
+     "v": "うまく運べた",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "楽な位置から回ってこられた",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "5-5と好位で運んだ"
+      }
+     ]
+    },
+    "臨戦": {
+     "v": "順調",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "状態は悪くなかった",
+       "src": "B"
+      }
+     ]
+    }
+   },
+   "causes": [],
+   "summary": "好位で楽に運び、前が残る流れでも脚を使えず14着。理由は不明で、次は割り引く",
+   "morning": ""
+  },
+  {
+   "umaban": 16,
+   "name": "ビップヴィーナス",
+   "mark": null,
+   "why": [
+    "理由あり"
+   ],
+   "facts": {
+    "rank": 15,
+    "ninki": 11,
+    "odds": 63.4,
+    "gap": 1.5,
+    "passing": "11-9",
+    "last3f": 34.7,
+    "last3f_rank": 14,
+    "jockey": "西村淳",
+    "weight": "466(-4)",
+    "lane4": "4角は3頭の並びの内から2頭目",
+    "start_loss": 0.1
+   },
+   "prev": {
+    "date": "20261010",
+    "race": "紫菊賞(1勝クラス)",
+    "where": "4京都3",
+    "rank": 1,
+    "days": 64,
+    "oversea": false,
+    "surface": "芝",
+    "distance": 2000,
+    "going": "良"
+   },
+   "items": {
+    "距離": {
+     "v": "短かった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "1周する条件の方が合う",
+       "src": "B"
+      },
+      {
+       "basis": "記録",
+       "text": "2000m1着から1600mへ短縮、上がり14位"
+      }
+     ]
+    },
+    "位置取り": {
+     "v": "損があった",
+     "ev": [
+      {
+       "basis": "談話",
+       "text": "枠の関係で外を回った",
+       "src": "B"
+      }
+     ]
+    }
+   },
+   "causes": [
+    {
+     "item": "距離",
+     "dir": "-",
+     "text": "1600mのワンターンは短い",
+     "cond": {
+      "dist_to": 1600
+     }
+    },
+    {
+     "item": "位置取り",
+     "dir": "-",
+     "text": "外枠から外を回った",
+     "cond": {
+      "draw": "外"
+     }
+    }
+   ],
+   "summary": "2000mからの短縮と外枠で15着。1800m以上でコーナー4つの条件なら見直せる",
+   "morning": "朝に分かっていた"
+  }
+ ]
+}
