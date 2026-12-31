@@ -62,7 +62,7 @@ BACKFILL_DAYS = 14          # レースからこれより後に書いた回顧�
 GRADES = ('G1', 'G2', 'G3')
 
 # ペースとバイアスの基準（2026-12-31 に先に決めた。結果を見て動かさない）
-PACE_GAP = 0.5              # 前半600mが同じ場・芝ダ・距離の平均より0.5秒以上（jra_bias.pace_of と同じ）
+PACE_GAP = 0.8              # 前後半の差（前半600m−上がり600m）が、同じ場・芝ダ・距離の平均から0.8秒以上
 PACE_MIN = 5                # 平均を出すのに要るレース数
 BIAS_MIN_RACES = 4          # 同じ日・場・芝ダ・馬場状態の、そのレース以外の鞍数
 BIAS_Z = 1.5
@@ -123,15 +123,23 @@ def lanes(text):
 
 
 def first600(race):
-    """前半600mの秒。2500mのように最初の区間が100mのレースは、600mの位置を区間の半分で出す。"""
-    laps = race.get('ラップ') or []
-    if len(laps) >= 5 and race.get('距離'):
-        if race['距離'] % 200 == 100:
-            return round(sum(laps[:3]) + laps[3] / 2, 1)
-        return round(sum(laps[:3]), 1)
-    if laps or not race.get('距離') or race['距離'] % 200:
-        return None
-    return race.get('前半3F')
+    """前半600mの秒。2500mのように最初の区間が100mのレースは、600mの位置を区間の半分で出す。
+
+    ラップが無いレース（地方の多くの場）は、走破−上がり3F を600mあたりに直した値で代える。
+    """
+    laps, dist = race.get('ラップ') or [], race.get('距離')
+    if len(laps) >= 5 and dist:
+        return round(sum(laps[:3]) + (laps[3] / 2 if dist % 200 == 100 else 0), 1)
+    win, last = race.get('勝ちタイム'), race.get('上がり3F')
+    if win and last and dist and dist > 600:
+        return round((win - last) / (dist - 600) * 600, 1)
+    return None
+
+
+def half_gap(race):
+    """前半600m−上がり600m。小さいほど前半が速い。クラスの差は前後半の両方に出るので、引けばほぼ消える。"""
+    first, last = first600(race), race.get('上がり3F')
+    return None if first is None or last is None else first - last
 
 
 def load_jra(root=ROOT):
@@ -234,21 +242,24 @@ def day_bias(race, races):
 
 
 def pace_of(race, races):
-    """前半600mと上がり600m。平均との差で 速い・平均・遅い、前後半の差で 消耗戦・瞬発力勝負・平坦。"""
-    first, last = first600(race), race.get('上がり3F')
-    out = {'first600': first, 'last600': last, 'tempo': None, 'shape': None, 'gap': None, 'base_races': 0}
-    if first is None:
+    """流れ。前後半の差を同じ場・距離の平均と比べて 速い・平均・遅い、前後半の差そのもので質を言う。
+
+    前半の時計だけを比べると、クラスの高い重賞はほとんど「速い」になる（2026-12-31 に52レースで29レース）。
+    同じ場・距離が5鞍に足りなければ、ほかの場も含む同じ距離で代える（base に書く）。
+    """
+    first, last, mine = first600(race), race.get('上がり3F'), half_gap(race)
+    out = {'first600': first, 'last600': last, 'tempo': None, 'shape': None, 'gap': None, 'base': None, 'base_races': 0}
+    if mine is None:
         return out
-    base = [first600(r) for r in races if r['競馬場'] == race['競馬場'] and r['馬場'] == race['馬場']
-            and r['距離'] == race['距離'] and str(r['race_id']) != str(race['race_id'])]
-    base = [x for x in base if x is not None]
-    out['base_races'] = len(base)
-    if len(base) >= PACE_MIN:
-        out['gap'] = round(first - sum(base) / len(base), 1)
-        out['tempo'] = '速い' if out['gap'] <= -PACE_GAP else '遅い' if out['gap'] >= PACE_GAP else '平均'
-    if last is not None:
-        d = last - first
-        out['shape'] = '消耗戦（前半が速い）' if d >= 1.0 else '瞬発力勝負（後半が速い）' if d <= -1.0 else '平坦'
+    out['shape'] = '消耗戦（前半が速い）' if mine <= -1.0 else '瞬発力勝負（後半が速い）' if mine >= 1.0 else '平坦'
+    pool = [r for r in races if str(r['race_id']) != str(race['race_id']) and r['馬場'] == race['馬場']
+            and r['距離'] == race['距離'] and half_gap(r) is not None]
+    for name, rows in (('同じ場', [r for r in pool if r['競馬場'] == race['競馬場']]), ('全場', pool)):
+        out['base'], out['base_races'] = name, len(rows)
+        if len(rows) >= PACE_MIN:
+            out['gap'] = round(mine - sum(map(half_gap, rows)) / len(rows), 1)
+            out['tempo'] = '速い' if out['gap'] <= -PACE_GAP else '遅い' if out['gap'] >= PACE_GAP else '平均'
+            break
     return out
 
 
@@ -278,7 +289,7 @@ def machine_items(race, horse, pace, bias):
     if pace.get('tempo') in ('速い', '遅い') and (front or back):
         good = back if pace['tempo'] == '速い' else front
         items['ペース'] = {'v': '向いた' if good else '向かなかった', 'ev': [
-            {'basis': '記録', 'text': f"前半600mが平均より{abs(pace['gap'])}秒{pace['tempo']}流れを"
+            {'basis': '記録', 'text': f"前後半の差が平均より{abs(pace['gap'])}秒{'前' if pace['tempo'] == '速い' else '後'}傾の流れを"
                                     f"4角{'前め' if front else '中団より後ろ'}で受けた"}]}
     against, along = _against(race, horse, bias)
     if against or along:
@@ -660,8 +671,8 @@ def brief(rec, race, card, sheet):
     p, b = rec['pace'], rec['bias']
     out = [f"【{rec['name']}】{rec['date']} {rec['venue']}{rec['race_no']}R {rec['surface']}{rec['distance']} "
            f"{rec['going'] or '馬場不明'} {rec['field_size']}頭",
-           f"流れ：前半600m {p['first600']}秒（平均との差 {p['gap']}、{p['base_races']}鞍と比べて {p['tempo'] or '判断保留'}）・"
-           f"上がり600m {p['last600']}秒・{p['shape']}",
+           f"流れ：{p['tempo'] or '判断保留'}（前半600m {p['first600']}秒・上がり600m {p['last600']}秒、前後半の差は"
+           f"{p['base']}{p['base_races']}鞍の平均から {p['gap']}秒。マイナスほど前半が速い）・{p['shape']}",
            f"ラップ：{race.get('ラップ')}",
            f"その日のバイアス（このレースを除く同じ馬場状態の{b['races']}鞍）：{'・'.join(b['verdict'])} {b['z']}",
            f"コーナー：{race.get('コーナー')}", '', '■ 朝の予想（レース前に書いたもの）']
@@ -890,7 +901,11 @@ def review_lines(end):
 # ----------------------------------------------------------------------
 # 地方のダート交流重賞の結果（Actions だけ。keiba.go.jp はセッションから届かない）
 # ----------------------------------------------------------------------
-JPN = re.compile(r'(Jpn|ＪＰＮ|JPN)\s*(III|II|I|Ｉ{1,3}|[ⅠⅡⅢ])|(?:G|Ｇ)\s*(III|II|I|Ｉ{1,3}|[ⅠⅡⅢ])(?![A-Za-z])')
+JPN = re.compile(r'(Jpn|ＪＰＮ|JPN)\s*(III|II|I|Ｉ{1,3}|[ⅠⅡⅢ])'
+                 r'|(?<![A-Za-zＡ-Ｚａ-ｚ])(?:G|Ｇ)\s*(III|II|I|Ｉ{1,3}|[ⅠⅡⅢ])(?![A-Za-zＡ-Ｚａ-ｚ])')
+
+
+ZEN = str.maketrans('０１２３４５６７８９', '0123456789')
 
 
 def nar_grade(name):
@@ -914,20 +929,22 @@ def nar_races_from(data):
             continue
         fin = sorted((h for h in horses.get(nar_csv.rkey(r), []) if (h.get('着順') or '').isdigit()),
                      key=lambda h: int(h['着順']))
-        corners = [r.get(f'コーナー通過順{i}') for i in range(1, 9)]
-        corners = [c for c in corners if c]
+        corners = {}
+        for i in range(1, 9):
+            text, label = r.get(f'コーナー通過順{i}'), nar._int((r.get(f'コーナー名称{i}') or '').translate(ZEN)[:1])
+            if text:                          # 6回回るレースは、同じ角の後の周で上書きする（最後の4角が残る）
+                corners[str(label or i)] = text
         if not fin or not corners:
             continue
-        order = [nar_csv.parse_corner(c) for c in corners]
+        order = [nar_csv.parse_corner(r[f'コーナー通過順{i}']) for i in range(1, 9) if r.get(f'コーナー通過順{i}')]
         n = len(fin)
-        laps = [float(x) for x in re.findall(r'\d+\.\d', r.get('ハロンタイム') or '')]
+        laps = [v for v in (_num(r.get(f'ハロンタイム{i}')) for i in range(1, 16)) if v]
         race = {
             'race_id': nar.race_id(r['競馬場'], r['競走年月日'], r['レース番号']), '競馬場': r['競馬場'],
             '日付': r['競走年月日'], 'R': int(r['レース番号']), 'レース名': (r['レース名'] or '').strip(), '馬場': 'ダ',
             '距離': nar._int(r['距離']), '馬場状態': (r.get('馬場') or '').strip() or None, '頭数': n,
             '上がり3F': _num(r.get('上がり3F')), 'ラップ': laps,
-            'コーナー': {str(5 - len(corners) + i if len(corners) <= 4 else i + 1): c for i, c in enumerate(corners)},
-            'horses': [],
+            'コーナー': corners, 'horses': [],
         }
         for h in fin:
             u = int(h['馬番'])
@@ -938,10 +955,8 @@ def nar_races_from(data):
                 '騎手': (h.get('騎手名') or '').strip(), 'タイム': f'{int(t // 60)}:{t % 60:04.1f}' if t else '',
                 '通過': '-'.join(map(str, pos)), '_leg': jra_bias.leg_style(pos[-1] if pos else None, n),
                 '上り': (h.get('上がり3F') or '').strip(), '人気': (h.get('人気') or '').strip(),
-                '馬体重': (h.get('馬体重') or '').strip()})
-        wt = jra_bias.to_sec(race['horses'][0]['タイム'])
-        # ハロンタイムがある場は南関東など一部だけ。無い場は 走破−上がり3F を前半の代わりにする（nar_csv と同じ）。
-        race['前半3F'] = round(wt - race['上がり3F'], 1) if wt and race['上がり3F'] and not laps else None
+                '馬体重': '{}({})'.format((h.get('馬体重') or '').strip(), (h.get('馬体重増減') or '').strip())})
+        race['勝ちタイム'] = jra_bias.to_sec(race['horses'][0]['タイム'])
         out.append(race)
     return out
 

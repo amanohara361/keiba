@@ -23,11 +23,6 @@ jobs:
               if m not in cache:
                   cache[m] = nar.race_data(nar.MONTHLY, m)
               return cache[m]
-          d = fetch(datetime.date(2026, 12, 1))
-          print('racelist:', list(d['racelist'][0]))
-          print('horselist:', list(d['horselist'][0]))
-          r = [x for x in d['racelist'] if '東京大賞典' in x['レース名']]
-          print(r)
           print(kaiko.nar_facts([datetime.date(2026, m, 1) for m in range(7, 13)], fetch))
           PY
       - name: コミット
