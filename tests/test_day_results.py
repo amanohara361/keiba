@@ -103,11 +103,14 @@ def test_買い目の無い中央は蓄積から読みページを取りに行�
     assert day_results.fetch_jra(_race(), DAY)['finishing_order'][0]['ninki'] == 2
 
 
-def test_地方の公式CSVは1回の実行で1度だけ読む(monkeypatch):
+@pytest.mark.parametrize('today, expected', [(DAY, [('daily', None)]), (date(2027, 1, 6), [('monthly', DAY)])])
+def test_地方は当日なら当日ファイル過ぎた日は月次を1度だけ読む(monkeypatch, today, expected):
+    """月次ファイルの更新は午前2時頃で、当日の結果が入っていない（2026-12-31 に「まだ確定していません」が続いた）。"""
     calls = []
+    monkeypatch.setattr(day_results.nar, 'today_jst', lambda: today)
     monkeypatch.setattr(day_results.nar, 'race_data',
-                        lambda kind, month: calls.append(kind) or {'horselist': [], 'payback': []})
+                        lambda kind, month=None: calls.append((kind, month)) or {'horselist': [], 'payback': []})
     source = day_results.NarSource()
     for rid in ('202701054409', '202701054410'):
         assert source(_race(rid, org='nar'), DAY) is None
-    assert len(calls) == 1
+    assert calls == expected

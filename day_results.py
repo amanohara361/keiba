@@ -9,7 +9,7 @@ push がぶつからず、後の検算がページを描き直しても結果は
 - 対象は SINCE 以降（ユーザー「前の日付までさかのぼらなくていい」2026-12-31）。
 - 発走から WAIT_MINUTES 分たったレースだけを読む。一度取れたレースは取り直さない。
 - 中央は data_jra/（bias.yml の蓄積）にあればそれを使い、無ければ race.netkeiba の結果ページを
-  1レース1ページ読む。地方は公式CSV（月次）を1回の実行で1度だけ読む。
+  1レース1ページ読む。地方は公式CSV（当日は当日ファイル、過ぎた日は月次）を1回の実行で1度だけ読む。
 - data/results/（週次レビューの確定結果）には書かない。成績の正本はそちら。
 
   python day_results.py            直近の日で、まだ結果の無いレースを埋める
@@ -96,17 +96,20 @@ def fetch_jra(race, day):
 
 
 class NarSource:
-    """公式CSVは全レース入りなので、1回の実行で月ごとに1度だけ取る。単勝オッズ（約100MB）は取らない。"""
+    """公式CSVは全レース入りなので、1回の実行で1度だけ取る。単勝オッズ（約100MB）は取らない。"""
 
     def __init__(self):
-        self.months = {}
+        self.files = {}
 
     def __call__(self, race, day):
-        def once(kind, month):
-            key = (month.year, month.month)
-            if key not in self.months:
-                self.months[key] = nar.race_data(kind, month)
-            return self.months[key]
+        # 月次ファイルの更新は毎日午前2時頃で、当日の結果は当日ファイルにしか無い（nar_csv.use_remote と同じ）
+        today = day == nar.today_jst()
+
+        def once(_kind, month):
+            key = 'today' if today else (month.year, month.month)
+            if key not in self.files:
+                self.files[key] = nar.race_data(nar.DAILY) if today else nar.race_data(nar.MONTHLY, month)
+            return self.files[key]
         return nar.results_for(race.race_id, fetcher=once, odds_fetcher=lambda month: {})
 
 
