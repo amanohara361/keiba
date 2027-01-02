@@ -40,6 +40,7 @@ import card as card_module
 import bets
 import blind_edge
 import ev_tracking
+import fav_bands
 import blind_marks
 import deadlines
 import discipline
@@ -2148,6 +2149,26 @@ def trio_axis_report(period):
         return None
 
 
+def fav_bands_report(period, jra_races=()):
+    """◎の成績を1番人気のオッズ帯ごとに並べた行（fav_bands.py）。
+
+    集計に失敗しても週次レビュー全体を落とさないよう、例外はここで止めて None を返す。
+    """
+    try:
+        return fav_bands.render_lines(
+            *fav_bands.collect(all_bet_days(), bets.load_sheet, load_prestart_checks, cached_result,
+                               jra_races, until=period[1]), period)
+    except Exception:  # noqa: BLE001 - 付録の集計なので本体を止めない
+        logger.exception('1番人気のオッズ帯別の集計に失敗しました')
+        return None
+
+
+def render_fav_bands(fav_band_lines):
+    if not fav_band_lines:
+        return []
+    return ['## 記録：1番人気が堅いレースと割れたレース、◎はどちらで当たるか（事前登録）', ''] + fav_band_lines
+
+
 def kaiko_report(end):
     """重賞の回顧（kaiko.py）の節。まだ書いていない重賞・埋まり具合・次走の成績。
 
@@ -2214,7 +2235,8 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
            fixed_form=None, filters=None, reason_lines=None,
            stake_form_report=None, rebuild_report=None, leader_lines=None,
            blind_lines=None, rank_lines=None, ev_lines=None, trio_lines=None,
-           monthly_lines=None, kaiko_lines=None, unlucky_lines=None):
+           monthly_lines=None, kaiko_lines=None, unlucky_lines=None,
+           fav_band_lines=None):
     lines = []
     start, end = period
     lines.append(f'# 週次レビュー {start.isoformat()} 〜 {end.isoformat()}')
@@ -2304,6 +2326,7 @@ def render(collected, week_summary, total_summary, period, since_summary=None,
         lines += render_by_org(week_by_org, total_by_org)
         lines += render_fixed_form(fixed_form)
         lines += render_filters(filters)
+        lines += render_fav_bands(fav_band_lines)
         lines += render_stake_forms(stake_form_report)
         lines += render_rebuild(rebuild_report)
         lines += render_simple_bets(week_by_org, total_by_org)
@@ -2634,6 +2657,7 @@ def main(argv=None):
                   rank_lines=rank_report(end), trio_lines=trio_axis_report((start, end)),
                   kaiko_lines=kaiko_report(end), unlucky_lines=unlucky_report(end),
                   stake_form_report=stake_form_report, rebuild_report=rebuild_report,
+                  fav_band_lines=fav_bands_report((start, end), jra_races),
                   monthly_lines=monthly.report(history, NOT_SCORED, ORGS, os.path.join(ROOT, 'data_jra')))
     # 期限つきの宿題（2026-12-15）。期限が文章の中にしか無く、2回拾い損ねたので冒頭に出す。
     deadline_lines = deadlines.report_lines(end, deadlines.load()) + kaiko_late_lines(end)
