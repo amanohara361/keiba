@@ -4449,5 +4449,210 @@
         }
       }
     ]
+  },
+  {
+    "checked_at": "2027-01-02T16:40:39.346626+09:00",
+    "races": [
+      {
+        "race_id": "202701025011",
+        "name": "第６９回 新春賞４歳以上登録馬",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第６９回 新春賞４歳以上登録馬: 既に発走しています（発走 16:12 / 現在 16:40）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202701024511",
+        "name": "第１９回 川崎マイラーズ４歳上オープン",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {},
+        "win_ninki": {},
+        "priced_odds": {},
+        "bet_note": null,
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "already_started",
+            "message": "第１９回 川崎マイラーズ４歳上オープン: 既に発走しています（発走 16:35 / 現在 16:40）。買い目は直近の検算結果のとおりです（勝負度C）。",
+            "remedy": ""
+          }
+        ],
+        "conditions": {},
+        "weights": {},
+        "odds_meta": {
+          "skipped": "発走済みのため取得せず"
+        }
+      },
+      {
+        "race_id": "202701024811",
+        "name": "新春盃ＢＣ",
+        "blocked": false,
+        "composite_odds": null,
+        "expected_value": null,
+        "bet_odds": [],
+        "win_odds": {
+          "1": 22.7,
+          "2": 50.4,
+          "3": 39.6,
+          "4": 23.3,
+          "5": 8.6,
+          "6": 3.8,
+          "7": 43.3,
+          "8": 6.6,
+          "9": 45.4,
+          "10": 3.4,
+          "11": 8.4,
+          "12": 7.3
+        },
+        "win_ninki": {
+          "1": 7,
+          "2": 12,
+          "3": 9,
+          "4": 8,
+          "5": 6,
+          "6": 2,
+          "7": 10,
+          "8": 3,
+          "9": 11,
+          "10": 1,
+          "11": 5,
+          "12": 4
+        },
+        "priced_odds": {
+          "ワイド": {
+            "8-10": 9.9,
+            "4-10": 21.2,
+            "9-10": 13.0,
+            "7-10": 8.9
+          },
+          "馬連": {
+            "8-10": 16.0,
+            "4-10": 36.7,
+            "9-10": 40.8,
+            "7-10": 38.9
+          }
+        },
+        "bet_note": "地方は当面買い目を出しません（2026-11-03 ユーザー承認。どの買い方でも回収率82%以下のため。印・検算・仮想成績は続けます）。 【参考：従来の組み立て】買い目なし（勝負度C／足切りなしなら勝負度C）。朝の予想が見送りと判断（◎10番0.20と○12番0.185は抜けておらず、11番・5番・6番・8番が0.105〜0.11に並ぶ。10番と12番は対戦が無く、6番は地方初戦なので、馬単の1着・2着の並びを説明できない）。実オッズが規律を満たしても買い目を出しません（勝負度C）。",
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "going_ok",
+            "message": "新春盃ＢＣ: ダート2000m / 天候:晴 / 馬場:良",
+            "remedy": ""
+          },
+          {
+            "severity": "INFO",
+            "code": "no_bets",
+            "message": "新春盃ＢＣ: 買い目なし（勝負度C）",
+            "remedy": ""
+          }
+        ],
+        "conditions": {
+          "surface": "ダート",
+          "distance": 2000,
+          "weather": "晴",
+          "going": "良"
+        },
+        "weights": {
+          "4": {
+            "weight": null,
+            "diff": null,
+            "age": 7
+          },
+          "5": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "6": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "7": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "8": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "9": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "10": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          },
+          "11": {
+            "weight": null,
+            "diff": null,
+            "age": 6
+          },
+          "12": {
+            "weight": null,
+            "diff": null,
+            "age": 4
+          }
+        },
+        "odds_meta": {
+          "per_type": {
+            "単勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "複勝": {
+              "status": "middle",
+              "count": 12
+            },
+            "馬連": {
+              "status": "middle",
+              "count": 66
+            },
+            "馬単": {
+              "status": "middle",
+              "count": 132
+            },
+            "ワイド": {
+              "status": "middle",
+              "count": 66
+            },
+            "3連複": {
+              "status": "middle",
+              "count": 220
+            }
+          },
+          "errors": [],
+          "status": "middle",
+          "official_datetime": "2027-01-02 16:40:41"
+        }
+      }
+    ],
+    "mail": "clean"
   }
 ]
